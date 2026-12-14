@@ -40,7 +40,7 @@ GATES = (500, 1000, 2000, 4000)                      # window maximum, in sample
 # ---------------------------------------------------------------- reading a run
 def load(run):
     p = Parser()
-    out = dict(head=None, end=None, prompts=[], reports=[], levels=[], frames={}, env={})
+    out = dict(head=None, end=None, prompts=[], reports=[], levels=[], frames={}, env={}, gate=[])
     audio, dh, dc, dk, do, dl = {}, [], [], [], [], []
     with open(os.path.join(run, "frames.bin"), "rb") as f:
         while True:
@@ -70,6 +70,8 @@ def load(run):
                     out["env"][d["hop"]] = d["max"]
                 elif t == "E":
                     out["end"] = d
+                elif t == "G":                                         # HopCIM-AP: (hop, AP_F, AP_NSKIP_D)
+                    out["gate"].append((d["hop"], d["ap_f"], d["nskip_d"]))
     out["bad_bytes"] = p.bad
     out["bad_start"] = p.bad_start
     out["trailing"] = len(p.buf)

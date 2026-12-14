@@ -40,6 +40,11 @@
 //   0x0_003C AUD_HOPS  R  hops since the start
 //   0x0_0040 RES_LO    R  16 words: bits [31:0] of the latched results of the last CPU pass
 //   0x0_0080 RES_HI    R  16 words: bits [47:32], sign-extended
+//   0x0_00C0 AP_CTRL   RW SEQ_AP only (HopCIM-AP, docs/HOPCIM_AP_GATES.md): [0] level gate on the live path's
+//                         scheduled decisions, [1] power-domain control; 0 at reset (= D4)
+//   0x0_00C4 AP_NSKIP  R  skipped decisions since the stream start
+//   0x0_00C8 AP_NSKIP_D R AP_NSKIP at the last launched decision
+//   0x0_00CC AP_F      R  the level tracker F (threshold = 2.5 F)
 //   0x0_1000 X         W  64 words: input x[r] = wdata[23:0] (word r)
 //   0x0_2000 SAMPLES   RW 1024 words: audio ring, sample i = wdata[15:0] (word i); reads (sign-extended)
 //                         are held while a front-end runs
@@ -76,7 +81,9 @@ module cim_endpoint
     parameter bit          SEQ_B1 = 1'b0,              // with SEQ_S: StreamFuse B in block 1 (docs/STREAMFUSE_B1.md)
     parameter int unsigned SEQ_DWU = 0,                // with SEQ_S: digital depthwise unit, 1 = L1, 4 = every
                                                        //   depthwise layer (docs/DWU_GATES.md)
-    parameter bit          SEQ_NET2 = 1'b0             // second network: ResNet8 on cim_gseq (docs/NET2_GATES.md)
+    parameter bit          SEQ_NET2 = 1'b0,            // second network: ResNet8 on cim_gseq (docs/NET2_GATES.md)
+    parameter bit          SEQ_AP = 1'b0,              // with SEQ_DWU = 4: HopCIM-AP (docs/HOPCIM_AP_GATES.md)
+    parameter int unsigned AP_W   = 64                 // HopCIM-AP: wake lead of a power domain, cycles (2..64)
 ) (
     input  logic           clk_i,
     input  logic           rst_ni,
@@ -125,6 +132,23 @@ module cim_endpoint
   /* verilator lint_on UNUSEDSIGNAL */
   logic [3:0]    aud_class;
   assign aud_en = aud_ctrl[0];
+  // HopCIM-AP
+  logic [1:0]    ap_ctrl;
+  logic [16:0]   aud_ap_g;
+  logic [15:0]   aud_ap_f, aud_nskip, aud_nskip_d;
+  logic          seq_ap_skip, seq_net_req, aud_fe_req, aud_seq_req;
+  // power domains (AP_CTRL[1]): 0 PD_FE, 1 PD_CIM, 2 PD_SEQ, 3 PD_ACT and PD_DWU (same requests and releases).
+  // A request that finds a domain off turns it on; it is ready W cycles later; a unit starts only when every domain
+  // it uses is ready. Releases: PD_FE at front-end done, PD_SEQ and PD_ACT/PD_DWU at sequencer done, PD_CIM when
+  // neither the front-end nor the sequencer is busy or requested. With AP_CTRL[1] = 0 every domain counts as on.
+  localparam int D_FE = 0, D_CIM = 1, D_SEQ = 2, D_AD = 3;
+  logic          dom_en, rdy_fe_all, rdy_seq_all, rdy_net, rdy_cpu_seq;
+  logic [3:0]    d_on, d_req, d_rel, d_rdy;
+  /* verilator lint_off UNUSEDSIGNAL */
+  logic [3:0]    pon;                                  // a domain is powered (PD_SIM, bench monitor)
+  /* verilator lint_on UNUSEDSIGNAL */
+  logic [5:0]    d_cnt [4];
+  logic          rst_fe_n, rst_cim_n, rst_seq_n, rst_dwu_n;
   logic eng_ready, eng_done, eng_busy, fe_busy, fe_done, fe_owns, seq_busy;
   logic sq_busy;                                       // a layer sequencer owns the engine (cim_seq or cim_gseq)
   assign sq_busy = seq_busy || gs_busy;
@@ -141,9 +165,9 @@ module cim_endpoint
   assign samp_rd = obi_req_i.req && !obi_req_i.we && is_samp;
   always_comb begin
     if (go)           gnt = obi_req_i.req && eng_ready && !fe_owns && !sq_busy;
-    else if (fe_go)   gnt = obi_req_i.req && !fe_busy && (FE_DED || (!eng_busy && !sq_busy));
+    else if (fe_go)   gnt = obi_req_i.req && !fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all;
     else if (seq_go)  gnt = obi_req_i.req && !sq_busy && !fe_owns && !eng_busy &&
-                            !(obi_req_i.wdata[28] && fe_busy);
+                            !(obi_req_i.wdata[28] && fe_busy) && rdy_cpu_seq;
     else if (net_go)  gnt = obi_req_i.req && !sq_busy && !fe_owns && !eng_busy;
     else if (data_wr) gnt = obi_req_i.req && (lock == 4'd0) && !fe_owns && !sq_busy;
     else if (seq_mem) gnt = obi_req_i.req && !sq_busy;
@@ -180,7 +204,7 @@ module cim_endpoint
   if (FE_DED) begin : g_fe_ded
     mfcc_ded i_fe (
         .clk_i,
-        .rst_ni,
+        .rst_ni     (rst_fe_n),
         .start_i    ((gnt && fe_go && !aud_en) || aud_fe_go),
         .base_i     (aud_fe_go ? aud_fe_base : obi_req_i.wdata[9:0]),
         .busy_o     (fe_busy),
@@ -200,7 +224,7 @@ module cim_endpoint
   end else begin : g_fe_cim
     cim_fe #(.TW(TW)) i_fe (
         .clk_i,
-        .rst_ni,
+        .rst_ni     (rst_fe_n),
         .start_i    ((gnt && fe_go && !aud_en) || aud_fe_go),
         .base_i     (aud_fe_go ? aud_fe_base : obi_req_i.wdata[9:0]),
         .busy_o     (fe_busy),
@@ -238,7 +262,7 @@ module cim_endpoint
 
   // ------------------------------------------------------------------ live audio path (R7)
   assign seq_cfg = aud_seq_go ? aud_seq_word : obi_req_i.wdata;
-  cim_audio #(.TW(TW), .CLKDIV(PDM_CLKDIV)) i_audio (
+  cim_audio #(.TW(TW), .CLKDIV(PDM_CLKDIV), .AP(SEQ_AP)) i_audio (
       .clk_i,
       .rst_ni,
       .en_i       (aud_en),
@@ -251,11 +275,11 @@ module cim_endpoint
       .ring_addr_o(aud_ring_addr),
       .ring_data_o(aud_ring_data),
       .bmax_o     (aud_bmax),
-      .fe_ok_i    (!fe_busy && (FE_DED || (!eng_busy && !sq_busy))),
+      .fe_ok_i    (!fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all),
       .fe_done_i  (fe_done),
       .fe_go_o    (aud_fe_go),
       .fe_base_o  (aud_fe_base),
-      .seq_ok_i   (!sq_busy && !fe_busy && !eng_busy),
+      .seq_ok_i   (!sq_busy && !fe_busy && !eng_busy && rdy_seq_all),
       .seq_done_i (seq_done),
       .seq_class_i(seq_class),
       .seq_go_o   (aud_seq_go),
@@ -266,13 +290,22 @@ module cim_endpoint
       .ovr_o      (aud_ovr),
       .class_o    (aud_class),
       .ndec_o     (aud_ndec),
-      .nhop_o     (aud_nhop)
+      .nhop_o     (aud_nhop),
+      .seq_skip_i (seq_ap_skip),
+      .ap_g_o     (aud_ap_g),
+      .ap_f_o     (aud_ap_f),
+      .nskip_o    (aud_nskip),
+      .nskip_d_o  (aud_nskip_d),
+      .fe_req_o   (aud_fe_req),
+      .seq_req_o  (aud_seq_req)
   );
 
   cim_seq #(.TW(TW), .XB(24), .RQ_SG(SEQ_S), .RQ_2L(SEQ_S), .NO_L8A(SEQ_S), .FUSE1(SEQ_S && SEQ_B1),
-            .DWU(SEQ_S ? SEQ_DWU : 0)) i_seq (
+            .DWU(SEQ_S ? SEQ_DWU : 0), .AP(SEQ_AP)) i_seq (
       .clk_i,
       .rst_ni,
+      .rst_seq_ni  (rst_seq_n),
+      .rst_dwu_ni  (rst_dwu_n),
       .start_i     ((gnt && seq_go && !aud_en) || aud_seq_go),
       .tbase_i     (seq_cfg[TW-1:0]),
       .stop_i      (seq_cfg[27:24]),
@@ -289,6 +322,11 @@ module cim_endpoint
       .wp_only_i   (seq_cfg[29]),
       .wp_frame_i  (seq_cfg[28]),
       .wp_reset_i  (seq_cfg[23]),
+      .ap_i        (aud_seq_go && ap_ctrl[0]),
+      .ap_g_i      (aud_ap_g),
+      .ap_skip_o   (seq_ap_skip),
+      .net_rdy_i   (rdy_net),
+      .net_req_o   (seq_net_req),
       .wp_all_o    (seq_wp_all),
       .lmx_o       (seq_lmx),
       .wmax_o      (seq_wmax),
@@ -393,7 +431,7 @@ module cim_endpoint
   // ------------------------------------------------------------------ engine (CPU, front-end or sequencer)
   cim_engine #(.TILES(TILES), .XB(24), .ACCW(48)) i_engine (
       .clk_i,
-      .rst_ni,
+      .rst_ni   (rst_cim_n),
       .w_we_i   (gnt && wr && is_w),
       .w_tile_i (off[10+TW-1:10]),
       .w_row_i  (off[9:4]),
@@ -417,6 +455,55 @@ module cim_endpoint
       .busy_o   (eng_busy),
       .res_o    (res)
   );
+
+  // ------------------------------------------------------------------ HopCIM-AP power domains
+  assign dom_en = SEQ_AP && ap_ctrl[1];
+  assign d_req[D_FE]  = aud_fe_req || (fe_go && !aud_en);
+  assign d_req[D_SEQ] = aud_seq_req || (seq_go && !aud_en);
+  assign d_req[D_CIM] = d_req[D_FE] || d_req[D_SEQ];
+  assign d_req[D_AD]  = seq_net_req || (seq_go && !aud_en && !obi_req_i.wdata[30]);   // network-only: at its start
+  assign d_rel[D_FE]  = fe_done;
+  assign d_rel[D_SEQ] = seq_done;
+  assign d_rel[D_AD]  = seq_done;
+  assign d_rel[D_CIM] = !fe_busy && !seq_busy && !d_req[D_FE] && !d_req[D_SEQ];
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      d_on <= 4'd0;
+      for (int d = 0; d < 4; d++) d_cnt[d] <= 6'd0;
+    end else begin
+      for (int d = 0; d < 4; d++) begin
+        if (!dom_en) begin
+          d_on[d]  <= 1'b0;
+          d_cnt[d] <= 6'd0;
+        end else if (!d_on[d]) begin
+          if (d_req[d]) begin
+            d_on[d]  <= 1'b1;
+            d_cnt[d] <= 6'(AP_W - 1);
+          end
+        end else begin
+          if (d_cnt[d] != 6'd0) d_cnt[d] <= d_cnt[d] - 6'd1;
+          if (d_rel[d]) d_on[d] <= 1'b0;
+        end
+      end
+    end
+  end
+  always_comb for (int d = 0; d < 4; d++) d_rdy[d] = d_on[d] && (d_cnt[d] == 6'd0) && !d_rel[d];
+  assign pon         = dom_en ? d_on : 4'hF;
+  assign rdy_fe_all  = !dom_en || (d_rdy[D_FE] && d_rdy[D_CIM]);
+  assign rdy_seq_all = !dom_en || (d_rdy[D_SEQ] && d_rdy[D_CIM]);
+  assign rdy_net     = !dom_en || d_rdy[D_AD];
+  assign rdy_cpu_seq = rdy_seq_all && (obi_req_i.wdata[30] || rdy_net);
+`ifdef PD_SIM                                          // simulation only: an off domain's registers are held in reset
+  assign rst_fe_n  = rst_ni && pon[D_FE];
+  assign rst_cim_n = rst_ni && pon[D_CIM];
+  assign rst_seq_n = rst_ni && pon[D_SEQ];
+  assign rst_dwu_n = rst_ni && pon[D_AD];
+`else
+  assign rst_fe_n  = rst_ni;
+  assign rst_cim_n = rst_ni;
+  assign rst_seq_n = rst_ni;
+  assign rst_dwu_n = rst_ni;
+`endif
 
   // ------------------------------------------------------------------ registers
   logic signed [47:0] res_lat [16];
@@ -442,6 +529,7 @@ module cim_endpoint
       seq_zp         <= 32'd0;
       gs_dbg         <= 1'b0;
       gs_done_sticky <= 1'b0;
+      ap_ctrl        <= 2'd0;
       for (int n = 0; n < 16; n++) res_lat[n] <= '0;
     end else begin
       cycles <= cycles + 32'd1;
@@ -476,6 +564,7 @@ module cim_endpoint
       if (gnt && wr && is_nreg && (off[9:0] == 10'h204) && obi_req_i.wdata[1]) gs_done_sticky <= 1'b0;
       if (gs_done) gs_done_sticky <= 1'b1;
       if (seq_done) seq_done_sticky <= 1'b1;
+      if (SEQ_AP && gnt && wr && is_reg && (off[7:0] == 8'hC0)) ap_ctrl <= obi_req_i.wdata[1:0];
     end
   end
 
@@ -503,6 +592,10 @@ module cim_endpoint
         8'h34:      rdata_d = {12'd0, aud_net_km1, 1'b0, aud_ctrl};
         8'h38:      rdata_d = {aud_ndec, 8'd0, aud_class, 1'b0, aud_ovr, aud_pend, aud_en};
         8'h3C:      rdata_d = aud_nhop;
+        8'hC0:      rdata_d = {30'd0, ap_ctrl};
+        8'hC4:      rdata_d = {16'd0, aud_nskip};
+        8'hC8:      rdata_d = {16'd0, aud_nskip_d};
+        8'hCC:      rdata_d = {16'd0, aud_ap_f};
         8'b01??_??00: rdata_d = res_lat[off[5:2]][31:0];
         8'b10??_??00: rdata_d = {{16{res_lat[off[5:2]][47]}}, res_lat[off[5:2]][47:32]};
         default:    rdata_d = 32'd0;

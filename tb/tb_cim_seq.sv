@@ -25,6 +25,10 @@
 // +define+MEDIUM checks every layer and one full inference (for slow gate-level simulation);
 // +define+ALLCLIPS runs every GSC test clip (tb/seq_vec_all, model/gen_seq_allclips.py) and checks only
 // the logits and the class of each (sim/run_seq_allclips.sh).
+// AP (HopCIM-AP, SEQ_AP, docs/HOPCIM_AP_GATES.md AP1): with APC = AP_CTRL (2: power domains), the full runs (parts 2,
+// 3, the full runs of 5 and 6, and ALLCLIPS) and part 4's held FEAT write and held front-end and sequencer gos run
+// with that AP_CTRL; the stop-after-layer runs (they read ACT) and part 4's CPU X writes and engine passes run with
+// AP_CTRL = 0 (the CPU-access rule). +define+PD_SIM: power-off simulation and domain monitor (tb/ap_pd_sim.svh).
 // Vectors: python model/gen_seq_vectors.py.
 `timescale 1ns / 1ps
 
@@ -32,7 +36,9 @@ module tb_cim_seq #(
     parameter bit DED = 1'b0,
     parameter bit S   = 1'b0,                           // the baseline S in the sequencer (SEQ_S)
     parameter bit B1  = 1'b0,                           // with S: StreamFuse B in block 1 (SEQ_B1)
-    parameter int DWU = 0                               // with S: digital depthwise unit (SEQ_DWU)
+    parameter int DWU = 0,                              // with S: digital depthwise unit (SEQ_DWU)
+    parameter bit AP  = 1'b0,                           // with DWU = 4: HopCIM-AP (SEQ_AP)
+    parameter int APC = 0                               // AP_CTRL of the full runs (2: power domains)
 );
   import xheep_obi_pkg::*;
   localparam logic [31:0] BASE = 32'hC004_0000;
@@ -50,7 +56,7 @@ module tb_cim_seq #(
       .\obi_rsp_o[gnt] (rsp.gnt), .\obi_rsp_o[rvalid] (rsp.rvalid), .\obi_rsp_o[rdata] (rsp.rdata), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 `else
-  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
+  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU), .SEQ_AP(AP)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 `endif
 `ifdef QUICK
@@ -165,6 +171,10 @@ module tb_cim_seq #(
     logic [31:0] w = tiles[(t - T0) * 256 + r * 4 + n / 4];
     return w[8 * (n % 4) +: 8];
   endfunction
+
+  task automatic ap_set(int v);                         // AP_CTRL (SEQ_AP only), between runs
+    if (AP) wr(BASE + 32'hC0, 32'(v));
+  endtask
 
   function automatic logic [31:0] seq_word(int stop, int frow);
     return 32'h8000_0000 | (32'(stop) << 24) | (32'(frow) << 16) | 32'(T0);
@@ -296,6 +306,7 @@ module tb_cim_seq #(
     if (d !== meta[1]) begin $display("ERROR: SEQ_ZP reads 0x%08h", d); errors++; end
     $display("loaded %0d network tiles and 640 parameter entries (FE_DED = %0d, SEQ_S = %0d, SEQ_B1 = %0d, SEQ_DWU = %0d)", NT, DED, S, B1, DWU);
 `ifdef ALLCLIPS
+    ap_set(APC);
     begin
       int bad_clips = 0, e0;
       for (int k = 0; k < nclips; k++) begin
@@ -320,6 +331,7 @@ module tb_cim_seq #(
 `endif
 
     // 1. every layer of clip 0
+    ap_set(0);
     load_feat(0, 0);
     for (int s = 1; s <= NSTOP; s++) begin
       int L = s - 1, bad = 0;
@@ -353,6 +365,7 @@ module tb_cim_seq #(
 `endif
 
     // 2. full runs
+    ap_set(APC);
     for (int k = 0; k < nclips; k++) run_clip(k, 0, "full");
 
     // 3. FEAT ring
@@ -360,14 +373,17 @@ module tb_cim_seq #(
 
     // 4. interplay
     load_feat(2, 0);
+    ap_set(0);
     obi(1'b1, BASE + 32'h20, seq_word(0, 0), d, t_go);       // CPU X write during a run: held
     obi(1'b1, BASE + 32'h1000, 32'h5, d, t_a);
     if (t_a - t_go < 50000) begin $display("ERROR: X write granted %0d cycles into a run", t_a - t_go); errors++; end
     seq_finish(t_go, cyc, st); check_logits(2, st, "X-write-held");
+    ap_set(APC);
     obi(1'b1, BASE + 32'h20, seq_word(0, 0), d, t_go);       // FEAT write during a run: held
     obi(1'b1, BASE + 32'h4000 + (32'd48 << 4), feat[2 * 147 + 48 * 3], d, t_a);
     if (t_a - t_go < 50000) begin $display("ERROR: FEAT write granted %0d cycles into a run", t_a - t_go); errors++; end
     seq_finish(t_go, cyc, st); check_logits(2, st, "FEAT-write-held");
+    ap_set(0);
     rd(BASE + 32'h0C, d);
     obi(1'b1, BASE + 32'h20, seq_word(0, 0), d, t_go);       // CPU go during a run: held, then runs
     obi(1'b1, BASE + 32'h0, 32'h8000_0000 | (32'd9 << 8) | 32'(T0), d, t_a);
@@ -394,6 +410,7 @@ module tb_cim_seq #(
     end
     // front-end go during a run: held with cim_fe, concurrent with B3; SEQ go during a front-end frame
     for (int i = 0; i < 480; i++) wr(BASE + 32'h2000 + 32'(4 * i), 32'((i * 397) % 4001 - 2000));
+    ap_set(APC);
     obi(1'b1, BASE + 32'h20, seq_word(0, 0), d, t_go);
     obi(1'b1, BASE + 32'h10, 32'h8000_0000, d, t_a);
     if (!DED && (t_a - t_go < 50000)) begin $display("ERROR: cim_fe go granted %0d cycles into a run", t_a - t_go); errors++; end
@@ -420,6 +437,7 @@ module tb_cim_seq #(
         int L = s - 1, bad = 0;
         bit ok;
         for (int i = 0; i < 8000; i++) l1_got[i] = 1'b0;
+        ap_set(s == 10 ? APC : 0);
         obi(1'b1, BASE + 32'h20, seq_word(s == 10 ? 0 : s, 0), d, t_go);
         seq_finish(t_go, cyc, st);
         if (s == 10) begin
@@ -453,9 +471,10 @@ module tb_cim_seq #(
 
   initial begin                                       // watchdog
 `ifdef ALLCLIPS
-    #20s $display("TIMEOUT"); $display("FAIL"); $finish;
+    #40s $display("TIMEOUT"); $display("FAIL"); $finish;
 `else
     #400ms $display("TIMEOUT"); $display("FAIL"); $finish;
 `endif
   end
+`include "ap_pd_sim.svh"
 endmodule

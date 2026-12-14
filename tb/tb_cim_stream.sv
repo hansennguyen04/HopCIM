@@ -16,8 +16,10 @@ module tb_cim_stream #(
     parameter bit DED = 1'b0,
     parameter bit S   = 1'b0,                           // the baseline S in the sequencer (SEQ_S)
     parameter bit B1  = 1'b0,                           // with S: StreamFuse B in block 1 (SEQ_B1)
-    parameter int DWU = 0                               // with S: digital depthwise unit (SEQ_DWU, docs/DWU_GATES.md);
+    parameter int DWU = 0,                              // with S: digital depthwise unit (SEQ_DWU, docs/DWU_GATES.md);
                                                         //   its store is written from the depthwise tiles, which are then garbage
+    parameter bit AP  = 1'b0,                           // with DWU = 4: HopCIM-AP (SEQ_AP, docs/HOPCIM_AP_GATES.md AP1)
+    parameter int APC = 0                               // AP_CTRL, set after every weight and parameter write (2: domains)
 );
   import xheep_obi_pkg::*;
   localparam logic [31:0] BASE = 32'hC004_0000;
@@ -29,7 +31,7 @@ module tb_cim_stream #(
   xheep_obi_rsp_t rsp;
   logic irq;
 
-  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
+  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU), .SEQ_AP(AP)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 
   logic [31:0] fe_tiles [8 * 256];
@@ -124,6 +126,7 @@ module tb_cim_stream #(
       for (int f = 0; f < 3; f++) wr(BASE + 32'h8000 + (32'(e) << 4) + (32'(f) << 2), params[e * 3 + f]);
     wr(BASE + 32'h28, seq_meta[1]);
     wr(BASE + 32'h08, 32'h4);                                  // IRQ_EN: sequencer done
+    if (AP) wr(BASE + 32'hC0, 32'(APC));                       // AP_CTRL (HopCIM-AP)
     $display("loaded 69 tiles and the parameters (FE_DED = %0d); streaming %0d hops", DED, NH);
 
     for (int h = 0; h < NH_RUN; h++) begin
@@ -215,4 +218,5 @@ module tb_cim_stream #(
   initial begin
     #2s $display("TIMEOUT"); $display("FAIL"); $finish;
   end
+`include "ap_pd_sim.svh"
 endmodule

@@ -22,6 +22,12 @@ BENCHES=(
   "run_seq_tb.sh cim d1" "run_seq_tb.sh cim d4" "run_seq_tb.sh ded d4" "run_stream_tb.sh cim d4" "run_mic_tb.sh cim 15 1 d4" "run_mic_tb.sh cim 4 1 d4" "run_mic_tb.sh cim 4 4 d4"
   # second network: ResNet8 on cim_gseq (docs/NET2_GATES.md)
   "run_net2_tb.sh 4 0"
+  # HopCIM-AP (docs/HOPCIM_AP_GATES.md AP1): the gate (AP_CTRL = 1); SEQ_AP built with AP_CTRL = 0 (ap); power domains
+  # with the power-off simulation and its monitor (appd: AP_CTRL = 2; pd: AP_CTRL = 3, gate and domains)
+  "run_ap_tb.sh 1 1" "run_ap_tb.sh 16 1"
+  "run_seq_tb.sh cim ap" "run_stream_tb.sh cim ap" "run_mic_tb.sh cim 15 1 ap" "run_mic_tb.sh cim 4 1 ap" "run_mic_tb.sh cim 4 4 ap"
+  "run_ap_tb.sh 1 3 15 pd" "run_ap_tb.sh 16 3 15 pd" "run_seq_tb.sh cim appd" "run_stream_tb.sh cim appd"
+  "run_mic_tb.sh cim 15 1 appd" "run_mic_tb.sh cim 15 2 appd" "run_mic_tb.sh cim 15 4 appd"
   # expected to fail: R6b overruns at 4.096 MHz
   "!run_mic_tb.sh cim 4 1"
 )

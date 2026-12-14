@@ -1,0 +1,25 @@
+{
+ "run": "/home/hansen0411/APlus_Project/hopcim_recordings/ap9_run1",
+ "hops": 44999,
+ "minutes": 14.999666666666666,
+ "decisions": 35846,
+ "launched_expected": 35846,
+ "extra": 0,
+ "missed": 0,
+ "ap_f_differ": 0,
+ "nskip_d_differ": 0,
+ "count_identity_differ": 0,
+ "skips_expected": 9104,
+ "launch_duty": 0.7974638487208009,
+ "golden": {
+  "checked": 35846,
+  "differ": 0
+ },
+ "reports": {
+  "firmware": 167,
+  "offline": 167,
+  "equal": true
+ },
+ "problems": [],
+ "AP9_pass": true
+}

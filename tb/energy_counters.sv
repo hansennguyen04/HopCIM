@@ -181,6 +181,64 @@ module ec_endpoint (input logic clk_i, input logic ring_we_i, input logic aud_se
   end
 endmodule
 
+// HopCIM-AP (docs/HOPCIM_AP_GATES.md, AP2): each power domain's on-cycles and wakes (only while AP_CTRL[1] = 1),
+// launches, skips, cim_audio's clock-enabled cycles, and a record of every run for sim/ap2_check.py:
+//   APFE  <request> <start> <done> <domains>                           a front-end run (cycle numbers)
+//   APSEQ <request> <start> <window path end> <network start> <done> <launched> <skipped> <cpu> <domains>   a sequencer run
+// (<domains>: AP_CTRL[1] at the start)
+//   APHOP <hop> <first busy cycle> <last busy cycle + 1>              a live hop (cim_audio leaves HC_IDLE .. returns)
+// A request is the first cycle in which the hop controller or a pending CPU go asks for the unit (with AP_CTRL[1] = 0
+// the unit then starts in the same cycle). Network start 0: no network in the run.
+module ec_ap (
+    input logic clk_i, input logic dom_en_i, input logic [3:0] d_on_i, input logic fe_req_i, input logic seq_req_i,
+    input logic fe_start_i, input logic fe_done_i, input logic seq_start_i, input logic seq_cpu_i, input logic seq_done_i,
+    input logic wp_fin_i, input logic net_start_i, input logic skip_i, input logic pend_set_i, input logic nskip_inc_i,
+    input logic ce_i, input logic en_i, input logic hc_busy_i, input logic [31:0] nhop_i
+);
+  longint unsigned cyc = 0, on_cyc[4] = '{0, 0, 0, 0}, wakes[4] = '{0, 0, 0, 0}, launches = 0, skips = 0, ce = 0, en_cyc = 0;
+  longint unsigned fe_rq = 0, fe_st = 0, sq_rq = 0, sq_st = 0, sq_wp = 0, sq_ns = 0, hop_t0 = 0;
+  logic [3:0] on_q = 4'd0;
+  logic fe_rq_q = 1'b0, sq_rq_q = 1'b0, hc_q = 1'b0, sq_cpu = 1'b0, fe_dom = 1'b0, sq_dom = 1'b0;
+  always_ff @(posedge clk_i) begin
+    cyc <= cyc + 1;
+    for (int d = 0; d < 4; d++) begin
+      if (dom_en_i && d_on_i[d]) on_cyc[d] <= on_cyc[d] + 1;
+      if (dom_en_i && d_on_i[d] && !on_q[d]) wakes[d] <= wakes[d] + 1;
+    end
+    on_q <= dom_en_i ? d_on_i : 4'd0;
+    if (pend_set_i) launches <= launches + 1;
+    if (nskip_inc_i) skips <= skips + 1;
+    if (ce_i && en_i) ce <= ce + 1;
+    if (en_i) en_cyc <= en_cyc + 1;
+    fe_rq_q <= fe_req_i;
+    sq_rq_q <= seq_req_i;
+    if (fe_req_i && !fe_rq_q) fe_rq <= cyc;
+    if (seq_req_i && !sq_rq_q) sq_rq <= cyc;
+    if (fe_start_i) begin fe_st <= cyc; fe_dom <= dom_en_i; end
+    if (fe_done_i) $display("APFE %0d %0d %0d %0d", fe_rq, fe_st, cyc, fe_dom);
+    if (seq_start_i) begin
+      sq_st <= cyc; sq_wp <= 0; sq_ns <= 0; sq_cpu <= seq_cpu_i; sq_dom <= dom_en_i;
+    end
+    if (wp_fin_i) sq_wp <= cyc;
+    if (net_start_i) sq_ns <= cyc;
+    if (seq_done_i) $display("APSEQ %0d %0d %0d %0d %0d %0d %0d %0d %0d", sq_rq, sq_st, sq_wp, sq_ns, cyc, sq_ns != 0, skip_i, sq_cpu, sq_dom);
+    hc_q <= hc_busy_i;
+    if (hc_busy_i && !hc_q) hop_t0 <= cyc;
+    if (!hc_busy_i && hc_q) $display("APHOP %0d %0d %0d", nhop_i - 1, hop_t0, cyc);
+  end
+  final begin
+    string nm [4] = '{"fe", "cim", "seq", "act_dwu"};
+    for (int d = 0; d < 4; d++) begin
+      $display("EC ap on_%s %0d", nm[d], on_cyc[d]);
+      $display("EC ap wakes_%s %0d", nm[d], wakes[d]);
+    end
+    $display("EC ap launches %0d", launches);
+    $display("EC ap skips %0d", skips);
+    $display("EC ap ce_cycles %0d", ce);
+    $display("EC ap enabled_cycles %0d", en_cyc);
+  end
+endmodule
+
 bind cim_engine ec_engine #(.TW(TW)) u_ec (.clk_i(clk_i), .start_i(start_i), .ready_i(ready_o), .tile_i(tile_i),
     .xbits_i(xbits_i), .xw_we_i(xw_we_i), .xw_mask_i(xw_mask_i), .x_we_i(x_we_i), .w_we_i(w_we_i));
 bind cim_seq ec_seq u_ec (.clk_i(clk_i), .run_i(run), .g_req_i(g_req), .lt_i(2'(lt)), .g_tv_i(g_tv), .q0_v_i(q0_v),
@@ -194,3 +252,10 @@ bind cim_fe ec_fe u_ec (.clk_i(clk_i), .state_i(5'(state)), .sh_issue_i(sh_issue
 bind mfcc_ded ec_ded u_ec (.clk_i(clk_i), .state_i(3'(state)), .we_i(we), .rd_v_i(rd_v), .sh_issue_i(sh_issue),
     .mph_i(mph), .start_i(start_i));
 bind cim_endpoint ec_endpoint u_ec (.clk_i(clk_i), .ring_we_i(ring_we), .aud_seq_go_i(aud_seq_go), .aud_fe_go_i(aud_fe_go), .aud_en_i(aud_en));
+bind cim_endpoint ec_ap u_ec_ap (.clk_i(clk_i), .dom_en_i(dom_en), .d_on_i(d_on), .fe_req_i(d_req[0]), .seq_req_i(d_req[2]),
+    .fe_start_i((gnt && fe_go && !aud_en) || aud_fe_go), .fe_done_i(fe_done),
+    .seq_start_i((gnt && seq_go && !aud_en) || aud_seq_go), .seq_cpu_i(!aud_seq_go), .seq_done_i(seq_done),
+    .wp_fin_i(i_seq.wp_fin), .net_start_i(i_seq.net_start), .skip_i(seq_ap_skip),
+    .pend_set_i(i_audio.seq_done_i && (i_audio.hc == 3'd4) && i_audio.hc_full && i_audio.net_i && !(seq_ap_skip && SEQ_AP)),
+    .nskip_inc_i(i_audio.seq_done_i && (i_audio.hc == 3'd4) && i_audio.hc_full && i_audio.net_i && seq_ap_skip && SEQ_AP),
+    .ce_i(i_audio.ce), .en_i(aud_en), .hc_busy_i(i_audio.hc != 3'd0), .nhop_i(aud_nhop));

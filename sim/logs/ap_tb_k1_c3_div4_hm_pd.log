@@ -1,0 +1,10 @@
+AP live path: AP_CTRL = 3, k = 1, PDM clock = clk / 4: 190 hops, 113 launched decisions expected
+decisions: 113 launched (0 wrong, 0 at a wrong hop, 0 with wrong AP state), 28 skipped; 190 hops; last decision at cycle 15701655
+RESULT: 0 errors
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_ap.sv:195: Verilog $finish
+PD_SIM: domains turned off or on (each time randomised): FE 381, CIM 382, SEQ 382, ACT/DWU 228
+HOPMON 190 hops: worst 80212 cycles; with the network: worst 80212, mean 63186; without: worst 7849
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 158ms; walltime 49.037 s; speed 3.220 ms/s
+- Verilator: cpu 49.019 s on 1 threads; alloced 131 MB

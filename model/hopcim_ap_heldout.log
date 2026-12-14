@@ -1,0 +1,26 @@
+AP6  F20 correct 119.0 -> gate 117.0 (limit 117.5); alarms 11.0 -> 10.0 (limit 12.0) -> FAIL
+     ap_s1: F20 49.00/50 alarms 1.00, F20 + gate 49.00/50 alarms 1.00, F40 49.00/50 alarms 0.50, F40 + gate 49.00/50 alarms 0.50, U 47.12/50 alarms 0.50, U + gate 46.88/50 alarms 0.50
+     ap_s2: F20 32.00/50 alarms 3.00, F20 + gate 30.00/50 alarms 2.00, F40 30.50/50 alarms 2.50, F40 + gate 29.50/50 alarms 2.00, U 24.25/50 alarms 2.00, U + gate 22.00/50 alarms 2.00
+     ap_s3: F20 38.00/50 alarms 7.00, F20 + gate 38.00/50 alarms 7.00, F40 39.00/50 alarms 7.00, F40 + gate 39.00/50 alarms 7.00, U 35.38/50 alarms 5.44, U + gate 35.38/50 alarms 5.44
+     changed: {'run': 'ap_s2', 'trial': 3, 'kind': 'keyword', 'word': 'on', 'no_gate': 2, 'gate': 0, 'peak_hop_max': 136, 'threshold': [87, 150], 'gate_open': '45/200'}
+     changed: {'run': 'ap_s2', 'trial': 8, 'kind': 'keyword', 'word': 'no', 'no_gate': 2, 'gate': 0, 'peak_hop_max': 133, 'threshold': [77, 142], 'gate_open': '116/200'}
+     changed: {'run': 'ap_s2', 'trial': 57, 'kind': 'other', 'word': 'marvin', 'no_gate': 1, 'gate': 0, 'peak_hop_max': 92, 'threshold': [57, 120], 'gate_open': '50/200'}
+     changed: {'run': 'ap_s3', 'trial': 61, 'kind': 'keyword', 'word': 'stop', 'no_gate': 1, 'gate': 0, 'peak_hop_max': 495, 'threshold': [345, 607], 'gate_open': '80/200'}
+     extra ap_s3_loud: F20 16.00/50 alarms 8.00, F20 + gate 13.00/50 alarms 6.00, F40 17.00/50 alarms 9.00, F40 + gate 13.00/50 alarms 7.00, U 11.88/50 alarms 7.12, U + gate 9.06/50 alarms 3.88
+AP10 {'pairs': 116, 'median_F20_gate_s': 1.35, 'median_U_s': 1.49, 'median_paired_difference_s': -0.20999999999999996}
+AP7  F20: reports 712.0 -> gate 511.0 over 9.42 h -> PASS
+AP7  F40: reports 830.5 -> gate 614.5 over 9.42 h -> PASS
+AP7  U: reports 353.2 -> gate 259.2 over 9.42 h -> PASS
+     ap_r1: 4.17 h, gate duty 0.050 (per hour [0.043, 0.047, 0.05, 0.057, 0.063]), F20 0.00/h, F20 + gate 0.00/h, F40 0.00/h, F40 + gate 0.00/h, U 0.00/h, U + gate 0.00/h
+     ap_r2: 4.17 h, gate duty 0.387 (per hour [0.473, 0.384, 0.34, 0.377, 0.233]), F20 2.64/h, F20 + gate 2.16/h, F40 5.04/h, F40 + gate 4.68/h, U 2.30/h, U + gate 2.07/h
+     ap_r3: 1.08 h, gate duty 0.643 (per hour [0.635, 0.738]), F20 647.25/h, F20 + gate 463.51/h, F40 747.43/h, F40 + gate 549.38/h, U 317.28/h, U + gate 231.41/h
+AP5  (measured 2,430 GE) mean quiet duty 0.2184: {'baseline': {'a': True, 'b': True}, '4.096 MHz clock': {'a': True, 'b': True}}
+     quiet      baseline         U today 27.96  D4-AP20 22.01 (0.787 x)  D4-APU 11.00 (0.393 x)
+     quiet      4.096 MHz clock  U today 26.80  D4-AP20 24.25 (0.905 x)  D4-APU 11.70 (0.437 x)
+     background baseline         U today 27.96  D4-AP20 44.85 (1.604 x)  D4-APU 12.43 (0.445 x)
+     background 4.096 MHz clock  U today 26.80  D4-AP20 50.28 (1.876 x)  D4-APU 13.33 (0.497 x)
+AP5  (frozen 1,500 GE) mean quiet duty 0.2184: {'baseline': {'a': True, 'b': True}, '4.096 MHz clock': {'a': True, 'b': True}}
+     quiet      baseline         U today 27.96  D4-AP20 21.96 (0.785 x)  D4-APU 10.95 (0.392 x)
+     quiet      4.096 MHz clock  U today 26.80  D4-AP20 24.20 (0.903 x)  D4-APU 11.66 (0.435 x)
+     background baseline         U today 27.96  D4-AP20 44.80 (1.602 x)  D4-APU 12.38 (0.443 x)
+     background 4.096 MHz clock  U today 26.80  D4-AP20 50.23 (1.875 x)  D4-APU 13.28 (0.496 x)

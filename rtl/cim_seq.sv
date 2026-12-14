@@ -69,6 +69,16 @@
 //   idle. When the network starts, the 9 taps of group 0 of L1 are loaded; when chunk k of a group's
 //   last vector (p = 124) is multiplied, tap k of the next group is read and written the cycle after
 //   (next: g + 1; after g = 9 group 0 of the next layer on the unit, after the last one of L1).
+//
+// Option AP (HopCIM-AP level gate, docs/HOPCIM_AP_GATES.md): a run started with ap_i (the hop controller's run of a
+//   scheduled decision, gate enabled) is checked in the first cycle of W_LOG, when w_max holds the maximum of all 50
+//   slots including this hop's: if w_max < ap_g_i (signed against unsigned) the network is skipped, the run ends at the
+//   window path's end as a window-path-only run, and ap_skip_o is 1 until the next start.
+//   Power domains: the network of a run waits for net_rdy_i (PD_ACT and PD_DWU on for W cycles), requested by net_req_o
+//   from the window path's end (or the start, for a network-only run, by the endpoint). Resets: rst_ni for the state
+//   that stays powered (the window path's block-maximum ring, pointer, window maximum, lmx16 and its flags; the logits,
+//   class, error flag and layer), rst_seq_ni for PD_SEQ, rst_dwu_ni for the depthwise unit (PD_DWU). Outside PD_SIM
+//   the endpoint ties both to rst_ni.
 
 module cim_seq #(
     parameter int unsigned TW = 7,                   // engine tile index width
@@ -77,10 +87,15 @@ module cim_seq #(
     parameter bit          RQ_2L  = 1'b0,
     parameter bit          NO_L8A = 1'b0,
     parameter bit          FUSE1  = 1'b0,            // B1: L1 -> L2 fused (see above)
-    parameter int unsigned DWU    = 0                // digital depthwise unit: 0 off, 1 L1, 4 every depthwise layer
+    parameter int unsigned DWU    = 0,               // digital depthwise unit: 0 off, 1 L1, 4 every depthwise layer
+    parameter bit          AP     = 1'b0             // HopCIM-AP level gate (see above)
 ) (
     input  logic               clk_i,
     input  logic               rst_ni,
+    input  logic               rst_seq_ni,           // PD_SEQ reset (= rst_ni outside PD_SIM)
+    /* verilator lint_off UNUSEDSIGNAL */
+    input  logic               rst_dwu_ni,           // PD_DWU reset (= rst_ni outside PD_SIM; unused without DWU)
+    /* verilator lint_on UNUSEDSIGNAL */
     // run control
     input  logic               start_i,              // run the network (ignored while busy_o)
     input  logic [TW-1:0]      tbase_i,              // first conv1 tile
@@ -99,6 +114,11 @@ module cim_seq #(
     input  logic               wp_only_i,            //   and stop after it
     input  logic               wp_frame_i,           //   a new frame: copy its lraw from the front-end
     input  logic               wp_reset_i,           //   start of a stream: forget the block maxima
+    input  logic               ap_i,                 // AP: gate this run (with start_i)
+    input  logic [16:0]        ap_g_i,               // AP: threshold (cim_audio)
+    output logic               ap_skip_o,            // AP: the last run's network was skipped
+    input  logic               net_rdy_i,            // AP: PD_ACT and PD_DWU ready (1 without domains)
+    output logic               net_req_o,            // AP: the network wants PD_ACT and PD_DWU
     output logic               wp_all_o,             // the last window path recomputed all 49 rows
     output logic [19:0]        lmx_o,                // log2fix16(window maximum), Q16
     output logic [15:0]        wmax_o,               // window maximum
@@ -209,6 +229,8 @@ module cim_seq #(
   logic          lay_start, lay_end, fin, front_done, back_idle;
   logic          wp_on, net_on, wp_fin;              // window-path phase, network phase, end of the first
   logic          wp_only_q, wp_frame_q;
+  logic          ap_q, skip_q, ap_skip_now;          // AP: the run is gated; its network was skipped; skip now
+  logic          net_wait;                           // AP: the window path ended, the network waits for net_rdy_i
   logic          fz;                                 // FUSE1: the fused segment (L1 and L2, lay = 1)
   logic          swp;                                // FUSE1: L3..L8 use the maps the other way round
   logic          du;                                 // DWU: a depthwise layer on the unit
@@ -245,14 +267,20 @@ module cim_seq #(
   // FUSE1: a stop after L1 or after L2 both end with the fused segment
   assign fin       = ((stop_q != 4'd0) && ((lay == stop_q - 4'd1) || (fz && (stop_q == 4'd3)))) || (lay == 4'd9);
   assign lay_end   = net_on && front_done && back_idle;
-  assign lay_start = (start_i && !run && !wp_i) || (lay_end && !fin) || (wp_fin && !wp_only_q);
-  assign net_start = (start_i && !run && !wp_i) || (wp_fin && !wp_only_q);
+  assign lay_start = (start_i && !run && !wp_i) || (lay_end && !fin) || (((wp_fin && !wp_only_q) || net_wait) && net_rdy_i);
+  assign net_start = (start_i && !run && !wp_i) || (((wp_fin && !wp_only_q) || net_wait) && net_rdy_i);
+  assign net_req_o = (wp_fin && !wp_only_q) || net_wait;
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_ni) begin   // the layer stays powered (SEQ_STATUS)
+    if (!rst_ni) lay <= 4'd0;
+    else if (start_i && !run) lay <= 4'd0;
+    else if (lay_end && !fin) lay <= fz ? 4'd3 : lay + 4'd1;
+  end
+
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
       run     <= 1'b0;
       done_q  <= 1'b0;
-      lay     <= 4'd0;
       stop_q  <= 4'd0;
       frow_q  <= 6'd0;
       tbase_q <= '0;
@@ -263,15 +291,20 @@ module cim_seq #(
       net_on     <= 1'b0;
       wp_only_q  <= 1'b0;
       wp_frame_q <= 1'b0;
+      ap_q       <= 1'b0;
+      skip_q     <= 1'b0;
+      net_wait   <= 1'b0;
     end else begin
       done_q <= 1'b0;
       if (start_i && !run) begin
         run     <= 1'b1;
-        lay     <= 4'd0;
+        net_wait   <= 1'b0;
         wp_on      <= wp_i;
         net_on     <= !wp_i;
         wp_only_q  <= wp_only_i;
         wp_frame_q <= wp_frame_i;
+        ap_q       <= AP && ap_i && wp_i && !wp_only_i;
+        skip_q     <= 1'b0;
         stop_q  <= stop_i;
         frow_q  <= frow_i;
         tbase_q <= tbase_i;
@@ -283,16 +316,27 @@ module cim_seq #(
         if (wp_only_q) begin
           run    <= 1'b0;
           done_q <= 1'b1;
-        end else net_on <= 1'b1;
+        end else if (net_rdy_i) net_on <= 1'b1;
+        else net_wait <= 1'b1;
+      end else if (net_wait) begin
+        if (net_rdy_i) begin
+          net_wait <= 1'b0;
+          net_on   <= 1'b1;
+        end
       end else if (lay_end) begin
         if (fin) begin
           run    <= 1'b0;
           net_on <= 1'b0;
           done_q <= 1'b1;
-        end else lay <= fz ? 4'd3 : lay + 4'd1;
+        end
+      end
+      if (ap_skip_now) begin                         // AP: the network is skipped; the window path goes on
+        wp_only_q <= 1'b1;
+        skip_q    <= 1'b1;
       end
     end
   end
+  assign ap_skip_o = skip_q;
 
   // ================================================================== window path (R5b)
   // W_COPY  new frame's lraw (front-end buffer) -> lraw ring row w_new = frow - 1 (mod 49)
@@ -322,6 +366,8 @@ module cim_seq #(
   logic         lg_done;
   logic [19:0]  lmx_new;
   logic         lmx_chg;
+  assign ap_skip_now = AP && ap_q && (ws == W_LOG) && (w_n == 7'd0) &&
+                       ($signed({{2{w_max[15]}}, w_max}) < $signed({1'b0, ap_g_i}));
 
   assign w_new = (frow_q == 6'd0) ? 6'd48 : frow_q - 6'd1;
 
@@ -329,7 +375,7 @@ module cim_seq #(
   assign lg_v = ($signed(w_max) <= 16'sd0) ? 15'd1 : w_max[14:0];
   cim_log2fix16 i_log2 (
       .clk_i,
-      .rst_ni,
+      .rst_ni(rst_seq_ni),
       .start_i((ws == W_LOG) && (w_n == 7'd0)),
       .v_i    (lg_v),
       .done_o (lg_done),
@@ -401,19 +447,41 @@ module cim_seq #(
   end
   assign wp_fin = (ws == W_FIN);
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_ni) begin   // the window path's persistent state stays powered
     if (!rst_ni) begin
-      ws     <= W_IDLE;
-      w_n    <= 7'd0;
-      w_row  <= 6'd0;
-      w_last <= 6'd0;
-      w_d    <= 2'd0;
       hptr   <= 6'd0;
       bm_v   <= '0;
       w_max  <= 16'h8000;
       lmx_q  <= 20'd0;
       lmx_ok <= 1'b0;
       wall_q <= 1'b0;
+    end else begin
+      if ((ws == W_IDLE) && start_i && !run && wp_i && wp_reset_i) begin
+        bm_v   <= '0;
+        hptr   <= 6'd0;
+        lmx_ok <= 1'b0;
+      end
+      if (ws == W_PUSH) begin
+        bm_v[hptr] <= 1'b1;
+        hptr  <= (hptr == 6'd49) ? 6'd0 : hptr + 6'd1;
+        w_max <= 16'h8000;
+      end
+      if ((ws == W_MAX) && bm_v[w_n[5:0]] && ($signed(bm_m[w_n[5:0]]) > $signed(w_max))) w_max <= bm_m[w_n[5:0]];
+      if ((ws == W_LOG) && lg_done) begin
+        lmx_q  <= lmx_new;
+        lmx_ok <= 1'b1;
+        wall_q <= lmx_chg;
+      end
+    end
+  end
+
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
+      ws     <= W_IDLE;
+      w_n    <= 7'd0;
+      w_row  <= 6'd0;
+      w_last <= 6'd0;
+      w_d    <= 2'd0;
       cp_v   <= 1'b0;
       la_v   <= 1'b0;
       lb_v   <= 1'b0;
@@ -432,11 +500,6 @@ module cim_seq #(
       if (wp_on && eng_done_i) w_d <= w_d + 2'd1;
       unique case (ws)
         W_IDLE: if (start_i && !run && wp_i) begin
-          if (wp_reset_i) begin
-            bm_v   <= '0;
-            hptr   <= 6'd0;
-            lmx_ok <= 1'b0;
-          end
           w_n <= 7'd0;
           ws  <= wp_frame_i ? W_COPY : W_PUSH;
         end
@@ -445,14 +508,10 @@ module cim_seq #(
           if (w_n == 7'd40) ws <= W_PUSH;
         end
         W_PUSH: begin
-          bm_v[hptr] <= 1'b1;
-          hptr  <= (hptr == 6'd49) ? 6'd0 : hptr + 6'd1;
-          w_max <= 16'h8000;
           w_n   <= 7'd0;
           ws    <= W_MAX;
         end
         W_MAX: begin
-          if (bm_v[w_n[5:0]] && ($signed(bm_m[w_n[5:0]]) > $signed(w_max))) w_max <= bm_m[w_n[5:0]];
           w_n <= w_n + 7'd1;
           if (w_n == 7'd49) begin
             w_n <= 7'd0;
@@ -511,11 +570,6 @@ module cim_seq #(
         end
         default: ws <= W_IDLE;                       // W_FIN: one cycle (wp_fin)
       endcase
-      if ((ws == W_LOG) && lg_done) begin
-        lmx_q  <= lmx_new;
-        lmx_ok <= 1'b1;
-        wall_q <= lmx_chg;
-      end
     end
   end
 
@@ -591,8 +645,8 @@ module cim_seq #(
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
       g_on  <= 1'b0;
       g_b   <= 1'b0;
       g_p   <= 7'd0;
@@ -770,8 +824,8 @@ module cim_seq #(
   logic        g1_plast;                             //   its vector is the group's last (p = 124)
   /* verilator lint_on UNUSEDSIGNAL */
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) g1_v <= 1'b0;
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) g1_v <= 1'b0;
     else         g1_v <= g_req;
   end
   always_ff @(posedge clk_i) begin
@@ -814,8 +868,8 @@ module cim_seq #(
   logic [7:0]  g2_mask;
   logic signed [8:0] g2_x [8];
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) g2_v <= 1'b0;
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) g2_v <= 1'b0;
     else         g2_v <= g1_v;
   end
   always_ff @(posedge clk_i) begin
@@ -881,8 +935,8 @@ module cim_seq #(
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
       i_on    <= 1'b0;
       i_b     <= 1'b0;
       i_j     <= 2'd0;
@@ -970,8 +1024,14 @@ module cim_seq #(
   assign d_ix0 = 5'((7'(d_c) + 7'd1) >> 1);          // the even channel of the pair (d_c or d_c + 1)
   assign d_ix1 = d_c[5:1];                           // the odd one
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_ni) begin   // the error flag stays powered (SEQ_STATUS)
+    if (!rst_ni) err_q <= 1'b0;
+    else if (start_i && !run) err_q <= 1'b0;
+    else if (pop && ((tq_cnt == 3'd0) || (d_rem > (RQ_2L ? 5'd2 : 5'd1)))) err_q <= 1'b1;
+  end
+
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
       tq_wp  <= 2'd0;
       tq_rp  <= 2'd0;
       tq_cnt <= 3'd0;
@@ -982,13 +1042,10 @@ module cim_seq #(
       d_cg   <= 4'd0;
       d_cl   <= 3'd0;
       d_pw   <= 1'b0;
-      err_q  <= 1'b0;
     end else begin
       if (issue) tq_wp <= tq_wp + 2'd1;
       if (pop && (tq_cnt != 3'd0)) tq_rp <= tq_rp + 2'd1;
       tq_cnt <= tq_cnt + ((issue) ? 3'd1 : 3'd0) - ((pop && (tq_cnt != 3'd0)) ? 3'd1 : 3'd0);
-      if (start_i && !run) err_q <= 1'b0;
-      else if (pop && ((tq_cnt == 3'd0) || (d_rem > (RQ_2L ? 5'd2 : 5'd1)))) err_q <= 1'b1;
       if (pop) begin
         d_rem <= t_pop.n;
         d_i   <= 4'd0;
@@ -1056,8 +1113,8 @@ module cim_seq #(
         dl_v = 1'b0; dl_word = 9'd0; dl_k = 4'd0;
       end
     end
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-      if (!rst_ni) begin
+    always_ff @(posedge clk_i or negedge rst_dwu_ni) begin
+      if (!rst_dwu_ni) begin
         pl_on    <= 1'b0;
         pl_k     <= 4'd0;
         wv_q     <= 1'b0;
@@ -1185,8 +1242,8 @@ module cim_seq #(
   logic                 q1_g, q2_g, q3_g;            // sign-gated: x <= 0 (q1_g in Q1, from q1_x)
 
   assign q1_g = sg_on && (q1_x[24] || (q1_x == 25'sd0));
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
+  always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+    if (!rst_seq_ni) begin
       q0_v <= 1'b0; q1_v <= 1'b0; q2_v <= 1'b0; q3_v <= 1'b0; q4_v <= 1'b0;
     end else begin
       q0_v <= d_sw ? d_two : (d_rem != 5'd0);
@@ -1226,8 +1283,8 @@ module cim_seq #(
 
   if (RQ_2L) begin : g_lane1
     assign r1_g = sg_on && (r1_x[24] || (r1_x == 25'sd0));
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-      if (!rst_ni) begin
+    always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+      if (!rst_seq_ni) begin
         r0_v <= 1'b0; r1_v <= 1'b0; r2_v <= 1'b0; r3_v <= 1'b0; r4_v <= 1'b0;
       end else begin
         r0_v <= d_sw ? (d_rem != 5'd0) : d_two;
@@ -1360,8 +1417,8 @@ module cim_seq #(
   assign fv_we1 = r4_v && fz && !r4_d.pw;
 
   if (FUSE1) begin : g_fuse
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-      if (!rst_ni) begin
+    always_ff @(posedge clk_i or negedge rst_seq_ni) begin
+      if (!rst_seq_ni) begin
         f_on   <= 1'b0;
         f1_v   <= 1'b0;
         f_oy   <= 5'd0;

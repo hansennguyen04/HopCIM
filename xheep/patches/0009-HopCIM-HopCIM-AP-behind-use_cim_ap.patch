@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hansen0411 <hansennguyen04@gmail.com>
+Date: Fri, 27 Nov 2026 22:00:00 +0800
+Subject: [PATCH 9/9] HopCIM: HopCIM-AP behind use_cim_ap
+
+- core-v-mini-mcu.core: flag use_cim_ap (define CIM_SEQ_AP, with use_cim_s and use_cim_dwu) in the sim and Nexys
+  targets.
+- tb/testharness.sv.tpl, hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv: the endpoint's SEQ_AP = 1 under CIM_SEQ_AP
+  (docs/HOPCIM_AP_GATES.md: the level gate, cim_audio's clock enables and the power-domain controller; all off until
+  the firmware sets AP_CTRL).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ core-v-mini-mcu.core                      | 10 ++++++++++
+ hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv |  3 +++
+ tb/testharness.sv.tpl                     |  3 +++
+ 3 files changed, 16 insertions(+)
+
+diff --git a/core-v-mini-mcu.core b/core-v-mini-mcu.core
+index 0aff8e1..1976a62 100644
+--- a/core-v-mini-mcu.core
++++ b/core-v-mini-mcu.core
+@@ -342,6 +342,14 @@ parameters:
+       HopCIM's second network sequencer (cim_endpoint SEQ_NET2, cim_gseq, docs/NET2_GATES.md): MLPerf Tiny's int8 ResNet8 on
+       the CIM engine, with its own activation, image and parameter memories. Enable with `--flag use_cim_net2`.
+     default: false
++  CIM_SEQ_AP:
++    datatype: bool
++    paramtype: vlogdefine
++    description: |
++      With CIM_SEQ_DWU: HopCIM-AP (cim_endpoint SEQ_AP, docs/HOPCIM_AP_GATES.md): the level gate on the live path's
++      scheduled decisions, cim_audio's clock enables and the power-domain controller, all off until the firmware sets
++      AP_CTRL. Enable with `--flag use_cim_ap` in addition to `--flag use_cim_s --flag use_cim_dwu`.
++    default: false
+ 
+ scripts:
+   # Build utils
+@@ -439,6 +447,7 @@ targets:
+     - use_cim_b1 ? (CIM_SEQ_B1=true)
+     - use_cim_dwu ? (CIM_SEQ_DWU=true)
+     - use_cim_net2 ? (CIM_NET2=true)
++    - use_cim_ap ? (CIM_SEQ_AP=true)
+     tools:
+       modelsim:
+         vlog_options:
+@@ -568,6 +577,7 @@ targets:
+     - use_cim_b1 ? (CIM_SEQ_B1=true)
+     - use_cim_dwu ? (CIM_SEQ_DWU=true)
+     - use_cim_net2 ? (CIM_NET2=true)
++    - use_cim_ap ? (CIM_SEQ_AP=true)
+     tools:
+       vivado:
+         part: xc7a100tcsg324-1
+diff --git a/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv b/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
+index 96e87a0..7eb5901 100644
+--- a/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
++++ b/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
+@@ -904,6 +904,9 @@ module xilinx_core_v_mini_mcu_wrapper
+ `ifdef CIM_NET2
+       .SEQ_NET2(1'b1),                                // the second network, ResNet8 on cim_gseq (use_cim_net2)
+ `endif
++`ifdef CIM_SEQ_AP
++      .SEQ_AP(1'b1),                                  // with DWU: HopCIM-AP, the level gate and power domains (use_cim_ap)
++`endif
+ `ifdef CIM_FE_DED
+       .FE_DED(1'b1)                                   // baseline B3: dedicated front-end
+ `else
+diff --git a/tb/testharness.sv.tpl b/tb/testharness.sv.tpl
+index 5ca274f..379ca82 100644
+--- a/tb/testharness.sv.tpl
++++ b/tb/testharness.sv.tpl
+@@ -453,6 +453,9 @@ module testharness #(
+ `ifdef CIM_NET2
+       .SEQ_NET2(1'b1),                                // the second network, ResNet8 on cim_gseq (use_cim_net2)
+ `endif
++`ifdef CIM_SEQ_AP
++      .SEQ_AP(1'b1),                                  // with DWU: HopCIM-AP, the level gate and power domains (use_cim_ap)
++`endif
+ `ifdef CIM_FE_DED
+       .FE_DED(1'b1)                                   // baseline B3: dedicated front-end
+ `else
+-- 
+2.34.1
+

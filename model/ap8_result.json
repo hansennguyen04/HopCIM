@@ -1,0 +1,73 @@
+{
+ "path": "/home/hansen0411/APlus_Project/hopcim/model/ap_heldout",
+ "n_streams": 21,
+ "v2_differ": 0,
+ "scores": {
+  "F20": {
+   "recall r30": 91.20171673819742,
+   "recall r100": 87.04883227176221,
+   "recall r300": 82.6923076923077,
+   "speech reports/h": 486.00000000000006,
+   "noise reports/h": 6.0,
+   "words launch duty": 1.0,
+   "speech launch duty": 1.0,
+   "noise launch duty": 1.0
+  },
+  "F20 + gate": {
+   "recall r30": 91.20171673819742,
+   "recall r100": 87.04883227176221,
+   "recall r300": 82.6923076923077,
+   "speech reports/h": 486.00000000000006,
+   "noise reports/h": 6.0,
+   "words launch duty": 0.6784164134753431,
+   "speech launch duty": 0.8634324952978755,
+   "noise launch duty": 0.4959161092670125
+  },
+  "F40": {
+   "recall r30": 91.84549356223177,
+   "recall r100": 87.68577494692144,
+   "recall r300": 84.08119658119658,
+   "speech reports/h": 484.0,
+   "noise reports/h": 10.0,
+   "words launch duty": 1.0,
+   "speech launch duty": 1.0,
+   "noise launch duty": 1.0
+  },
+  "F40 + gate": {
+   "recall r30": 91.84549356223177,
+   "recall r100": 87.68577494692144,
+   "recall r300": 84.08119658119658,
+   "speech reports/h": 483.50000000000006,
+   "noise reports/h": 10.0,
+   "words launch duty": 0.6784164134753431,
+   "speech launch duty": 0.8634324952978755,
+   "noise launch duty": 0.4959161092670125
+  },
+  "U": {
+   "recall r30": 90.27628755364807,
+   "recall r100": 85.13800424628451,
+   "recall r300": 81.66399572649573,
+   "speech reports/h": 117.18750000000001,
+   "noise reports/h": 3.5,
+   "words launch duty": 1.0,
+   "speech launch duty": 1.0,
+   "noise launch duty": 1.0
+  },
+  "U + gate": {
+   "recall r30": 90.26287553648069,
+   "recall r100": 85.12473460721868,
+   "recall r300": 81.66399572649573,
+   "speech reports/h": 116.1875,
+   "noise reports/h": 3.5,
+   "words launch duty": 0.6784164134753431,
+   "speech launch duty": 0.8634324952978755,
+   "noise launch duty": 0.4959161092670125
+  }
+ },
+ "AP8": {
+  "F20": true,
+  "F40": true,
+  "U": true
+ },
+ "AP8_pass": true
+}

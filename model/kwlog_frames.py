@@ -9,7 +9,8 @@ import struct
 KEYWORDS = ["down", "go", "left", "no", "off", "on", "right", "stop", "up", "yes"]
 LABEL = KEYWORDS + ["_silence_", "_unknown_"]
 OTHER = ["bird", "house", "happy", "seven", "wow", "dog", "cat", "tree", "marvin", "zero"]
-LEN = {ord("H"): 7, ord("A"): 644, ord("D"): 19, ord("R"): 5, ord("P"): 8, ord("L"): 12, ord("M"): 10, ord("E"): 9}
+LEN = {ord("H"): 7, ord("A"): 644, ord("D"): 19, ord("R"): 5, ord("P"): 8, ord("L"): 12, ord("M"): 10, ord("E"): 9,
+       ord("G"): 8}                                   # G: HopCIM-AP firmware (KWLOG_AP), docs/HOPCIM_AP_GATES.md AP9
 SYNC = 0xA5
 
 
@@ -89,4 +90,7 @@ def decode(t, p):
     if t == "E":
         hop, lost, ovr = struct.unpack("<IIB", p)
         return dict(hop=hop, lost=lost, ovr=ovr)
+    if t == "G":
+        hop, f, nsd = struct.unpack("<IHH", p)
+        return dict(hop=hop, ap_f=f, nskip_d=nsd)
     raise ValueError(t)

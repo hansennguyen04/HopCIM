@@ -1,0 +1,214 @@
+loaded 61 network tiles and 640 parameter entries (FE_DED = 0, SEQ_S = 1, SEQ_B1 = 0, SEQ_DWU = 4)
+APSEQ 57299 57299 0 57299 61831 1 0 1 0
+layer L0 (stop after it): 0 / 8000 mismatches, 4533 cycles from go
+APSEQ 77836 77836 0 77836 93628 1 0 1 0
+layer L1 (stop after it): 0 / 8000 mismatches, 15793 cycles from go
+APSEQ 109633 109633 0 109633 129956 1 0 1 0
+layer L2 (stop after it): 0 / 8000 mismatches, 20324 cycles from go
+APSEQ 145961 145961 0 145961 177544 1 0 1 0
+layer L3 (stop after it): 0 / 8000 mismatches, 31584 cycles from go
+APSEQ 193549 193549 0 193549 229663 1 0 1 0
+layer L4 (stop after it): 0 / 8000 mismatches, 36115 cycles from go
+APSEQ 245668 245668 0 245668 293042 1 0 1 0
+layer L5 (stop after it): 0 / 8000 mismatches, 47375 cycles from go
+APSEQ 309047 309047 0 309047 360952 1 0 1 0
+layer L6 (stop after it): 0 / 8000 mismatches, 51906 cycles from go
+APSEQ 376957 376957 0 376957 440122 1 0 1 0
+layer L7 (stop after it): 0 / 8000 mismatches, 63166 cycles from go
+APSEQ 456127 456127 0 456127 523823 1 0 1 0
+layer L8 (stop after it): 0 / 8000 mismatches, 67697 cycles from go
+APSEQ 540124 540188 0 540188 607976 1 0 1 1
+  full clip  0: class  0 (golden  0), 67789 cycles go -> interrupt
+APSEQ 608299 608363 0 608363 676151 1 0 1 1
+  full clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+APSEQ 676474 676538 0 676538 744326 1 0 1 1
+  full clip  2: class  1 (golden  1), 67789 cycles go -> interrupt
+APSEQ 744649 744713 0 744713 812501 1 0 1 1
+  full clip  3: class  1 (golden  1), 67789 cycles go -> interrupt
+APSEQ 812824 812888 0 812888 880676 1 0 1 1
+  full clip  4: class  2 (golden  2), 67789 cycles go -> interrupt
+APSEQ 880999 881063 0 881063 948851 1 0 1 1
+  full clip  5: class  3 (golden  3), 67789 cycles go -> interrupt
+APSEQ 949174 949238 0 949238 1017026 1 0 1 1
+  full clip  6: class  3 (golden  3), 67789 cycles go -> interrupt
+APSEQ 1017349 1017413 0 1017413 1085201 1 0 1 1
+  full clip  7: class  4 (golden  4), 67789 cycles go -> interrupt
+APSEQ 1085524 1085588 0 1085588 1153376 1 0 1 1
+  full clip  8: class  4 (golden  4), 67789 cycles go -> interrupt
+APSEQ 1153699 1153763 0 1153763 1221551 1 0 1 1
+  full clip  9: class  5 (golden  5), 67789 cycles go -> interrupt
+APSEQ 1221874 1221938 0 1221938 1289726 1 0 1 1
+  full clip 10: class  6 (golden  6), 67789 cycles go -> interrupt
+APSEQ 1290049 1290113 0 1290113 1357901 1 0 1 1
+  full clip 11: class  6 (golden  6), 67789 cycles go -> interrupt
+APSEQ 1358224 1358288 0 1358288 1426076 1 0 1 1
+  full clip 12: class  7 (golden  7), 67789 cycles go -> interrupt
+APSEQ 1426399 1426463 0 1426463 1494251 1 0 1 1
+  full clip 13: class  7 (golden  7), 67789 cycles go -> interrupt
+APSEQ 1494574 1494638 0 1494638 1562426 1 0 1 1
+  full clip 14: class  8 (golden  8), 67789 cycles go -> interrupt
+APSEQ 1562749 1562813 0 1562813 1630601 1 0 1 1
+  full clip 15: class  9 (golden  9), 67789 cycles go -> interrupt
+APSEQ 1630924 1630988 0 1630988 1698776 1 0 1 1
+  full clip 16: class  9 (golden  9), 67789 cycles go -> interrupt
+APSEQ 1699099 1699163 0 1699163 1766951 1 0 1 1
+  full clip 17: class 10 (golden 10), 67789 cycles go -> interrupt
+APSEQ 1767274 1767338 0 1767338 1835126 1 0 1 1
+  full clip 18: class 10 (golden 10), 67789 cycles go -> interrupt
+APSEQ 1835449 1835513 0 1835513 1903301 1 0 1 1
+  full clip 19: class 11 (golden 11), 67789 cycles go -> interrupt
+APSEQ 1903624 1903688 0 1903688 1971476 1 0 1 1
+  ring frame0@17 clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+APSEQ 1971801 1971801 0 1971801 2039589 1 0 1 0
+APSEQ 2039621 2039685 0 2039685 2107473 1 0 1 1
+APSEQ 2107507 2107507 0 2107507 2175295 1 0 1 0
+APSEQ 2175879 2175892 0 2175892 2243680 1 0 1 0
+APSEQ 2244735 2244799 0 2244799 2312587 1 0 1 1
+APFE 2244801 2312587 2320100 1
+APFE 2320105 2320169 2327682 1
+APSEQ 2320171 2327683 0 2327683 2395471 1 0 1 1
+interplay checks done
+APSEQ 2399640 2399640 0 2399640 2404172 1 0 1 0
+synthetic parameters, layer L0: 0 / 8000 mismatches
+APSEQ 2420179 2420179 0 2420179 2435971 1 0 1 0
+synthetic parameters, layer L1: 0 / 8000 mismatches
+APSEQ 2451978 2451978 0 2451978 2472301 1 0 1 0
+synthetic parameters, layer L2: 0 / 8000 mismatches
+APSEQ 2488308 2488308 0 2488308 2519891 1 0 1 0
+synthetic parameters, layer L3: 0 / 8000 mismatches
+APSEQ 2535898 2535898 0 2535898 2572012 1 0 1 0
+synthetic parameters, layer L4: 0 / 8000 mismatches
+APSEQ 2588019 2588019 0 2588019 2635393 1 0 1 0
+synthetic parameters, layer L5: 0 / 8000 mismatches
+APSEQ 2651400 2651400 0 2651400 2703305 1 0 1 0
+synthetic parameters, layer L6: 0 / 8000 mismatches
+APSEQ 2719312 2719312 0 2719312 2782477 1 0 1 0
+synthetic parameters, layer L7: 0 / 8000 mismatches
+APSEQ 2798484 2798484 0 2798484 2866180 1 0 1 0
+synthetic parameters, layer L8: 0 / 8000 mismatches
+APSEQ 2882187 2882251 0 2882251 2950039 1 0 1 1
+synthetic parameters, logits and class: 0 errors
+APSEQ 2954206 2954206 0 2954206 2958738 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L0: 0 / 8000 mismatches
+APSEQ 2974745 2974745 0 2974745 2990537 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L1: 0 / 8000 mismatches
+APSEQ 3006544 3006544 0 3006544 3026867 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L2: 0 / 8000 mismatches
+APSEQ 3042874 3042874 0 3042874 3074457 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L3: 0 / 8000 mismatches
+APSEQ 3090464 3090464 0 3090464 3126578 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L4: 0 / 8000 mismatches
+APSEQ 3142585 3142585 0 3142585 3189959 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L5: 0 / 8000 mismatches
+APSEQ 3205966 3205966 0 3205966 3257871 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L6: 0 / 8000 mismatches
+APSEQ 3273878 3273878 0 3273878 3337043 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L7: 0 / 8000 mismatches
+APSEQ 3353050 3353050 0 3353050 3420746 1 0 1 0
+synthetic parameters 2 (zero point -128), layer L8: 0 / 8000 mismatches
+APSEQ 3436753 3436817 0 3436817 3504605 1 0 1 1
+synthetic parameters 2 (zero point -128), logits and class: 0 errors
+engine contract: 0 violations
+RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_seq.sv:469: Verilog $finish
+PD_SIM: domains turned off or on (each time randomised): FE 13, CIM 61, SEQ 61, ACT/DWU 61
+EC seq ws0 3504634
+EC seq gather_lt0 70000
+EC seq gather_tv_lt0 65800
+EC seq gather_lt1 1980000
+EC seq gather_tv_lt1 1670240
+EC seq gather_lt2 205000
+EC seq gather_tv_lt2 205000
+EC seq gather_lt3 1856
+EC seq gather_tv_lt3 1856
+EC seq run_cycles 2981248
+EC seq requant 3168348
+EC seq writeback 3168348
+EC seq act_writes 2936000
+EC seq pool_updates 256000
+EC seq lraw_ring_writes 0
+EC seq feat_writes 3676
+EC seq lraw_ring_reads 0
+EC seq lmq_dct_requant 0
+EC seq passes 110029
+EC seq requant_lane1 1584174
+EC seq requant_mults 1774962
+EC seq requant_gated 1393386
+EC seq dwu_passes 220000
+EC seq dwu_chunks 1980000
+EC seq dwu_macs 12672000
+EC seq dwu_store_reads 16344
+EC engine pass_t0_b17 64
+EC engine pass_t1_b17 32
+EC engine pass_t2_b22 2
+EC engine pass_t3_b22 2
+EC engine pass_t4_b22 2
+EC engine pass_t5_b22 2
+EC engine pass_t8_b9 7001
+EC engine pass_t9_b9 7001
+EC engine pass_t10_b9 7001
+EC engine pass_t11_b9 7000
+EC engine pass_t22_b9 6250
+EC engine pass_t23_b9 6250
+EC engine pass_t24_b9 6250
+EC engine pass_t25_b9 6250
+EC engine pass_t36_b9 5500
+EC engine pass_t37_b9 5500
+EC engine pass_t38_b9 5500
+EC engine pass_t39_b9 5500
+EC engine pass_t50_b9 4750
+EC engine pass_t51_b9 4750
+EC engine pass_t52_b9 4750
+EC engine pass_t53_b9 4750
+EC engine pass_t64_b9 4000
+EC engine pass_t65_b9 4000
+EC engine pass_t66_b9 4000
+EC engine pass_t67_b9 4000
+EC engine pass_t68_b9 30
+EC engine xw_rows 1593856
+EC engine x_rows 3521
+EC engine w_words 25856
+EC ep ring_writes 480
+EC ep seq_starts 0
+EC ep fe_starts 0
+EC ep enabled_cycles 0
+EC ap on_fe 82876
+EC ap wakes_fe 2
+EC ap on_cim 1779180
+EC ap wakes_cim 26
+EC ap on_seq 1771600
+EC ap wakes_seq 26
+EC ap on_act_dwu 1771600
+EC ap wakes_act_dwu 26
+EC ap launches 0
+EC ap skips 0
+EC ap ce_cycles 0
+EC ap enabled_cycles 0
+EC fe st0 3489608
+EC fe st1 966
+EC fe st2 2
+EC fe st3 1216
+EC fe st4 64
+EC fe st5 1408
+EC fe st6 1216
+EC fe st7 2112
+EC fe st8 32
+EC fe st9 704
+EC fe st10 256
+EC fe st11 6400
+EC fe st12 264
+EC fe st13 8
+EC fe st14 216
+EC fe st15 80
+EC fe st16 80
+EC fe st17 2
+EC fe samples 1920
+EC fe twiddle_scatter 1024
+EC fe bbuf_writes 1024
+EC fe gather_reads 2304
+EC fe mag_results 256
+EC fe starts 2
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 35ms; walltime 15.035 s; speed 2.334 ms/s
+- Verilator: cpu 15.016 s on 1 threads; alloced 130 MB

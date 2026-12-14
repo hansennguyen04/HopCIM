@@ -19,6 +19,11 @@
 //   'L': hop (u32), min (i16), max (i16), mean (i16), rms (u16)                level of the ring, every 10 s
 //   'M': hop (u32), max (i16), min (i16), rms (u16)                            a hop's level (KWLOG_AUDIO = 0)
 //   'E': hop (u32), frames lost (u32), overrun (u8)                            the test has ended
+//   'G': hop (u32), AP_F (u16), AP_NSKIP_D (u16)                              with a decision (KWLOG_AP = 1)
+// KWLOG_AP = 1 (app hopcim_kwlog_ap, HopCIM-AP bitstream, docs/HOPCIM_AP_GATES.md AP9): AP_CTRL = 3 (level gate and
+//   power domains) after every weight and parameter write; a skipped decision raises no interrupt, so the firmware
+//   learns the skips from AP_NSKIP_D and treats each as a non-keyword decision (hopcim_live's rule restarts).
+// CIM_DWU = 4 (bitstreams with use_cim_dwu): the depthwise weights go to the unit's store instead of their tiles.
 // Build: make app PROJECT=hopcim_kwlog TARGET=nexys-a7-100t COMPILER_FLAGS=-DREFERENCE_CLOCK_Hz=15360000
 // Run on a bitstream built with --flag use_cim_mic: planenest/hw/board_kwlog.sh.
 
@@ -37,6 +42,9 @@
 #endif
 #ifndef KW_TEST
 #define KW_TEST 5
+#endif
+#ifndef KWLOG_AP
+#define KWLOG_AP 0
 #endif
 #define KWLOG_BAUD 921600u
 #define KW_HOLD    5                                 // hopcim_live's rule at a decision every hop
@@ -105,6 +113,9 @@ static void load_net_tiles(void) {
     }
     for (int l = 0; l < 4; l++) {
         for (int g = 0; g < 10; g++) {
+#if CIM_DWU
+            if (CIM_DWU == 4 || l == 0) continue;      // on the digital depthwise unit: from its store, below
+#endif
             for (int r = 0; r < 64; r++)
                 for (int n = 0; n < 16; n++) tbuf[r][n] = 0;
             for (int n = 0; n < 7 && 7 * g + n < 64; n++)
@@ -120,6 +131,9 @@ static void load_net_tiles(void) {
     for (int r = 0; r < 64; r++)
         for (int n = 0; n < 16; n++) tbuf[r][n] = n < 12 ? DS_W_FC[n][r] : 0;
     put_tile(DS_T_FC);
+#if CIM_DWU
+    cim_load_dwstore(DS_W_DW);
+#endif
 }
 
 static int load_params(void) {
@@ -185,6 +199,9 @@ int main(void) {
     load_net_tiles();
     if (load_params()) return EXIT_FAILURE;
     CIM_REG(CIM_IRQ_EN) = 0;
+#if KWLOG_AP
+    CIM_REG(CIM_BASE + 0x00C0u) = 3u;                // AP_CTRL: level gate and power domains, after every load
+#endif
 
     begin('H');
     put8(1u);
@@ -204,6 +221,9 @@ int main(void) {
 #endif
     int last = -1, run = 0, said = -1;
     uint32_t n_dec = 0, n_level = 0;
+#if KWLOG_AP
+    uint32_t nsd_prev = 0;
+#endif
     for (;;) {
         tx_poll();
         uint32_t hops = CIM_REG(CIM_AUD_HOPS);
@@ -278,6 +298,24 @@ int main(void) {
         } else {
             lost++;
         }
+#if KWLOG_AP
+        uint32_t ap_f = CIM_REG(CIM_BASE + 0x00CCu) & 0xFFFFu, nsd = CIM_REG(CIM_BASE + 0x00C8u) & 0xFFFFu;
+        if (tx_room() >= 16u) {
+            begin('G');
+            put32(hop);
+            put16(ap_f);
+            put16(nsd);
+            finish();
+        } else {
+            lost++;
+        }
+        if (nsd != nsd_prev) {                       // skipped decisions in between: each is a non-keyword decision
+            last = 11;
+            run = 1;
+            said = -1;
+        }
+        nsd_prev = nsd;
+#endif
         // hopcim_live's rule
         run = ((int)cls == last) ? run + 1 : 1;
         last = (int)cls;

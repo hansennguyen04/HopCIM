@@ -1,0 +1,1834 @@
+{
+ "spoken": {
+  "runs": [
+   {
+    "run": "ap_s1",
+    "hours": 0.07361111111111111,
+    "missing_hops": 0,
+    "problems": []
+   },
+   {
+    "run": "ap_s2",
+    "hours": 0.07361111111111111,
+    "missing_hops": 0,
+    "problems": []
+   },
+   {
+    "run": "ap_s3",
+    "hours": 0.07361111111111111,
+    "missing_hops": 0,
+    "problems": []
+   }
+  ],
+  "scores": {
+   "F20": {
+    "n_kw": 150,
+    "correct": 119.0,
+    "other_alarm": 7.0,
+    "quiet_alarm": 4.0
+   },
+   "F20 + gate": {
+    "n_kw": 150,
+    "correct": 117.0,
+    "other_alarm": 6.0,
+    "quiet_alarm": 4.0
+   },
+   "F40": {
+    "n_kw": 150,
+    "correct": 118.5,
+    "other_alarm": 6.0,
+    "quiet_alarm": 4.0
+   },
+   "F40 + gate": {
+    "n_kw": 150,
+    "correct": 117.5,
+    "other_alarm": 5.5,
+    "quiet_alarm": 4.0
+   },
+   "U": {
+    "n_kw": 150,
+    "correct": 106.75,
+    "other_alarm": 4.375,
+    "quiet_alarm": 3.5625
+   },
+   "U + gate": {
+    "n_kw": 150,
+    "correct": 104.25,
+    "other_alarm": 4.375,
+    "quiet_alarm": 3.5625
+   }
+  },
+  "AP6_pass": false,
+  "AP10": {
+   "pairs": 116,
+   "median_F20_gate_s": 1.35,
+   "median_U_s": 1.49,
+   "median_paired_difference_s": -0.20999999999999996
+  }
+ },
+ "spoken_per_run": {
+  "ap_s1": {
+   "runs": [
+    {
+     "run": "ap_s1",
+     "hours": 0.07361111111111111,
+     "missing_hops": 0,
+     "problems": []
+    }
+   ],
+   "scores": {
+    "F20": {
+     "n_kw": 50,
+     "correct": 49.0,
+     "other_alarm": 1.0,
+     "quiet_alarm": 0.0
+    },
+    "F20 + gate": {
+     "n_kw": 50,
+     "correct": 49.0,
+     "other_alarm": 1.0,
+     "quiet_alarm": 0.0
+    },
+    "F40": {
+     "n_kw": 50,
+     "correct": 49.0,
+     "other_alarm": 0.5,
+     "quiet_alarm": 0.0
+    },
+    "F40 + gate": {
+     "n_kw": 50,
+     "correct": 49.0,
+     "other_alarm": 0.5,
+     "quiet_alarm": 0.0
+    },
+    "U": {
+     "n_kw": 50,
+     "correct": 47.125,
+     "other_alarm": 0.5,
+     "quiet_alarm": 0.0
+    },
+    "U + gate": {
+     "n_kw": 50,
+     "correct": 46.875,
+     "other_alarm": 0.5,
+     "quiet_alarm": 0.0
+    }
+   },
+   "AP6_pass": true,
+   "AP10": {
+    "pairs": 49,
+    "median_F20_gate_s": 1.18,
+    "median_U_s": 1.33,
+    "median_paired_difference_s": -0.20999999999999996
+   }
+  },
+  "ap_s2": {
+   "runs": [
+    {
+     "run": "ap_s2",
+     "hours": 0.07361111111111111,
+     "missing_hops": 0,
+     "problems": []
+    }
+   ],
+   "scores": {
+    "F20": {
+     "n_kw": 50,
+     "correct": 32.0,
+     "other_alarm": 2.0,
+     "quiet_alarm": 1.0
+    },
+    "F20 + gate": {
+     "n_kw": 50,
+     "correct": 30.0,
+     "other_alarm": 1.0,
+     "quiet_alarm": 1.0
+    },
+    "F40": {
+     "n_kw": 50,
+     "correct": 30.5,
+     "other_alarm": 1.5,
+     "quiet_alarm": 1.0
+    },
+    "F40 + gate": {
+     "n_kw": 50,
+     "correct": 29.5,
+     "other_alarm": 1.0,
+     "quiet_alarm": 1.0
+    },
+    "U": {
+     "n_kw": 50,
+     "correct": 24.25,
+     "other_alarm": 1.0,
+     "quiet_alarm": 1.0
+    },
+    "U + gate": {
+     "n_kw": 50,
+     "correct": 22.0,
+     "other_alarm": 1.0,
+     "quiet_alarm": 1.0
+    }
+   },
+   "AP6_pass": false,
+   "AP10": {
+    "pairs": 29,
+    "median_F20_gate_s": 1.82,
+    "median_U_s": 2.0300000000000002,
+    "median_paired_difference_s": -0.20999999999999996
+   }
+  },
+  "ap_s3": {
+   "runs": [
+    {
+     "run": "ap_s3",
+     "hours": 0.07361111111111111,
+     "missing_hops": 0,
+     "problems": []
+    }
+   ],
+   "scores": {
+    "F20": {
+     "n_kw": 50,
+     "correct": 38.0,
+     "other_alarm": 4.0,
+     "quiet_alarm": 3.0
+    },
+    "F20 + gate": {
+     "n_kw": 50,
+     "correct": 38.0,
+     "other_alarm": 4.0,
+     "quiet_alarm": 3.0
+    },
+    "F40": {
+     "n_kw": 50,
+     "correct": 39.0,
+     "other_alarm": 4.0,
+     "quiet_alarm": 3.0
+    },
+    "F40 + gate": {
+     "n_kw": 50,
+     "correct": 39.0,
+     "other_alarm": 4.0,
+     "quiet_alarm": 3.0
+    },
+    "U": {
+     "n_kw": 50,
+     "correct": 35.375,
+     "other_alarm": 2.875,
+     "quiet_alarm": 2.5625
+    },
+    "U + gate": {
+     "n_kw": 50,
+     "correct": 35.375,
+     "other_alarm": 2.875,
+     "quiet_alarm": 2.5625
+    }
+   },
+   "AP6_pass": true,
+   "AP10": {
+    "pairs": 38,
+    "median_F20_gate_s": 1.03,
+    "median_U_s": 1.34,
+    "median_paired_difference_s": -0.2129999999999999
+   }
+  }
+ },
+ "spoken_changed_trials": [
+  {
+   "run": "ap_s2",
+   "trial": 3,
+   "kind": "keyword",
+   "word": "on",
+   "no_gate": 2,
+   "gate": 0,
+   "peak_hop_max": 136,
+   "threshold": [
+    87,
+    150
+   ],
+   "gate_open": "45/200"
+  },
+  {
+   "run": "ap_s2",
+   "trial": 8,
+   "kind": "keyword",
+   "word": "no",
+   "no_gate": 2,
+   "gate": 0,
+   "peak_hop_max": 133,
+   "threshold": [
+    77,
+    142
+   ],
+   "gate_open": "116/200"
+  },
+  {
+   "run": "ap_s2",
+   "trial": 57,
+   "kind": "other",
+   "word": "marvin",
+   "no_gate": 1,
+   "gate": 0,
+   "peak_hop_max": 92,
+   "threshold": [
+    57,
+    120
+   ],
+   "gate_open": "50/200"
+  },
+  {
+   "run": "ap_s3",
+   "trial": 61,
+   "kind": "keyword",
+   "word": "stop",
+   "no_gate": 1,
+   "gate": 0,
+   "peak_hop_max": 495,
+   "threshold": [
+    345,
+    607
+   ],
+   "gate_open": "80/200"
+  }
+ ],
+ "spoken_extra": {
+  "ap_s3_loud": {
+   "runs": [
+    {
+     "run": "ap_s3_loud",
+     "hours": 0.07361111111111111,
+     "missing_hops": 0,
+     "problems": []
+    }
+   ],
+   "scores": {
+    "F20": {
+     "n_kw": 50,
+     "correct": 16.0,
+     "other_alarm": 6.0,
+     "quiet_alarm": 2.0
+    },
+    "F20 + gate": {
+     "n_kw": 50,
+     "correct": 13.0,
+     "other_alarm": 4.0,
+     "quiet_alarm": 2.0
+    },
+    "F40": {
+     "n_kw": 50,
+     "correct": 17.0,
+     "other_alarm": 6.5,
+     "quiet_alarm": 2.5
+    },
+    "F40 + gate": {
+     "n_kw": 50,
+     "correct": 13.0,
+     "other_alarm": 5.0,
+     "quiet_alarm": 2.0
+    },
+    "U": {
+     "n_kw": 50,
+     "correct": 11.875,
+     "other_alarm": 4.875,
+     "quiet_alarm": 2.25
+    },
+    "U + gate": {
+     "n_kw": 50,
+     "correct": 9.0625,
+     "other_alarm": 2.375,
+     "quiet_alarm": 1.5
+    }
+   },
+   "AP6_pass": false,
+   "AP10": {
+    "pairs": 12,
+    "median_F20_gate_s": 1.22,
+    "median_U_s": 1.3983333333333334,
+    "median_paired_difference_s": -0.23500000000000007
+   }
+  }
+ },
+ "room_frozen_size": {
+  "runs": [
+   {
+    "run": "ap_r1",
+    "hours": 4.166366666666667,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "quiet",
+    "F20 launch duty": 0.049788918135439085,
+    "F20 + gate launch duty": 0.049788918135439085,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.049788918135439085,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.049788918135439085,
+    "F20 launch duty per hour": [
+     0.04343888888888889,
+     0.04681111111111111,
+     0.05006111111111111,
+     0.05661666666666667,
+     0.06318039137113471
+    ]
+   },
+   {
+    "run": "ap_r2",
+    "hours": 4.166361111111111,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "quiet",
+    "F20 launch duty": 0.38698171199221276,
+    "F20 + gate launch duty": 0.38698171199221276,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.38698171199221276,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.38698171199221276,
+    "F20 launch duty per hour": [
+     0.4729555555555556,
+     0.3835777777777778,
+     0.33998333333333336,
+     0.37698333333333334,
+     0.23326097846051094
+    ]
+   },
+   {
+    "run": "ap_r3",
+    "hours": 1.0830388888888889,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "background",
+    "F20 launch duty": 0.6431799412147917,
+    "F20 + gate launch duty": 0.6431799412147917,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.6431799412147917,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.6431799412147917,
+    "F20 launch duty per hour": [
+     0.6352833333333333,
+     0.7382752391784304
+    ]
+   }
+  ],
+  "table": {
+   "F20": {
+    "all": {
+     "reports_per_hour": 75.61784666145083,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 1.3200959269706933,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 647.2528430804269,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "F20 + gate": {
+    "all": {
+     "reports_per_hour": 54.2706736573053,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 1.0800784857032946,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 463.51059518740993,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   },
+   "F40": {
+    "all": {
+     "reports_per_hour": 88.2031202982232,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 2.5201831333076874,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 747.43391793667,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "F40 + gate": {
+    "all": {
+     "reports_per_hour": 65.262874681828,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 2.3401700523571383,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 549.3800879213325,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   },
+   "U": {
+    "all": {
+     "reports_per_hour": 37.5102222159286,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 1.1475833910597506,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 317.27854237305525,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "U + gate": {
+    "all": {
+     "reports_per_hour": 27.53360498171507,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 1.0350752154656573,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 231.4090496391327,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   }
+  },
+  "AP7": {
+   "F20": true,
+   "F40": true,
+   "U": true
+  },
+  "AP7_pass": true,
+  "duty_room_mean": {
+   "quiet": {
+    "F20 + gate": 0.2183853150638259,
+    "U + gate": 0.2183853150638259
+   },
+   "background": {
+    "F20 + gate": 0.6431799412147917,
+    "U + gate": 0.6431799412147917
+   }
+  },
+  "price": {
+   "quiet": {
+    "baseline": {
+     "u_today": 27.960853542376526,
+     "AP20": 21.962239962858675,
+     "APU": 10.954706865841153
+    },
+    "alpha 0.25 (validated)": {
+     "u_today": 28.24584855829638,
+     "AP20": 22.24723497877853,
+     "APU": 11.239701881761007
+    },
+    "Colonnade array, 0.8 V": {
+     "u_today": 29.01134658044743,
+     "AP20": 23.01273300092958,
+     "APU": 12.005199903912057
+    },
+    "multipliers: Horowitz": {
+     "u_today": 27.293525821445378,
+     "AP20": 21.294912241927527,
+     "APU": 10.287379144910005
+    },
+    "logic activity 0.05": {
+     "u_today": 27.428737560145045,
+     "AP20": 21.59472634862719,
+     "APU": 10.587193251609671
+    },
+    "logic activity 0.2": {
+     "u_today": 29.02508550683949,
+     "AP20": 22.697267191321636,
+     "APU": 11.689734094304114
+    },
+    "6 -> 4 GE per LUT": {
+     "u_today": 27.281011897624445,
+     "AP20": 21.64347755533518,
+     "APU": 10.646439631828583
+    },
+    "6 -> 10 GE per LUT": {
+     "u_today": 29.320536831880567,
+     "AP20": 22.599764777905545,
+     "APU": 11.571241333866183
+    },
+    "logic leak 20 pW/GE": {
+     "u_today": 19.751041542376512,
+     "AP20": 20.01472673332494,
+     "APU": 9.295935454760846
+    },
+    "logic leak 100 pW/GE": {
+     "u_today": 41.64387354237656,
+     "AP20": 25.208095345414907,
+     "APU": 13.719325884308349
+    },
+    "SRAM 7.4 pW/bit (silicon)": {
+     "u_today": 25.1485319224037,
+     "AP20": 20.12864809604707,
+     "APU": 9.155513014095124
+    },
+    "SRAM 25 pW/bit": {
+     "u_today": 34.722931922403696,
+     "AP20": 27.06218630787727,
+     "APU": 15.98193615170951
+    },
+    "tiles per macro 1": {
+     "u_today": 147.77955443719296,
+     "AP20": 36.77400984236863,
+     "APU": 20.616224024766755
+    },
+    "tiles per macro 4": {
+     "u_today": 54.555494174011734,
+     "AP20": 25.222007035536894,
+     "APU": 13.069973333945072
+    },
+    "tiles per macro 8": {
+     "u_today": 36.81029396346664,
+     "AP20": 23.033389197629795,
+     "APU": 11.644355899087504
+    },
+    "tiles per macro 32": {
+     "u_today": 23.5824527001963,
+     "AP20": 21.472984713837945,
+     "APU": 10.656201717582809
+    },
+    "reuse: flat array": {
+     "u_today": 27.960853542376526,
+     "AP20": 21.962239962858675,
+     "APU": 10.954706865841153
+    },
+    "5.12 MHz clock": {
+     "u_today": 26.90414698237653,
+     "AP20": 23.570977166370874,
+     "APU": 11.444607209890462
+    },
+    "4.096 MHz clock": {
+     "u_today": 26.79847632637653,
+     "AP20": 24.203313048087942,
+     "APU": 11.65737926930895
+    }
+   },
+   "background": {
+    "baseline": {
+     "u_today": 27.960853542376526,
+     "AP20": 44.80109384422135,
+     "APU": 12.382135233426318
+    },
+    "alpha 0.25 (validated)": {
+     "u_today": 28.24584855829638,
+     "AP20": 45.0860888601412,
+     "APU": 12.667130249346172
+    },
+    "Colonnade array, 0.8 V": {
+     "u_today": 29.01134658044743,
+     "AP20": 45.85158688229225,
+     "APU": 13.432628271497222
+    },
+    "multipliers: Horowitz": {
+     "u_today": 27.293525821445378,
+     "AP20": 44.1337661232902,
+     "APU": 11.71480751249517
+    },
+    "logic activity 0.05": {
+     "u_today": 27.428737560145045,
+     "AP20": 44.433580229989865,
+     "APU": 12.014621619194838
+    },
+    "logic activity 0.2": {
+     "u_today": 29.02508550683949,
+     "AP20": 45.53612107268431,
+     "APU": 13.117162461889281
+    },
+    "6 -> 4 GE per LUT": {
+     "u_today": 27.281011897624445,
+     "AP20": 44.46055564623119,
+     "APU": 12.072507012509583
+    },
+    "6 -> 10 GE per LUT": {
+     "u_today": 29.320536831880567,
+     "AP20": 45.48217024020153,
+     "APU": 13.001391675259681
+    },
+    "logic leak 20 pW/GE": {
+     "u_today": 19.751041542376512,
+     "AP20": 42.25448796214011,
+     "APU": 10.685920531561795
+    },
+    "logic leak 100 pW/GE": {
+     "u_today": 41.64387354237656,
+     "AP20": 49.04543698102342,
+     "APU": 15.209159736533882
+    },
+    "SRAM 7.4 pW/bit (silicon)": {
+     "u_today": 25.1485319224037,
+     "AP20": 42.89613165011047,
+     "APU": 10.578480736224085
+    },
+    "SRAM 25 pW/bit": {
+     "u_today": 34.722931922403696,
+     "AP20": 50.05191634595708,
+     "APU": 17.4187942790895
+    },
+    "tiles per macro 1": {
+     "u_today": 147.77955443719296,
+     "AP20": 70.29880655041126,
+     "APU": 22.71152381901942
+    },
+    "tiles per macro 4": {
+     "u_today": 54.555494174011734,
+     "AP20": 50.435514878384,
+     "APU": 14.645817574123017
+    },
+    "tiles per macro 8": {
+     "u_today": 36.81029396346664,
+     "AP20": 46.66379439948728,
+     "APU": 13.121256224203597
+    },
+    "tiles per macro 32": {
+     "u_today": 23.5824527001963,
+     "AP20": 43.91606293495321,
+     "APU": 12.058894106402512
+    },
+    "reuse: flat array": {
+     "u_today": 27.960853542376526,
+     "AP20": 44.80109384422135,
+     "APU": 12.382135233426318
+    },
+    "5.12 MHz clock": {
+     "u_today": 26.90414698237653,
+     "AP20": 48.731236881823584,
+     "APU": 13.017123442106254
+    },
+    "4.096 MHz clock": {
+     "u_today": 26.79847632637653,
+     "AP20": 50.23409995132442,
+     "APU": 13.284303450761229
+    }
+   }
+  },
+  "AP5_model_pricing": {
+   "baseline": {
+    "a": true,
+    "b": true
+   },
+   "4.096 MHz clock": {
+    "a": true,
+    "b": true
+   }
+  }
+ },
+ "room_per_run": {
+  "ap_r1": {
+   "runs": [
+    {
+     "run": "ap_r1",
+     "hours": 4.166366666666667,
+     "missing_hops": 0,
+     "problems": [],
+     "kind": "quiet",
+     "F20 launch duty": 0.049788918135439085,
+     "F20 + gate launch duty": 0.049788918135439085,
+     "F40 launch duty": 1.0,
+     "F40 + gate launch duty": 0.049788918135439085,
+     "U launch duty": 1.0,
+     "U + gate launch duty": 0.049788918135439085,
+     "F20 launch duty per hour": [
+      0.04343888888888889,
+      0.04681111111111111,
+      0.05006111111111111,
+      0.05661666666666667,
+      0.06318039137113471
+     ]
+    }
+   ],
+   "table": {
+    "F20": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F20 + gate": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "background": null
+    },
+    "F40": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F40 + gate": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "background": null
+    },
+    "U": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "U + gate": {
+     "all": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "quiet": {
+      "reports_per_hour": 0.0,
+      "hours": 4.166366666666667,
+      "launch_duty": 0.049788918135439085
+     },
+     "background": null
+    }
+   },
+   "AP7": {
+    "F20": true,
+    "F40": true,
+    "U": true
+   },
+   "AP7_pass": true,
+   "duty_room_mean": {
+    "quiet": {
+     "F20 + gate": 0.049788918135439085,
+     "U + gate": 0.049788918135439085
+    }
+   },
+   "price": {
+    "quiet": {
+     "baseline": {
+      "u_today": 27.960853542376526,
+      "AP20": 12.897745646484672,
+      "APU": 10.388175971067776
+     },
+     "alpha 0.25 (validated)": {
+      "u_today": 28.24584855829638,
+      "AP20": 13.182740662404527,
+      "APU": 10.67317098698763
+     },
+     "Colonnade array, 0.8 V": {
+      "u_today": 29.01134658044743,
+      "AP20": 13.948238684555577,
+      "APU": 11.43866900913868
+     },
+     "multipliers: Horowitz": {
+      "u_today": 27.293525821445378,
+      "AP20": 12.230417925553525,
+      "APU": 9.72084825013663
+     },
+     "logic activity 0.05": {
+      "u_today": 27.428737560145045,
+      "AP20": 12.53023203225319,
+      "APU": 10.020662356836295
+     },
+     "logic activity 0.2": {
+      "u_today": 29.02508550683949,
+      "AP20": 13.632772874947634,
+      "APU": 11.123203199530739
+     },
+     "6 -> 4 GE per LUT": {
+      "u_today": 27.281011897624445,
+      "AP20": 12.587625814895372,
+      "APU": 10.080448898051095
+     },
+     "6 -> 10 GE per LUT": {
+      "u_today": 29.320536831880567,
+      "AP20": 13.517985309663159,
+      "APU": 11.003630117101034
+     },
+     "logic leak 20 pW/GE": {
+      "u_today": 19.751041542376512,
+      "AP20": 11.188005817149001,
+      "APU": 8.744265397499849
+     },
+     "logic leak 100 pW/GE": {
+      "u_today": 41.64387354237656,
+      "AP20": 15.747312028710803,
+      "APU": 13.128026927014343
+     },
+     "SRAM 7.4 pW/bit (silicon)": {
+      "u_today": 25.1485319224037,
+      "AP20": 11.092479891373873,
+      "APU": 8.590752501303049
+     },
+     "SRAM 25 pW/bit": {
+      "u_today": 34.722931922403696,
+      "AP20": 17.93781087522033,
+      "APU": 15.411662687168452
+     },
+     "tiles per macro 1": {
+      "u_today": 147.77955443719296,
+      "AP20": 23.46838028686682,
+      "APU": 19.78462217754789
+     },
+     "tiles per macro 4": {
+      "u_today": 54.555494174011734,
+      "AP20": 15.215038221578935,
+      "APU": 12.444537783072699
+     },
+     "tiles per macro 8": {
+      "u_today": 36.81029396346664,
+      "AP20": 13.65473671539447,
+      "APU": 11.058190118947797
+     },
+     "tiles per macro 32": {
+      "u_today": 23.5824527001963,
+      "AP20": 12.5655694803946,
+      "APU": 10.0994882654926
+     },
+     "reuse: flat array": {
+      "u_today": 27.960853542376526,
+      "AP20": 12.897745646484672,
+      "APU": 10.388175971067776
+     },
+     "5.12 MHz clock": {
+      "u_today": 26.90414698237653,
+      "AP20": 13.585141958794011,
+      "APU": 10.820492509416907
+     },
+     "4.096 MHz clock": {
+      "u_today": 26.79847632637653,
+      "AP20": 13.87197500631001,
+      "APU": 11.011670641697828
+     }
+    }
+   },
+   "AP5_model_pricing": {
+    "baseline": {
+     "a": true,
+     "b": true
+    },
+    "4.096 MHz clock": {
+     "a": true,
+     "b": true
+    }
+   }
+  },
+  "ap_r2": {
+   "runs": [
+    {
+     "run": "ap_r2",
+     "hours": 4.166361111111111,
+     "missing_hops": 0,
+     "problems": [],
+     "kind": "quiet",
+     "F20 launch duty": 0.38698171199221276,
+     "F20 + gate launch duty": 0.38698171199221276,
+     "F40 launch duty": 1.0,
+     "F40 + gate launch duty": 0.38698171199221276,
+     "U launch duty": 1.0,
+     "U + gate launch duty": 0.38698171199221276,
+     "F20 launch duty per hour": [
+      0.4729555555555556,
+      0.3835777777777778,
+      0.33998333333333336,
+      0.37698333333333334,
+      0.23326097846051094
+     ]
+    }
+   ],
+   "table": {
+    "F20": {
+     "all": {
+      "reports_per_hour": 2.640193614198375,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 2.640193614198375,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F20 + gate": {
+     "all": {
+      "reports_per_hour": 2.160158411616852,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "quiet": {
+      "reports_per_hour": 2.160158411616852,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "background": null
+    },
+    "F40": {
+     "all": {
+      "reports_per_hour": 5.040369627105989,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 5.040369627105989,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F40 + gate": {
+     "all": {
+      "reports_per_hour": 4.680343225169846,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "quiet": {
+      "reports_per_hour": 4.680343225169846,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "background": null
+    },
+    "U": {
+     "all": {
+      "reports_per_hour": 2.295168312342905,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 2.295168312342905,
+      "hours": 4.166361111111111,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "U + gate": {
+     "all": {
+      "reports_per_hour": 2.0701518111328165,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "quiet": {
+      "reports_per_hour": 2.0701518111328165,
+      "hours": 4.166361111111111,
+      "launch_duty": 0.38698171199221276
+     },
+     "background": null
+    }
+   },
+   "AP7": {
+    "F20": true,
+    "F40": true,
+    "U": true
+   },
+   "AP7_pass": true,
+   "duty_room_mean": {
+    "quiet": {
+     "F20 + gate": 0.38698171199221276,
+     "U + gate": 0.38698171199221276
+    }
+   },
+   "price": {
+    "quiet": {
+     "baseline": {
+      "u_today": 27.960853542376526,
+      "AP20": 31.026734279232684,
+      "APU": 11.521237760614529
+     },
+     "alpha 0.25 (validated)": {
+      "u_today": 28.24584855829638,
+      "AP20": 31.31172929515254,
+      "APU": 11.806232776534383
+     },
+     "Colonnade array, 0.8 V": {
+      "u_today": 29.01134658044743,
+      "AP20": 32.07722731730359,
+      "APU": 12.571730798685433
+     },
+     "multipliers: Horowitz": {
+      "u_today": 27.293525821445378,
+      "AP20": 30.359406558301536,
+      "APU": 10.853910039683381
+     },
+     "logic activity 0.05": {
+      "u_today": 27.428737560145045,
+      "AP20": 30.6592206650012,
+      "APU": 11.153724146383048
+     },
+     "logic activity 0.2": {
+      "u_today": 29.02508550683949,
+      "AP20": 31.761761507695645,
+      "APU": 12.256264989077492
+     },
+     "6 -> 4 GE per LUT": {
+      "u_today": 27.281011897624445,
+      "AP20": 30.699329295774998,
+      "APU": 11.212430365606071
+     },
+     "6 -> 10 GE per LUT": {
+      "u_today": 29.320536831880567,
+      "AP20": 31.681544246147936,
+      "APU": 12.138852550631333
+     },
+     "logic leak 20 pW/GE": {
+      "u_today": 19.751041542376512,
+      "AP20": 28.841447649500886,
+      "APU": 9.847605512021843
+     },
+     "logic leak 100 pW/GE": {
+      "u_today": 41.64387354237656,
+      "AP20": 34.66887866211902,
+      "APU": 14.310624841602355
+     },
+     "SRAM 7.4 pW/bit (silicon)": {
+      "u_today": 25.1485319224037,
+      "AP20": 29.164816300720265,
+      "APU": 9.720273526887198
+     },
+     "SRAM 25 pW/bit": {
+      "u_today": 34.722931922403696,
+      "AP20": 36.186561740534216,
+      "APU": 16.552209616250572
+     },
+     "tiles per macro 1": {
+      "u_today": 147.77955443719296,
+      "AP20": 50.07963939787044,
+      "APU": 21.447825871985618
+     },
+     "tiles per macro 4": {
+      "u_today": 54.555494174011734,
+      "AP20": 35.22897584949486,
+      "APU": 13.695408884817445
+     },
+     "tiles per macro 8": {
+      "u_today": 36.81029396346664,
+      "AP20": 32.41204167986512,
+      "APU": 12.230521679227213
+     },
+     "tiles per macro 32": {
+      "u_today": 23.5824527001963,
+      "AP20": 30.380399947281294,
+      "APU": 11.212915169673018
+     },
+     "reuse: flat array": {
+      "u_today": 27.960853542376526,
+      "AP20": 31.026734279232684,
+      "APU": 11.521237760614529
+     },
+     "5.12 MHz clock": {
+      "u_today": 26.90414698237653,
+      "AP20": 33.556812373947736,
+      "APU": 12.068721910364017
+     },
+     "4.096 MHz clock": {
+      "u_today": 26.79847632637653,
+      "AP20": 34.53465108986588,
+      "APU": 12.303087896920072
+     }
+    }
+   },
+   "AP5_model_pricing": {
+    "baseline": {
+     "a": false,
+     "b": true
+    },
+    "4.096 MHz clock": {
+     "a": false,
+     "b": true
+    }
+   }
+  },
+  "ap_r3": {
+   "runs": [
+    {
+     "run": "ap_r3",
+     "hours": 1.0830388888888889,
+     "missing_hops": 0,
+     "problems": [],
+     "kind": "quiet",
+     "F20 launch duty": 0.6431799412147917,
+     "F20 + gate launch duty": 0.6431799412147917,
+     "F40 launch duty": 1.0,
+     "F40 + gate launch duty": 0.6431799412147917,
+     "U launch duty": 1.0,
+     "U + gate launch duty": 0.6431799412147917,
+     "F20 launch duty per hour": [
+      0.6352833333333333,
+      0.7382752391784304
+     ]
+    }
+   ],
+   "table": {
+    "F20": {
+     "all": {
+      "reports_per_hour": 647.2528430804269,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 647.2528430804269,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F20 + gate": {
+     "all": {
+      "reports_per_hour": 463.51059518740993,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "quiet": {
+      "reports_per_hour": 463.51059518740993,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "background": null
+    },
+    "F40": {
+     "all": {
+      "reports_per_hour": 747.43391793667,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 747.43391793667,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "F40 + gate": {
+     "all": {
+      "reports_per_hour": 549.3800879213325,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "quiet": {
+      "reports_per_hour": 549.3800879213325,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "background": null
+    },
+    "U": {
+     "all": {
+      "reports_per_hour": 317.27854237305525,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "quiet": {
+      "reports_per_hour": 317.27854237305525,
+      "hours": 1.0830388888888889,
+      "launch_duty": 1.0
+     },
+     "background": null
+    },
+    "U + gate": {
+     "all": {
+      "reports_per_hour": 231.4090496391327,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "quiet": {
+      "reports_per_hour": 231.4090496391327,
+      "hours": 1.0830388888888889,
+      "launch_duty": 0.6431799412147917
+     },
+     "background": null
+    }
+   },
+   "AP7": {
+    "F20": true,
+    "F40": true,
+    "U": true
+   },
+   "AP7_pass": true,
+   "duty_room_mean": {
+    "quiet": {
+     "F20 + gate": 0.6431799412147917,
+     "U + gate": 0.6431799412147917
+    }
+   },
+   "price": {
+    "quiet": {
+     "baseline": {
+      "u_today": 27.960853542376526,
+      "AP20": 44.80109384422135,
+      "APU": 12.382135233426318
+     },
+     "alpha 0.25 (validated)": {
+      "u_today": 28.24584855829638,
+      "AP20": 45.0860888601412,
+      "APU": 12.667130249346172
+     },
+     "Colonnade array, 0.8 V": {
+      "u_today": 29.01134658044743,
+      "AP20": 45.85158688229225,
+      "APU": 13.432628271497222
+     },
+     "multipliers: Horowitz": {
+      "u_today": 27.293525821445378,
+      "AP20": 44.1337661232902,
+      "APU": 11.71480751249517
+     },
+     "logic activity 0.05": {
+      "u_today": 27.428737560145045,
+      "AP20": 44.433580229989865,
+      "APU": 12.014621619194838
+     },
+     "logic activity 0.2": {
+      "u_today": 29.02508550683949,
+      "AP20": 45.53612107268431,
+      "APU": 13.117162461889281
+     },
+     "6 -> 4 GE per LUT": {
+      "u_today": 27.281011897624445,
+      "AP20": 44.46055564623119,
+      "APU": 12.072507012509583
+     },
+     "6 -> 10 GE per LUT": {
+      "u_today": 29.320536831880567,
+      "AP20": 45.48217024020153,
+      "APU": 13.001391675259681
+     },
+     "logic leak 20 pW/GE": {
+      "u_today": 19.751041542376512,
+      "AP20": 42.25448796214011,
+      "APU": 10.685920531561795
+     },
+     "logic leak 100 pW/GE": {
+      "u_today": 41.64387354237656,
+      "AP20": 49.04543698102342,
+      "APU": 15.209159736533882
+     },
+     "SRAM 7.4 pW/bit (silicon)": {
+      "u_today": 25.1485319224037,
+      "AP20": 42.89613165011047,
+      "APU": 10.578480736224085
+     },
+     "SRAM 25 pW/bit": {
+      "u_today": 34.722931922403696,
+      "AP20": 50.05191634595708,
+      "APU": 17.4187942790895
+     },
+     "tiles per macro 1": {
+      "u_today": 147.77955443719296,
+      "AP20": 70.29880655041126,
+      "APU": 22.71152381901942
+     },
+     "tiles per macro 4": {
+      "u_today": 54.555494174011734,
+      "AP20": 50.435514878384,
+      "APU": 14.645817574123017
+     },
+     "tiles per macro 8": {
+      "u_today": 36.81029396346664,
+      "AP20": 46.66379439948728,
+      "APU": 13.121256224203597
+     },
+     "tiles per macro 32": {
+      "u_today": 23.5824527001963,
+      "AP20": 43.91606293495321,
+      "APU": 12.058894106402512
+     },
+     "reuse: flat array": {
+      "u_today": 27.960853542376526,
+      "AP20": 44.80109384422135,
+      "APU": 12.382135233426318
+     },
+     "5.12 MHz clock": {
+      "u_today": 26.90414698237653,
+      "AP20": 48.731236881823584,
+      "APU": 13.017123442106254
+     },
+     "4.096 MHz clock": {
+      "u_today": 26.79847632637653,
+      "AP20": 50.23409995132442,
+      "APU": 13.284303450761229
+     }
+    }
+   },
+   "AP5_model_pricing": {
+    "baseline": {
+     "a": false,
+     "b": true
+    },
+    "4.096 MHz clock": {
+     "a": false,
+     "b": true
+    }
+   }
+  }
+ },
+ "room_measured_size": {
+  "runs": [
+   {
+    "run": "ap_r1",
+    "hours": 4.166366666666667,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "quiet",
+    "F20 launch duty": 0.049788918135439085,
+    "F20 + gate launch duty": 0.049788918135439085,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.049788918135439085,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.049788918135439085,
+    "F20 launch duty per hour": [
+     0.04343888888888889,
+     0.04681111111111111,
+     0.05006111111111111,
+     0.05661666666666667,
+     0.06318039137113471
+    ]
+   },
+   {
+    "run": "ap_r2",
+    "hours": 4.166361111111111,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "quiet",
+    "F20 launch duty": 0.38698171199221276,
+    "F20 + gate launch duty": 0.38698171199221276,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.38698171199221276,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.38698171199221276,
+    "F20 launch duty per hour": [
+     0.4729555555555556,
+     0.3835777777777778,
+     0.33998333333333336,
+     0.37698333333333334,
+     0.23326097846051094
+    ]
+   },
+   {
+    "run": "ap_r3",
+    "hours": 1.0830388888888889,
+    "missing_hops": 0,
+    "problems": [],
+    "kind": "background",
+    "F20 launch duty": 0.6431799412147917,
+    "F20 + gate launch duty": 0.6431799412147917,
+    "F40 launch duty": 1.0,
+    "F40 + gate launch duty": 0.6431799412147917,
+    "U launch duty": 1.0,
+    "U + gate launch duty": 0.6431799412147917,
+    "F20 launch duty per hour": [
+     0.6352833333333333,
+     0.7382752391784304
+    ]
+   }
+  ],
+  "table": {
+   "F20": {
+    "all": {
+     "reports_per_hour": 75.61784666145083,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 1.3200959269706933,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 647.2528430804269,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "F20 + gate": {
+    "all": {
+     "reports_per_hour": 54.2706736573053,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 1.0800784857032946,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 463.51059518740993,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   },
+   "F40": {
+    "all": {
+     "reports_per_hour": 88.2031202982232,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 2.5201831333076874,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 747.43391793667,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "F40 + gate": {
+    "all": {
+     "reports_per_hour": 65.262874681828,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 2.3401700523571383,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 549.3800879213325,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   },
+   "U": {
+    "all": {
+     "reports_per_hour": 37.5102222159286,
+     "hours": 9.415766666666666,
+     "launch_duty": 1.0
+    },
+    "quiet": {
+     "reports_per_hour": 1.1475833910597506,
+     "hours": 8.332727777777777,
+     "launch_duty": 1.0
+    },
+    "background": {
+     "reports_per_hour": 317.27854237305525,
+     "hours": 1.0830388888888889,
+     "launch_duty": 1.0
+    }
+   },
+   "U + gate": {
+    "all": {
+     "reports_per_hour": 27.53360498171507,
+     "hours": 9.415766666666666,
+     "launch_duty": 0.2672467811082829
+    },
+    "quiet": {
+     "reports_per_hour": 1.0350752154656573,
+     "hours": 8.332727777777777,
+     "launch_duty": 0.21838520265805983
+    },
+    "background": {
+     "reports_per_hour": 231.4090496391327,
+     "hours": 1.0830388888888889,
+     "launch_duty": 0.6431799412147917
+    }
+   }
+  },
+  "AP7": {
+   "F20": true,
+   "F40": true,
+   "U": true
+  },
+  "AP7_pass": true,
+  "duty_room_mean": {
+   "quiet": {
+    "F20 + gate": 0.2183853150638259,
+    "U + gate": 0.2183853150638259
+   },
+   "background": {
+    "F20 + gate": 0.6431799412147917,
+    "U + gate": 0.6431799412147917
+   }
+  },
+  "price": {
+   "quiet": {
+    "baseline": {
+     "u_today": 27.960853542376526,
+     "AP20": 22.008739962858673,
+     "APU": 11.001206865841151
+    },
+    "alpha 0.25 (validated)": {
+     "u_today": 28.24584855829638,
+     "AP20": 22.293734978778527,
+     "APU": 11.286201881761006
+    },
+    "Colonnade array, 0.8 V": {
+     "u_today": 29.01134658044743,
+     "AP20": 23.05923300092958,
+     "APU": 12.051699903912056
+    },
+    "multipliers: Horowitz": {
+     "u_today": 27.293525821445378,
+     "AP20": 21.341412241927525,
+     "APU": 10.333879144910004
+    },
+    "logic activity 0.05": {
+     "u_today": 27.428737560145045,
+     "AP20": 21.641226348627193,
+     "APU": 10.633693251609671
+    },
+    "logic activity 0.2": {
+     "u_today": 29.02508550683949,
+     "AP20": 22.743767191321638,
+     "APU": 11.736234094304114
+    },
+    "6 -> 4 GE per LUT": {
+     "u_today": 27.281011897624445,
+     "AP20": 21.68997755533518,
+     "APU": 10.692939631828581
+    },
+    "6 -> 10 GE per LUT": {
+     "u_today": 29.320536831880567,
+     "AP20": 22.646264777905543,
+     "APU": 11.617741333866181
+    },
+    "logic leak 20 pW/GE": {
+     "u_today": 19.751041542376512,
+     "AP20": 20.03332673332494,
+     "APU": 9.314535454760847
+    },
+    "logic leak 100 pW/GE": {
+     "u_today": 41.64387354237656,
+     "AP20": 25.301095345414907,
+     "APU": 13.812325884308349
+    },
+    "SRAM 7.4 pW/bit (silicon)": {
+     "u_today": 25.1485319224037,
+     "AP20": 20.175148096047067,
+     "APU": 9.202013014095122
+    },
+    "SRAM 25 pW/bit": {
+     "u_today": 34.722931922403696,
+     "AP20": 27.108686307877267,
+     "APU": 16.028436151709514
+    },
+    "tiles per macro 1": {
+     "u_today": 147.77955443719296,
+     "AP20": 36.82050984236862,
+     "APU": 20.662724024766753
+    },
+    "tiles per macro 4": {
+     "u_today": 54.555494174011734,
+     "AP20": 25.268507035536892,
+     "APU": 13.116473333945073
+    },
+    "tiles per macro 8": {
+     "u_today": 36.81029396346664,
+     "AP20": 23.079889197629793,
+     "APU": 11.690855899087506
+    },
+    "tiles per macro 32": {
+     "u_today": 23.5824527001963,
+     "AP20": 21.519484713837944,
+     "APU": 10.70270171758281
+    },
+    "reuse: flat array": {
+     "u_today": 27.960853542376526,
+     "AP20": 22.008739962858673,
+     "APU": 11.001206865841151
+    },
+    "5.12 MHz clock": {
+     "u_today": 26.90414698237653,
+     "AP20": 23.617477166370872,
+     "APU": 11.491107209890462
+    },
+    "4.096 MHz clock": {
+     "u_today": 26.79847632637653,
+     "AP20": 24.249813048087944,
+     "APU": 11.703879269308949
+    }
+   },
+   "background": {
+    "baseline": {
+     "u_today": 27.960853542376526,
+     "AP20": 44.84759384422135,
+     "APU": 12.42863523342632
+    },
+    "alpha 0.25 (validated)": {
+     "u_today": 28.24584855829638,
+     "AP20": 45.132588860141205,
+     "APU": 12.713630249346174
+    },
+    "Colonnade array, 0.8 V": {
+     "u_today": 29.01134658044743,
+     "AP20": 45.898086882292255,
+     "APU": 13.479128271497224
+    },
+    "multipliers: Horowitz": {
+     "u_today": 27.293525821445378,
+     "AP20": 44.1802661232902,
+     "APU": 11.761307512495172
+    },
+    "logic activity 0.05": {
+     "u_today": 27.428737560145045,
+     "AP20": 44.480080229989866,
+     "APU": 12.061121619194838
+    },
+    "logic activity 0.2": {
+     "u_today": 29.02508550683949,
+     "AP20": 45.58262107268431,
+     "APU": 13.163662461889281
+    },
+    "6 -> 4 GE per LUT": {
+     "u_today": 27.281011897624445,
+     "AP20": 44.5070556462312,
+     "APU": 12.119007012509583
+    },
+    "6 -> 10 GE per LUT": {
+     "u_today": 29.320536831880567,
+     "AP20": 45.52867024020153,
+     "APU": 13.047891675259681
+    },
+    "logic leak 20 pW/GE": {
+     "u_today": 19.751041542376512,
+     "AP20": 42.27308796214011,
+     "APU": 10.704520531561794
+    },
+    "logic leak 100 pW/GE": {
+     "u_today": 41.64387354237656,
+     "AP20": 49.13843698102342,
+     "APU": 15.302159736533882
+    },
+    "SRAM 7.4 pW/bit (silicon)": {
+     "u_today": 25.1485319224037,
+     "AP20": 42.94263165011047,
+     "APU": 10.624980736224085
+    },
+    "SRAM 25 pW/bit": {
+     "u_today": 34.722931922403696,
+     "AP20": 50.09841634595708,
+     "APU": 17.4652942790895
+    },
+    "tiles per macro 1": {
+     "u_today": 147.77955443719296,
+     "AP20": 70.34530655041124,
+     "APU": 22.75802381901942
+    },
+    "tiles per macro 4": {
+     "u_today": 54.555494174011734,
+     "AP20": 50.48201487838399,
+     "APU": 14.692317574123015
+    },
+    "tiles per macro 8": {
+     "u_today": 36.81029396346664,
+     "AP20": 46.710294399487275,
+     "APU": 13.167756224203597
+    },
+    "tiles per macro 32": {
+     "u_today": 23.5824527001963,
+     "AP20": 43.96256293495321,
+     "APU": 12.10539410640251
+    },
+    "reuse: flat array": {
+     "u_today": 27.960853542376526,
+     "AP20": 44.84759384422135,
+     "APU": 12.42863523342632
+    },
+    "5.12 MHz clock": {
+     "u_today": 26.90414698237653,
+     "AP20": 48.777736881823586,
+     "APU": 13.063623442106255
+    },
+    "4.096 MHz clock": {
+     "u_today": 26.79847632637653,
+     "AP20": 50.28059995132442,
+     "APU": 13.330803450761229
+    }
+   }
+  },
+  "AP5_model_pricing": {
+   "baseline": {
+    "a": true,
+    "b": true
+   },
+   "4.096 MHz clock": {
+    "a": true,
+    "b": true
+   }
+  }
+ },
+ "verdict": {
+  "AP5": {
+   "baseline": {
+    "a": true,
+    "b": true
+   },
+   "4.096 MHz clock": {
+    "a": true,
+    "b": true
+   }
+  },
+  "AP5_frozen_size": {
+   "baseline": {
+    "a": true,
+    "b": true
+   },
+   "4.096 MHz clock": {
+    "a": true,
+    "b": true
+   }
+  },
+  "AP6": false,
+  "AP7": {
+   "F20": true,
+   "F40": true,
+   "U": true
+  },
+  "AP7_pass": true,
+  "AP10": {
+   "pairs": 116,
+   "median_F20_gate_s": 1.35,
+   "median_U_s": 1.49,
+   "median_paired_difference_s": -0.20999999999999996
+  }
+ }
+}

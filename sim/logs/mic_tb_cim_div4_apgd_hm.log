@@ -1,0 +1,21 @@
+audio path enabled (FE_DED = 0, PDM clock = clk / 4, network every 1 hops): 3072000 PDM bits, 101 decisions expected
+DECISION 77: at 128 hops, expected 127
+DECISION 77: 11 logit/class/count errors (class 11, expected 11)
+DECISION 78: at 129 hops, expected 128
+DECISION 78: 10 logit/class/count errors (class 11, expected 11)
+DECISION 79: at 130 hops, expected 129
+DECISION 79: 11 logit/class/count errors (class 11, expected 11)
+DECISION 80: at 131 hops, expected 130
+DECISION 80: 12 logit/class/count errors (class 11, expected 11)
+DECISION 81: at 132 hops, expected 131
+DECISION 81: 9 logit/class/count errors (class 11, expected 11)
+ERROR: only 407 ring samples left to check
+decisions: 24 of 101 wrong, 24 at a wrong hop; ring: 0 of 407 samples wrong; 151 hops; last decision at cycle 12506767
+RESULT: 49 errors
+FAIL
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_mic.sv:211: Verilog $finish
+PD_SIM: domains turned off or on (each time randomised): FE 301, CIM 303, SEQ 303, ACT/DWU 203
+HOPMON 151 hops: worst 80212 cycles; with the network: worst 80212, mean 75963; without: worst 12361
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 125ms; walltime 39.979 s; speed 3.130 ms/s
+- Verilator: cpu 39.963 s on 1 threads; alloced 130 MB

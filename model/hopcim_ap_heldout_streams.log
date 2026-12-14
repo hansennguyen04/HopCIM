@@ -1,0 +1,25 @@
+done words_s901_r100 V2 differ 0
+done words_s904_r30 V2 differ 0
+done words_s903_r30 V2 differ 0
+done words_s903_r100 V2 differ 0
+done words_s901_r30 V2 differ 0
+done words_s902_r100 V2 differ 0
+done words_s902_r30 V2 differ 0
+done words_s904_r100 V2 differ 0
+done words_s901_r300 V2 differ 0
+done words_s904_r300 V2 differ 0
+done words_s903_r300 V2 differ 0
+done words_s902_r300 V2 differ 0
+done speech_s906_r30 V2 differ 0
+done speech_s905_r30 V2 differ 0
+done speech_s905_r100 V2 differ 0
+done speech_s906_r100 V2 differ 0
+done speech_s905_r300 V2 differ 0
+done speech_s906_r300 V2 differ 0
+done noise_s907_r30 V2 differ 0
+done noise_s907_r300 V2 differ 0
+done noise_s907_r100 V2 differ 0
+
+real	12m43.253s
+user	78m0.495s
+sys	0m11.172s
