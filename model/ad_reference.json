@@ -1,0 +1,101 @@
+{
+ "model_sha256": "87cf24194ef93d1d9b11a591d805526b98008e351655d29883c825c9c106ba24",
+ "tflite_micro": "0.dev20261112231828-gc0ecf6f",
+ "real": {
+  "recordings": 248,
+  "windows": 48608,
+  "inputs_sha256": "ef8d64e667be49fae193d17b6b8bf9f662d979eed064ed2ba7a8e1c67fc70ae2",
+  "outputs_sha256": "a7d3086c7776ec8efbdd4d2f46a1638c24cbdde7b5c67931f7b1875f246e4e54",
+  "integer_model_wrong": 0,
+  "auc": 0.862037037037037,
+  "windows_with_special_accumulator": 221
+ },
+ "stress": {
+  "windows": 2000,
+  "inputs_sha256": "70bc26327d7d885a0011ee545aae3e2c1c7e8a7835b06557e8638dc8beff9c08",
+  "outputs_sha256": "25b61cd9499b9373d53490f0401a578e491578f8f126d0c95014b5ccc84fb30d",
+  "integer_model_wrong": 0
+ },
+ "every_layer_windows": [
+  {
+   "recording": "normal_id_01_00000003.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_01_00000253.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_02_00000153.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_03_00000053.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_03_00000303.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_04_00000203.wav",
+   "window": 98
+  },
+  {
+   "recording": "anomaly_id_01_00000103.wav",
+   "window": 98
+  },
+  {
+   "recording": "anomaly_id_02_00000083.wav",
+   "window": 98
+  },
+  {
+   "recording": "anomaly_id_03_00000063.wav",
+   "window": 98
+  },
+  {
+   "recording": "anomaly_id_04_00000043.wav",
+   "window": 98
+  },
+  {
+   "recording": "normal_id_01_00000003.wav",
+   "window": 14
+  },
+  {
+   "recording": "normal_id_01_00000033.wav",
+   "window": 32
+  },
+  {
+   "recording": "normal_id_01_00000053.wav",
+   "window": 8
+  },
+  {
+   "recording": "normal_id_01_00000053.wav",
+   "window": 17
+  },
+  {
+   "recording": "normal_id_01_00000083.wav",
+   "window": 55
+  },
+  {
+   "recording": "normal_id_01_00000113.wav",
+   "window": 18
+  },
+  {
+   "recording": "normal_id_01_00000113.wav",
+   "window": 38
+  },
+  {
+   "recording": "normal_id_01_00000153.wav",
+   "window": 83
+  },
+  {
+   "recording": "normal_id_01_00000153.wav",
+   "window": 116
+  },
+  {
+   "recording": "normal_id_01_00000163.wav",
+   "window": 50
+  }
+ ]
+}
