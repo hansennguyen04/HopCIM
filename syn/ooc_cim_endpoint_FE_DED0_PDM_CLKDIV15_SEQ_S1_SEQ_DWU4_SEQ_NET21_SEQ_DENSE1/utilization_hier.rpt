@@ -1,0 +1,39 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Thu Dec 17 23:36:44 2026
+| Host         : hansen0411-Lenovo-Legion-5-15ARH05 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file /home/hansen0411/APlus_Project/hopcim/syn/ooc_cim_endpoint_FE_DED0_PDM_CLKDIV15_SEQ_S1_SEQ_DWU4_SEQ_NET21_SEQ_DENSE1/utilization_hier.rpt
+| Design       : cim_endpoint
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------+------------+------------+---------+------+-------+--------+--------+------------+
+|     Instance     |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------+------------+------------+---------+------+-------+--------+--------+------------+
+| cim_endpoint     |         (top) |      14495 |      13734 |     692 |   69 | 10675 |     58 |     15 |        168 |
+|   (cim_endpoint) |         (top) |          2 |          2 |       0 |    0 |  1016 |      0 |      1 |          0 |
+|   g_fe_cim.i_fe  |        cim_fe |       1286 |       1084 |     202 |    0 |   344 |      0 |      4 |          7 |
+|   g_net2.i_gseq  |      cim_gseq |       5037 |       4915 |      88 |   34 |  3889 |     17 |      2 |         21 |
+|   i_audio        |     cim_audio |       1280 |       1280 |       0 |    0 |   850 |      0 |      0 |          1 |
+|     (i_audio)    |     cim_audio |        293 |        293 |       0 |    0 |   140 |      0 |      0 |          0 |
+|     i_dec        |       pdm_dec |        987 |        987 |       0 |    0 |   710 |      0 |      0 |          1 |
+|   i_engine       |    cim_engine |       2308 |       2173 |     128 |    7 |  1637 |     32 |      0 |        128 |
+|   i_seq          |       cim_seq |       4590 |       4288 |     274 |   28 |  2939 |      9 |      8 |         11 |
+|     (i_seq)      |       cim_seq |       4395 |       4093 |     274 |   28 |  2882 |      9 |      8 |          7 |
+|     i_log2       | cim_log2fix16 |        197 |        197 |       0 |    0 |    57 |      0 |      0 |          4 |
++------------------+---------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

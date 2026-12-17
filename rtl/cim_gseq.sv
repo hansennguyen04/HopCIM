@@ -17,9 +17,15 @@
 // previous one has started 9 cycles ago. A bank may be rewritten from the cycle after its pass started, in ascending
 // row groups (the engine reads group g at edge t0 + 2 + g).
 
+// Dense mode (DENSE = 1, docs/AD_GATES.md): a conv record with w6[0] set is a fully connected layer, run as a 1 x 1 convolution on a
+// 1 x 1 map. Row tile r gathers activation words 8 r .. 8 r + 7 (64 inputs; a layer of 8 to 32 inputs has one shorter row tile, set
+// by the Cin code, where 0 means 8). Up to 15 row tiles and 63 column tiles. Issue, requantisation and write-back are the convolution's.
 module cim_gseq #(
     parameter int unsigned TW = 7,
-    parameter int unsigned XB = 24
+    parameter int unsigned XB = 24,
+    parameter bit          DENSE = 1'b0,
+    localparam int unsigned CW = DENSE ? 6 : 3,       // column-tile counters
+    localparam int unsigned PW = DENSE ? 11 : 10      // parameter entry address
 ) (
     input  logic                  clk_i,
     input  logic                  rst_ni,
@@ -33,7 +39,7 @@ module cim_gseq #(
     input  logic [6:0]            dsc_addr_i,
     input  logic [31:0]           dsc_data_i,
     input  logic                  prm_we_i,           // parameter entry 64 L + c
-    input  logic [9:0]            prm_addr_i,
+    input  logic [PW-1:0]         prm_addr_i,
     input  logic [1:0]            prm_field_i,
     /* verilator lint_off UNUSEDSIGNAL */
     input  logic [31:0]           prm_data_i,         // [31] unused
@@ -44,6 +50,10 @@ module cim_gseq #(
     input  logic                  dbg_re_i,           // ACT read while idle: {bank, word, half}, data in the next cycle
     input  logic [13:0]           dbg_addr_i,
     output logic [31:0]           dbg_rdata_o,
+    /* verilator lint_off UNUSEDSIGNAL */
+    input  logic                  act_we_i,           // DENSE: ACT write while idle, address as dbg_addr_i; the low half of a word is
+    input  logic [31:0]           act_wdata_i,        // kept and the word is written with its high half
+    /* verilator lint_on UNUSEDSIGNAL */
     input  logic [3:0]            logit_addr_i,
     output logic [7:0]            logit_o,
     output logic                  xw_we_o,            // engine input banks
@@ -69,6 +79,7 @@ module cim_gseq #(
   //     [9:8] source bank (A), [11:10] destination bank, [12] RELU, [18:13] Cout - 1, [22:19] R, [25:23] Cc, [29:26] parameter
   //     layer, [31:30] source bank B (add)
   // w1: [6:0] tile base, [15:8] zin (A), [23:16] zout, [31:24] zB;  w2, w3, w4: qA, qB, qO;  w5: [4:0] eA, [9:5] eB, [14:10] eO
+  // w6 (DENSE): [0] dense layer, [6:1] column tiles, [15:7] tile base, [22:16] first parameter entry / 16
   (* ram_style = "distributed" *) logic [31:0] dsc_m [128];
   always_ff @(posedge clk_i) if (dsc_we_i) dsc_m[dsc_addr_i] <= dsc_data_i;
 
@@ -77,14 +88,20 @@ module cim_gseq #(
   logic        o_k3, o_s2, o_relu;
   logic [5:0]  o_coutm1;
   logic [3:0]  o_R, o_lpar;
-  logic [2:0]  o_C;
-  logic [6:0]  o_tbase;
+  logic [CW-1:0] o_C;
+  logic        o_dense;
+  logic [6:0]  o_pbase;
+  logic [8:0]  o_tbase;
+  logic [2:0]  o_C3;
   logic [7:0]  o_za, o_zo, o_zb;
   logic [30:0] o_qa, o_qb, o_qo;
   logic [4:0]  o_ea, o_eb, o_eo;
-  assign {o_srcb, o_lpar, o_C, o_R, o_coutm1, o_relu, o_dst, o_src, o_hl, o_cin, o_s2, o_k3, o_type} = dr[0];
+  assign {o_srcb, o_lpar, o_C3, o_R, o_coutm1, o_relu, o_dst, o_src, o_hl, o_cin, o_s2, o_k3, o_type} = dr[0];
   assign {o_zb, o_zo, o_za} = dr[1][31:8];
-  assign o_tbase = dr[1][6:0];
+  assign o_dense = DENSE && dr[6][0];
+  assign o_C     = o_dense ? CW'(dr[6][6:1]) : CW'(o_C3);
+  assign o_tbase = o_dense ? dr[6][15:7] : {2'b00, dr[1][6:0]};
+  assign o_pbase = dr[6][22:16];
   assign o_qa = dr[2][30:0];
   assign o_qb = dr[3][30:0];
   assign o_qo = dr[4][30:0];
@@ -171,15 +188,15 @@ module cim_gseq #(
   logic [2:0]  o_gl;                                   // log2 (Cout / 8): 1, 2, 3
   assign is_fc   = (o_type == OP_FC);
   assign is_conv = (o_type == OP_CONV);
-  assign is_img  = is_conv && (o_cin == 2'd0);
-  assign hl      = is_fc ? 4'd0 : 4'd3 + {2'd0, o_hl};
+  assign is_img  = is_conv && (o_cin == 2'd0) && !o_dense;
+  assign hl      = (is_fc || o_dense) ? 4'd0 : 4'd3 + {2'd0, o_hl};
   assign h6      = 6'd1 << hl;
   assign out_m1  = is_fc ? 5'd0 : 5'((h6 >> o_s2) - 6'd1);
   assign ntaps   = o_k3 ? 4'd9 : 4'd1;
   assign o_gl    = (o_coutm1 == 6'd15) ? 3'd1 : (o_coutm1 == 6'd31) ? 3'd2 : 3'd3;
   always_comb begin
     unique case (o_cin)
-      2'd0:    begin c_gl = 2'd0; c_nt = 4'd9; c_wm1 = 3'd0; end   // image: 9 taps, 3 bytes each
+      2'd0:    begin c_gl = 2'd0; c_nt = 4'd9; c_wm1 = 3'd0; end   // image: 9 taps, 3 bytes each (dense: 8 inputs)
       2'd1:    begin c_gl = 2'd1; c_nt = 4'd4; c_wm1 = 3'd1; end
       2'd2:    begin c_gl = 2'd2; c_nt = 4'd2; c_wm1 = 3'd3; end
       default: begin c_gl = 2'd3; c_nt = 4'd1; c_wm1 = 3'd7; end
@@ -190,7 +207,7 @@ module cim_gseq #(
   // ------------------------------------------------------------------ gather
   logic        g_on, g_vec, g_bank;                    // more vectors to gather; a vector is in progress; its bank
   logic [4:0]  g_oy, g_ox;
-  logic [2:0]  g_c;
+  logic [CW-1:0] g_c;
   logic [3:0]  g_r, g_k;                               // row tile, tap of the row tile
   logic [2:0]  g_w;                                    // word of the tap
   logic [3:0]  g_tap;
@@ -205,7 +222,7 @@ module cim_gseq #(
   assign g_fy     = 2'(g_tap / 4'd3);
   assign g_fx     = 2'(g_tap % 4'd3);
   // rows tile r holds min(nt, ntaps - r nt) taps; fc and K = 1: one tap
-  assign c_nk     = (4'(g_r * c_nt) + c_nt > ntaps) ? (ntaps - 4'(g_r * c_nt)) : c_nt;
+  assign c_nk     = o_dense ? 4'd1 : (4'(g_r * c_nt) + c_nt > ntaps) ? (ntaps - 4'(g_r * c_nt)) : c_nt;
   assign g_lastw  = (g_w == c_wm1) && (g_k == ((is_img) ? 4'd8 : (c_nk - 4'd1)));
   assign g_lastpos = (g_ox == out_m1) && (g_oy == out_m1);
   logic pad1;                                          // SAME padding of 1 on the top and left for 3 x 3 stride 1
@@ -213,10 +230,10 @@ module cim_gseq #(
   always_comb begin
     g_iy = signed'({2'd0, g_oy}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fy}) - signed'({6'd0, pad1});
     g_ix = signed'({2'd0, g_ox}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fx}) - signed'({6'd0, pad1});
-    if (is_fc) g_pad = 1'b0;
+    if (is_fc || o_dense) g_pad = 1'b0;
     else g_pad = (g_iy < 7'sd0) || (g_ix < 7'sd0) || (g_iy > signed'({2'b00, h_in})) || (g_ix > signed'({2'b00, h_in}));
   end
-  assign g_wa   = 11'(((11'(g_iy[4:0]) << hl) + 11'(g_ix[4:0])) << c_gl) + 11'(g_w);
+  assign g_wa   = o_dense ? 11'({g_r, g_w}) : 11'(((11'(g_iy[4:0]) << hl) + 11'(g_ix[4:0])) << c_gl) + 11'(g_w);
   assign img_ra = {g_iy[4:0], g_ix[4:0]};
   assign g_adv  = g_on && (g_vec || !occ[g_bank]);
   assign fr     = g_adv && !g_vec;
@@ -261,7 +278,7 @@ module cim_gseq #(
         if (g_r + 4'd1 != o_R) g_r <= g_r + 4'd1;
         else begin
           g_r <= '0;
-          if (g_c + 3'd1 != o_C) g_c <= g_c + 3'd1;
+          if (g_c + CW'(1) != o_C) g_c <= g_c + CW'(1);
           else begin
             g_c <= '0;
             if (g_lastpos) g_on <= 1'b0;
@@ -336,13 +353,13 @@ module cim_gseq #(
 
   // ------------------------------------------------------------------ issue
   logic [3:0]  i_r;
-  logic [2:0]  i_c;
+  logic [CW-1:0] i_c;
   logic [4:0]  i_oy, i_ox;
   assign pass_go = i_on && full[i_bank] && eng_ready_i;
   assign go_o    = pass_go;
   assign accum_o = (i_r != 4'd0);
   assign xbank_o = i_bank;
-  assign tile_o  = TW'({4'd0, o_tbase} + 11'(i_r) * 11'(o_C) + 11'(i_c));
+  assign tile_o  = TW'({2'd0, o_tbase} + 11'(i_r) * 11'(o_C) + 11'(i_c));
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin i_on <= 1'b0; i_bank <= 1'b0; i_r <= '0; i_c <= '0; i_oy <= '0; i_ox <= '0; end
     else if (op_go) begin i_on <= is_conv || is_fc; i_bank <= 1'b0; i_r <= '0; i_c <= '0; i_oy <= '0; i_ox <= '0; end
@@ -351,7 +368,7 @@ module cim_gseq #(
       if (i_r + 4'd1 != o_R) i_r <= i_r + 4'd1;
       else begin
         i_r <= '0;
-        if (i_c + 3'd1 != o_C) i_c <= i_c + 3'd1;
+        if (i_c + CW'(1) != o_C) i_c <= i_c + CW'(1);
         else begin
           i_c <= '0;
           if (i_ox == out_m1) begin
@@ -367,7 +384,7 @@ module cim_gseq #(
   logic signed [23:0] lat [16];
   logic        lat_v, rq_take;
   logic [9:0]  lat_pos;                                // output position, raster
-  logic [2:0]  lat_c, d_c;
+  logic [CW-1:0] lat_c, d_c;
   logic [3:0]  d_r;
   logic [4:0]  d_oy, d_ox;
   always_ff @(posedge clk_i or negedge rst_ni) begin
@@ -388,7 +405,7 @@ module cim_gseq #(
             lat_v   <= 1'b1;
             lat_pos <= 10'(10'(d_oy) * 10'({1'b0, out_m1} + 6'd1)) + 10'(d_ox);
             lat_c   <= d_c;
-            if (d_c + 3'd1 != o_C) d_c <= d_c + 3'd1;
+            if (d_c + CW'(1) != o_C) d_c <= d_c + CW'(1);
             else begin
               d_c <= '0;
               if (d_ox == out_m1) begin d_ox <= '0; d_oy <= d_oy + 5'd1; end
@@ -406,15 +423,14 @@ module cim_gseq #(
   logic        rq_on;
   logic [2:0]  rq_i, rq_npm1;
   logic [9:0]  rq_pos;
-  logic [2:0]  rq_c;
+  logic [CW-1:0] rq_c;
   logic signed [23:0] rlat [16];
   logic [5:1]  rq_ch;
-  logic [8:0]  pa;
+  logic [PW-2:0] pa;
   assign rq_npm1 = is_fc ? 3'd4 : 3'd7;
   assign rq_take = lat_v && (!rq_on || (rq_i == rq_npm1));
   assign rq_ch   = 5'({rq_c, 3'd0}) + 5'(rq_i);          // channel / 2 of the pair
-
-  assign pa      = {o_lpar, rq_ch};
+  assign pa      = o_dense ? (PW-1)'({o_pbase, 3'd0}) + (PW-1)'({rq_c, rq_i}) : (PW-1)'({o_lpar, rq_ch});
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       rq_on <= 1'b0; rq_i <= '0; rq_pos <= '0; rq_c <= '0;
@@ -432,15 +448,15 @@ module cim_gseq #(
   logic [30:0] pq_q [2];
   logic [3:0]  pe_q [2];
   for (genvar b = 0; b < 2; b++) begin : g_prm
-    (* ram_style = "block" *) logic [23:0] bias_m [512];
-    (* ram_style = "block" *) logic [30:0] qm_m   [512];
-    (* ram_style = "block" *) logic [3:0]  e_m    [512];
+    (* ram_style = "block" *) logic [23:0] bias_m [2**(PW-1)];
+    (* ram_style = "block" *) logic [30:0] qm_m   [2**(PW-1)];
+    (* ram_style = "block" *) logic [3:0]  e_m    [2**(PW-1)];
     logic we;
     assign we = prm_we_i && (prm_addr_i[0] == 1'(b));
     always_ff @(posedge clk_i) begin
-      if (we && (prm_field_i == 2'd0)) bias_m[prm_addr_i[9:1]] <= prm_data_i[23:0];
-      if (we && (prm_field_i == 2'd1)) qm_m[prm_addr_i[9:1]]   <= prm_data_i[30:0];
-      if (we && (prm_field_i == 2'd2)) e_m[prm_addr_i[9:1]]    <= prm_data_i[3:0];
+      if (we && (prm_field_i == 2'd0)) bias_m[prm_addr_i[PW-1:1]] <= prm_data_i[23:0];
+      if (we && (prm_field_i == 2'd1)) qm_m[prm_addr_i[PW-1:1]]   <= prm_data_i[30:0];
+      if (we && (prm_field_i == 2'd2)) e_m[prm_addr_i[PW-1:1]]    <= prm_data_i[3:0];
       pb_q[b] <= bias_m[pa];
       pq_q[b] <= qm_m[pa];
       pe_q[b] <= e_m[pa];
@@ -450,7 +466,7 @@ module cim_gseq #(
   typedef struct packed {
     logic       v;
     logic [9:0] pos;
-    logic [2:0] c;
+    logic [CW-1:0] c;
     logic [2:0] i;
   } tag_t;
   tag_t t1, t2, t3, t4, t5;
@@ -658,10 +674,23 @@ module cim_gseq #(
   end
 
   // ------------------------------------------------------------------ ACT write port, operation end
+  logic        cw_we;                                  // DENSE: the CPU writes a whole word with its high half, while idle
+  logic [31:0] cw_lo;
+  if (DENSE) begin : g_cw
+    assign cw_we = act_we_i && (st == S_IDLE) && dbg_addr_i[0];
+    always_ff @(posedge clk_i or negedge rst_ni) begin
+      if (!rst_ni) cw_lo <= '0;
+      else if (act_we_i && (st == S_IDLE) && !dbg_addr_i[0]) cw_lo <= act_wdata_i;
+    end
+  end else begin : g_no_cw
+    assign cw_we = 1'b0;
+    assign cw_lo = '0;
+  end
   always_comb begin
     aw_we = 1'b0; aw_b = o_dst; aw_a = wb_a; aw_d = wb_d;
     if (wb_v) begin aw_we = 1'b1; aw_b = o_dst; aw_a = wb_a; aw_d = wb_d; end
     else if (aw_v) begin aw_we = 1'b1; aw_b = o_dst; aw_a = aw_wa; aw_d = aw_wd; end
+    else if (cw_we) begin aw_we = 1'b1; aw_b = dbg_addr_i[13:12]; aw_a = dbg_addr_i[11:1]; aw_d = {act_wdata_i, cw_lo}; end
   end
   logic [12:0] res_tot;
   assign res_tot = (13'(out_m1) + 13'd1) * (13'(out_m1) + 13'd1) * 13'(o_C);

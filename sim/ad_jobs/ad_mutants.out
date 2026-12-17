@@ -1,0 +1,6 @@
+a row tile ignored in the gather address: CAUGHT   AD1 20 windows x 10 layers: 27041 errors, 0 lost results, 0 margin violations
+b column counter wraps at 8: CAUGHT   AD1 20 windows x 10 layers: 8491 errors, 0 lost results, 0 margin violations
+c accumulate flag dropped: CAUGHT   AD1 20 windows x 10 layers: 28207 errors, 0 lost results, 0 margin violations
+d parameter base of the previous layer: CAUGHT   AD1 20 windows x 10 layers: 25724 errors, 0 lost results, 0 margin violations
+e desktop TensorFlow Lite's multiplier in the last layer: CAUGHT   222 wrong values in 48608 windows (222 required), largest difference 1
+AD6 PASS 5 of 5

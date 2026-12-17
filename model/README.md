@@ -33,6 +33,8 @@ exports need TensorFlow (`~/venvs/kwsgate`); `energy_tool_run.py` needs the Acce
 | `dwswap.py` | depthwise swap-in (`DWSWAP_GATES.md`) | `dwswap_results.json`, `dwswap_run.log` |
 | `dwu.py` | the digital depthwise unit (`DWU_GATES.md`); `dwu.py rtl` reprices from RTL counters | `dwu_prediction.json`, `dwu_rtl.json`, `dwu_rtl.log` |
 | `resnet_sched.py` | ResNet8 on `cim_gseq` (`NET2_GATES.md`) | `resnet_prediction.json` |
+| `ad_sched.py` | anomaly detection on `cim_gseq` (`AD_GATES.md`) | `ad_prediction.json` |
+| `ad_reference.py` | its expected outputs, from TensorFlow Lite Micro | `ad_reference.json` |
 | `exact_reuse.py` | exact activation reuse (software only) | `reuse_*` |
 | `timing_sweep.py` | CIM timing sensitivity | `timing_results.json` |
 

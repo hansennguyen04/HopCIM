@@ -1,0 +1,22 @@
+layer d0: 765 cycles, predicted 765, difference 0
+layer d1: 180 cycles, predicted 180, difference 0
+layer d2: 180 cycles, predicted 180, difference 0
+layer d3: 180 cycles, predicted 180, difference 0
+layer d4: 54 cycles, predicted 54, difference 0
+layer d5: 101 cycles, predicted 101, difference 0
+layer d6: 180 cycles, predicted 180, difference 0
+layer d7: 180 cycles, predicted 180, difference 0
+layer d8: 180 cycles, predicted 180, difference 0
+layer d9: 756 cycles, predicted 756, difference 0
+total: 2756 cycles, predicted 2756, difference 0
+AD1 20 windows x 10 layers: 0 errors, 0 lost results, 0 margin violations
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_ad.sv:126: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 4ms; walltime 1.053 s; speed 4.049 ms/s
+- Verilator: cpu 1.053 s on 1 threads; alloced 131 MB
+      1 AD2 2000 windows: cycles 2756..2756, 0 lost results, 0 margin violations
+     16 AD2 3038 windows: cycles 2756..2756, 0 lost results, 0 margin violations
+real: 48608 windows, 31109120 output values, SHA-256 a7d3086c7776ec8e... equals the frozen value
+stress: 2000 windows, 1280000 output values, SHA-256 25b61cd9499b9373... equals the frozen value
+AD2 PASS

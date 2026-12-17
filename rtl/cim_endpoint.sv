@@ -58,6 +58,8 @@
 //                         0x7200 NET_CTRL W [31] go, [3:0] number of operations (held like SEQ_CTRL); 0x7204 NET_STATUS
 //                         R [0] busy, [1] done (sticky, W1C, also cleared by go), [2] result lost, [7:4] class; 0x7208 NET_DBG RW
 //                         [0] ACT reads come from cim_gseq (0x1_0000: byte offset {bank, word, byte}, 4 bytes per read)
+//                         0x720C NET_BANK RW SEQ_DENSE only: [1:0] CPU address bank b: WEIGHTS writes and CTRL go to tile 128 b + t, NPARAMS
+//                         writes to entry 512 b + e. With NET_DBG [0] set, ACT writes go to cim_gseq (a word at its high half)
 //   0x0_C000 NPARAMS   W  SEQ_NET2 only: entry 64 L + c = off[13:4], field off[3:2] (0..639, as PARAMS)
 //   0x0_F000 NIMG      W  SEQ_NET2 only: pixel y 32 + x = off[11:2], [23:0] = channels 0, 1, 2
 //   0x0_8000 PARAMS    W  entry 64 L + c = off[13:4], field off[3:2]: 0 bias, 1 qm, 2 e = -shift
@@ -82,6 +84,7 @@ module cim_endpoint
     parameter int unsigned SEQ_DWU = 0,                // with SEQ_S: digital depthwise unit, 1 = L1, 4 = every
                                                        //   depthwise layer (docs/DWU_GATES.md)
     parameter bit          SEQ_NET2 = 1'b0,            // second network: ResNet8 on cim_gseq (docs/NET2_GATES.md)
+    parameter bit          SEQ_DENSE = 1'b0,           // with SEQ_NET2: fully connected layers on cim_gseq (docs/AD_GATES.md)
     parameter bit          SEQ_AP = 1'b0,              // with SEQ_DWU = 4: HopCIM-AP (docs/HOPCIM_AP_GATES.md)
     parameter int unsigned AP_W   = 64                 // HopCIM-AP: wake lead of a power domain, cycles (2..64)
 ) (
@@ -120,6 +123,15 @@ module cim_endpoint
 
   logic wr, go, fe_go, seq_go, net_go, data_wr, seq_mem, samp_rd, gnt;
   logic gs_busy, gs_done, gs_err, gs_dbg;
+  logic [1:0]    nbank;                                // SEQ_DENSE: CPU address bank (tiles 128 b .., parameter entries 512 b ..)
+  logic [TW-1:0] cpu_wtile, cpu_ptile;                 // tile of a WEIGHTS write, of a CTRL go
+  if (TW > 7) begin : g_bank
+    assign cpu_wtile = TW'({nbank, off[16:10]});
+    assign cpu_ptile = TW'({nbank, obi_req_i.wdata[6:0]});
+  end else begin : g_no_bank
+    assign cpu_wtile = off[10+TW-1:10];
+    assign cpu_ptile = obi_req_i.wdata[TW-1:0];
+  end
   // live audio path (R7): AUD_CTRL and cim_audio's outputs
   logic [14:0]   aud_ctrl;
   logic [3:0]    aud_net_km1;
@@ -160,7 +172,7 @@ module cim_endpoint
   assign seq_go  = wr && is_reg && (off[7:0] == 8'h20) && obi_req_i.wdata[31];
   assign net_go  = wr && is_nreg && (off[9:0] == 10'h200) && obi_req_i.wdata[31];
   assign data_wr = wr && (is_x || is_w);
-  assign seq_mem = obi_req_i.req && (obi_req_i.we ? (is_feat || is_prm || is_dws || is_nreg || is_nprm || is_nimg) :
+  assign seq_mem = obi_req_i.req && (obi_req_i.we ? (is_feat || is_prm || is_dws || is_nreg || is_nprm || is_nimg || (SEQ_DENSE && is_act)) :
                                                       (is_act || is_feat || is_lraw));
   assign samp_rd = obi_req_i.req && !obi_req_i.we && is_samp;
   always_comb begin
@@ -268,7 +280,7 @@ module cim_endpoint
       .en_i       (aud_en),
       .net_i      (aud_ctrl[1]),
       .net_km1_i  (aud_net_km1),
-      .tbase_i    (aud_ctrl[8+TW-1:8]),
+      .tbase_i    (TW'(aud_ctrl[14:8])),
       .pdm_clk_o,
       .pdm_data_i,
       .ring_we_o  (aud_ring_we),
@@ -307,7 +319,7 @@ module cim_endpoint
       .rst_seq_ni  (rst_seq_n),
       .rst_dwu_ni  (rst_dwu_n),
       .start_i     ((gnt && seq_go && !aud_en) || aud_seq_go),
-      .tbase_i     (seq_cfg[TW-1:0]),
+      .tbase_i     (TW'(seq_cfg[6:0])),
       .stop_i      (seq_cfg[27:24]),
       .frow_i      (seq_cfg[21:16]),
       .zin0_i      (seq_zp[7:0]),
@@ -379,7 +391,10 @@ module cim_endpoint
   logic [31:0]   gs_dbg_rdata;
   logic [7:0]    gs_logit;
   if (SEQ_NET2) begin : g_net2
-    cim_gseq #(.TW(TW), .XB(24)) i_gseq (
+    localparam int unsigned PW = SEQ_DENSE ? 11 : 10;
+    logic [PW-1:0] nprm_addr;
+    assign nprm_addr = SEQ_DENSE ? PW'({nbank, 9'd0}) + PW'(off[13:4]) : PW'(off[13:4]);
+    cim_gseq #(.TW(TW), .XB(24), .DENSE(SEQ_DENSE)) i_gseq (
         .clk_i,
         .rst_ni,
         .start_i     (gnt && net_go),
@@ -392,7 +407,7 @@ module cim_endpoint
         .dsc_addr_i  (off[8:2]),
         .dsc_data_i  (obi_req_i.wdata),
         .prm_we_i    (gnt && wr && is_nprm),
-        .prm_addr_i  (off[13:4]),
+        .prm_addr_i  (nprm_addr),
         .prm_field_i (off[3:2]),
         .prm_data_i  (obi_req_i.wdata),
         .img_we_i    (gnt && wr && is_nimg),
@@ -401,6 +416,8 @@ module cim_endpoint
         .dbg_re_i    (gnt && !obi_req_i.we && is_act && gs_dbg),
         .dbg_addr_i  ({off[15:14], off[13:3], off[2]}),
         .dbg_rdata_o (gs_dbg_rdata),
+        .act_we_i    (SEQ_DENSE && gnt && wr && is_act && gs_dbg),
+        .act_wdata_i (obi_req_i.wdata),
         .logit_addr_i(off[5:2]),
         .logit_o     (gs_logit),
         .xw_we_o     (gs_xw_we),
@@ -433,7 +450,7 @@ module cim_endpoint
       .clk_i,
       .rst_ni   (rst_cim_n),
       .w_we_i   (gnt && wr && is_w),
-      .w_tile_i (off[10+TW-1:10]),
+      .w_tile_i (cpu_wtile),
       .w_row_i  (off[9:4]),
       .w_word_i (off[3:2]),
       .w_data_i (obi_req_i.wdata),
@@ -446,7 +463,7 @@ module cim_endpoint
       .xw_mask_i(gs_busy ? gs_xw_mask : seq_xw_mask),
       .xw_data_i(eng_xw_data),
       .start_i  (gs_busy ? gs_pass : (seq_busy ? seq_pass : (fe_owns ? fe_pass : (gnt && go)))),
-      .tile_i   (gs_busy ? gs_tile : (seq_busy ? seq_tile : (fe_owns ? fe_tile : obi_req_i.wdata[TW-1:0]))),
+      .tile_i   (gs_busy ? gs_tile : (seq_busy ? seq_tile : (fe_owns ? fe_tile : cpu_ptile))),
       .xbits_i  (gs_busy ? gs_xbits : (seq_busy ? seq_xbits : (fe_owns ? fe_xbits : obi_req_i.wdata[12:8]))),
       .accum_i  (gs_busy ? gs_accum : (seq_busy ? 1'b0 : (fe_owns ? fe_accum : obi_req_i.wdata[16]))),
       .xbank_i  (gs_busy ? gs_xbank : (seq_busy && seq_xbank)),
@@ -528,6 +545,7 @@ module cim_endpoint
       seq_ctrl_q     <= 32'd0;
       seq_zp         <= 32'd0;
       gs_dbg         <= 1'b0;
+      nbank          <= 2'd0;
       gs_done_sticky <= 1'b0;
       ap_ctrl        <= 2'd0;
       for (int n = 0; n < 16; n++) res_lat[n] <= '0;
@@ -560,6 +578,7 @@ module cim_endpoint
       if (gnt && wr && is_reg && (off[7:0] == 8'h24) && obi_req_i.wdata[1]) seq_done_sticky <= 1'b0;
       if (gnt && wr && is_reg && (off[7:0] == 8'h28)) seq_zp <= {8'd0, obi_req_i.wdata[23:0]};
       if (SEQ_NET2 && gnt && wr && is_nreg && (off[9:0] == 10'h208)) gs_dbg <= obi_req_i.wdata[0];
+      if (SEQ_DENSE && gnt && wr && is_nreg && (off[9:0] == 10'h20C)) nbank <= obi_req_i.wdata[1:0];
       if (gnt && net_go) gs_done_sticky <= 1'b0;
       if (gnt && wr && is_nreg && (off[9:0] == 10'h204) && obi_req_i.wdata[1]) gs_done_sticky <= 1'b0;
       if (gs_done) gs_done_sticky <= 1'b1;
@@ -603,6 +622,7 @@ module cim_endpoint
     end else if (is_nreg) begin
       if (off[9:0] == 10'h204) rdata_d = {24'd0, gs_class, 1'b0, gs_err, gs_done_sticky, gs_busy};
       else if (off[9:0] == 10'h208) rdata_d = {31'd0, gs_dbg};
+      else if (SEQ_DENSE && (off[9:0] == 10'h20C)) rdata_d = {30'd0, nbank};
       else if (off[9:8] == 2'b11 && off[7:6] == 2'b00) rdata_d = {{24{gs_logit[7]}}, gs_logit};  // 0x7300 + 4 n: logits
     end else if (is_lraw) rdata_d = lraw_rdata;
     else if (is_logit) rdata_d = {{24{logit_rdata[7]}}, logit_rdata};
