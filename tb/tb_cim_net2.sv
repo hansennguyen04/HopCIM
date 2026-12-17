@@ -6,7 +6,8 @@
 `timescale 1ns / 1ps
 
 module tb_cim_net2 #(
-    parameter int DWU = 0
+    parameter int DWU   = 0,
+    parameter bit DENSE = 1'b0                          // dense mode built in (SEQ_DENSE), not used by ResNet8
 );
   import xheep_obi_pkg::*;
   localparam logic [31:0] BASE = 32'hC004_0000;
@@ -17,7 +18,7 @@ module tb_cim_net2 #(
   xheep_obi_req_t req;
   xheep_obi_rsp_t rsp;
   logic irq;
-  cim_endpoint #(.TILES(128), .SEQ_S(1'b1), .SEQ_DWU(DWU), .SEQ_NET2(1'b1)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
+  cim_endpoint #(.TILES(128), .SEQ_S(1'b1), .SEQ_DWU(DWU), .SEQ_NET2(1'b1), .SEQ_DENSE(DENSE)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 
   logic [31:0] tiles [NT * 256];

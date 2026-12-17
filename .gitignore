@@ -40,3 +40,5 @@ sim/logs/regression.log
 /tb/ad_vec/
 /sim/ad_all_vec/
 /sim/ad_mut/
+/sim/ad_board/
+/sw/applications/hopcim_ad/advec.h

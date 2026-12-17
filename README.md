@@ -19,7 +19,7 @@ unit); **S** is kept as the comparison baseline (`docs/DESIGNS.md`). Status, que
 | `sw/` | firmware for X-HEEP: `sw/applications/<app>/` and shared headers (`cim.h`, generated tables) |
 | `syn/` | Vivado out-of-context scripts (`ooc.tcl`) and reports |
 | `xheep/` | X-HEEP as an upstream commit plus a patch series: `setup.sh`, `check.sh`, `build.sh` (`xheep/README.md`) |
-| `board/` | board scripts (`board_run.sh`, `board_suite.sh`, `board_khop.sh`, `board_kwlog.sh`) and the tool environment `xheep_env.sh` |
+| `board/` | board scripts (`board_run.sh`, `board_suite.sh`, `board_khop.sh`, `board_kwlog.sh`, `board_ad.sh`) and the tool environment `xheep_env.sh` |
 | `mlperf/` | TensorFlow Lite Micro CPU baselines: vendoring and build scripts |
 | `third_party/` | TensorFlow Lite Micro headers (vendored, unchanged) |
 | `figures/` | thesis figures: data, scripts, `out/` |

@@ -1,0 +1,19 @@
+program bf951a68fb4e1a56
+
+HopCIM ad: 20 windows, 10 layers in 3 parts, 266 tiles (simulator)
+part 1: layers d0..d3, 128 tiles, 0 wrong column sums
+run d0..d0: 833..833 cycles, predicted 765, K 68..68; d0 0 wrong bytes
+run d0..d1: 1013..1013 cycles, predicted 945, K 68..68; d1 0 wrong bytes
+run d0..d2: 1193..1193 cycles, predicted 1125, K 68..68; d2 0 wrong bytes
+run d0..d3: 1373..1373 cycles, predicted 1305, K 68..68; d3 0 wrong bytes
+part 2: layers d4..d8, 58 tiles, 0 wrong column sums
+run d4..d4: 131..131 cycles, predicted 63, K 68..68; d4 0 wrong bytes
+run d4..d5: 232..232 cycles, predicted 164, K 68..68; d5 0 wrong bytes
+run d4..d6: 412..412 cycles, predicted 344, K 68..68; d6 0 wrong bytes
+run d4..d7: 592..592 cycles, predicted 524, K 68..68; d7 0 wrong bytes
+run d4..d8: 772..772 cycles, predicted 704, K 68..68; d8 0 wrong bytes
+part 3: layers d9..d9, 80 tiles, 0 wrong column sums
+run d9..d9: 833..833 cycles, predicted 765, K 68..68; d9 0 wrong bytes
+33440 values compared, 0 wrong; 200 runs, 0 lost results; cycles - prediction: 68..68
+HopCIM ad: -> PASS
+done

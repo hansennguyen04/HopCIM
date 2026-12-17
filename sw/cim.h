@@ -51,6 +51,7 @@
 #define CIM_NET_CTRL    (CIM_BASE + 0x7200u)    // W [31] go, [3:0] number of operations
 #define CIM_NET_STATUS  (CIM_BASE + 0x7204u)    // [0] busy, [1] done (W1C), [2] result lost, [7:4] class
 #define CIM_NET_DBG     (CIM_BASE + 0x7208u)    // [0] ACT reads come from the second network
+#define CIM_NET_BANK    (CIM_BASE + 0x720Cu)    // SEQ_DENSE only: [1:0] b: weight writes and CPU passes go to tile 128 b + t, parameters to entry 512 b + e
 #define CIM_NET_LOGIT(n) (CIM_BASE + 0x7300u + 4u * (n))
 #define CIM_NET_PARAM(e, f) (CIM_BASE + 0xC000u + 16u * (e) + 4u * (f))  // f: 0 bias, 1 qm, 2 e = -shift
 #define CIM_NET_IMG(p)  (CIM_BASE + 0xF000u + 4u * (p))                  // pixel p: [23:0] = channels 0, 1, 2

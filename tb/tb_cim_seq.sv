@@ -38,7 +38,8 @@ module tb_cim_seq #(
     parameter bit B1  = 1'b0,                           // with S: StreamFuse B in block 1 (SEQ_B1)
     parameter int DWU = 0,                              // with S: digital depthwise unit (SEQ_DWU)
     parameter bit AP  = 1'b0,                           // with DWU = 4: HopCIM-AP (SEQ_AP)
-    parameter int APC = 0                               // AP_CTRL of the full runs (2: power domains)
+    parameter int APC = 0,                              // AP_CTRL of the full runs (2: power domains)
+    parameter bit DENSE = 1'b0                          // second network sequencer with its dense mode also built in, idle (SEQ_NET2, SEQ_DENSE)
 );
   import xheep_obi_pkg::*;
   localparam logic [31:0] BASE = 32'hC004_0000;
@@ -56,7 +57,7 @@ module tb_cim_seq #(
       .\obi_rsp_o[gnt] (rsp.gnt), .\obi_rsp_o[rvalid] (rsp.rvalid), .\obi_rsp_o[rdata] (rsp.rdata), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 `else
-  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU), .SEQ_AP(AP)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
+  cim_endpoint #(.TILES(128), .FE_DED(DED), .SEQ_S(S), .SEQ_B1(B1), .SEQ_DWU(DWU), .SEQ_AP(AP), .SEQ_NET2(DENSE), .SEQ_DENSE(DENSE)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req), .obi_rsp_o(rsp), .irq_o(irq),
       .pdm_clk_o(), .pdm_data_i(1'b0));
 `endif
 `ifdef QUICK

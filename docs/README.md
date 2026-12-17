@@ -42,7 +42,7 @@ into the matching results document.
 | `DWU_GATES.md` | `DWU_RESULTS.md` | the digital depthwise unit in RTL |
 | `NET2_GATES.md` | `NET2_FEASIBILITY.md` (before), `NET2_RESULTS.md` | the second network, ResNet8 |
 | `AD_GATES.md` | `AD_RESULTS.md` | the third network, anomaly detection |
-| `AD_BOARD_GATES.md` | `AD_BOARD_RESULTS.md` (not yet written) | the third network on the board, in three parts |
+| `AD_BOARD_GATES.md` | `AD_BOARD_RESULTS.md` | the third network on the board, in three parts |
 
 Other studies: `REUSE_EVALUATION.md` (exact activation reuse), `SAME_AUDIO.md` (rate, phase and confirmation on
 identical speech), `TIMING_SENSITIVITY.md` (CIM timing).
