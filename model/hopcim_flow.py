@@ -395,8 +395,21 @@ GSEQ_TILES = 128                          # tile slots of the board builds (no f
 # model/ad_sched.py: a fully connected layer is a 1 x 1 convolution on a 1 x 1 map (dense mode), and two residuals measured on ResNet8's
 # RTL are added to every convolution or dense layer: +1 cycle, and +9 once per run (fetching the first record). ADD and pooling keep
 # b610c36's rule in both (ResNet8's RTL showed -2 per ADD; that residual was never frozen into a rule and is not applied).
+# net4 (docs/NET4_GATES.md, frozen with it): cfd1a4b with the dense mode's word count as the RTL gathers it (rtl/cim_gseq.sv: one code per
+# layer; docs/NET4_FEASIBILITY.md section 2). Same cycles as cfd1a4b on every layer of ResNet8 and the anomaly detection network.
 GSEQ_RULES = {"b610c36": dict(per_layer=0, first=0, fc="allowance"),
-              "cfd1a4b": dict(per_layer=1, first=9, fc="dense")}
+              "cfd1a4b": dict(per_layer=1, first=9, fc="dense"),
+              "net4": dict(per_layer=1, first=9, fc="dense", dense_words="rtl")}
+GSEQ_RULE_LATEST = "net4"
+
+
+def dense_code(n_in):
+    """The RTL's input-size code of a dense layer: 0, 1, 2 for one row tile of up to 8, 16, 32 inputs (1, 2, 4 words), else 3 (8 words a tile)."""
+    return 0 if n_in <= 8 else 1 if n_in <= 16 else 2 if n_in <= 32 else 3
+
+
+def dense_words_rtl(n_in):
+    return [(1, 2, 4, 8)[dense_code(n_in)]] * -(-n_in // TILE_ROWS)
 
 
 def gseq_words(rows, cin):
@@ -405,7 +418,7 @@ def gseq_words(rows, cin):
     return [len({(x // cin, (x % cin) // GSEQ_WORD_CH) for x in range(lo, min(lo + TILE_ROWS, rows))}) for lo in range(0, rows, TILE_ROWS)]
 
 
-def map_gseq(g, rule="cfd1a4b"):
+def map_gseq(g, rule=GSEQ_RULE_LATEST):
     import resnet_sched as rs                                # frozen at b610c36: constants
     from ad_sched import gseq_cycles                         # frozen at cfd1a4b: the pass loop of resnet_sched.conv_cycles, words as input
     R_ = GSEQ_RULES[rule]
@@ -422,7 +435,7 @@ def map_gseq(g, rule="cfd1a4b"):
         if name == "CONV_2D" or (name == "FULLY_CONNECTED" and R_["fc"] == "dense"):
             w = op["inputs"][1]["shape"]                     # conv [Co, kh, kw, Cin]; FC [Co, Cin]
             rows, cin = int(np.prod(w[1:])), w[-1]
-            words = gseq_words(rows, cin)
+            words = dense_words_rtl(rows) if name == "FULLY_CONNECTED" and R_.get("dense_words") == "rtl" else gseq_words(rows, cin)
             R, Cc = len(words), -(-Co // TILE_COLS)
             base = gseq_cycles(Ho * Wo, words, Cc)
             L.update(engine="CIM" + (" (dense mode)" if name == "FULLY_CONNECTED" else ""), rows=rows, R=R, C=Cc, tiles=R * Cc,
@@ -454,6 +467,68 @@ def summarise_gseq(layers, name, rule):
                 passes=sum(L["passes"] for L in layers), cycles=None if None in cyc else int(sum(cyc)),
                 fits=dict(tiles=net <= GSEQ_TILES, ops=None not in cyc), energy_nj=None,
                 energy_note="no energy model for cim_gseq (the unit costs are calibrated on cim_seq only)")
+
+
+def emit_dense(g, layers, outdir, model_path=None, rule=GSEQ_RULE_LATEST):
+    """The hardware program of a network of fully connected layers for cim_gseq's dense mode, as the CPU or a bench writes it: weight tiles
+    (tiles.hex), parameter entries (params.hex: bias, multiplier, right shift), layer records (desc.hex), and a layer table for a generic bench
+    (net.hex) and for people (prog.json). The layout is model/gen_ad_vectors.py's (self_check compares them). Every limit of the RTL is checked
+    (rtl/cim_gseq.sv); a network outside them is refused, not approximated."""
+    import hashlib
+    ops = [o for o in g["ops"] if o["op"] not in ("RESHAPE", "SOFTMAX")]
+    if not all(o["op"] == "FULLY_CONNECTED" for o in ops) or len(ops) != len(layers):
+        raise ValueError("emit: only networks of fully connected layers (cim_gseq dense mode)")
+    if len(ops) > 15:
+        raise ValueError("emit: at most 15 layers in one run (nops is 4 bits)")
+    ntiles, nent = sum(L["tiles"] for L in layers), sum(TILE_COLS * L["C"] for L in layers)
+    tiles = np.zeros((ntiles, TILE_ROWS, TILE_COLS), np.int8)
+    prm = np.zeros((nent, 3), np.int64)
+    desc, table, base, entry = [], [], 0, 0
+    n_first = ops[0]["inputs"][1]["data"].shape[1]
+    for k, (op, L) in enumerate(zip(ops, layers)):
+        x, wt, bt = op["inputs"][:3]
+        y = op["outputs"][0]
+        w = wt["data"]
+        n_out, n_in = w.shape
+        b = bt["data"] if bt is not None and "data" in bt else np.zeros(n_out, np.int64)
+        q, s = requant_params(x, wt, y, n_out)
+        act = op["opt"].get("act") or "NONE"
+        R, C = L["R"], L["C"]
+        lim = {"row tiles <= 15": R <= 15, "column tiles <= 63": C <= 63, "tile base < 512": base + R * C <= 512,
+               "parameter entries <= 2048": entry + TILE_COLS * C <= 2048, "activation NONE or RELU": act in ("NONE", "RELU"),
+               "right shift 0..15": bool(((s <= 0) & (s >= -15)).all()), "bias in 24 bits": bool((np.abs(b) < 1 << 23).all()),
+               "multiplier in 31 bits": bool(((q >= 0) & (q < 1 << 31)).all()), "vector in one ACT bank": max(n_in, n_out) <= 2048 * GSEQ_WORD_CH}
+        bad = [k2 for k2, v in lim.items() if not v]
+        if bad:
+            raise ValueError(f"emit: layer d{k} outside the RTL's limits: {bad}")
+        full = np.zeros((TILE_ROWS * R, TILE_COLS * C), np.int8)
+        full[:n_in, :n_out] = w.T
+        for r in range(R):
+            for c in range(C):
+                tiles[base + r * C + c] = full[TILE_ROWS * r:TILE_ROWS * (r + 1), TILE_COLS * c:TILE_COLS * (c + 1)]
+        prm[entry:entry + n_out] = np.stack([b, q, -s], 1)
+        code, relu, src, dst = dense_code(n_in), int(act == "RELU"), k % 2, 1 - k % 2   # two ACT banks in turn; the input is in bank 0
+        zin, zout = int(x["zp"][0]), int(y["zp"][0])
+        desc.append([(code << 4) | (src << 8) | (dst << 10) | (relu << 12) | (R << 19), ((zin & 255) << 8) | ((zout & 255) << 16), 0, 0, 0, 0,
+                     1 | (C << 1) | (base << 7) | ((entry // 16) << 16), 0])
+        table.append(dict(layer=f"d{k}", n_in=int(n_in), n_out=int(n_out), R=R, C=C, code=code, words=L["words"], tile_base=base, entry=entry,
+                          zin=zin, zout=zout, relu=bool(relu), shift=sorted(set((-s).tolist())), src_bank=src, dst_bank=dst, cycles=L["cycles"]))
+        base += R * C
+        entry += TILE_COLS * C
+    os.makedirs(outdir, exist_ok=True)
+    hexw = lambda a: "\n".join("%08x" % v for v in np.frombuffer(np.ascontiguousarray(a).astype(np.int8).tobytes(), "<u4")) + "\n"
+    open(os.path.join(outdir, "tiles.hex"), "w").write(hexw(tiles))
+    open(os.path.join(outdir, "params.hex"), "w").write("\n".join("%08x" % (int(v) & 0xFFFFFFFF) for v in prm.reshape(-1)) + "\n")
+    open(os.path.join(outdir, "desc.hex"), "w").write("\n".join("%08x" % v for d in desc for v in d) + "\n")
+    net = [len(ops), ntiles, nent, n_first] + [v for t in table for v in (t["n_out"], t["cycles"])]
+    open(os.path.join(outdir, "net.hex"), "w").write("\n".join("%08x" % v for v in net) + "\n")
+    prog = dict(model=os.path.basename(model_path) if model_path else None,
+                model_sha256=hashlib.sha256(open(model_path, "rb").read()).hexdigest() if model_path else None, rule=rule,
+                tiles=ntiles, parameter_entries=nent, records=len(desc), total_cycles=int(sum(t["cycles"] for t in table)),
+                passes=int(sum(L["passes"] for L in layers)), layers=table,
+                files={f: hashlib.sha256(open(os.path.join(outdir, f), "rb").read()).hexdigest() for f in ("tiles.hex", "params.hex", "desc.hex", "net.hex")})
+    json.dump(prog, open(os.path.join(outdir, "prog.json"), "w"), indent=1)
+    return prog
 
 
 # RTL cycle counts [M], per operation: docs/NET2_RESULTS.md (N2) and docs/AD_RESULTS.md
@@ -501,19 +576,36 @@ def self_check():
         else:
             conv = [i for i, x in enumerate(L) if x["op"] == "CONV_2D"]
             assert all(c[i] == RTL_RESNET8[i] for i in conv)
-            out.append(f"ResNet8, cim_gseq, rule cfd1a4b: its 9 convolutions = RTL (where the two residuals were measured: calibration, "
+            out.append(f"ResNet8, cim_gseq, rule {rule}: its 9 convolutions = RTL (where the two residuals were measured: calibration, "
                        f"not a test); FC in dense mode {c[-1]} (ResNet8's program uses the FC operation, RTL 42)")
     # anomaly detection on cim_gseq
     path = SELF_CHECK_MODELS["ad"]
     ad = json.load(open(os.path.join(HERE, "ad_prediction.json")))
     assert hashlib.sha256(open(path, "rb").read()).hexdigest() == ad["model_sha256"]
-    L = map_gseq(parse(path), "cfd1a4b")
-    c = [x["cycles"] for x in L]
-    assert c == [r["cycles"] for r in ad["layers"]] and [x["rule_cycles"] for x in L] == [r["rule"] for r in ad["layers"]] and sum(c) == 2756, c
-    assert [x["tiles"] for x in L] == [r["tiles"] for r in ad["layers"]] and sum(x["tiles"] for x in L) == 266
-    assert c == RTL_AD
-    out.append(f"Anomaly detection, cim_gseq, rule cfd1a4b: {sum(c)} cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) "
-               f"= RTL; tiles 266")
+    g = parse(path)
+    for rule in ("cfd1a4b", "net4"):
+        L = map_gseq(g, rule)
+        c = [x["cycles"] for x in L]
+        assert c == [r["cycles"] for r in ad["layers"]] and [x["rule_cycles"] for x in L] == [r["rule"] for r in ad["layers"]] and sum(c) == 2756, c
+        assert [x["tiles"] for x in L] == [r["tiles"] for r in ad["layers"]] and sum(x["tiles"] for x in L) == 266
+        assert c == RTL_AD
+        out.append(f"Anomaly detection, cim_gseq, rule {rule}: {sum(c)} cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) "
+                   f"= RTL; tiles 266")
+    # the dense words of rule net4 against the RTL's gather (rtl/cim_gseq.sv): one code per layer
+    for n_in in range(1, 1025):
+        assert dense_words_rtl(n_in) == [8] * (-(-n_in // 64)) if n_in > 32 else dense_words_rtl(n_in) == [1 if n_in <= 8 else 2 if n_in <= 16 else 4]
+    # the program the flow writes, against the one model/gen_ad_vectors.py wrote for the anomaly detection RTL (tb/ad_vec, not committed)
+    ref = os.path.join(HERE, "..", "tb", "ad_vec")
+    if all(os.path.exists(os.path.join(ref, f)) for f in ("tiles.hex", "params.hex", "desc.hex")):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            emit_dense(g, map_gseq(g, "net4"), td, path, "net4")
+            same = [open(os.path.join(td, f)).read() == open(os.path.join(ref, f)).read() for f in ("tiles.hex", "params.hex", "desc.hex")]
+        assert all(same), same
+        out.append("Anomaly detection: the program written by the flow (tiles, parameters, records) = byte for byte the one of gen_ad_vectors.py "
+                   "that passed AD1 to AD6")
+    else:
+        out.append("Anomaly detection: tb/ad_vec missing, the written program was NOT compared (run model/gen_ad_vectors.py)")
     return out
 
 
@@ -544,7 +636,7 @@ def make_inputs(g, n_random, real, real_n, seed=1):
 
 
 # ---------------------------------------------------------------- report
-def report(path, name, n_random, real, real_n, dw_on_unit=True, seq="cim_seq", rule="cfd1a4b"):
+def report(path, name, n_random, real, real_n, dw_on_unit=True, seq="cim_seq", rule=GSEQ_RULE_LATEST, emit=None):
     g = parse(path)
     xs, src = make_inputs(g, n_random, real, real_n)
     per_op, cls = check(path, g, xs)
@@ -552,6 +644,8 @@ def report(path, name, n_random, real, real_n, dw_on_unit=True, seq="cim_seq", r
     if seq == "cim_gseq":
         layers = map_gseq(g, rule)
         s = summarise_gseq(layers, name, rule)
+        if emit:
+            s["program"] = emit_dense(g, layers, emit, path, rule)
     else:
         layers = map_and_predict(g, dw_on_unit)
         s = summarise(layers, name)
@@ -572,7 +666,7 @@ def report(path, name, n_random, real, real_n, dw_on_unit=True, seq="cim_seq", r
     for L in layers:
         md.append(f"| {L['op']} {L['out_shape']} | {L['engine']} | {L['tiles']} | {L['passes']} | {L['cycles']} | {L.get('rule', '')} |")
     if seq == "cim_gseq":
-        md += ["", f"Sequencer `cim_gseq`, rule as frozen at `{rule}`. Tiles: **{s['tiles_network']}** (largest layer {s['max_layer_tiles']}); "
+        md += ["", f"Sequencer `cim_gseq`, rule `{rule}`. Tiles: **{s['tiles_network']}** (largest layer {s['max_layer_tiles']}); "
                f"fits the {GSEQ_TILES}-tile board build: {s['fits']['tiles']}; operators supported: {s['fits']['ops']}.",
                f"Network cycles [prediction], go to done: **{s['cycles']}**; passes {s['passes']}.", f"Energy: {s['energy_note']}."]
         open(os.path.join(OUT_DIR, f"{name}.md"), "w").write("\n".join(md) + "\n")
@@ -596,7 +690,8 @@ if __name__ == "__main__":
     ap.add_argument("--real-n", type=int, default=100)
     ap.add_argument("--dw-on-cim", action="store_true", help="map depthwise layers on block-diagonal tiles (S) instead of the unit")
     ap.add_argument("--seq", default="cim_seq", choices=["cim_seq", "cim_gseq"], help="target sequencer (default cim_seq)")
-    ap.add_argument("--gseq-rule", default="cfd1a4b", choices=list(GSEQ_RULES), help="cim_gseq rule as frozen at this commit (default: the latest)")
+    ap.add_argument("--gseq-rule", default=GSEQ_RULE_LATEST, choices=list(GSEQ_RULES), help="cim_gseq rule as frozen with a gate (default: the latest)")
+    ap.add_argument("--emit", metavar="DIR", help="cim_gseq, fully connected networks: write the hardware program (tiles, parameters, records) to DIR")
     ap.add_argument("--self-check", action="store_true", help="reproduce the three frozen predictions from the model files, then stop")
     a = ap.parse_args()
     if a.self_check:
@@ -607,7 +702,7 @@ if __name__ == "__main__":
     if not a.model:
         ap.error("a model file is needed (or --self-check)")
     name = a.name or os.path.splitext(os.path.basename(a.model))[0] + ("_gseq" if a.seq == "cim_gseq" else "")
-    r = report(a.model, name, a.random, a.real, a.real_n, not a.dw_on_cim, a.seq, a.gseq_rule)
+    r = report(a.model, name, a.random, a.real, a.real_n, not a.dw_on_cim, a.seq, a.gseq_rule, a.emit)
     s = r["summary"]
     print(f"{name}: exact {r['exact']['all_exact']} on {r['exact']['inputs']} inputs; tiles {s['tiles_total']}; cycles {s['cycles']}; "
           f"energy {s['energy_nj']} nJ; fits {s['fits']}")

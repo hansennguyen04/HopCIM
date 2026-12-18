@@ -43,6 +43,7 @@ into the matching results document.
 | `NET2_GATES.md` | `NET2_FEASIBILITY.md` (before), `NET2_RESULTS.md` | the second network, ResNet8 |
 | `AD_GATES.md` | `AD_RESULTS.md` | the third network, anomaly detection |
 | `AD_BOARD_GATES.md` | `AD_BOARD_RESULTS.md` | the third network on the board, in three parts |
+| `NET4_GATES.md` | `NET4_RESULTS.md` | the fourth network (ARM DNN-S), program and cycles from the flow; feasibility in `NET4_FEASIBILITY.md` |
 
 Other studies: `REUSE_EVALUATION.md` (exact activation reuse), `SAME_AUDIO.md` (rate, phase and confirmation on
 identical speech), `TIMING_SENSITIVITY.md` (CIM timing).

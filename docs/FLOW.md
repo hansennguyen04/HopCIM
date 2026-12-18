@@ -6,7 +6,7 @@ descriptor-driven sequencer `cim_gseq` (ResNet8, anomaly detection), §3.5.
 
 ```bash
 ~/venvs/kwsgate/bin/python model/hopcim_flow.py <model.tflite> [--name N] [--random 50] [--real kws|cifar|none] [--real-n 100] [--dw-on-cim]
-                                                [--seq cim_seq|cim_gseq] [--gseq-rule cfd1a4b|b610c36]
+                                                [--seq cim_seq|cim_gseq] [--gseq-rule net4|cfd1a4b|b610c36] [--emit DIR]
 ~/venvs/kwsgate/bin/python model/hopcim_flow.py --self-check     # the three frozen predictions, from the model files (§3.5)
 ```
 
@@ -110,7 +110,8 @@ imported from the frozen scripts, not copied.
 | Rule (`--gseq-rule`) | Frozen with | Convolution, dense layer | FC | ADD, pool |
 |---|---|---|---|---|
 | `b610c36` | ResNet8's gates (`NET2_GATES.md`) | pass loop | one-tile allowance: 1 + words + GAT + D + DONE + results/2 + RQ_LAT + WB + BAR | elements/2 + 12 + 4; input words + 10 + 4 |
-| `cfd1a4b` (default) | the anomaly detection gates (`AD_GATES.md`) | pass loop + 1 per layer, + 9 for the run's first layer (both measured on ResNet8's RTL) | dense mode: a 1 × 1 convolution on a 1 × 1 map | as `b610c36` (ResNet8's RTL showed −2 per ADD; that was never frozen into a rule and is not applied) |
+| `cfd1a4b` | the anomaly detection gates (`AD_GATES.md`) | pass loop + 1 per layer, + 9 for the run's first layer (both measured on ResNet8's RTL) | dense mode: a 1 × 1 convolution on a 1 × 1 map | as `b610c36` (ResNet8's RTL showed −2 per ADD; that was never frozen into a rule and is not applied) |
+| `net4` (default) | the fourth network's gates (`NET4_GATES.md`) | as `cfd1a4b`; a dense layer gathers the same number of words in every row tile, as the RTL does: 1, 2 or 4 for a single row tile of up to 8, 16 or 32 inputs, else 8 (`NET4_FEASIBILITY.md` §2). Same cycles as `cfd1a4b` on ResNet8 and anomaly detection | as `cfd1a4b` | as `cfd1a4b` |
 
 `--self-check`:
 
@@ -119,6 +120,10 @@ imported from the frozen scripts, not copied.
 | MLPerf Tiny DS-CNN | `cim_seq` | 67,789 and its five counters | 67,789 (`dwu_prediction.json`, `95b8cf8`) | 67,789 |
 | ResNet8 | `cim_gseq`, `b610c36` | 155,811, all 14 operations equal | 155,811 (`resnet_prediction.json`) | 155,814 |
 | Anomaly detection | `cim_gseq`, `cfd1a4b` | 2,756, all 10 layers equal | 2,756 (`ad_prediction.json`) | 2,756 |
+
+`--emit DIR` (fully connected networks only) writes the hardware program: weight tiles, parameter entries and layer records, and a layer
+table, refusing any layer outside the RTL's limits. For the anomaly detection network it is byte for byte the program that passed AD1 to AD6
+(checked by `--self-check`).
 
 It also checks that the word counts equal the ones the two scripts wrote by hand (ResNet8's 9 convolutions; dense layers of 1 to 1,024
 inputs), and that the model file is the one whose SHA-256 the anomaly detection prediction recorded. Each of these changes to a constant makes it

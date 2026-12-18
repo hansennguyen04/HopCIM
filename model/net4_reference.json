@@ -1,0 +1,134 @@
+{
+ "model": "dnn_s_quantized.tflite",
+ "model_sha256": "cbc9be800da22587766862cb99aaed59649d0b0f1d0cc279a24b55c7171211e9",
+ "tflite_micro": "0.dev20261112231828-gc0ecf6f",
+ "features": {
+  "sample_rate": 16000,
+  "window_samples": 640,
+  "stride_samples": 640,
+  "mfcc": 10,
+  "source": "ARM ML-Zoo dnn_small data_preprocessing.py"
+ },
+ "real": {
+  "inputs": 4890,
+  "inputs_sha256": "cb5235f02081a429255e311302af789e7640d95adb641fb7f4ad05267ec2f162",
+  "logits_sha256": "cc41dce4753bded25eb16b720706c0cc499a7d25eb325594178ee5ace713ed85",
+  "layer_outputs_sha256": [
+   "ee8f82f5970ebde6b2e16d79a58a504155cc75d9c3c5e7ef5389d4f54b1b112c",
+   "2993e56a330bd502e51717cc6b72ac261e64b47e025a436dcbe3545d35ab3b31",
+   "b284d6b155642f3dc5000668ff14a2424d85e3a12f13a75bd6467fae2af25af6",
+   "cc41dce4753bded25eb16b720706c0cc499a7d25eb325594178ee5ace713ed85"
+  ],
+  "softmax_sha256": "80e52e353f2706f3dd9fb589b1d3d335c9e296e903ca5d15ea796fe1219167e7",
+  "integer_model_wrong": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "inputs_with_special_accumulator": 0,
+  "clipped_input_values": 92,
+  "class_equals_label": 0.7838445807770961
+ },
+ "stress": {
+  "inputs": 2000,
+  "inputs_sha256": "f5989a1696b86b757bda92290300850e6147cee851e7f0682ea2610bb98ecadb",
+  "logits_sha256": "77be1c71ef85668f5ffb5bf757ae5dd8d2fec5dd71435eb416cfa0c26ad9acbc",
+  "layer_outputs_sha256": [
+   "95a8640a1b981465eaff493b895def543d35447b3737090fc233b49c54aaf913",
+   "2b12363633ad34fa6d5abbd8135669214d7764d54e7124693cbf01f3fa40fccc",
+   "619eb8a9bf000fc33fba7e32b997b98ef3e916718272ff03e4bc5cf7ffe9af6a",
+   "77be1c71ef85668f5ffb5bf757ae5dd8d2fec5dd71435eb416cfa0c26ad9acbc"
+  ],
+  "softmax_sha256": "8ade6f3ff706284268878dbc7840ee0a394354775236f9f96235cb7074ffabb6",
+  "integer_model_wrong": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "inputs_with_special_accumulator": 0
+ },
+ "every_layer_inputs": [
+  {
+   "set": "real",
+   "index": 0
+  },
+  {
+   "set": "real",
+   "index": 489
+  },
+  {
+   "set": "real",
+   "index": 978
+  },
+  {
+   "set": "real",
+   "index": 1467
+  },
+  {
+   "set": "real",
+   "index": 1956
+  },
+  {
+   "set": "real",
+   "index": 2445
+  },
+  {
+   "set": "real",
+   "index": 2934
+  },
+  {
+   "set": "real",
+   "index": 3423
+  },
+  {
+   "set": "real",
+   "index": 3912
+  },
+  {
+   "set": "real",
+   "index": 4401
+  },
+  {
+   "set": "stress",
+   "index": 0
+  },
+  {
+   "set": "stress",
+   "index": 1
+  },
+  {
+   "set": "stress",
+   "index": 2
+  },
+  {
+   "set": "stress",
+   "index": 3
+  },
+  {
+   "set": "stress",
+   "index": 4
+  },
+  {
+   "set": "stress",
+   "index": 5
+  },
+  {
+   "set": "stress",
+   "index": 6
+  },
+  {
+   "set": "stress",
+   "index": 7
+  },
+  {
+   "set": "stress",
+   "index": 8
+  },
+  {
+   "set": "stress",
+   "index": 9
+  }
+ ]
+}
