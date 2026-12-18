@@ -1,0 +1,7 @@
+G6 (a byte mode always reads lane 0): caught by G2; G2 fail (N2 20 inputs x 5 layers: 69343 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+G6 (b taps restart at every row tile): caught by G2; G2 fail (N2 20 inputs x 5 layers: 17351 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+G6 (c one idle cycle after every vector of the general mode): caught by G4; G2 pass (N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [559, 0, 0, 0, 0]
+G6 (d c1's SY 440 instead of 448): caught by G2; G2 fail (N2 20 inputs x 5 layers: 20155 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+G6 (e d2's rows packed (30 per position) instead of as stored): caught by G2; G2 fail (N2 20 inputs x 5 layers: 2200 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+G6 (f c0's input zero point 101 instead of 102): caught by G2; G2 fail (N2 20 inputs x 5 layers: 32895 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+G6 PASS

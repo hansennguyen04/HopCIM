@@ -1,0 +1,17 @@
+program tb/net5_vec: 5 layers, 84 tiles, 224 parameter entries, 490 inputs
+layer d0: 22446 cycles, predicted 22446, difference 0
+layer d1: 23076 cycles, predicted 23076, difference 0
+layer d2: 324 cycles, predicted 324, difference 0
+layer d3: 102 cycles, predicted 102, difference 0
+layer d4: 54 cycles, predicted 54, difference 0
+total: 46002 cycles, predicted 46002, difference 0
+N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_dense.sv:147: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 43ms; walltime 10.398 s; speed 4.099 ms/s
+- Verilator: cpu 10.397 s on 1 threads; alloced 130 MB
+     20 G3 shard: cycles 46002..46002, 0 lost results, 0 margin violations
+G3 real: 4890 inputs, logits SHA-256 618c088058166cf6… = TensorFlow Lite Micro 618c088058166cf6…
+G3 stress: 2000 inputs, logits SHA-256 c92377d40a94a574… = TensorFlow Lite Micro c92377d40a94a574…
+G3 PASS

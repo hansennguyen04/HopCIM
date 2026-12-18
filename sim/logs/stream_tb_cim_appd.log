@@ -8,5 +8,5 @@ PASS
 - /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_stream.sv:215: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 299, CIM 693, SEQ 395, ACT/DWU 203
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 86ms; walltime 28.786 s; speed 2.982 ms/s
-- Verilator: cpu 28.762 s on 1 threads; alloced 128 MB
+- Verilator: $finish at 86ms; walltime 22.697 s; speed 3.778 ms/s
+- Verilator: cpu 22.699 s on 1 threads; alloced 128 MB

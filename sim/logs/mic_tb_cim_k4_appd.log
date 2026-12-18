@@ -6,5 +6,5 @@ PASS
 - /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_mic.sv:211: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 397, CIM 401, SEQ 401, ACT/DWU 55
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 616ms; walltime 186.663 s; speed 3.304 ms/s
-- Verilator: cpu 186.606 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 616ms; walltime 165.728 s; speed 3.720 ms/s
+- Verilator: cpu 165.726 s on 1 threads; alloced 130 MB

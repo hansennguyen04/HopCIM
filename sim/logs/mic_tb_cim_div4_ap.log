@@ -4,5 +4,5 @@ RESULT: 0 errors
 PASS
 - /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_mic.sv:211: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 124ms; walltime 37.885 s; speed 3.293 ms/s
-- Verilator: cpu 37.735 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 124ms; walltime 29.522 s; speed 4.209 ms/s
+- Verilator: cpu 29.526 s on 1 threads; alloced 130 MB

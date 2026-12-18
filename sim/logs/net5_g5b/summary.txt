@@ -1,0 +1,28 @@
+G5 (b) of docs/NET5_GATES.md, 2026-12-18: syn/ooc.tcl cim_endpoint FE_DED=0 PDM_CLKDIV=15 SEQ_S=1 SEQ_DWU=4 SEQ_NET2=1 SEQ_DENSE=1 (SEQ_GCONV default 0), Vivado 2024.1
+rtl at 704882a (git show) vs rtl/ now:
+704882a ceaa00694ad5a1fb010151c54c644cb01296140996499aaaff6d97972f6681fd  rtl/cim_gseq.sv
+704882a 4fbbf4ea52d99baaaefc9f68cb9e400746bbcd2f485adf3403365c0ac8bd9305  rtl/cim_endpoint.sv
+now     f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+now     e527c721be9e96ef9af1ff48bf9690e758e1adc9f1cbe9b4ad2377e4b7eafadf  rtl/cim_endpoint.sv
+primitives (section 8), diff: none, all 20 identical
+| Ref Name | Used | Functional Category |
+| FDCE | 7639 | Flop & Latch |
+| LUT6 | 6863 | LUT |
+| LUT5 | 3256 | LUT |
+| FDRE | 2913 | Flop & Latch |
+| LUT3 | 2362 | LUT |
+| LUT2 | 1709 | LUT |
+| LUT4 | 1605 | LUT |
+| CARRY4 | 1305 | CarryLogic |
+| RAMD64E | 504 | Distributed Memory |
+| MUXF7 | 409 | MuxFx |
+| RAMD32 | 298 | Distributed Memory |
+| LUT1 | 282 | LUT |
+| DSP48E1 | 168 | Block Arithmetic |
+| FDSE | 118 | Flop & Latch |
+| RAMS32 | 78 | Distributed Memory |
+| SRL16E | 76 | Distributed Memory |
+| MUXF8 | 74 | MuxFx |
+| RAMB36E1 | 58 | Block Memory |
+| RAMB18E1 | 15 | Block Memory |
+| FDPE | 5 | Flop & Latch |

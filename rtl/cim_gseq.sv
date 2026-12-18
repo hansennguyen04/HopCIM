@@ -20,12 +20,24 @@
 // Dense mode (DENSE = 1, docs/AD_GATES.md): a conv record with w6[0] set is a fully connected layer, run as a 1 x 1 convolution on a
 // 1 x 1 map. Row tile r gathers activation words 8 r .. 8 r + 7 (64 inputs; a layer of 8 to 32 inputs has one shorter row tile, set
 // by the Cin code, where 0 means 8). Up to 15 row tiles and 63 column tiles. Issue, requantisation and write-back are the convolution's.
+
+// General convolution mode (GCONV = 1, with DENSE; docs/NET5_DESIGN.md): a conv record with w6[25] set is a VALID convolution of any
+// kernel up to 64 taps (width up to 16) and any strides, on a map stored either one byte per pixel (one channel) or 1, 2, 4 or 8 words per
+// pixel. The taps of a chain run on across its row tiles (64 per row tile in byte mode, 8 / words per pixel otherwise); the byte address
+// a = oy SY + ox SX + fy FY + fx bpp + 8 w is kept in running sums. Byte mode writes the byte in lane a & 7 to engine row k (the tap's place
+// in its row tile); word mode writes whole words to rows k bpp + 8 w. Parameters and column tiles as the dense mode; position p writes its
+// words at (p << gl) + 2 c + half. In a GCONV build the dense and general modes take up to 63 row tiles (w6[24:23] = R's high bits).
+// The gather's timing is unchanged: one word per cycle, no cycle added at a tap, row tile, column tile or position change.
 module cim_gseq #(
     parameter int unsigned TW = 7,
     parameter int unsigned XB = 24,
     parameter bit          DENSE = 1'b0,
+    parameter bit          GCONV = 1'b0,              // with DENSE: the general convolution mode
     localparam int unsigned CW = DENSE ? 6 : 3,       // column-tile counters
-    localparam int unsigned PW = DENSE ? 11 : 10      // parameter entry address
+    localparam int unsigned PW = DENSE ? 11 : 10,     // parameter entry address
+    localparam int unsigned RW = GCONV ? 6 : 4,       // row-tile counters
+    localparam int unsigned KW = GCONV ? 6 : 4,       // tap of a row tile
+    localparam int unsigned PX = GCONV ? 6 : 5        // output row and column counters
 ) (
     input  logic                  clk_i,
     input  logic                  rst_ni,
@@ -80,6 +92,8 @@ module cim_gseq #(
   //     layer, [31:30] source bank B (add)
   // w1: [6:0] tile base, [15:8] zin (A), [23:16] zout, [31:24] zB;  w2, w3, w4: qA, qB, qO;  w5: [4:0] eA, [9:5] eB, [14:10] eO
   // w6 (DENSE): [0] dense layer, [6:1] column tiles, [15:7] tile base, [22:16] first parameter entry / 16
+  // GCONV: w6 [24:23] R's high bits (dense and general mode), [25] general mode; w2, w3, w4 [13:0] SX, SY, FY; w7 [5:0] Wo - 1,
+  //        [11:6] Ho - 1, [17:12] taps - 1, [21:18] kernel width - 1, [24:22] 0 byte per pixel, 1..4 1, 2, 4, 8 words per pixel
   (* ram_style = "distributed" *) logic [31:0] dsc_m [128];
   always_ff @(posedge clk_i) if (dsc_we_i) dsc_m[dsc_addr_i] <= dsc_data_i;
 
@@ -87,7 +101,8 @@ module cim_gseq #(
   logic [1:0]  o_type, o_cin, o_hl, o_src, o_dst, o_srcb;
   logic        o_k3, o_s2, o_relu;
   logic [5:0]  o_coutm1;
-  logic [3:0]  o_R, o_lpar;
+  logic [3:0]  o_R4, o_lpar;
+  logic [RW-1:0] o_R;
   logic [CW-1:0] o_C;
   logic        o_dense;
   logic [6:0]  o_pbase;
@@ -96,11 +111,19 @@ module cim_gseq #(
   logic [7:0]  o_za, o_zo, o_zb;
   logic [30:0] o_qa, o_qb, o_qo;
   logic [4:0]  o_ea, o_eb, o_eo;
-  assign {o_srcb, o_lpar, o_C3, o_R, o_coutm1, o_relu, o_dst, o_src, o_hl, o_cin, o_s2, o_k3, o_type} = dr[0];
+  assign {o_srcb, o_lpar, o_C3, o_R4, o_coutm1, o_relu, o_dst, o_src, o_hl, o_cin, o_s2, o_k3, o_type} = dr[0];
   assign {o_zb, o_zo, o_za} = dr[1][31:8];
   assign o_dense = DENSE && dr[6][0];
-  assign o_C     = o_dense ? CW'(dr[6][6:1]) : CW'(o_C3);
-  assign o_tbase = o_dense ? dr[6][15:7] : {2'b00, dr[1][6:0]};
+  logic        o_gc, o_dp;                             // general convolution mode; dense or general (parameters as the dense mode)
+  logic        gc_byte, gc_lastw;                      // byte per pixel; the word gathered is the last of its row tile
+  logic [13:0] gc_a;                                   // byte address of the word gathered in this cycle
+  logic [1:0]  gc_gl;                                  // log2 (words per pixel), word mode
+  logic [2:0]  gc_wm1;                                 // words per tap - 1
+  logic [PX-1:0] x_m1, y_m1;                           // output width - 1, height - 1
+  assign o_dp    = o_dense || o_gc;
+  assign o_R     = (GCONV && o_dp) ? RW'({dr[6][24:23], o_R4}) : RW'(o_R4);
+  assign o_C     = o_dp ? CW'(dr[6][6:1]) : CW'(o_C3);
+  assign o_tbase = o_dp ? dr[6][15:7] : {2'b00, dr[1][6:0]};
   assign o_pbase = dr[6][22:16];
   assign o_qa = dr[2][30:0];
   assign o_qb = dr[3][30:0];
@@ -188,7 +211,7 @@ module cim_gseq #(
   logic [2:0]  o_gl;                                   // log2 (Cout / 8): 1, 2, 3
   assign is_fc   = (o_type == OP_FC);
   assign is_conv = (o_type == OP_CONV);
-  assign is_img  = is_conv && (o_cin == 2'd0) && !o_dense;
+  assign is_img  = is_conv && (o_cin == 2'd0) && !o_dense && !o_gc;
   assign hl      = (is_fc || o_dense) ? 4'd0 : 4'd3 + {2'd0, o_hl};
   assign h6      = 6'd1 << hl;
   assign out_m1  = is_fc ? 5'd0 : 5'((h6 >> o_s2) - 6'd1);
@@ -202,13 +225,15 @@ module cim_gseq #(
       default: begin c_gl = 2'd3; c_nt = 4'd1; c_wm1 = 3'd7; end
     endcase
     h_in = 5'(h6 - 6'd1);
+    if (o_gc) begin c_gl = gc_gl; c_wm1 = gc_wm1; end
   end
 
   // ------------------------------------------------------------------ gather
   logic        g_on, g_vec, g_bank;                    // more vectors to gather; a vector is in progress; its bank
-  logic [4:0]  g_oy, g_ox;
+  logic [PX-1:0] g_oy, g_ox;
   logic [CW-1:0] g_c;
-  logic [3:0]  g_r, g_k;                               // row tile, tap of the row tile
+  logic [RW-1:0] g_r;                                  // row tile
+  logic [KW-1:0] g_k;                                  // tap of the row tile
   logic [2:0]  g_w;                                    // word of the tap
   logic [3:0]  g_tap;
   logic [1:0]  g_fy, g_fx;
@@ -218,25 +243,69 @@ module cim_gseq #(
   logic [1:0]  occ, full;
   logic [10:0] g_wa;
 
-  assign g_tap    = is_img ? g_k : 4'(({2'd0, g_r} << (o_cin == 2'd1 ? 2 : (o_cin == 2'd2 ? 1 : 0))) + {2'd0, g_k});
+  assign g_tap    = is_img ? 4'(g_k) : 4'(({2'd0, 4'(g_r)} << (o_cin == 2'd1 ? 2 : (o_cin == 2'd2 ? 1 : 0))) + {2'd0, 4'(g_k)});
   assign g_fy     = 2'(g_tap / 4'd3);
   assign g_fx     = 2'(g_tap % 4'd3);
   // rows tile r holds min(nt, ntaps - r nt) taps; fc and K = 1: one tap
-  assign c_nk     = o_dense ? 4'd1 : (4'(g_r * c_nt) + c_nt > ntaps) ? (ntaps - 4'(g_r * c_nt)) : c_nt;
-  assign g_lastw  = (g_w == c_wm1) && (g_k == ((is_img) ? 4'd8 : (c_nk - 4'd1)));
-  assign g_lastpos = (g_ox == out_m1) && (g_oy == out_m1);
+  assign c_nk     = o_dense ? 4'd1 : (4'(4'(g_r) * c_nt) + c_nt > ntaps) ? (ntaps - 4'(4'(g_r) * c_nt)) : c_nt;
+  assign g_lastw  = o_gc ? gc_lastw : (g_w == c_wm1) && (g_k == KW'(4'((is_img) ? 4'd8 : (c_nk - 4'd1))));
+  assign g_lastpos = (g_ox == x_m1) && (g_oy == y_m1);
   logic pad1;                                          // SAME padding of 1 on the top and left for 3 x 3 stride 1
   assign pad1     = o_k3 && !o_s2;
   always_comb begin
-    g_iy = signed'({2'd0, g_oy}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fy}) - signed'({6'd0, pad1});
-    g_ix = signed'({2'd0, g_ox}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fx}) - signed'({6'd0, pad1});
-    if (is_fc || o_dense) g_pad = 1'b0;
+    g_iy = signed'({2'd0, 5'(g_oy)}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fy}) - signed'({6'd0, pad1});
+    g_ix = signed'({2'd0, 5'(g_ox)}) * (o_s2 ? 7'sd2 : 7'sd1) + signed'({5'd0, g_fx}) - signed'({6'd0, pad1});
+    if (is_fc || o_dense || o_gc) g_pad = 1'b0;
     else g_pad = (g_iy < 7'sd0) || (g_ix < 7'sd0) || (g_iy > signed'({2'b00, h_in})) || (g_ix > signed'({2'b00, h_in}));
   end
-  assign g_wa   = o_dense ? 11'({g_r, g_w}) : 11'(((11'(g_iy[4:0]) << hl) + 11'(g_ix[4:0])) << c_gl) + 11'(g_w);
+  assign g_wa   = o_gc ? gc_a[13:3] : o_dense ? 11'({g_r, g_w}) : 11'(((11'(g_iy[4:0]) << hl) + 11'(g_ix[4:0])) << c_gl) + 11'(g_w);
   assign img_ra = {g_iy[4:0], g_ix[4:0]};
   assign g_adv  = g_on && (g_vec || !occ[g_bank]);
   assign fr     = g_adv && !g_vec;
+
+  // ------------------------------------------------------------------ general convolution mode: taps and byte addresses
+  if (GCONV) begin : g_gc
+    logic [13:0] sx, sy, fyb;                          // byte steps: next output column, next output row, next kernel row
+    logic [13:0] apos, aline, atap, arow;              // oy SY + ox SX, oy SY, fy FY + fx bpp, fy FY
+    logic [5:0]  owm1, ohm1, tapm1, t;                 // t: tap of the chain
+    logic [3:0]  kwm1, fx;
+    logic [2:0]  mode;
+    logic [6:0]  nt, bpp;                              // taps per row tile, bytes per pixel
+    assign o_gc    = (o_type == OP_CONV) && dr[6][25];
+    assign sx      = dr[2][13:0];
+    assign sy      = dr[3][13:0];
+    assign fyb     = dr[4][13:0];
+    assign {mode, kwm1, tapm1, ohm1, owm1} = dr[7][24:0];
+    assign gc_byte = o_gc && (mode == 3'd0);
+    assign gc_gl   = 2'(mode - 3'd1);
+    assign gc_wm1  = gc_byte ? 3'd0 : 3'((4'd1 << gc_gl) - 4'd1);
+    assign bpp     = gc_byte ? 7'd1 : 7'(7'd8 << gc_gl);
+    assign nt      = gc_byte ? 7'd64 : 7'(7'd8 >> gc_gl);
+    assign x_m1    = o_gc ? owm1 : PX'(out_m1);
+    assign y_m1    = o_gc ? ohm1 : PX'(out_m1);
+    assign gc_a    = apos + atap + 14'({g_w, 3'b000});
+    assign gc_lastw = (g_w == gc_wm1) && ((7'(g_k) == nt - 7'd1) || (t == tapm1));
+    always_ff @(posedge clk_i or negedge rst_ni) begin
+      if (!rst_ni) begin t <= '0; fx <= '0; apos <= '0; aline <= '0; atap <= '0; arow <= '0; end
+      else if (op_go) begin t <= '0; fx <= '0; apos <= '0; aline <= '0; atap <= '0; arow <= '0; end
+      else if (g_adv && o_gc && (g_w == gc_wm1)) begin         // the tap's last word
+        if (gc_lastw && (g_r + RW'(1) == o_R)) begin          // the chain's last tap: the next chain starts at tap 0
+          t <= '0; fx <= '0; atap <= '0; arow <= '0;
+          if (g_c + CW'(1) == o_C) begin                      // and at the next output position
+            if (g_ox == x_m1) begin aline <= aline + sy; apos <= aline + sy; end
+            else apos <= apos + sx;
+          end
+        end else begin                                        // the next tap, in this row tile or the next
+          t <= t + 6'd1;
+          if (fx == kwm1) begin fx <= '0; arow <= arow + fyb; atap <= arow + fyb; end
+          else begin fx <= fx + 4'd1; atap <= atap + 14'(bpp); end
+        end
+      end
+    end
+  end else begin : g_no_gc
+    assign o_gc = 1'b0;  assign gc_byte = 1'b0;  assign gc_lastw = 1'b0;  assign gc_a = '0;  assign gc_gl = '0;  assign gc_wm1 = '0;
+    assign x_m1 = PX'(out_m1);  assign y_m1 = PX'(out_m1);
+  end
 
   // read ports: gather (one bank), add (two banks), pool (one bank), debug
   logic        p_re, a_re;
@@ -271,19 +340,19 @@ module cim_gseq #(
     end else if (g_adv) begin
       if (!g_lastw) begin
         g_vec <= 1'b1;
-        if (g_w == c_wm1) begin g_w <= '0; g_k <= g_k + 4'd1; end
+        if (g_w == c_wm1) begin g_w <= '0; g_k <= g_k + KW'(1); end
         else g_w <= g_w + 3'd1;
       end else begin                                   // vector finished: next row tile, column tile, position
         g_vec <= 1'b0; g_w <= '0; g_k <= '0; g_bank <= ~g_bank;
-        if (g_r + 4'd1 != o_R) g_r <= g_r + 4'd1;
+        if (g_r + RW'(1) != o_R) g_r <= g_r + RW'(1);
         else begin
           g_r <= '0;
           if (g_c + CW'(1) != o_C) g_c <= g_c + CW'(1);
           else begin
             g_c <= '0;
             if (g_lastpos) g_on <= 1'b0;
-            else if (g_ox == out_m1) begin g_ox <= '0; g_oy <= g_oy + 5'd1; end
-            else g_ox <= g_ox + 5'd1;
+            else if (g_ox == x_m1) begin g_ox <= '0; g_oy <= g_oy + PX'(1); end
+            else g_ox <= g_ox + PX'(1);
           end
         end
       end
@@ -293,17 +362,18 @@ module cim_gseq #(
   // stage 1 (memory output valid)
   logic        s1_v, s1_last, s1_bank, s1_pad;
   logic [5:0]  s1_row;
-  logic [2:0]  s1_fw;
+  logic [2:0]  s1_fw, s1_lane;                         // s1_lane: general mode, byte per pixel: the byte of the word
   logic        xw_last;                                // the write in the output registers is the vector's last word
   always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin s1_v <= 1'b0; s1_last <= 1'b0; s1_bank <= 1'b0; s1_pad <= 1'b0; s1_row <= '0; s1_fw <= '0; end
+    if (!rst_ni) begin s1_v <= 1'b0; s1_last <= 1'b0; s1_bank <= 1'b0; s1_pad <= 1'b0; s1_row <= '0; s1_fw <= '0; s1_lane <= '0; end
     else begin
       s1_v    <= g_adv;
       s1_last <= g_adv && g_lastw;
       s1_bank <= g_bank;
       s1_pad  <= g_pad;
       s1_fw   <= g_w;
-      s1_row  <= is_img ? 6'(6'd3 * g_k) : 6'(((6'(g_k)) << (6'(c_gl) + 6'd3)) + 6'({g_w, 3'b000}));
+      s1_lane <= gc_a[2:0];
+      s1_row  <= gc_byte ? 6'(g_k) : is_img ? 6'(6'd3 * 6'(g_k)) : 6'(((6'(g_k)) << (6'(c_gl) + 6'd3)) + 6'({g_w, 3'b000}));
     end
   end
   // stage 2: x = v - zin (9 bits); the write is registered, so the engine sees it in the next cycle
@@ -325,6 +395,9 @@ module cim_gseq #(
           xw_mask_o[rr] <= 1'b1;
           xw_data_o[rr] <= s1_pad ? XB'(0) : XB'(9'(signed'(img_q[8*i +: 8])) - 9'(signed'(o_za)));
         end
+      end else if (gc_byte) begin                      // general mode, one byte per pixel: the tap's byte to row k, one lane
+        xw_mask_o <= 8'd1 << s1_row[2:0];
+        xw_data_o[s1_row[2:0]] <= XB'(9'(signed'(ar_q[o_src][8*s1_lane +: 8])) - 9'(signed'(o_za)));
       end else begin
         xw_mask_o <= 8'hFF;
         for (int l = 0; l < 8; l++) begin
@@ -352,12 +425,12 @@ module cim_gseq #(
   end
 
   // ------------------------------------------------------------------ issue
-  logic [3:0]  i_r;
+  logic [RW-1:0] i_r;
   logic [CW-1:0] i_c;
-  logic [4:0]  i_oy, i_ox;
+  logic [PX-1:0] i_oy, i_ox;
   assign pass_go = i_on && full[i_bank] && eng_ready_i;
   assign go_o    = pass_go;
-  assign accum_o = (i_r != 4'd0);
+  assign accum_o = (i_r != RW'(0));
   assign xbank_o = i_bank;
   assign tile_o  = TW'({2'd0, o_tbase} + 11'(i_r) * 11'(o_C) + 11'(i_c));
   always_ff @(posedge clk_i or negedge rst_ni) begin
@@ -365,16 +438,16 @@ module cim_gseq #(
     else if (op_go) begin i_on <= is_conv || is_fc; i_bank <= 1'b0; i_r <= '0; i_c <= '0; i_oy <= '0; i_ox <= '0; end
     else if (pass_go) begin
       i_bank <= ~i_bank;
-      if (i_r + 4'd1 != o_R) i_r <= i_r + 4'd1;
+      if (i_r + RW'(1) != o_R) i_r <= i_r + RW'(1);
       else begin
         i_r <= '0;
         if (i_c + CW'(1) != o_C) i_c <= i_c + CW'(1);
         else begin
           i_c <= '0;
-          if (i_ox == out_m1) begin
+          if (i_ox == x_m1) begin
             i_ox <= '0;
-            if (i_oy == out_m1) i_on <= 1'b0; else i_oy <= i_oy + 5'd1;
-          end else i_ox <= i_ox + 5'd1;
+            if (i_oy == y_m1) i_on <= 1'b0; else i_oy <= i_oy + PX'(1);
+          end else i_ox <= i_ox + PX'(1);
         end
       end
     end
@@ -385,8 +458,8 @@ module cim_gseq #(
   logic        lat_v, rq_take;
   logic [9:0]  lat_pos;                                // output position, raster
   logic [CW-1:0] lat_c, d_c;
-  logic [3:0]  d_r;
-  logic [4:0]  d_oy, d_ox;
+  logic [RW-1:0] d_r;
+  logic [PX-1:0] d_oy, d_ox;
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       d_oy <= '0; d_ox <= '0; d_c <= '0; d_r <= '0; lat_v <= 1'b0; lat_pos <= '0; lat_c <= '0; err_o <= 1'b0;
@@ -397,19 +470,20 @@ module cim_gseq #(
       else begin
         if (rq_take) lat_v <= 1'b0;
         if (eng_done_i && (st == S_RUN) && (is_conv || is_fc)) begin
-          if (d_r + 4'd1 != o_R) d_r <= d_r + 4'd1;
+          if (d_r + RW'(1) != o_R) d_r <= d_r + RW'(1);
           else begin
             d_r <= '0;
             if (lat_v && !rq_take) err_o <= 1'b1;        // the previous result was not taken: lost
             for (int n = 0; n < 16; n++) lat[n] <= res_i[n][23:0];
             lat_v   <= 1'b1;
-            lat_pos <= 10'(10'(d_oy) * 10'({1'b0, out_m1} + 6'd1)) + 10'(d_ox);
+            lat_pos <= GCONV ? 10'(10'(d_oy) * 10'(7'(x_m1) + 7'd1)) + 10'(d_ox)
+                             : 10'(10'(d_oy) * 10'({1'b0, out_m1} + 6'd1)) + 10'(d_ox);
             lat_c   <= d_c;
             if (d_c + CW'(1) != o_C) d_c <= d_c + CW'(1);
             else begin
               d_c <= '0;
-              if (d_ox == out_m1) begin d_ox <= '0; d_oy <= d_oy + 5'd1; end
-              else d_ox <= d_ox + 5'd1;
+              if (d_ox == x_m1) begin d_ox <= '0; d_oy <= d_oy + PX'(1); end
+              else d_ox <= d_ox + PX'(1);
             end
           end
         end
@@ -430,7 +504,7 @@ module cim_gseq #(
   assign rq_npm1 = is_fc ? 3'd4 : 3'd7;
   assign rq_take = lat_v && (!rq_on || (rq_i == rq_npm1));
   assign rq_ch   = 5'({rq_c, 3'd0}) + 5'(rq_i);          // channel / 2 of the pair
-  assign pa      = o_dense ? (PW-1)'({o_pbase, 3'd0}) + (PW-1)'({rq_c, rq_i}) : (PW-1)'({o_lpar, rq_ch});
+  assign pa      = o_dp ? (PW-1)'({o_pbase, 3'd0}) + (PW-1)'({rq_c, rq_i}) : (PW-1)'({o_lpar, rq_ch});
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       rq_on <= 1'b0; rq_i <= '0; rq_pos <= '0; rq_c <= '0;
@@ -693,7 +767,8 @@ module cim_gseq #(
     else if (cw_we) begin aw_we = 1'b1; aw_b = dbg_addr_i[13:12]; aw_a = dbg_addr_i[11:1]; aw_d = {act_wdata_i, cw_lo}; end
   end
   logic [12:0] res_tot;
-  assign res_tot = (13'(out_m1) + 13'd1) * (13'(out_m1) + 13'd1) * 13'(o_C);
+  assign res_tot = GCONV ? (13'(y_m1) + 13'd1) * (13'(x_m1) + 13'd1) * 13'(o_C)
+                         : (13'(out_m1) + 13'd1) * (13'(out_m1) + 13'd1) * 13'(o_C);
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) res_left <= '0;
     else if (op_go) res_left <= res_tot;

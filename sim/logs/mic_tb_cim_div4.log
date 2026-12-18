@@ -111,5 +111,5 @@ RESULT: 202 errors
 FAIL
 - /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_mic.sv:211: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 206ms; walltime 50.982 s; speed 4.043 ms/s
-- Verilator: cpu 50.977 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 206ms; walltime 43.969 s; speed 4.687 ms/s
+- Verilator: cpu 43.969 s on 1 threads; alloced 130 MB

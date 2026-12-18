@@ -53,7 +53,7 @@ synthetic parameters 2 (zero point -128), logits and class: 0 errors
 engine contract: 0 violations
 RESULT: 0 errors; full inference 67828..67828 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_seq.sv:469: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_seq.sv:470: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 35ms; walltime 10.313 s; speed 3.391 ms/s
-- Verilator: cpu 10.291 s on 1 threads; alloced 129 MB
+- Verilator: $finish at 35ms; walltime 7.827 s; speed 4.457 ms/s
+- Verilator: cpu 7.829 s on 1 threads; alloced 129 MB

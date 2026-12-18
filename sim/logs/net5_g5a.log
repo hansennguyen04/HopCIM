@@ -1,0 +1,144 @@
+copy of rtl/ with SEQ_GCONV = 1 by default:
+a03ca16a2e1c76cc89c0963ca043deb845d4e4d9491dd17d40f77a8948610000  rtl/cim_engine.sv
+e915f18ca3f41066d0a2ff543e2d82dc5151e2180b0e97b970d20fdfe8e78dc9  rtl/cim_fe.sv
+2a9c48f5a53f1ca25995c7c617e21abc27703eb225ec268b5ac7317f4341f7f8  rtl/mfcc_ded.sv
+23ef0c6515f1245685ba4d779effea5a86391d988cdb2d6c2289da6477422a2d  rtl/cim_log2fix16.sv
+87bf4714806f41b684218535c83efdf839a860a415ccc8670581f353fa4a0755  rtl/cim_seq.sv
+66153f10349da4e78fe7514e278207bccd9afa8fde019aa582d4642d3b7e63a6  rtl/pdm_dec.sv
+bba8f3cb4d395316570bcaaf652c507693833f8bd4c9d3c95363c67abf75ee6f  rtl/cim_audio.sv
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+cb7a8b15cc56dd1ab88fc9872c1d43edc604f1248e74295e6a0fda096c007b20  rtl/cim_endpoint.sv
+== ResNet8
+loaded 86 tiles, 640 parameter entries, 14 descriptors
+IMG 0: 0 errors
+  op 0: run of 1 ops 9262 cycles, increment 9262
+  op 1: run of 2 ops 36946 cycles, increment 27684
+  op 2: run of 3 ops 64630 cycles, increment 27684
+  op 3: run of 4 ops 72836 cycles, increment 8206
+  op 4: run of 5 ops 86696 cycles, increment 13860
+  op 5: run of 6 ops 109772 cycles, increment 23076
+  op 6: run of 7 ops 114410 cycles, increment 4638
+  op 7: run of 8 ops 118520 cycles, increment 4110
+  op 8: run of 9 ops 130076 cycles, increment 11556
+  op 9: run of 10 ops 150848 cycles, increment 20772
+  op 10: run of 11 ops 153184 cycles, increment 2336
+  op 11: run of 12 ops 155246 cycles, increment 2062
+  op 12: run of 13 ops 155772 cycles, increment 526
+  op 13: run of 14 ops 155814 cycles, increment 42
+IMG 1: 0 errors
+IMG 2: 0 errors
+IMG 3: 0 errors
+IMG 4: 0 errors
+IMG 5: 0 errors
+IMG 6: 0 errors
+IMG 7: 0 errors
+IMG 8: 0 errors
+IMG 9: 0 errors
+IMG 10: 0 errors
+IMG 11: 0 errors
+IMG 12: 0 errors
+IMG 13: 0 errors
+IMG 14: 0 errors
+IMG 15: 0 errors
+IMG 16: 0 errors
+IMG 17: 0 errors
+IMG 18: 0 errors
+IMG 19: 0 errors
+rewrite margin: 0 violations
+RESULT: 0 errors
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_net2.sv:169: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 315ms; walltime 77.666 s; speed 4.053 ms/s
+- Verilator: cpu 77.652 s on 1 threads; alloced 138 MB
+== keyword DS-CNN
+loaded 61 network tiles and 640 parameter entries (FE_DED = 0, SEQ_S = 1, SEQ_B1 = 0, SEQ_DWU = 4)
+layer L0 (stop after it): 0 / 8000 mismatches, 4533 cycles from go
+layer L1 (stop after it): 0 / 8000 mismatches, 15793 cycles from go
+layer L2 (stop after it): 0 / 8000 mismatches, 20324 cycles from go
+layer L3 (stop after it): 0 / 8000 mismatches, 31584 cycles from go
+layer L4 (stop after it): 0 / 8000 mismatches, 36115 cycles from go
+layer L5 (stop after it): 0 / 8000 mismatches, 47375 cycles from go
+layer L6 (stop after it): 0 / 8000 mismatches, 51906 cycles from go
+layer L7 (stop after it): 0 / 8000 mismatches, 63166 cycles from go
+layer L8 (stop after it): 0 / 8000 mismatches, 67697 cycles from go
+  full clip  0: class  0 (golden  0), 67789 cycles go -> interrupt
+  full clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+  full clip  2: class  1 (golden  1), 67789 cycles go -> interrupt
+  full clip  3: class  1 (golden  1), 67789 cycles go -> interrupt
+  full clip  4: class  2 (golden  2), 67789 cycles go -> interrupt
+  full clip  5: class  3 (golden  3), 67789 cycles go -> interrupt
+  full clip  6: class  3 (golden  3), 67789 cycles go -> interrupt
+  full clip  7: class  4 (golden  4), 67789 cycles go -> interrupt
+  full clip  8: class  4 (golden  4), 67789 cycles go -> interrupt
+  full clip  9: class  5 (golden  5), 67789 cycles go -> interrupt
+  full clip 10: class  6 (golden  6), 67789 cycles go -> interrupt
+  full clip 11: class  6 (golden  6), 67789 cycles go -> interrupt
+  full clip 12: class  7 (golden  7), 67789 cycles go -> interrupt
+  full clip 13: class  7 (golden  7), 67789 cycles go -> interrupt
+  full clip 14: class  8 (golden  8), 67789 cycles go -> interrupt
+  full clip 15: class  9 (golden  9), 67789 cycles go -> interrupt
+  full clip 16: class  9 (golden  9), 67789 cycles go -> interrupt
+  full clip 17: class 10 (golden 10), 67789 cycles go -> interrupt
+  full clip 18: class 10 (golden 10), 67789 cycles go -> interrupt
+  full clip 19: class 11 (golden 11), 67789 cycles go -> interrupt
+  ring frame0@17 clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+interplay checks done
+synthetic parameters, layer L0: 0 / 8000 mismatches
+synthetic parameters, layer L1: 0 / 8000 mismatches
+synthetic parameters, layer L2: 0 / 8000 mismatches
+synthetic parameters, layer L3: 0 / 8000 mismatches
+synthetic parameters, layer L4: 0 / 8000 mismatches
+synthetic parameters, layer L5: 0 / 8000 mismatches
+synthetic parameters, layer L6: 0 / 8000 mismatches
+synthetic parameters, layer L7: 0 / 8000 mismatches
+synthetic parameters, layer L8: 0 / 8000 mismatches
+synthetic parameters, logits and class: 0 errors
+synthetic parameters 2 (zero point -128), layer L0: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L1: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L2: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L3: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L4: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L5: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L6: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L7: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), layer L8: 0 / 8000 mismatches
+synthetic parameters 2 (zero point -128), logits and class: 0 errors
+engine contract: 0 violations
+RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_seq.sv:470: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 35ms; walltime 8.286 s; speed 4.229 ms/s
+- Verilator: cpu 8.283 s on 1 threads; alloced 130 MB
+== anomaly detection
+layer d0: 765 cycles, predicted 765, difference 0
+layer d1: 180 cycles, predicted 180, difference 0
+layer d2: 180 cycles, predicted 180, difference 0
+layer d3: 180 cycles, predicted 180, difference 0
+layer d4: 54 cycles, predicted 54, difference 0
+layer d5: 101 cycles, predicted 101, difference 0
+layer d6: 180 cycles, predicted 180, difference 0
+layer d7: 180 cycles, predicted 180, difference 0
+layer d8: 180 cycles, predicted 180, difference 0
+layer d9: 756 cycles, predicted 756, difference 0
+total: 2756 cycles, predicted 2756, difference 0
+AD1 20 windows x 10 layers: 0 errors, 0 lost results, 0 margin violations
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_ad.sv:126: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 4ms; walltime 1.158 s; speed 3.690 ms/s
+- Verilator: cpu 1.156 s on 1 threads; alloced 131 MB
+== DNN-S
+program tb/net4_vec: 4 layers, 93 tiles, 448 parameter entries, 250 inputs
+layer d0: 369 cycles, predicted 369, difference 0
+layer d1: 279 cycles, predicted 279, difference 0
+layer d2: 279 cycles, predicted 279, difference 0
+layer d3: 63 cycles, predicted 63, difference 0
+total: 990 cycles, predicted 990, difference 0
+N2 20 inputs x 4 layers: 0 errors, 0 lost results, 0 margin violations
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_dense.sv:147: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 938us; walltime 0.253 s; speed 3.720 ms/s
+- Verilator: cpu 0.252 s on 1 threads; alloced 130 MB

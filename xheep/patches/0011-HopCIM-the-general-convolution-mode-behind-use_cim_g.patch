@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hansen0411 <hansennguyen04@gmail.com>
+Date: Fri, 18 Dec 2026 12:00:00 +0800
+Subject: [PATCH 11/11] HopCIM: the general convolution mode behind use_cim_gconv
+
+- core-v-mini-mcu.core: flag use_cim_gconv (define CIM_GCONV, with use_cim_net2 and use_cim_dense) in the sim and Nexys targets.
+- tb/testharness.sv.tpl, hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv: the endpoint's SEQ_GCONV = 1 under CIM_GCONV
+  (docs/NET5_DESIGN.md: VALID convolutions of any kernel up to 64 taps, ARM's CNN-S; docs/NET5_GATES.md).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ core-v-mini-mcu.core                      | 10 ++++++++++
+ hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv |  3 +++
+ tb/testharness.sv.tpl                     |  3 +++
+ 3 files changed, 16 insertions(+)
+
+diff --git a/core-v-mini-mcu.core b/core-v-mini-mcu.core
+index a6d8c57..14b0ac0 100644
+--- a/core-v-mini-mcu.core
++++ b/core-v-mini-mcu.core
+@@ -349,6 +349,14 @@ parameters:
+       With CIM_NET2: the dense mode of the second network's sequencer (cim_endpoint SEQ_DENSE, docs/AD_GATES.md), for fully
+       connected layers (MLPerf Tiny's anomaly detection). Enable with `--flag use_cim_dense` in addition to `--flag use_cim_net2`.
+     default: false
++  CIM_GCONV:
++    datatype: bool
++    paramtype: vlogdefine
++    description: |
++      With CIM_DENSE: the general convolution mode of the second network's sequencer (cim_endpoint SEQ_GCONV, docs/NET5_DESIGN.md),
++      for VALID convolutions of any kernel up to 64 taps (ARM's CNN-S). Enable with `--flag use_cim_gconv` in addition to
++      `--flag use_cim_net2 --flag use_cim_dense`.
++    default: false
+   CIM_SEQ_AP:
+     datatype: bool
+     paramtype: vlogdefine
+@@ -455,6 +463,7 @@ targets:
+     - use_cim_dwu ? (CIM_SEQ_DWU=true)
+     - use_cim_net2 ? (CIM_NET2=true)
+     - use_cim_dense ? (CIM_DENSE=true)
++    - use_cim_gconv ? (CIM_GCONV=true)
+     - use_cim_ap ? (CIM_SEQ_AP=true)
+     tools:
+       modelsim:
+@@ -586,6 +595,7 @@ targets:
+     - use_cim_dwu ? (CIM_SEQ_DWU=true)
+     - use_cim_net2 ? (CIM_NET2=true)
+     - use_cim_dense ? (CIM_DENSE=true)
++    - use_cim_gconv ? (CIM_GCONV=true)
+     - use_cim_ap ? (CIM_SEQ_AP=true)
+     tools:
+       vivado:
+diff --git a/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv b/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
+index 823040f..8d09fc7 100644
+--- a/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
++++ b/hw/fpga/xilinx_core_v_mini_mcu_wrapper.sv
+@@ -907,6 +907,9 @@ module xilinx_core_v_mini_mcu_wrapper
+ `ifdef CIM_DENSE
+       .SEQ_DENSE(1'b1),                               // with NET2: fully connected layers on cim_gseq (use_cim_dense)
+ `endif
++`ifdef CIM_GCONV
++      .SEQ_GCONV(1'b1),                               // with DENSE: the general convolution mode of cim_gseq (use_cim_gconv)
++`endif
+ `ifdef CIM_SEQ_AP
+       .SEQ_AP(1'b1),                                  // with DWU: HopCIM-AP, the level gate and power domains (use_cim_ap)
+ `endif
+diff --git a/tb/testharness.sv.tpl b/tb/testharness.sv.tpl
+index f72260a..1be7954 100644
+--- a/tb/testharness.sv.tpl
++++ b/tb/testharness.sv.tpl
+@@ -456,6 +456,9 @@ module testharness #(
+ `ifdef CIM_DENSE
+       .SEQ_DENSE(1'b1),                               // with NET2: fully connected layers on cim_gseq (use_cim_dense)
+ `endif
++`ifdef CIM_GCONV
++      .SEQ_GCONV(1'b1),                               // with DENSE: the general convolution mode of cim_gseq (use_cim_gconv)
++`endif
+ `ifdef CIM_SEQ_AP
+       .SEQ_AP(1'b1),                                  // with DWU: HopCIM-AP, the level gate and power domains (use_cim_ap)
+ `endif
+-- 
+2.34.1
+

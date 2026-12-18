@@ -85,6 +85,7 @@ module cim_endpoint
                                                        //   depthwise layer (docs/DWU_GATES.md)
     parameter bit          SEQ_NET2 = 1'b0,            // second network: ResNet8 on cim_gseq (docs/NET2_GATES.md)
     parameter bit          SEQ_DENSE = 1'b0,           // with SEQ_NET2: fully connected layers on cim_gseq (docs/AD_GATES.md)
+    parameter bit          SEQ_GCONV = 1'b0,           // with SEQ_DENSE: cim_gseq's general convolution mode (docs/NET5_DESIGN.md)
     parameter bit          SEQ_AP = 1'b0,              // with SEQ_DWU = 4: HopCIM-AP (docs/HOPCIM_AP_GATES.md)
     parameter int unsigned AP_W   = 64                 // HopCIM-AP: wake lead of a power domain, cycles (2..64)
 ) (
@@ -394,7 +395,7 @@ module cim_endpoint
     localparam int unsigned PW = SEQ_DENSE ? 11 : 10;
     logic [PW-1:0] nprm_addr;
     assign nprm_addr = SEQ_DENSE ? PW'({nbank, 9'd0}) + PW'(off[13:4]) : PW'(off[13:4]);
-    cim_gseq #(.TW(TW), .XB(24), .DENSE(SEQ_DENSE)) i_gseq (
+    cim_gseq #(.TW(TW), .XB(24), .DENSE(SEQ_DENSE), .GCONV(SEQ_GCONV)) i_gseq (
         .clk_i,
         .rst_ni,
         .start_i     (gnt && net_go),

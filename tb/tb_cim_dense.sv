@@ -5,19 +5,20 @@
 //   no other argument        N2 and N4: every layer of the inputs in win.hex against exp.hex, and the cycles of every layer
 //   +VDIR=<shard> +NWIN=<n>  N3: n inputs from <shard>/in.hex; the last layer's outputs of each are written to <shard>/out.hex
 // A run of n layers starts from the input, which the second layer overwrites, so the input is written before every run. Cycles: go to busy low.
+// -GGCONV=1: the endpoint with cim_gseq's general convolution mode (docs/NET5_GATES.md, ARM CNN-S; its layer table is read the same way).
 `timescale 1ns / 1ps
 
-module tb_cim_dense;
+module tb_cim_dense #(parameter bit GCONV = 1'b0);
   import xheep_obi_pkg::*;
   localparam logic [31:0] BASE = 32'hC004_0000;
-  localparam int TMAX = 128, PMAX = 2048, OPMAX = 15, LWMAX = 20, NWMAX = 4000, IWMAX = 512, EWMAX = 512;
+  localparam int TMAX = 128, PMAX = 2048, OPMAX = 15, LWMAX = 20, NWMAX = 4000, IWMAX = 512, EWMAX = 8192;
 
   logic clk = 1'b0, rst_n = 1'b0;
   always #5 clk = ~clk;
   xheep_obi_req_t req;
   xheep_obi_rsp_t rsp;
   logic irq;
-  cim_endpoint #(.TILES(128), .SEQ_S(1'b1), .SEQ_DWU(4), .SEQ_NET2(1'b1), .SEQ_DENSE(1'b1)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req),
+  cim_endpoint #(.TILES(128), .SEQ_S(1'b1), .SEQ_DWU(4), .SEQ_NET2(1'b1), .SEQ_DENSE(1'b1), .SEQ_GCONV(GCONV)) dut (.clk_i(clk), .rst_ni(rst_n), .obi_req_i(req),
       .obi_rsp_o(rsp), .irq_o(irq), .pdm_clk_o(), .pdm_data_i(1'b0));
 
   logic [31:0] net [3 + 2 * OPMAX + 1];

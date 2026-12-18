@@ -1,0 +1,13 @@
+program 0eed3aca6f325dcf
+
+HopCIM cnn: ARM CNN-S, 20 inputs, 5 layers, 490 inputs per window, 84 tiles
+program: the flow's files, tiles 16a36407 params 15be7ecd desc 4a0a73ec net 2a4de3cf
+loaded 84 tiles, 224 parameter entries, 5 records; 0 wrong column sums
+run c0..c0: 22514..22514 cycles, predicted 22446, K 68..68; c0 0 wrong maps (CRC-32)
+run c0..c1: 45590..45590 cycles, predicted 45522, K 68..68; c1 0 wrong maps (CRC-32)
+run c0..d2: 45914..45914 cycles, predicted 45846, K 68..68; d2 0 wrong bytes
+run c0..d3: 46016..46016 cycles, predicted 45948, K 68..68; d3 0 wrong bytes
+run c0..d4: 46070..46070 cycles, predicted 46002, K 68..68; d4 0 wrong bytes
+3160 checks (maps and bytes), 0 wrong; 100 runs, 0 lost results; cycles - prediction: 68..68
+HopCIM cnn: -> PASS
+done
