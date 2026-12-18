@@ -42,6 +42,8 @@ sim/logs/regression.log
 /tb/net4_vec/
 /sim/net4_ref/
 /sim/net4_all_vec/
+/sim/net4_mut/
 /sim/ad_mut/
 /sim/ad_board/
 /sw/applications/hopcim_ad/advec.h
+/sw/applications/hopcim_dnn/net4vec.h

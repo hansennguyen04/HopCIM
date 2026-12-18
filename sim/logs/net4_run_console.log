@@ -1,0 +1,19 @@
+N5: rtl/ identical to 704882a
+N1: the program is the flow's (SHA-256 as frozen)
+program tb/net4_vec: 4 layers, 93 tiles, 448 parameter entries, 250 inputs
+layer d0: 369 cycles, predicted 369, difference 0
+layer d1: 279 cycles, predicted 279, difference 0
+layer d2: 279 cycles, predicted 279, difference 0
+layer d3: 63 cycles, predicted 63, difference 0
+total: 990 cycles, predicted 990, difference 0
+N2 20 inputs x 4 layers: 0 errors, 0 lost results, 0 margin violations
+PASS
+- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_dense.sv:146: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 938us; walltime 0.246 s; speed 3.815 ms/s
+- Verilator: cpu 0.246 s on 1 threads; alloced 128 MB
+     20 N3 shard: cycles 990..990, 0 lost results, 0 margin violations
+N3 real: 4890 inputs, logits SHA-256 cc41dce4753bded2… = TensorFlow Lite Micro cc41dce4753bded2…
+N3 stress: 2000 inputs, logits SHA-256 77be1c71ef85668f… = TensorFlow Lite Micro 77be1c71ef85668f…
+N3 PASS
+exit 0

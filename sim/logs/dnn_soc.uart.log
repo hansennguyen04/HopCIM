@@ -1,0 +1,12 @@
+program 4ea4f1ec4ba51db6
+
+HopCIM dnn: ARM DNN-S, 20 inputs, 4 layers, 250 inputs per window, 93 tiles
+program: the flow's files, tiles bbd1160f params 42eaf238 desc d4bc59e8 net c8772cfe
+loaded 93 tiles, 448 parameter entries, 4 records; 0 wrong column sums
+run d0..d0: 436..436 cycles, predicted 369, K 67..67; d0 0 wrong bytes
+run d0..d1: 715..715 cycles, predicted 648, K 67..67; d1 0 wrong bytes
+run d0..d2: 994..994 cycles, predicted 927, K 67..67; d2 0 wrong bytes
+run d0..d3: 1057..1057 cycles, predicted 990, K 67..67; d3 0 wrong bytes
+8880 values compared, 0 wrong; 80 runs, 0 lost results; cycles - prediction: 67..67
+HopCIM dnn: -> PASS
+done
