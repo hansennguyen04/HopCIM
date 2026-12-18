@@ -18,7 +18,15 @@ Steps (each one reported):
                S+DWU RTL (model/dwu_rtl.json), for a parametric extension of the sequencer to these layer shapes.
 
 Writes model/flow_results/<name>.json and .md. Only the configurations built in RTL (the MLPerf Tiny DS-CNN on cim_seq,
-ResNet8 on cim_gseq) are validated against RTL; every other prediction is labelled a prediction.
+ResNet8 and the anomaly detection network on cim_gseq) are validated against RTL; every other prediction is labelled a prediction.
+
+Two sequencers (--seq):
+  cim_seq   the fixed-function sequencer of the default design (S+DWU), rules above (the default);
+  cim_gseq  the descriptor-driven sequencer (ResNet8, anomaly detection). Added 2026-12-18, AFTER all of its results: it computes
+            from the model file what resnet_sched.py (frozen at b610c36, before ResNet8's RTL) and ad_sched.py (frozen at cfd1a4b,
+            before the anomaly detection RTL) computed with hand-written shapes. Their constants and their pass loop are imported,
+            not copied; --gseq-rule picks the rule as frozen at either commit. --self-check shows that both frozen predictions
+            are reproduced exactly, operation by operation.
 """
 import argparse
 import json
@@ -380,6 +388,135 @@ def summarise(layers, name):
                 leak_uw=leak, power_uw=pw, fits=fits, max_layer_tiles=max(L["tiles"] for L in layers))
 
 
+# ---------------------------------------------------------------- 4b and 5b. map and predict for cim_gseq
+GSEQ_WORD_CH = 8                          # cim_gseq's ACT memory: 64-bit words, 8 int8 channels
+GSEQ_TILES = 128                          # tile slots of the board builds (no front-end tiles reserved)
+# The rule as frozen with each network's gates. b610c36: docs/NET2_GATES.md (ResNet8), model/resnet_sched.py. cfd1a4b: docs/AD_GATES.md,
+# model/ad_sched.py: a fully connected layer is a 1 x 1 convolution on a 1 x 1 map (dense mode), and two residuals measured on ResNet8's
+# RTL are added to every convolution or dense layer: +1 cycle, and +9 once per run (fetching the first record). ADD and pooling keep
+# b610c36's rule in both (ResNet8's RTL showed -2 per ADD; that residual was never frozen into a rule and is not applied).
+GSEQ_RULES = {"b610c36": dict(per_layer=0, first=0, fc="allowance"),
+              "cfd1a4b": dict(per_layer=1, first=9, fc="dense")}
+
+
+def gseq_words(rows, cin):
+    """ACT words gathered for each row tile of a layer: the distinct (tap, 8-channel word) pairs among its rows (rows are tap-major,
+    cin per tap). Equals resnet_sched.conv_cycles's word counts and ad_sched.dense's (checked in self_check)."""
+    return [len({(x // cin, (x % cin) // GSEQ_WORD_CH) for x in range(lo, min(lo + TILE_ROWS, rows))}) for lo in range(0, rows, TILE_ROWS)]
+
+
+def map_gseq(g, rule="cfd1a4b"):
+    import resnet_sched as rs                                # frozen at b610c36: constants
+    from ad_sched import gseq_cycles                         # frozen at cfd1a4b: the pass loop of resnet_sched.conv_cycles, words as input
+    R_ = GSEQ_RULES[rule]
+    layers = []
+    for op in g["ops"]:
+        name = op["op"]
+        if name in ("RESHAPE", "SOFTMAX"):
+            continue
+        x, y = op["inputs"][0], op["outputs"][0]
+        H, W, C = x["shape"][-3:] if len(x["shape"]) == 4 else [1, 1, x["shape"][-1]]
+        Ho, Wo, Co = y["shape"][-3:] if len(y["shape"]) == 4 else [1, 1, y["shape"][-1]]
+        L = dict(op=name, in_shape=x["shape"], out_shape=y["shape"], tiles=0, passes=0)
+        first = R_["first"] if not layers else 0
+        if name == "CONV_2D" or (name == "FULLY_CONNECTED" and R_["fc"] == "dense"):
+            w = op["inputs"][1]["shape"]                     # conv [Co, kh, kw, Cin]; FC [Co, Cin]
+            rows, cin = int(np.prod(w[1:])), w[-1]
+            words = gseq_words(rows, cin)
+            R, Cc = len(words), -(-Co // TILE_COLS)
+            base = gseq_cycles(Ho * Wo, words, Cc)
+            L.update(engine="CIM" + (" (dense mode)" if name == "FULLY_CONNECTED" else ""), rows=rows, R=R, C=Cc, tiles=R * Cc,
+                     passes=Ho * Wo * R * Cc, words=words, rule_cycles=base, cycles=base + R_["per_layer"] + first,
+                     rule=f"pass loop ({Ho * Wo} positions, words {min(words)}{'..' + str(max(words)) if len(set(words)) > 1 else ''} per row tile, C {Cc})"
+                          + (f" + {R_['per_layer'] + first}" if R_["per_layer"] + first else ""))
+        elif name == "FULLY_CONNECTED":                      # b610c36: one gathered vector, one pass, its requantisation
+            n_in = op["inputs"][1]["shape"][1]
+            ok = n_in <= TILE_ROWS and Co <= TILE_COLS
+            c = (1 + -(-n_in // GSEQ_WORD_CH) + rs.GAT + rs.D + rs.DONE + -(-Co // rs.RQ_PER) + rs.RQ_LAT + rs.WB + rs.BAR) if ok else None
+            L.update(engine="CIM (FC allowance)", rows=n_in, R=1, C=1, tiles=1, passes=1, cycles=None if c is None else c + first,
+                     rule="1 + words + GAT + D + DONE + results/2 + RQ_LAT + WB + BAR" if ok else "not in this rule: more than one tile")
+        elif name == "ADD":
+            n = Ho * Wo * Co
+            L.update(engine="adder", elements=n, cycles=-(-n // rs.ADD_LANES) + rs.ADD_LAT + rs.BAR + first, rule="elements / 2 + 12 + 4")
+        elif name == "AVERAGE_POOL_2D":
+            n = H * W * -(-C // GSEQ_WORD_CH)
+            L.update(engine="pool", words=n, cycles=n + rs.POOL_LAT + rs.BAR + first, rule="input words + 10 + 4")
+        else:
+            L.update(engine="not supported by cim_gseq", cycles=None)
+        layers.append(L)
+    return layers
+
+
+def summarise_gseq(layers, name, rule):
+    cyc = [L["cycles"] for L in layers]
+    net = sum(L["tiles"] for L in layers)
+    return dict(name=name, seq="cim_gseq", rule=rule, tiles_network=net, tiles_total=net, max_layer_tiles=max(L["tiles"] for L in layers),
+                passes=sum(L["passes"] for L in layers), cycles=None if None in cyc else int(sum(cyc)),
+                fits=dict(tiles=net <= GSEQ_TILES, ops=None not in cyc), energy_nj=None,
+                energy_note="no energy model for cim_gseq (the unit costs are calibrated on cim_seq only)")
+
+
+# RTL cycle counts [M], per operation: docs/NET2_RESULTS.md (N2) and docs/AD_RESULTS.md
+RTL_RESNET8 = [9262, 27684, 27684, 8206, 13860, 23076, 4638, 4110, 11556, 20772, 2336, 2062, 526, 42]
+RTL_AD = [765, 180, 180, 180, 54, 101, 180, 180, 180, 756]
+MLPERF = os.path.join(HERE, "..", "..", "mlperf_tiny", "tiny", "benchmark", "training")
+SELF_CHECK_MODELS = dict(
+    dscnn=os.path.join(HERE, "..", "..", "kws_gate", "mlperf_tiny_kws", "trained_models", "kws_ref_model.tflite"),
+    resnet8=os.path.join(MLPERF, "image_classification", "trained_models", "pretrainedResnet_quant.tflite"),
+    ad=os.path.join(MLPERF, "anomaly_detection", "trained_models", "ad01_int8.tflite"))
+
+
+def self_check():
+    """Each network's cycles as computed by this file from the model alone, against the prediction frozen before its RTL and the RTL."""
+    import hashlib
+    import resnet_sched as rs
+    from ad_sched import dense
+    from resnet_int import PARAMS
+    out = []
+    # the word counts the frozen scripts wrote by hand
+    P = np.load(PARAMS)
+    for n, (_, _, cin, k) in rs.CONV.items():
+        assert gseq_words(k * k * cin, cin) == rs.conv_cycles(n, P)[2], n
+    for n_in in range(1, 1025):
+        assert gseq_words(n_in, n_in) == [-(-min(TILE_ROWS, n_in - TILE_ROWS * r) // GSEQ_WORD_CH) for r in range(dense(n_in, 16)["R"])], n_in
+    out.append("word counts: = resnet_sched.py on its 9 convolutions, = ad_sched.py for every dense layer of 1 to 1,024 inputs")
+    # keyword spotting on cim_seq: unchanged
+    s = summarise(map_and_predict(parse(SELF_CHECK_MODELS["dscnn"])), "dscnn")
+    d4 = json.load(open(os.path.join(HERE, "dwu_prediction.json")))["D4"]
+    assert s["cycles"] == d4["cycles"] == 67789 and s["tiles_network"] == 21, s["cycles"]
+    assert all(s["counts"][k] == d4[k2] for k, k2 in (("passes", "engine_passes"), ("act_reads", "act_reads"),
+                                                       ("act_byte_writes", "act_byte_writes"), ("requant", "requant"), ("macs", "dwu_macs")))
+    out.append(f"MLPerf Tiny DS-CNN, cim_seq: {s['cycles']} cycles and its counters = model/dwu_prediction.json (frozen 95b8cf8) = RTL 67,789")
+    # ResNet8 on cim_gseq
+    g = parse(SELF_CHECK_MODELS["resnet8"])
+    frozen = json.load(open(os.path.join(HERE, "resnet_prediction.json")))
+    for rule in GSEQ_RULES:
+        L = map_gseq(g, rule)
+        c = [x["cycles"] for x in L]
+        if rule == "b610c36":
+            assert c == [o["cycles"] for o in frozen["ops"]] and sum(c) == frozen["total"] == 155811, c
+            assert sum(x["tiles"] for x in L) == 86 and sum(x["passes"] for x in L) == 15617
+            out.append(f"ResNet8, cim_gseq, rule b610c36: {sum(c)} cycles, all 14 operations = model/resnet_prediction.json (frozen before "
+                       f"the RTL); RTL {sum(RTL_RESNET8)} (+{sum(RTL_RESNET8) - sum(c)}); tiles 86, passes 15,617 = RTL")
+        else:
+            conv = [i for i, x in enumerate(L) if x["op"] == "CONV_2D"]
+            assert all(c[i] == RTL_RESNET8[i] for i in conv)
+            out.append(f"ResNet8, cim_gseq, rule cfd1a4b: its 9 convolutions = RTL (where the two residuals were measured: calibration, "
+                       f"not a test); FC in dense mode {c[-1]} (ResNet8's program uses the FC operation, RTL 42)")
+    # anomaly detection on cim_gseq
+    path = SELF_CHECK_MODELS["ad"]
+    ad = json.load(open(os.path.join(HERE, "ad_prediction.json")))
+    assert hashlib.sha256(open(path, "rb").read()).hexdigest() == ad["model_sha256"]
+    L = map_gseq(parse(path), "cfd1a4b")
+    c = [x["cycles"] for x in L]
+    assert c == [r["cycles"] for r in ad["layers"]] and [x["rule_cycles"] for x in L] == [r["rule"] for r in ad["layers"]] and sum(c) == 2756, c
+    assert [x["tiles"] for x in L] == [r["tiles"] for r in ad["layers"]] and sum(x["tiles"] for x in L) == 266
+    assert c == RTL_AD
+    out.append(f"Anomaly detection, cim_gseq, rule cfd1a4b: {sum(c)} cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) "
+               f"= RTL; tiles 266")
+    return out
+
+
 # ---------------------------------------------------------------- inputs
 def make_inputs(g, n_random, real, real_n, seed=1):
     shape = g["input"]["shape"]
@@ -407,13 +544,17 @@ def make_inputs(g, n_random, real, real_n, seed=1):
 
 
 # ---------------------------------------------------------------- report
-def report(path, name, n_random, real, real_n, dw_on_unit=True):
+def report(path, name, n_random, real, real_n, dw_on_unit=True, seq="cim_seq", rule="cfd1a4b"):
     g = parse(path)
     xs, src = make_inputs(g, n_random, real, real_n)
     per_op, cls = check(path, g, xs)
     b = bounds(g)
-    layers = map_and_predict(g, dw_on_unit)
-    s = summarise(layers, name)
+    if seq == "cim_gseq":
+        layers = map_gseq(g, rule)
+        s = summarise_gseq(layers, name, rule)
+    else:
+        layers = map_and_predict(g, dw_on_unit)
+        s = summarise(layers, name)
     res = dict(model=os.path.abspath(path), name=name, ops=[o["op"] for o in g["ops"]],
                exact=dict(inputs=len(xs), source=src, per_op=per_op, all_exact=all(r["wrong"] == 0 for r in per_op), class_diff=cls),
                bounds=b, layers=layers, summary=s)
@@ -430,6 +571,12 @@ def report(path, name, n_random, real, real_n, dw_on_unit=True):
     md += ["", "| Layer | Engine | Tiles | Passes | Cycles [prediction] | Rule |", "|---|---|---:|---:|---:|---|"]
     for L in layers:
         md.append(f"| {L['op']} {L['out_shape']} | {L['engine']} | {L['tiles']} | {L['passes']} | {L['cycles']} | {L.get('rule', '')} |")
+    if seq == "cim_gseq":
+        md += ["", f"Sequencer `cim_gseq`, rule as frozen at `{rule}`. Tiles: **{s['tiles_network']}** (largest layer {s['max_layer_tiles']}); "
+               f"fits the {GSEQ_TILES}-tile board build: {s['fits']['tiles']}; operators supported: {s['fits']['ops']}.",
+               f"Network cycles [prediction], go to done: **{s['cycles']}**; passes {s['passes']}.", f"Energy: {s['energy_note']}."]
+        open(os.path.join(OUT_DIR, f"{name}.md"), "w").write("\n".join(md) + "\n")
+        return res
     md += ["", f"Tiles: network {s['tiles_network']} + front-end {FE_TILES} = **{s['tiles_total']}** ({s['macros']} macros of {TILES_PER_MACRO}); "
            f"largest layer {s['max_layer_tiles']}; activation tensor up to {s['act_words_peak_tensor']} words (two buffers of 1,250 today).",
            f"Fits today's hardware: tiles {s['fits']['tiles']}, activation memory {s['fits']['act']}, depthwise unit's 3x3 stride-1 layers {s['fits']['dwu']}, operators {s['fits']['ops']}.",
@@ -442,15 +589,25 @@ def report(path, name, n_random, real, real_n, dw_on_unit=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("model")
+    ap.add_argument("model", nargs="?")
     ap.add_argument("--name")
     ap.add_argument("--random", type=int, default=50)
     ap.add_argument("--real", default="none", choices=["kws", "cifar", "none"])
     ap.add_argument("--real-n", type=int, default=100)
     ap.add_argument("--dw-on-cim", action="store_true", help="map depthwise layers on block-diagonal tiles (S) instead of the unit")
+    ap.add_argument("--seq", default="cim_seq", choices=["cim_seq", "cim_gseq"], help="target sequencer (default cim_seq)")
+    ap.add_argument("--gseq-rule", default="cfd1a4b", choices=list(GSEQ_RULES), help="cim_gseq rule as frozen at this commit (default: the latest)")
+    ap.add_argument("--self-check", action="store_true", help="reproduce the three frozen predictions from the model files, then stop")
     a = ap.parse_args()
-    name = a.name or os.path.splitext(os.path.basename(a.model))[0]
-    r = report(a.model, name, a.random, a.real, a.real_n, not a.dw_on_cim)
+    if a.self_check:
+        for line in self_check():
+            print(line)
+        print("self-check: PASS")
+        sys.exit(0)
+    if not a.model:
+        ap.error("a model file is needed (or --self-check)")
+    name = a.name or os.path.splitext(os.path.basename(a.model))[0] + ("_gseq" if a.seq == "cim_gseq" else "")
+    r = report(a.model, name, a.random, a.real, a.real_n, not a.dw_on_cim, a.seq, a.gseq_rule)
     s = r["summary"]
     print(f"{name}: exact {r['exact']['all_exact']} on {r['exact']['inputs']} inputs; tiles {s['tiles_total']}; cycles {s['cycles']}; "
           f"energy {s['energy_nj']} nJ; fits {s['fits']}")
