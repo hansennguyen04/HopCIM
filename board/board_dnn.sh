@@ -24,7 +24,8 @@ L="$(ls -t "${ELF%.elf}"_board_*.uart.log 2>/dev/null | head -1)"
 OUT="${L%.uart.log}"
 tr -d '\000\r' < "$L" | sed '/^$/d' | tee "$OUT.txt"
 grep -q "^done" "$OUT.txt" || { echo "NOT FINISHED (no result; may be repeated): see $OUT.*.log"; exit 1; }
-if diff <(grep -v "^program\|^$" "$REF") "$OUT.txt" > "$OUT.diff"; then
+# the reference without its first line, "program <sha>", which sim/run_dnn_soc.sh adds (the firmware prints its own "program: ..." line, which stays)
+if diff <(sed '1{/^program [0-9a-f]\{16\}$/d}' "$REF" | sed '/^$/d') "$OUT.txt" > "$OUT.diff"; then
     echo "N7: PASS, every line equals the system simulation's ($(basename "$L"))"
 else
     echo "N7: NOT equal to the system simulation ($(basename "$L")):"; cat "$OUT.diff"; exit 1
