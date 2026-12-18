@@ -3,13 +3,16 @@
 Gates: [`NET5_GATES.md`](NET5_GATES.md) with the design note [`NET5_DESIGN.md`](NET5_DESIGN.md), frozen at commit `564b986` before any RTL of the
 general convolution mode existed, SHA-256 in `NET5_GATES.sha256`, unchanged.
 
-**Result so far, 2026-12-18: G1 to G4 and G6 pass in RTL at the first attempt, and the cycles equal the prediction in every layer, the gather-paced
-layer c0 included (46,002 against 46,002). G5 (a) and (b) pass. K = 68 is fixed by the system simulation. G5 (c) passes (system clock). The regression suite passes, 68 of 68. Still open: G7 (board).**
+**Result, 2026-12-18: all seven gates pass. G1 to G4 and G6 pass in RTL at the first attempt, and the cycles equal the prediction in every layer, the
+gather-paced layer c0 included (46,002 against 46,002). On the board (G7) all 3,160 checks are exact and all 100 runs take the prediction + K, K = 68 as
+fixed and committed before the board was used; the same bitstream runs DNN-S, anomaly detection, keyword spotting and ResNet8 with their earlier board
+results.**
 
-What it shows so far: the cycle rule, with its constants unchanged since ResNet8, predicted every layer of ARM's CNN-S before the RTL of the mode that
+What it shows: the cycle rule, with its constants unchanged since ResNet8, predicted every layer of ARM's CNN-S before the RTL of the mode that
 runs it was written, including c0, whose 40 words per pass make the gather, not the engine, set the pace: a regime no earlier network had. The first
 RTL that ran gave TensorFlow Lite Micro's outputs on all 6,890 inputs and the predicted cycles in every layer; no file of the RTL, the flow, the bench or
-the program was changed after that run. Evidence class: RTL simulation; no claim about power, area efficiency, speed or accuracy.
+the program was changed after that run. On the FPGA the 20 inputs give the same outputs in every layer and the predicted cycles + K in every run. Evidence
+class: RTL simulation, system simulation and one FPGA board; no claim about power, area efficiency, speed or accuracy.
 
 **Always said with it (gate §7):** one author wrote the design note, the rule and the RTL, and the RTL was written after the rule to the design note's
 timing contract. The test shows that a rule written at the level of that contract stays cycle-exact for a new mode built to it, including where the
@@ -28,7 +31,7 @@ gather sets the pace; it does not show that the rule predicts hardware designed 
 | G5 (b) synthesis with `GCONV = 0` | `syn/ooc.tcl`, the endpoint in the board's configuration, placed and routed out of context, Vivado 2024.1, on `rtl/` at `704882a` and now (`SEQ_GCONV` at its default 0): **all 20 primitive counts identical** (14,495 LUTs, 10,675 registers, 65.5 block-RAM tiles, 168 DSPs); `sim/logs/net5_g5b/` | pass |
 | G5 (c) bitstream timing | `xheep/build.sh <tree> gconv-256` (tree from the 11-patch series, `configs/kws_nexys_256k.py`): `xheep_nexys_bscan_cim128kgconv.bit`, sha256 `c6e4d5bfa4123d93d0b4ad3a7b4d686bf173832a3fd14aff8dddd33fc96b113a`. **System clock (15.36 MHz): setup slack +15.224 ns, hold +0.229 ns, no failing endpoint in it** (BT4: +15.950, +0.227). Vivado's design-wide summary is not met, as for every earlier HopCIM bitstream: −12.902 ns setup (64 endpoints) and −0.664 ns hold (9 endpoints), all on the crossing to X-HEEP's stock, unused SPI-slave clock (BT4: −12.313 ns on 64, −0.395 ns on 7) | pass |
 | G6 the test can fail | 6 of 6 broken variants caught (table below) | pass |
-| G7 board | system simulation first: 3,160 checks (40 maps by CRC-32, 3,120 bytes), 0 wrong; all 100 runs = prediction + 68 (section below). Board: not yet run | |
+| G7 board | system simulation first: 3,160 checks (40 maps by CRC-32, 3,120 bytes), 0 wrong; all 100 runs = prediction + 68. **Board: 3,160 checks, 0 wrong; all 100 runs = prediction + 68; every line equals the system simulation's.** Same bitstream: DNN-S, anomaly detection (three parts), keyword spotting (60 of 60 runs exact, 67,856 cycles) and ResNet8 (20 of 20 exact, 155,882 cycles), their earlier board results (section below) | pass |
 
 G1 to G3 passed on the first run, with no fix to the RTL, the flow, the bench or the program, so "at the first attempt" may be said (gate §6). G4 is
 judged on that run. The RTL of that run: `rtl/cim_gseq.sv` sha256 `f01dc9869e7459ec…`, `rtl/cim_endpoint.sv` `e527c721be9e96ef…` (115 lines added,
@@ -87,6 +90,39 @@ run c0..d4: 46070..46070 cycles, predicted 46002, K 68..68; d4 0 wrong bytes
 HopCIM cnn: -> PASS
 done
 ```
+
+## The board run (G7)
+
+One run, 2026-12-18 13:14, `board/board_cnn.sh` (all five parts), nothing repeated. Bitstream `xheep_nexys_bscan_cim128kgconv.bit`, sha256
+`c6e4d5bfa4123d93…`, as committed above. Logs in `planenest/hw`, each with a `.txt` copy without NUL and CR bytes and, for the programs compared line by
+line, an empty `.diff`:
+
+| Part | Program | UART log (sha256) | Result | Earlier board result |
+|---|---|---|---|---|
+| CNN-S (G7) | `hopcim_cnn_nexys_15m36.elf` `0eed3aca6f325dcf…`, the one of the system simulation | `hopcim_cnn_nexys_15m36_board_20261218_131418.uart.log` (`27fd31910039e8e1…`) | 3,160 checks, 0 wrong; 100 runs, K 68..68; every line equals the system simulation's | none (first run) |
+| DNN-S | `hopcim_dnn_nexys_15m36.elf` `4ea4f1ec4ba51db6…` | `hopcim_dnn_nexys_15m36_board_20261218_131431.uart.log` (`2e090c424a494459…`) | 8,880 values, 0 wrong; 80 runs, K 67..67; every line equals the system simulation's | N7 (`NET4_RESULTS.md`, BT4 bitstream): the same log, byte for byte (same SHA-256) |
+| Anomaly detection, three parts | `hopcim_ad_nexys_15m36.elf` | `hopcim_ad_nexys_15m36_board_20261218_131444.uart.log` (`a3eba8fe9b2c3197…`) | 33,440 values, 0 wrong; 200 runs, K 68..68; every line equals the simulation's | BT5, BT6 (`AD_BOARD_RESULTS.md`): the same |
+| Keyword spotting (DS-CNN) | `hopcim_seq_dwu_nexys.elf` | `hopcim_seq_dwu_nexys_board_20261218_131505.uart.log` (`b0150b0b8bc2154d…`) | 60 of 60 runs bit-exact, 67,856..67,856 cycles; predictions = golden 20/20 | BT7: the same |
+| ResNet8 | `hopcim_resnet_nexys_15m36.elf` | `hopcim_resnet_nexys_15m36_board_20261218_131614.uart.log` (`35a1b04935eb95bb…`) | 20 of 20 images bit-exact, 155,882..155,882 cycles | BT7: the same |
+
+The keyword-spotting and ResNet8 programs predate the `done` line, so the runner waits its time limit and prints `timeout`; the script judges them by
+their result lines, as in BT7. The CNN-S board log (without the simulation's first line, `program 0eed3aca6f325dcf`):
+
+```
+HopCIM cnn: ARM CNN-S, 20 inputs, 5 layers, 490 inputs per window, 84 tiles
+program: the flow's files, tiles 16a36407 params 15be7ecd desc 4a0a73ec net 2a4de3cf
+loaded 84 tiles, 224 parameter entries, 5 records; 0 wrong column sums
+run c0..c0: 22514..22514 cycles, predicted 22446, K 68..68; c0 0 wrong maps (CRC-32)
+run c0..c1: 45590..45590 cycles, predicted 45522, K 68..68; c1 0 wrong maps (CRC-32)
+run c0..d2: 45914..45914 cycles, predicted 45846, K 68..68; d2 0 wrong bytes
+run c0..d3: 46016..46016 cycles, predicted 45948, K 68..68; d3 0 wrong bytes
+run c0..d4: 46070..46070 cycles, predicted 46002, K 68..68; d4 0 wrong bytes
+3160 checks (maps and bytes), 0 wrong; 100 runs, 0 lost results; cycles - prediction: 68..68
+HopCIM cnn: -> PASS
+done
+```
+
+The script's verdict: `G7: every part asked for passed`.
 
 ## Files
 
