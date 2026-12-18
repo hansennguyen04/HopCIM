@@ -1,0 +1,102 @@
+2026-12-18 10:39:43.664386: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+{
+ "model": "cnn_s_quantized.tflite",
+ "model_sha256": "32d791ecf6e111af33f512f694319e22826829a566d6bd3ffc431028a6d88d4d",
+ "tflite_micro": "0.dev20261112231828-gc0ecf6f",
+ "features": {
+  "sample_rate": 16000,
+  "window_samples": 640,
+  "stride_samples": 320,
+  "mfcc": 10,
+  "source": "ARM ML-Zoo cnn_small data_preprocessing.py (= dnn_small's); 40 ms / 20 ms windows as Hello Edge's CNN"
+ },
+ "program": {
+  "rule": "net5",
+  "files": {
+   "tiles.hex": "16a36407cd3203566987882e9749adb72e4bccbbfa478eb8ac42662a13a1e473",
+   "params.hex": "15be7ecdbf400912b2078f6c136922218c719eaff623be37a6d309818b3b0f04",
+   "desc.hex": "4a0a73ec28b716d2afb915ad518f8a4acf088c795efd6c63f5d97bf80b82c1c7",
+   "net.hex": "2a4de3cfa0e8a2342d428c479362347984a160c5d87ad7addc0e134d64c03030"
+  }
+ },
+ "real": {
+  "inputs": 4890,
+  "inputs_sha256": "927f929133125b8be9ceefae92ca4b4f63b72fd7e05d74b36e7a65ce673a8990",
+  "logits_sha256": "618c088058166cf61bef0d36942d164eb9844ea6d29efe0493938092ffd90942",
+  "layer_outputs_sha256": [
+   "87ea0fc916c45ce35f5641828d792f920b73fb73e7041d07622d06eb9f8aa5f3",
+   "2c9d47840784c3faa115ce32a19d60d49f17dd7b3ca18bcbe4152edf3fc480c3",
+   "d11cc95b490bbbf194e8c3bc8d302a69f0a6f46abb1e9ca72a85850faeade42f",
+   "95963d98fbb792c2176c0de76fd6530728593082ec7aa515516818feef60f418",
+   "618c088058166cf61bef0d36942d164eb9844ea6d29efe0493938092ffd90942"
+  ],
+  "softmax_sha256": "2daf4d4690f7d936f26ccb3abb93e49535f7e009f5aec6017cf2722177dbe29b",
+  "integer_model_wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "inputs_with_special_accumulator": 0,
+  "largest_accumulator": [
+   103867,
+   222306,
+   77836,
+   26088,
+   315930
+  ],
+  "program_model_wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "program_model_padded_channels_wrong": 0,
+  "clipped_input_values": 578,
+  "class_equals_label": 0.8752556237218814
+ },
+ "stress": {
+  "inputs": 2000,
+  "inputs_sha256": "709d8ba1c4b9b56867d2a53b8b7ab306dd8c6fa51d4f6e13f951da2a51360bb0",
+  "logits_sha256": "c92377d40a94a57491bcd91269cc910d24f56ef5288b493ade3e811ee2508e19",
+  "layer_outputs_sha256": [
+   "dd95a083c6cd7c40e3802805738f09964560e3aff9d69e26761bd3444bb91724",
+   "2dcc333e0d5fb032af5175373ff6ef011693338d0669e813638f155d9574fbe6",
+   "e1afb2e2f698425153b64706d7eceb1d6dab417ce042f903c404f023480234fa",
+   "f4c2db1d18709d6c0e260d84d80f54304b0dfaa58d796b402d1a4f1bfb3375b0",
+   "c92377d40a94a57491bcd91269cc910d24f56ef5288b493ade3e811ee2508e19"
+  ],
+  "softmax_sha256": "ceae75d343dddd545a5f0a10f08baee491fadd734c36da573bea4974d32945b8",
+  "integer_model_wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "inputs_with_special_accumulator": 0,
+  "largest_accumulator": [
+   267043,
+   779412,
+   546433,
+   74967,
+   498589
+  ],
+  "program_model_wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "program_model_padded_channels_wrong": 0
+ }
+}
+20 inputs for every layer: [('real', 0), ('real', 489), ('real', 978), ('real', 1467), ('real', 1956), ('real', 2445), ('real', 2934), ('real', 3423), ('real', 3912), ('real', 4401), ('stress', 0), ('stress', 1), ('stress', 2), ('stress', 3), ('stress', 4), ('stress', 5), ('stress', 6), ('stress', 7), ('stress', 8), ('stress', 9)]
+
+real	1m26.517s
+user	1m26.054s
+sys	0m2.792s

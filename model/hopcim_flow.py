@@ -269,15 +269,23 @@ def bounds(g):
             wsum = np.abs(w[0]).reshape(-1, w.shape[-1]).sum(0)
         else:
             wsum = np.abs(w.reshape(w.shape[0], -1)).sum(1)
-        b = np.abs(bt["data"]) if bt is not None and "data" in bt else 0
+        braw = bt["data"].astype(np.int64) if bt is not None and "data" in bt else np.zeros(1, np.int64)
+        b = np.abs(braw)
         prod = xmax * wsum
+        # exact reachable range of accumulator + bias for independent int8 inputs: each product at its own extreme of x - zin
+        W2 = w[0].reshape(-1, w.shape[-1]).T if op["op"] == "DEPTHWISE_CONV_2D" else w.reshape(w.shape[0], -1)
+        W2 = W2.astype(np.int64)
+        lo_x, hi_x = -128 - zin, 127 - zin
+        r_hi = int((np.maximum(W2 * hi_x, W2 * lo_x).sum(1) + braw).max())
+        r_lo = int((np.minimum(W2 * hi_x, W2 * lo_x).sum(1) + braw).min())
         tot = prod + b
         bits = int(math.ceil(math.log2(float(tot.max()) + 1))) + 1
         y = op["outputs"][0]
         q, s = requant_params(xi, wt, y, len(np.atleast_1d(wsum)))
         r = dict(op=op["op"], out=y["shape"], x_minus_zp_bits=int(math.ceil(math.log2(xmax + 1))) + 1, acc_max=int(tot.max()), acc_bits=bits,
                  int32_ok=bits <= 32, engine48_ok=bits <= ENGINE_ACC_BITS, q_min=int(q.min()), q_max=int(q.max()),
-                 shift_min=int(s.min()), shift_max=int(s.max()), act=op["opt"].get("act"))
+                 shift_min=int(s.min()), shift_max=int(s.max()), act=op["opt"].get("act"),
+                 acc_reach=[r_lo, r_hi], acc_reach_bits=max(r_hi, -r_lo).bit_length() + 1)
         if op["op"] == "DEPTHWISE_CONV_2D":
             pb = int(math.ceil(math.log2(float(prod.max()) + 1))) + 1
             r.update(dwu_products_bits=pb, dwu20_ok=pb <= DWU_ACC_BITS)
@@ -397,9 +405,14 @@ GSEQ_TILES = 128                          # tile slots of the board builds (no f
 # b610c36's rule in both (ResNet8's RTL showed -2 per ADD; that residual was never frozen into a rule and is not applied).
 # net4 (docs/NET4_GATES.md, frozen with it): cfd1a4b with the dense mode's word count as the RTL gathers it (rtl/cim_gseq.sv: one code per
 # layer; docs/NET4_FEASIBILITY.md section 2). Same cycles as cfd1a4b on every layer of ResNet8 and the anomaly detection network.
+# net5 (docs/NET5_GATES.md, frozen with it): net4, unchanged for every convolution the first mode runs, plus the general convolution mode of
+# docs/NET5_DESIGN.md for the others (rectangular kernels and maps, a stride per axis, VALID padding). Its row tiles gather one word per tap
+# for a map of one channel (bytes, 64 taps a row tile), else the words per pixel as stored (2 per column tile of the layer that wrote it);
+# a dense layer after it reads the map as stored, padded channels included. The pass loop and its constants are not changed.
 GSEQ_RULES = {"b610c36": dict(per_layer=0, first=0, fc="allowance"),
               "cfd1a4b": dict(per_layer=1, first=9, fc="dense"),
-              "net4": dict(per_layer=1, first=9, fc="dense", dense_words="rtl")}
+              "net4": dict(per_layer=1, first=9, fc="dense", dense_words="rtl"),
+              "net5": dict(per_layer=1, first=9, fc="dense", dense_words="rtl", gconv=True)}
 GSEQ_RULE_LATEST = "net4"
 
 
@@ -418,23 +431,74 @@ def gseq_words(rows, cin):
     return [len({(x // cin, (x % cin) // GSEQ_WORD_CH) for x in range(lo, min(lo + TILE_ROWS, rows))}) for lo in range(0, rows, TILE_ROWS)]
 
 
+def gseq_conv_first_mode(op):
+    """True if cim_gseq's first convolution mode runs this CONV_2D (rtl/cim_gseq.sv header): K x K with K 1 or 3, one stride 1 or 2,
+    SAME padding, Cin 3, 16, 32 or 64, Cout 16, 32 or 64, square maps of 8, 16 or 32."""
+    o, (H, W, _), (co, kh, kw, ci) = op["opt"], op["inputs"][0]["shape"][-3:], op["inputs"][1]["shape"]
+    return (kh == kw and kh in (1, 3) and o["strideH"] == o["strideW"] and o["strideH"] in (1, 2) and o["padding"] == "SAME"
+            and ci in (3, 16, 32, 64) and co in (16, 32, 64) and H == W and H in (8, 16, 32))
+
+
+def gconv_geometry(op, stored_ch):
+    """The general convolution mode (docs/NET5_DESIGN.md) for one CONV_2D whose input map holds stored_ch bytes per pixel in ACT (1 for a
+    map of one channel, written as bytes; else 8 per word). Rows are tap-major: one row per tap in byte mode, 8 x words per pixel per tap
+    otherwise; taps in raster order (fy, then fx)."""
+    o, x, y = op["opt"], op["inputs"][0], op["outputs"][0]
+    H, W, _ = x["shape"][-3:]
+    Ho, Wo, _ = y["shape"][-3:]
+    co, kh, kw, ci = op["inputs"][1]["shape"]
+    byte = stored_ch == 1
+    wpp = 0 if byte else stored_ch // GSEQ_WORD_CH
+    bpp = 1 if byte else stored_ch
+    nt = TILE_ROWS if byte else TILE_ROWS // stored_ch
+    taps = kh * kw
+    R = -(-taps // nt)
+    Cc = next((c for c in (1, 2, 4) if TILE_COLS * c >= co), None)
+    sy, sx = o["strideH"], o["strideW"]
+    pad = (out_pad(H, kh, sy, o["padding"])[1], out_pad(W, kw, sx, o["padding"])[1])
+    last = ((Ho - 1) * sy + kh - 1) * W * bpp + ((Wo - 1) * sx + kw - 1) * bpp + bpp - 1          # last byte read
+    return dict(H=H, W=W, Ho=Ho, Wo=Wo, kh=kh, kw=kw, sy=sy, sx=sx, ci=ci, co=co, byte=byte, wpp=wpp, bpp=bpp, nt=nt, taps=taps, R=R, C=Cc,
+                words=[min(nt, taps - nt * r) * max(wpp, 1) for r in range(R)], SX=sx * bpp, SY=sy * W * bpp, FY=W * bpp, last_byte=last,
+                mode=0 if byte else {1: 1, 2: 2, 4: 3, 8: 4}.get(wpp), pad=pad, out_ch=TILE_COLS * Cc if Cc else None)
+
+
 def map_gseq(g, rule=GSEQ_RULE_LATEST):
     import resnet_sched as rs                                # frozen at b610c36: constants
     from ad_sched import gseq_cycles                         # frozen at cfd1a4b: the pass loop of resnet_sched.conv_cycles, words as input
     R_ = GSEQ_RULES[rule]
     layers = []
+    stored = {g["input"]["index"]: None}                     # net5: tensor -> (positions, bytes per position as stored in ACT), if not packed
     for op in g["ops"]:
         name = op["op"]
-        if name in ("RESHAPE", "SOFTMAX"):
+        if name == "RESHAPE":
+            stored[op["outputs"][0]["index"]] = stored.get(op["inputs"][0]["index"])
+            continue
+        if name == "SOFTMAX":
             continue
         x, y = op["inputs"][0], op["outputs"][0]
         H, W, C = x["shape"][-3:] if len(x["shape"]) == 4 else [1, 1, x["shape"][-1]]
         Ho, Wo, Co = y["shape"][-3:] if len(y["shape"]) == 4 else [1, 1, y["shape"][-1]]
         L = dict(op=name, in_shape=x["shape"], out_shape=y["shape"], tiles=0, passes=0)
         first = R_["first"] if not layers else 0
+        if name == "CONV_2D" and R_.get("gconv") and not gseq_conv_first_mode(op):
+            lay = stored.get(x["index"])
+            G = gconv_geometry(op, lay[1] if lay else (1 if C == 1 else None))
+            base = gseq_cycles(Ho * Wo, G["words"], G["C"])
+            L.update(engine="CIM (general convolution mode)", rows=G["taps"] * (1 if G["byte"] else G["bpp"]), R=G["R"], C=G["C"],
+                     tiles=G["R"] * G["C"], passes=Ho * Wo * G["R"] * G["C"], words=G["words"], rule_cycles=base,
+                     cycles=base + R_["per_layer"] + first, gconv=G,
+                     rule=f"pass loop ({Ho * Wo} positions, words {min(G['words'])}{'..' + str(max(G['words'])) if len(set(G['words'])) > 1 else ''}"
+                          f" per row tile, C {G['C']}) + {R_['per_layer'] + first}")
+            stored[y["index"]] = (Ho * Wo, G["out_ch"])
+            layers.append(L)
+            continue
         if name == "CONV_2D" or (name == "FULLY_CONNECTED" and R_["fc"] == "dense"):
             w = op["inputs"][1]["shape"]                     # conv [Co, kh, kw, Cin]; FC [Co, Cin]
             rows, cin = int(np.prod(w[1:])), w[-1]
+            lay = stored.get(x["index"]) if name == "FULLY_CONNECTED" and R_.get("gconv") else None
+            if lay:                                          # net5: a flattened map, read as stored (padded channels included)
+                rows = cin = lay[0] * lay[1]
+                L["act_input"] = dict(positions=lay[0], stored_channels=lay[1])
             words = dense_words_rtl(rows) if name == "FULLY_CONNECTED" and R_.get("dense_words") == "rtl" else gseq_words(rows, cin)
             R, Cc = len(words), -(-Co // TILE_COLS)
             base = gseq_cycles(Ho * Wo, words, Cc)
@@ -470,49 +534,86 @@ def summarise_gseq(layers, name, rule):
 
 
 def emit_dense(g, layers, outdir, model_path=None, rule=GSEQ_RULE_LATEST):
-    """The hardware program of a network of fully connected layers for cim_gseq's dense mode, as the CPU or a bench writes it: weight tiles
-    (tiles.hex), parameter entries (params.hex: bias, multiplier, right shift), layer records (desc.hex), and a layer table for a generic bench
-    (net.hex) and for people (prog.json). The layout is model/gen_ad_vectors.py's (self_check compares them). Every limit of the RTL is checked
-    (rtl/cim_gseq.sv); a network outside them is refused, not approximated."""
+    """The hardware program of a network for cim_gseq, as the CPU or a bench writes it: weight tiles (tiles.hex), parameter entries (params.hex:
+    bias, multiplier, right shift), layer records (desc.hex), and a layer table for a generic bench (net.hex) and for people (prog.json).
+    Fully connected layers use the dense mode; from rule net5 on, convolutions the first mode cannot run use the general convolution mode
+    (docs/NET5_DESIGN.md). The dense layout is model/gen_ad_vectors.py's (self_check compares them). Every limit of the RTL is checked
+    (rtl/cim_gseq.sv, docs/NET5_DESIGN.md); a network outside them is refused, not approximated."""
     import hashlib
     ops = [o for o in g["ops"] if o["op"] not in ("RESHAPE", "SOFTMAX")]
-    if not all(o["op"] == "FULLY_CONNECTED" for o in ops) or len(ops) != len(layers):
-        raise ValueError("emit: only networks of fully connected layers (cim_gseq dense mode)")
+    if len(ops) != len(layers) or not all(o["op"] == "FULLY_CONNECTED" or "gconv" in L for o, L in zip(ops, layers)):
+        raise ValueError("emit: only fully connected layers (dense mode) and, from rule net5, convolutions in the general convolution mode")
     if len(ops) > 15:
         raise ValueError("emit: at most 15 layers in one run (nops is 4 bits)")
+    gc = any("gconv" in L for L in layers)
+    latch = 24                                                # the result latch keeps 24 bits of each sum (rtl/cim_gseq.sv, lat)
+    rmax = 63 if GSEQ_RULES[rule].get("gconv") else 15
+    acc_bits = {i: r["acc_reach_bits"] for i, r in enumerate(bounds(g))}      # exact reachable range, signs included
     ntiles, nent = sum(L["tiles"] for L in layers), sum(TILE_COLS * L["C"] for L in layers)
     tiles = np.zeros((ntiles, TILE_ROWS, TILE_COLS), np.int8)
     prm = np.zeros((nent, 3), np.int64)
     desc, table, base, entry = [], [], 0, 0
-    n_first = ops[0]["inputs"][1]["data"].shape[1]
+    n_first = int(np.prod(ops[0]["inputs"][0]["shape"]))
     for k, (op, L) in enumerate(zip(ops, layers)):
         x, wt, bt = op["inputs"][:3]
         y = op["outputs"][0]
         w = wt["data"]
-        n_out, n_in = w.shape
+        n_out = w.shape[0]
         b = bt["data"] if bt is not None and "data" in bt else np.zeros(n_out, np.int64)
         q, s = requant_params(x, wt, y, n_out)
         act = op["opt"].get("act") or "NONE"
         R, C = L["R"], L["C"]
-        lim = {"row tiles <= 15": R <= 15, "column tiles <= 63": C <= 63, "tile base < 512": base + R * C <= 512,
+        G = L.get("gconv")
+        n_in = G["taps"] * G["ci"] if G else (L["act_input"]["positions"] * L["act_input"]["stored_channels"] if "act_input" in L else w.shape[1])
+        n_store = G["Ho"] * G["Wo"] * G["out_ch"] if G else n_out          # bytes the layer writes to ACT, as stored
+        lim = {f"row tiles <= {rmax}": R <= rmax, "column tiles <= 63": C <= 63, "tile base < 512": base + R * C <= 512,
                "parameter entries <= 2048": entry + TILE_COLS * C <= 2048, "activation NONE or RELU": act in ("NONE", "RELU"),
                "right shift 0..15": bool(((s <= 0) & (s >= -15)).all()), "bias in 24 bits": bool((np.abs(b) < 1 << 23).all()),
-               "multiplier in 31 bits": bool(((q >= 0) & (q < 1 << 31)).all()), "vector in one ACT bank": max(n_in, n_out) <= 2048 * GSEQ_WORD_CH}
+               "multiplier in 31 bits": bool(((q >= 0) & (q < 1 << 31)).all()), "vector in one ACT bank": max(n_in, n_store) <= 2048 * GSEQ_WORD_CH,
+               f"accumulator bound in the {latch}-bit result latch": acc_bits[k] <= latch}
+        if G:
+            lim.update({"VALID padding": G["pad"] == (0, 0), "taps <= 64": G["taps"] <= 64, "kernel width <= 16": G["kw"] <= 16,
+                        "output map <= 64 x 64, <= 1,024 positions": G["Ho"] <= 64 and G["Wo"] <= 64 and G["Ho"] * G["Wo"] <= 1024,
+                        "column tiles 1, 2 or 4": C in (1, 2, 4), "words per pixel 1, 2, 4 or 8 (or bytes)": G["mode"] is not None,
+                        "channels fit the words per pixel": G["byte"] and G["ci"] == 1 or (not G["byte"] and G["ci"] <= G["bpp"]),
+                        "reads inside one ACT bank": G["last_byte"] < 2048 * GSEQ_WORD_CH, "strides in 14 bits": max(G["SX"], G["SY"], G["FY"]) < 1 << 14})
         bad = [k2 for k2, v in lim.items() if not v]
         if bad:
-            raise ValueError(f"emit: layer d{k} outside the RTL's limits: {bad}")
+            raise ValueError(f"emit: layer {k} outside the RTL's limits: {bad}")
         full = np.zeros((TILE_ROWS * R, TILE_COLS * C), np.int8)
-        full[:n_in, :n_out] = w.T
+        if G:                                                 # rows: tap-major; one row per tap in byte mode, else bpp rows per tap
+            for t in range(G["taps"]):
+                fy, fx = divmod(t, G["kw"])
+                r0 = (t // G["nt"]) * TILE_ROWS + (t % G["nt"]) * (1 if G["byte"] else G["bpp"])
+                full[r0:r0 + G["ci"], :n_out] = w[:, fy, fx, :].T
+        elif "act_input" in L:                                # a flattened map as stored: row = position x stored channels + channel
+            P, Cs = L["act_input"]["positions"], L["act_input"]["stored_channels"]
+            Cr = w.shape[1] // P
+            for pos in range(P):
+                full[pos * Cs:pos * Cs + Cr, :n_out] = w[:, pos * Cr:(pos + 1) * Cr].T
+        else:
+            full[:w.shape[1], :n_out] = w.T
         for r in range(R):
             for c in range(C):
                 tiles[base + r * C + c] = full[TILE_ROWS * r:TILE_ROWS * (r + 1), TILE_COLS * c:TILE_COLS * (c + 1)]
         prm[entry:entry + n_out] = np.stack([b, q, -s], 1)
-        code, relu, src, dst = dense_code(n_in), int(act == "RELU"), k % 2, 1 - k % 2   # two ACT banks in turn; the input is in bank 0
+        relu, src, dst = int(act == "RELU"), k % 2, 1 - k % 2   # two ACT banks in turn; the input is in bank 0
         zin, zout = int(x["zp"][0]), int(y["zp"][0])
-        desc.append([(code << 4) | (src << 8) | (dst << 10) | (relu << 12) | (R << 19), ((zin & 255) << 8) | ((zout & 255) << 16), 0, 0, 0, 0,
-                     1 | (C << 1) | (base << 7) | ((entry // 16) << 16), 0])
-        table.append(dict(layer=f"d{k}", n_in=int(n_in), n_out=int(n_out), R=R, C=C, code=code, words=L["words"], tile_base=base, entry=entry,
-                          zin=zin, zout=zout, relu=bool(relu), shift=sorted(set((-s).tolist())), src_bank=src, dst_bank=dst, cycles=L["cycles"]))
+        w6 = (C << 1) | (base << 7) | ((entry // 16) << 16) | ((R >> 4) << 23)
+        if G:
+            desc.append([(src << 8) | (dst << 10) | (relu << 12) | ((TILE_COLS * C - 1) << 13) | ((R & 15) << 19),
+                         ((zin & 255) << 8) | ((zout & 255) << 16), G["SX"], G["SY"], G["FY"], 0, w6 | (1 << 25),
+                         (G["Wo"] - 1) | ((G["Ho"] - 1) << 6) | ((G["taps"] - 1) << 12) | ((G["kw"] - 1) << 18) | (G["mode"] << 22)])
+            code = None
+        else:
+            code = dense_code(n_in)
+            desc.append([(code << 4) | (src << 8) | (dst << 10) | (relu << 12) | ((R & 15) << 19), ((zin & 255) << 8) | ((zout & 255) << 16),
+                         0, 0, 0, 0, 1 | w6, 0])
+        t = dict(layer=f"{'c' if G else 'd'}{k}", n_in=int(n_in), n_out=int(n_store), R=R, C=C, code=code, words=L["words"], tile_base=base,
+                 entry=entry, zin=zin, zout=zout, relu=bool(relu), shift=sorted(set((-s).tolist())), src_bank=src, dst_bank=dst, cycles=L["cycles"])
+        if G:
+            t["gconv"] = {k2: G[k2] for k2 in ("H", "W", "Ho", "Wo", "kh", "kw", "sy", "sx", "ci", "co", "mode", "taps", "nt", "SX", "SY", "FY")}
+        table.append(t)
         base += R * C
         entry += TILE_COLS * C
     os.makedirs(outdir, exist_ok=True)
@@ -527,6 +628,8 @@ def emit_dense(g, layers, outdir, model_path=None, rule=GSEQ_RULE_LATEST):
                 tiles=ntiles, parameter_entries=nent, records=len(desc), total_cycles=int(sum(t["cycles"] for t in table)),
                 passes=int(sum(L["passes"] for L in layers)), layers=table,
                 files={f: hashlib.sha256(open(os.path.join(outdir, f), "rb").read()).hexdigest() for f in ("tiles.hex", "params.hex", "desc.hex", "net.hex")})
+    if gc:
+        prog["build"] = "cim_gseq with DENSE and GCONV (general convolution mode, docs/NET5_DESIGN.md)"
     json.dump(prog, open(os.path.join(outdir, "prog.json"), "w"), indent=1)
     return prog
 
@@ -538,7 +641,8 @@ MLPERF = os.path.join(HERE, "..", "..", "mlperf_tiny", "tiny", "benchmark", "tra
 SELF_CHECK_MODELS = dict(
     dscnn=os.path.join(HERE, "..", "..", "kws_gate", "mlperf_tiny_kws", "trained_models", "kws_ref_model.tflite"),
     resnet8=os.path.join(MLPERF, "image_classification", "trained_models", "pretrainedResnet_quant.tflite"),
-    ad=os.path.join(MLPERF, "anomaly_detection", "trained_models", "ad01_int8.tflite"))
+    ad=os.path.join(MLPERF, "anomaly_detection", "trained_models", "ad01_int8.tflite"),
+    dnn_s=os.path.expanduser("~/APlus_Project/ml_zoo_kws/cnn_dnn_fec0bb5/dnn_s_quantized.tflite"))
 
 
 def self_check():
@@ -583,7 +687,7 @@ def self_check():
     ad = json.load(open(os.path.join(HERE, "ad_prediction.json")))
     assert hashlib.sha256(open(path, "rb").read()).hexdigest() == ad["model_sha256"]
     g = parse(path)
-    for rule in ("cfd1a4b", "net4"):
+    for rule in ("cfd1a4b", "net4", "net5"):
         L = map_gseq(g, rule)
         c = [x["cycles"] for x in L]
         assert c == [r["cycles"] for r in ad["layers"]] and [x["rule_cycles"] for x in L] == [r["rule"] for r in ad["layers"]] and sum(c) == 2756, c
@@ -606,6 +710,24 @@ def self_check():
                    "that passed AD1 to AD6")
     else:
         out.append("Anomaly detection: tb/ad_vec missing, the written program was NOT compared (run model/gen_ad_vectors.py)")
+    # rule net5 (docs/NET5_GATES.md): the same as net4 on every operation of ResNet8 and DNN-S; DNN-S's frozen program byte for byte
+    g = parse(SELF_CHECK_MODELS["resnet8"])
+    assert all((a["cycles"], a["tiles"], a.get("words")) == (b["cycles"], b["tiles"], b.get("words"))
+               for a, b in zip(map_gseq(g, "net4"), map_gseq(g, "net5")))
+    out.append("ResNet8 and anomaly detection, rule net5: every operation = net4 (no convolution of ResNet8 needs the general mode)")
+    dnn = SELF_CHECK_MODELS["dnn_s"]
+    if os.path.exists(dnn):
+        import tempfile
+        g = parse(dnn)
+        frozen = json.load(open(os.path.join(HERE, "net4_prediction.json")))
+        assert hashlib.sha256(open(dnn, "rb").read()).hexdigest() == frozen["model_sha256"]
+        with tempfile.TemporaryDirectory() as td:
+            prog = emit_dense(g, map_gseq(g, "net5"), td, dnn, "net5")
+        assert prog["files"] == frozen["files"] and prog["total_cycles"] == 990, prog["files"]
+        out.append("ARM DNN-S, rule net5: the program written = the one frozen in model/net4_prediction.json (SHA-256 of all four files), "
+                   "990 cycles = RTL = board")
+    else:
+        out.append("ARM DNN-S: model file missing, rule net5 NOT compared with its frozen program")
     return out
 
 

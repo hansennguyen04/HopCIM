@@ -44,6 +44,7 @@ into the matching results document.
 | `AD_GATES.md` | `AD_RESULTS.md` | the third network, anomaly detection |
 | `AD_BOARD_GATES.md` | `AD_BOARD_RESULTS.md` | the third network on the board, in three parts |
 | `NET4_GATES.md` | `NET4_RESULTS.md` | the fourth network (ARM DNN-S), program and cycles from the flow; feasibility in `NET4_FEASIBILITY.md` |
+| `NET5_GATES.md` | `NET5_RESULTS.md` (after the runs) | the fifth network (ARM CNN-S): a general convolution mode in the gather sequencer, its cycles predicted by the flow before the RTL; design in `NET5_DESIGN.md` |
 
 Other studies: `REUSE_EVALUATION.md` (exact activation reuse), `SAME_AUDIO.md` (rate, phase and confirmation on
 identical speech), `TIMING_SENSITIVITY.md` (CIM timing).
