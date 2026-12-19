@@ -1,0 +1,14 @@
+{
+ "general_shapes": 957,
+ "dense_shapes": 6032,
+ "single_cases": 9860,
+ "programs": 400,
+ "layers_in_programs": 3365,
+ "predicted_cycles_single": 79472711,
+ "gather_paced_shapes": 165,
+ "contract_differs_from_rule": 0,
+ "rule": "ad_sched.gseq_cycles + 1 per layer + 9 for the first (net5)",
+ "seed": 20261219,
+ "cases_sha256": "3e2704a5df4b1be037f44bf64b66cf6d4dff24596507f7ddf262d6e060517331",
+ "predictions_sha256": "20d2c65b7134b6df9e758d9b2eadf37507eddffe5ab90dc5daeba984529095d9"
+}
