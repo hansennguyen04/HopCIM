@@ -47,6 +47,7 @@ into the matching results document.
 | `NET5_GATES.md` | `NET5_RESULTS.md` (after the runs) | the fifth network (ARM CNN-S): a general convolution mode in the gather sequencer, its cycles predicted by the flow before the RTL; design in `NET5_DESIGN.md` |
 | `ABLATION_GATES.md` | `ABLATION_RESULTS.md` | which parts of the cycle rule and of TensorFlow Lite's integer arithmetic the results depend on: simplified cycle rules against the RTL, arithmetic shortcuts against TensorFlow Lite's decisions; one erratum (input scale of ARM's DS-CNNs) |
 | `SWEEP_GATES.md` | `SWEEP_RESULTS.md` | the cycle rule on every layer shape that `cim_gseq`'s dense and general convolution modes accept, instead of three networks; the port-level timing contract is in `SEQ_SPEC.md` §6 (draft note) |
+| `FORMAL_PLAN.md` | `FORMAL_RESULTS.md` | machine-checked proof that `cim_gseq` meets its timing contract in every cycle, for every legal program of the dense and general modes; files in `formal/` |
 
 Other studies: `REUSE_EVALUATION.md` (exact activation reuse), `SAME_AUDIO.md` (rate, phase and confirmation on
 identical speech), `TIMING_SENSITIVITY.md` (CIM timing).

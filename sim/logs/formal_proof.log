@@ -1,0 +1,69 @@
+公曆 20廿六年 十二月 十九日 週六 十三時44分十五秒
+docs/FORMAL_PLAN.md: OK
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+a03ca16a2e1c76cc89c0963ca043deb845d4e4d9491dd17d40f77a8948610000  rtl/cim_engine.sv
+a605e365b18ac0ddb9cc50ed585cf0cdc076a567cd219088688d1da944154a06  formal/contract.sv
+bc4d653e08cbff9264b9a62c45bd04377b962c1965e4d110b1dfc37133a6f57b  formal/gseq_formal.sv
+59f7a79f8bc45bdd11208f118019cea465680db22548160ec5200f415041622f  formal/tb_contract.sv
+778aea86951eadb589d45c9bebc21b0585877be33ae0256127650222fd2b910e  formal/tb_invariants.sv
+e94156efb20c949773d4255261bd04379033b8567271f978922fe07c46dc7037  formal/check_contract.sh
+d86fa0ec9bb784d90611da836b9360e26c0b4c9d340c8bcfbdfbe6ed4e23c2b9  formal/flow.sh
+da67f7c43bac5c6c7ec9c807cd6f8eb70ddb5f0452815fee83bd3e66886506e7  formal/prove.sh
+d99d3b968e80ab2722d05bdf8d1df905398cd0b2e1a92e559ee492f34cbd2174  formal/induct.py
+Yosys 0.72+30 (git sha1 dd2fec0f2, Release, Clang /usr/bin/clang++ 21.1.8)
+     1026   $assert
+        4   $assume
+== F1, 512 tiles, bitwuzla: the first cycles, then the induction step
+##   0:00:00  Status: PASSED
+##   0:00:30  Temporal induction successful.
+##   0:00:30  Status: PASSED
+== F2, 512 tiles, z3, every assertion on its own
+z3 base: 2052 of 2052 checks, 2052 proved, 0 not; slowest 0.0 s; 0 s in all
+    slow: gseq_formal.sv:266.63-266.111 unsat 0.0 s
+    slow: gseq_formal.sv:250.70-250.97 unsat 0.0 s
+    slow: gseq_formal.sv:250.70-250.97 unsat 0.0 s
+z3 step: 1026 of 1026 checks, 1026 proved, 0 not; slowest 67.9 s; 76 s in all
+    slow: gseq_formal.sv:278.22-278.70 unsat 67.9 s
+    slow: gseq_formal.sv:219.31-219.119 unsat 7.4 s
+    slow: gseq_formal.sv:224.27-224.187 unsat 6.5 s
+1026 assertions in the model; PASS
+     1026   $assert
+        4   $assume
+== F1, 128 tiles, bitwuzla: the first cycles, then the induction step
+##   0:00:00  Status: PASSED
+##   0:00:29  Temporal induction successful.
+##   0:00:29  Status: PASSED
+== F2, 128 tiles, z3, every assertion on its own
+z3 base: 2052 of 2052 checks, 2052 proved, 0 not; slowest 0.0 s; 0 s in all
+    slow: gseq_formal.sv:250.70-250.97 unsat 0.0 s
+    slow: gseq_formal.sv:250.70-250.97 unsat 0.0 s
+    slow: gseq_formal.sv:266.63-266.111 unsat 0.0 s
+z3 step: 1026 of 1026 checks, 1026 proved, 0 not; slowest 49.5 s; 57 s in all
+    slow: gseq_formal.sv:278.22-278.70 unsat 49.5 s
+    slow: gseq_formal.sv:246.31-246.151 unsat 5.3 s
+    slow: gseq_formal.sv:219.31-219.119 unsat 5.1 s
+1026 assertions in the model; PASS
+== F3: the contract machine alone, on the sweep's programs (and F5: is every record legal?)
+dense0_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense1_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense2_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense3_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+general_1: 3828 runs, 0 cycles with an illegal record, 0 without done
+programs_1: 3365 runs, 0 cycles with an illegal record, 0 without done
+dense0_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense1_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense2_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense3_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+general_1.cyc: 3828 runs, 0 missing, 0 differ from the prediction []
+programs_1.cyc: 3365 runs, 0 missing, 0 differ from the prediction []
+== F4: a counterexample for each broken variant
+(a) a1_write in cycle 16; Status: FAILED
+(b) a1_write in cycle 16; Status: FAILED
+(c) a1_write in cycle 19; Status: FAILED
+(d) a2_pass in cycle 16; Status: FAILED
+(g) a1_write in cycle 16; Status: FAILED
+(e) a3_busy a3_done in cycle 48; Status: FAILED
+== F5: a run of two layers that ends
+##   0:00:35  Reached cover statement in step 86 at gseq_formal: f5_two
+##   0:00:39  Status: PASSED
+公曆 20廿六年 十二月 十九日 週六 十三時53分廿三秒
