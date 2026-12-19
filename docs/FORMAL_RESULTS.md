@@ -61,7 +61,7 @@ keyword-spotting sequencer are not covered; the outputs' values are tested (W1),
 - Two invariants were missing at first; each time the solver showed an unreachable state. One invariant was rewritten with shifts instead of a product so that z3 could prove it. Neither RTL, contract nor theorem was changed.
 - A third solver, yices, proved 1,025 of the 1,026 and did not finish the last one in 250 s (the count of remaining chains). It found nothing false.
 - The search for a counterexample to variant (e) and the search of F5 were restricted to one-word layers to save time. The proof itself has no such restriction.
-- Earlier proofs of an accelerator's timing against RTL have not been searched for yet. OSDI 2024 (its section 6) plans tools to "formally validate LPNs against the RTL".
+- Earlier proofs of timing were searched for after this proof was done (2026-12-19). Proving timing on RTL is not new: latency bounds taken from a specification were proved on Verilog in 2012 (Holcomb et al., 10.1109/TCAD.2014.2331342), and an IBM patent (US 10699049) puts proved latencies into a performance model. No proof was found that an accelerator takes exactly the cycles of its timing model for a whole class of layers; OSDI 2024 (its section 6) plans tools to "formally validate LPNs against the RTL". IEEE Xplore has not been searched.
 - In F1 a record write in the start cycle is allowed, as the plan says; an earlier draft of the harness forbade it.
 
 ## 6. Reproduce
