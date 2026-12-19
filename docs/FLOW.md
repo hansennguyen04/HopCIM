@@ -61,7 +61,7 @@ Reading the table:
 |---|---|---|
 | MLPerf DS-CNN on `cim_seq` (S+DWU) | cycles of every layer; passes, activation reads, activation byte writes, requantisations, unit MACs | **all equal** [M]: 67,789 cycles; 2,501 / 42,960 / 64,000 / 72,012 / 288,000 (`model/dwu_rtl.json`) |
 | **ARM DS-CNN-S on the unchanged `cim_seq`** (new, 2026-11-26) | every layer of clip 0, logits and class of 20 clips, both synthetic parameter sets; S+DWU and S | **0 errors in both**; S+DWU **67,789** cycles (= the prediction), S 67,841; layer by layer 4,533, +11,260, +4,531, … as predicted [M] |
-| ARM DS-CNN-S, all 4,890 GSC test clips (HopCIM features), S+DWU | logits and class of every clip | **4,890 clips, 0 logit or class errors**; 67,789 cycles on every clip [M] |
+| ARM DS-CNN-S, all 4,890 GSC test clips (HopCIM features, quantised at MLPerf's input scale, not ARM's: equality only, no accuracy; `ABLATION_RESULTS.md`, erratum), S+DWU | logits and class of every clip | **4,890 clips, 0 logit or class errors**; 67,789 cycles on every clip [M] |
 | ResNet8 on `cim_gseq` | tiles, passes; cycles | tiles 86 and passes 15,617 **equal**; cycles predicted by `resnet_sched.py` (frozen `b610c36`): 155,811 against 155,814 in RTL (**+3, 0.002 %**; the FC is a conservative allowance) — not exact. The flow reproduces 155,811 from the model file (§3.5) |
 | Anomaly detection on `cim_gseq` (dense mode) | cycles of every layer, tiles | predicted by `ad_sched.py` (frozen `cfd1a4b`): **2,756 = 2,756 in RTL, every one of the 10 layers equal**; tiles 266 equal (`AD_RESULTS.md`); on the board in three parts, all 200 runs = prediction + 68 (`AD_BOARD_RESULTS.md`). The flow reproduces 2,756 from the model file (§3.5) |
 

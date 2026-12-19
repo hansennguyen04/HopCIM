@@ -1,0 +1,60 @@
+Part B (erratum), docs/ABLATION_GATES.md sha256 b3bbc96f16b3c98c (frozen)
+V1 (own scale) ds_cnn_s: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 (own scale) ds_cnn_m: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 (own scale) ds_cnn_l: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+ds_cnn_s      S1             silent             values 3/58680 inputs 1 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 84.58->84.58 % (+0.00 pp, McNemar p 1)
+ds_cnn_s      S2             decision-changing  values 37325/58680 inputs 4888 decisions 122/4890 (2.49 %, 95 % 2.09..2.97) acc 84.58->84.56 % (-0.02 pp, McNemar p 1)
+ds_cnn_s      S3             decision-changing  values 54488/58680 inputs 4890 decisions 508/4890 (10.39 %, 95 % 9.56..11.28) acc 84.58->84.52 % (-0.06 pp, McNemar p 0.889)
+ds_cnn_s      S4             decision-changing  values 54567/58680 inputs 4890 decisions 517/4890 (10.57 %, 95 % 9.74..11.47) acc 84.58->84.66 % (+0.08 pp, McNemar p 0.838)
+ds_cnn_s      S5             decision-changing  values 3516/58680 inputs 1394 decisions 12/4890 (0.25 %, 95 % 0.14..0.43) acc 84.58->84.50 % (-0.08 pp, McNemar p 0.125)
+ds_cnn_s      S6             equal              values 0/58680 inputs 0 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 84.58->84.58 % (+0.00 pp, McNemar p 1) wraps 0
+ds_cnn_s      S6b            silent             values 7/58680 inputs 1 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 84.58->84.58 % (+0.00 pp, McNemar p 1) wraps 1
+ds_cnn_s      S7             decision-changing  values 35648/58680 inputs 4890 decisions 67/4890 (1.37 %, 95 % 1.08..1.74) acc 84.58->84.54 % (-0.04 pp, McNemar p 0.851)
+ds_cnn_s      S9_0.1_seed1   decision-changing  values 56605/58680 inputs 4890 decisions 1322/4890 (27.03 %, 95 % 25.81..28.30) acc 84.58->69.86 % (-14.72 pp, McNemar p 1.21e-153)
+ds_cnn_s      S9_0.1_seed2   decision-changing  values 56668/58680 inputs 4890 decisions 1339/4890 (27.38 %, 95 % 26.15..28.65) acc 84.58->69.75 % (-14.83 pp, McNemar p 5.67e-152)
+ds_cnn_s      S9_0.1_seed3   decision-changing  values 56579/58680 inputs 4890 decisions 1306/4890 (26.71 %, 95 % 25.49..27.97) acc 84.58->70.25 % (-14.34 pp, McNemar p 3.53e-147)
+ds_cnn_s      S9_0.3_seed1   decision-changing  values 57674/58680 inputs 4890 decisions 4123/4890 (84.31 %, 95 % 83.27..85.31) acc 84.58->14.40 % (-70.18 pp, McNemar p 0)
+ds_cnn_s      S9_0.3_seed2   decision-changing  values 57669/58680 inputs 4890 decisions 4153/4890 (84.93 %, 95 % 83.90..85.90) acc 84.58->14.31 % (-70.27 pp, McNemar p 0)
+ds_cnn_s      S9_0.3_seed3   decision-changing  values 57670/58680 inputs 4890 decisions 4090/4890 (83.64 %, 95 % 82.58..84.65) acc 84.58->15.30 % (-69.28 pp, McNemar p 0)
+ds_cnn_s      S9_1_seed1     decision-changing  values 58216/58680 inputs 4890 decisions 4456/4890 (91.12 %, 95 % 90.30..91.89) acc 84.58->8.20 % (-76.38 pp, McNemar p 0)
+ds_cnn_s      S9_1_seed2     decision-changing  values 58256/58680 inputs 4890 decisions 4462/4890 (91.25 %, 95 % 90.42..92.01) acc 84.58->8.61 % (-75.97 pp, McNemar p 0)
+ds_cnn_s      S9_1_seed3     decision-changing  values 58251/58680 inputs 4890 decisions 4440/4890 (90.80 %, 95 % 89.96..91.58) acc 84.58->8.59 % (-75.99 pp, McNemar p 0)
+ds_cnn_m      S1             silent             values 339/58680 inputs 116 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 85.24->85.24 % (+0.00 pp, McNemar p 1)
+ds_cnn_m      S2             decision-changing  values 40558/58680 inputs 4890 decisions 125/4890 (2.56 %, 95 % 2.15..3.04) acc 85.24->85.24 % (+0.00 pp, McNemar p 1)
+ds_cnn_m      S3             decision-changing  values 54735/58680 inputs 4890 decisions 524/4890 (10.72 %, 95 % 9.88..11.61) acc 85.24->88.63 % (+3.39 pp, McNemar p 3.45e-21)
+ds_cnn_m      S4             decision-changing  values 54618/58680 inputs 4890 decisions 533/4890 (10.90 %, 95 % 10.06..11.80) acc 85.24->88.08 % (+2.84 pp, McNemar p 1.7e-15)
+ds_cnn_m      S5             decision-changing  values 8143/58680 inputs 2993 decisions 20/4890 (0.41 %, 95 % 0.26..0.63) acc 85.24->85.26 % (+0.02 pp, McNemar p 1)
+ds_cnn_m      S6             equal              values 0/58680 inputs 0 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 85.24->85.24 % (+0.00 pp, McNemar p 1) wraps 0
+ds_cnn_m      S6b            silent             values 223/58680 inputs 40 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 85.24->85.24 % (+0.00 pp, McNemar p 1) wraps 56
+ds_cnn_m      S7             decision-changing  values 35922/58680 inputs 4890 decisions 42/4890 (0.86 %, 95 % 0.64..1.16) acc 85.24->85.21 % (-0.02 pp, McNemar p 1)
+ds_cnn_m      S9_0.1_seed1   decision-changing  values 56922/58680 inputs 4890 decisions 1685/4890 (34.46 %, 95 % 33.14..35.80) acc 85.24->63.29 % (-21.94 pp, McNemar p 2.51e-249)
+ds_cnn_m      S9_0.1_seed2   decision-changing  values 56952/58680 inputs 4890 decisions 1664/4890 (34.03 %, 95 % 32.71..35.37) acc 85.24->64.07 % (-21.17 pp, McNemar p 1.45e-234)
+ds_cnn_m      S9_0.1_seed3   decision-changing  values 56865/58680 inputs 4890 decisions 1691/4890 (34.58 %, 95 % 33.26..35.93) acc 85.24->62.84 % (-22.39 pp, McNemar p 7.69e-266)
+ds_cnn_m      S9_0.3_seed1   decision-changing  values 57820/58680 inputs 4890 decisions 4277/4890 (87.46 %, 95 % 86.51..88.36) acc 85.24->12.13 % (-73.11 pp, McNemar p 0)
+ds_cnn_m      S9_0.3_seed2   decision-changing  values 57803/58680 inputs 4890 decisions 4255/4890 (87.01 %, 95 % 86.04..87.93) acc 85.24->12.78 % (-72.45 pp, McNemar p 0)
+ds_cnn_m      S9_0.3_seed3   decision-changing  values 57825/58680 inputs 4890 decisions 4284/4890 (87.61 %, 95 % 86.65..88.50) acc 85.24->11.96 % (-73.27 pp, McNemar p 0)
+ds_cnn_m      S9_1_seed1     decision-changing  values 58359/58680 inputs 4890 decisions 4478/4890 (91.57 %, 95 % 90.76..92.32) acc 85.24->8.20 % (-77.03 pp, McNemar p 0)
+ds_cnn_m      S9_1_seed2     decision-changing  values 58353/58680 inputs 4890 decisions 4453/4890 (91.06 %, 95 % 90.23..91.83) acc 85.24->9.00 % (-76.24 pp, McNemar p 0)
+ds_cnn_m      S9_1_seed3     decision-changing  values 58359/58680 inputs 4890 decisions 4463/4890 (91.27 %, 95 % 90.44..92.03) acc 85.24->8.32 % (-76.91 pp, McNemar p 0)
+ds_cnn_l      S1             silent             values 68/58680 inputs 49 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 85.64->85.64 % (+0.00 pp, McNemar p 1)
+ds_cnn_l      S2             decision-changing  values 36627/58680 inputs 4890 decisions 71/4890 (1.45 %, 95 % 1.15..1.83) acc 85.64->85.66 % (+0.02 pp, McNemar p 1)
+ds_cnn_l      S3             decision-changing  values 55047/58680 inputs 4890 decisions 444/4890 (9.08 %, 95 % 8.31..9.92) acc 85.64->86.09 % (+0.45 pp, McNemar p 0.0861)
+ds_cnn_l      S4             decision-changing  values 55192/58680 inputs 4890 decisions 446/4890 (9.12 %, 95 % 8.35..9.96) acc 85.64->86.05 % (+0.41 pp, McNemar p 0.111)
+ds_cnn_l      S5             decision-changing  values 5344/58680 inputs 2826 decisions 10/4890 (0.20 %, 95 % 0.11..0.38) acc 85.64->85.69 % (+0.04 pp, McNemar p 0.625)
+ds_cnn_l      S6             equal              values 0/58680 inputs 0 decisions 0/4890 (0.00 %, 95 % 0.00..0.08) acc 85.64->85.64 % (+0.00 pp, McNemar p 1) wraps 0
+ds_cnn_l      S6b            decision-changing  values 2254/58680 inputs 488 decisions 1/4890 (0.02 %, 95 % 0.00..0.12) acc 85.64->85.64 % (+0.00 pp, McNemar p 1) wraps 1215
+ds_cnn_l      S7             decision-changing  values 33066/58680 inputs 4890 decisions 33/4890 (0.67 %, 95 % 0.48..0.95) acc 85.64->85.75 % (+0.10 pp, McNemar p 0.18)
+ds_cnn_l      S9_0.1_seed1   decision-changing  values 57006/58680 inputs 4890 decisions 1570/4890 (32.11 %, 95 % 30.81..33.43) acc 85.64->65.64 % (-20.00 pp, McNemar p 1.9e-228)
+ds_cnn_l      S9_0.1_seed2   decision-changing  values 57063/58680 inputs 4890 decisions 1611/4890 (32.94 %, 95 % 31.64..34.28) acc 85.64->64.89 % (-20.76 pp, McNemar p 1.18e-236)
+ds_cnn_l      S9_0.1_seed3   decision-changing  values 57097/58680 inputs 4890 decisions 1604/4890 (32.80 %, 95 % 31.50..34.13) acc 85.64->65.24 % (-20.41 pp, McNemar p 5.54e-232)
+ds_cnn_l      S9_0.3_seed1   decision-changing  values 57546/58680 inputs 4890 decisions 4196/4890 (85.81 %, 95 % 84.80..86.76) acc 85.64->13.56 % (-72.09 pp, McNemar p 0)
+ds_cnn_l      S9_0.3_seed2   decision-changing  values 57616/58680 inputs 4890 decisions 4204/4890 (85.97 %, 95 % 84.97..86.92) acc 85.64->13.31 % (-72.33 pp, McNemar p 0)
+ds_cnn_l      S9_0.3_seed3   decision-changing  values 57597/58680 inputs 4890 decisions 4249/4890 (86.89 %, 95 % 85.92..87.81) acc 85.64->12.88 % (-72.76 pp, McNemar p 0)
+ds_cnn_l      S9_1_seed1     decision-changing  values 58084/58680 inputs 4890 decisions 4468/4890 (91.37 %, 95 % 90.55..92.13) acc 85.64->8.43 % (-77.22 pp, McNemar p 0)
+ds_cnn_l      S9_1_seed2     decision-changing  values 58124/58680 inputs 4890 decisions 4447/4890 (90.94 %, 95 % 90.10..91.71) acc 85.64->8.75 % (-76.89 pp, McNemar p 0)
+ds_cnn_l      S9_1_seed3     decision-changing  values 58068/58680 inputs 4890 decisions 4462/4890 (91.25 %, 95 % 90.42..92.01) acc 85.64->8.38 % (-77.26 pp, McNemar p 0)
+written model/flow_results/ablation_exact_own_scale.json
+
+real	35m56.180s
+user	93m21.812s
+sys	33m16.861s

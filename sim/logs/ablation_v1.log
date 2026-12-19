@@ -1,0 +1,14 @@
+Part B (v1), docs/ABLATION_GATES.md sha256 b3bbc96f16b3c98c (frozen)
+V1 mlperf_dscnn: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 ds_cnn_s: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 ds_cnn_m: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 ds_cnn_l: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 resnet8: exact model against TFLite reference kernels, 10000 real inputs: 0 with a different output
+V1 ad: exact model against TFLite Micro, 48608 real inputs: 0 with a different output
+V1 dnn_s: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 cnn_s: exact model against TFLite reference kernels, 4890 real inputs: 0 with a different output
+V1 PASS
+
+real	4m56.290s
+user	11m42.737s
+sys	2m15.161s

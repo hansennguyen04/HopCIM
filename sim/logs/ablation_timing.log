@@ -1,0 +1,76 @@
+Part A, docs/ABLATION_GATES.md sha256 b3bbc96f16b3c98c (frozen)
+V2 flow self-check: word counts: = resnet_sched.py on its 9 convolutions, = ad_sched.py for every dense layer of 1 to 1,024 inputs
+V2 flow self-check: MLPerf Tiny DS-CNN, cim_seq: 67789 cycles and its counters = model/dwu_prediction.json (frozen 95b8cf8) = RTL 67,789
+V2 flow self-check: ResNet8, cim_gseq, rule b610c36: 155811 cycles, all 14 operations = model/resnet_prediction.json (frozen before the RTL); RTL 155814 (+3); tiles 86, passes 15,617 = RTL
+V2 flow self-check: ResNet8, cim_gseq, rule cfd1a4b: its 9 convolutions = RTL (where the two residuals were measured: calibration, not a test); FC in dense mode 45 (ResNet8's program uses the FC operation, RTL 42)
+V2 flow self-check: ResNet8, cim_gseq, rule net4: its 9 convolutions = RTL (where the two residuals were measured: calibration, not a test); FC in dense mode 45 (ResNet8's program uses the FC operation, RTL 42)
+V2 flow self-check: ResNet8, cim_gseq, rule net5: its 9 convolutions = RTL (where the two residuals were measured: calibration, not a test); FC in dense mode 45 (ResNet8's program uses the FC operation, RTL 42)
+V2 flow self-check: Anomaly detection, cim_gseq, rule cfd1a4b: 2756 cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) = RTL; tiles 266
+V2 flow self-check: Anomaly detection, cim_gseq, rule net4: 2756 cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) = RTL; tiles 266
+V2 flow self-check: Anomaly detection, cim_gseq, rule net5: 2756 cycles, all 10 layers = model/ad_prediction.json (frozen before the RTL) = RTL; tiles 266
+V2 flow self-check: Anomaly detection: the program written by the flow (tiles, parameters, records) = byte for byte the one of gen_ad_vectors.py that passed AD1 to AD6
+V2 flow self-check: ResNet8 and anomaly detection, rule net5: every operation = net4 (no convolution of ResNet8 needs the general mode)
+V2 flow self-check: ARM DNN-S, rule net5: the program written = the one frozen in model/net4_prediction.json (SHA-256 of all four files), 990 cycles = RTL = board
+V2 ad_sched self-check: 9 ResNet8 convolutions, rule = frozen prediction, rule + residuals = RTL
+V2 dscnn: T0 67789 cycles; RTL 67789 (model/dwu_rtl.json, D4_cycles.layers); pass loop = ad_sched.gseq_cycles on every layer (cim_seq: no pass loop)
+V2 resnet8: T0 155823 cycles; RTL 155814 (docs/NET2_RESULTS.md, N2); pass loop = ad_sched.gseq_cycles on every layer
+V2 ad: T0 2756 cycles; RTL 2756 (docs/AD_RESULTS.md, AD3); pass loop = ad_sched.gseq_cycles on every layer
+V2 dnn_s: T0 990 cycles; RTL 990 (docs/NET4_RESULTS.md, N4); pass loop = ad_sched.gseq_cycles on every layer
+V2 cnn_s: T0 46002 cycles; RTL 46002 (docs/NET5_RESULTS.md, G4); pass loop = ad_sched.gseq_cycles on every layer
+
+Total cycles and error against the RTL (worst layer in brackets); * = the variant changes at least one layer against T0
+variant                              dscnn                           resnet8                                ad                             dnn_s                             cnn_s
+T0              67789 +0.0% (CONV0 +0.0%)       155823 +0.0% (FULL13 +7.1%)          2756 +0.0% (FULL0 +0.0%)           990 +0.0% (FULL0 +0.0%)         46002 +0.0% (CONV0 +0.0%) 
+A1                                     n/a     155752 -0.0% (FULL13 -11.9%)*        2683 -2.6% (FULL4 -14.8%)*         958 -3.2% (FULL3 -12.7%)*      28607 -37.8% (CONV0 -77.4%)*
+A2                                     n/a     125364 -19.5% (CONV1 -29.6%)*        2500 -9.3% (FULL9 -10.4%)*          901 -9.0% (FULL0 -9.5%)*       43404 -5.6% (CONV1 -11.1%)*
+A3                                     n/a      155823 +0.0% (FULL13 +7.1%)          2756 +0.0% (FULL0 +0.0%)           990 +0.0% (FULL0 +0.0%)         46002 +0.0% (CONV0 +0.0%) 
+A4                                     n/a     155523 -0.2% (FULL13 -64.3%)*       2456 -10.9% (FULL4 -55.6%)*        870 -12.1% (FULL3 -47.6%)*       45852 -0.3% (FULL4 -55.6%)*
+A5             67509 -0.4% (FULL9 -90.2%)*     155524 -0.2% (FULL13 -61.9%)*       2457 -10.8% (FULL4 -53.7%)*        865 -12.6% (FULL3 -46.0%)*       45848 -0.3% (FULL4 -53.7%)*
+B1             67509 -0.4% (FULL9 -90.2%)*     155463 -0.2% (FULL13 -78.6%)*       2394 -13.1% (FULL4 -66.7%)*        837 -15.5% (FULL3 -57.1%)*      28458 -38.1% (CONV0 -77.5%)*
+B2             61964 -8.6% (FULL9 -92.4%)*    124788 -19.9% (FULL13 -85.7%)*       2322 -15.7% (FULL5 -91.1%)*        699 -29.4% (FULL3 -74.6%)*      21959 -52.3% (CONV0 -87.7%)*
+
+dscnn (cim_seq, kws_ref_model.tflite aeea436800704fce), RTL every layer: [4533, 11260, 4531, 11260, 4531, 11260, 4531, 11260, 4531, 92]
+  T0: [4533, 11260, 4531, 11260, 4531, 11260, 4531, 11260, 4531, 92]  error [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  layers changed vs T0 []
+  A5: [4500, 11250, 4500, 11250, 4500, 11250, 4500, 11250, 4500, 9]  error [-33, -10, -31, -10, -31, -10, -31, -10, -31, -83]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  B1: [4500, 11250, 4500, 11250, 4500, 11250, 4500, 11250, 4500, 9]  error [-33, -10, -31, -10, -31, -10, -31, -10, -31, -83]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  B2: [2813, 10286, 4500, 10286, 4500, 10286, 4500, 10286, 4500, 7]  error [-1720, -974, -31, -974, -31, -974, -31, -974, -31, -85]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+resnet8 (cim_gseq, pretrainedResnet_quant.tflite 3c002613d1b2475e), RTL every layer: [9262, 27684, 27684, 8206, 13860, 23076, 4638, 4110, 11556, 20772, 2336, 2062, 526, 42]
+  T0: [9262, 27684, 27684, 8208, 13860, 23076, 4638, 4112, 11556, 20772, 2336, 2064, 526, 45]  error [0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 3]  layers changed vs T0 []
+  A1: [9253, 27676, 27676, 8208, 13852, 23068, 4636, 4112, 11548, 20764, 2332, 2064, 526, 37]  error [-9, -8, -8, 2, -8, -8, -2, 2, -8, -8, -4, 2, 0, -5]  layers changed vs T0 [0, 1, 2, 4, 5, 6, 8, 9, 10, 13]
+  A2: [9262, 19492, 19492, 8208, 9764, 18469, 4127, 4112, 9253, 18469, 2081, 2064, 526, 45]  error [0, -8192, -8192, 2, -4096, -4607, -511, 2, -2303, -2303, -255, 2, 0, 3]  layers changed vs T0 [1, 2, 4, 5, 6, 8, 9, 10]
+  A3: [9262, 27684, 27684, 8208, 13860, 23076, 4638, 4112, 11556, 20772, 2336, 2064, 526, 45]  error [0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 3]  layers changed vs T0 []
+  A4: [9232, 27654, 27654, 8208, 13830, 23046, 4608, 4112, 11526, 20742, 2306, 2064, 526, 15]  error [-30, -30, -30, 2, -30, -30, -30, 2, -30, -30, -30, 2, 0, -27]  layers changed vs T0 [0, 1, 2, 4, 5, 6, 8, 9, 10, 13]
+  A5: [9224, 27655, 27655, 8208, 13831, 23047, 4609, 4112, 11527, 20743, 2307, 2064, 526, 16]  error [-38, -29, -29, 2, -29, -29, -29, 2, -29, -29, -29, 2, 0, -26]  layers changed vs T0 [0, 1, 2, 4, 5, 6, 8, 9, 10, 13]
+  B1: [9216, 27648, 27648, 8208, 13824, 23040, 4608, 4112, 11520, 20736, 2304, 2064, 526, 9]  error [-46, -36, -36, 2, -36, -36, -30, 2, -36, -36, -32, 2, 0, -33]  layers changed vs T0 [0, 1, 2, 4, 5, 6, 8, 9, 10, 13]
+  B2: [3888, 20736, 20736, 8208, 10368, 20736, 1152, 4112, 10368, 20736, 1152, 2064, 526, 6]  error [-5374, -6948, -6948, 2, -3492, -2340, -3486, 2, -1188, -36, -1184, 2, 0, -36]  layers changed vs T0 [0, 1, 2, 4, 5, 6, 8, 9, 10, 13]
+ad (cim_gseq, ad01_int8.tflite 87cf24194ef93d1d), RTL every layer: [765, 180, 180, 180, 54, 101, 180, 180, 180, 756]
+  T0: [765, 180, 180, 180, 54, 101, 180, 180, 180, 756]  error [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  layers changed vs T0 []
+  A1: [757, 172, 172, 172, 46, 100, 172, 172, 172, 748]  error [-8, -8, -8, -8, -8, -1, -8, -8, -8, -8]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  A2: [686, 165, 165, 165, 53, 94, 165, 165, 165, 677]  error [-79, -15, -15, -15, -1, -7, -15, -15, -15, -79]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  A3: [765, 180, 180, 180, 54, 101, 180, 180, 180, 756]  error [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  layers changed vs T0 []
+  A4: [735, 150, 150, 150, 24, 71, 150, 150, 150, 726]  error [-30, -30, -30, -30, -30, -30, -30, -30, -30, -30]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  A5: [727, 151, 151, 151, 25, 72, 151, 151, 151, 727]  error [-38, -29, -29, -29, -29, -29, -29, -29, -29, -29]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  B1: [720, 144, 144, 144, 18, 72, 144, 144, 144, 720]  error [-45, -36, -36, -36, -36, -29, -36, -36, -36, -36]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  B2: [720, 144, 144, 144, 9, 9, 144, 144, 144, 720]  error [-45, -36, -36, -36, -45, -92, -36, -36, -36, -36]  layers changed vs T0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+dnn_s (cim_gseq, dnn_s_quantized.tflite cbc9be800da22587), RTL every layer: [369, 279, 279, 63]
+  T0: [369, 279, 279, 63]  error [0, 0, 0, 0]  layers changed vs T0 []
+  A1: [361, 271, 271, 55]  error [-8, -8, -8, -8]  layers changed vs T0 [0, 1, 2, 3]
+  A2: [334, 253, 253, 61]  error [-35, -26, -26, -2]  layers changed vs T0 [0, 1, 2, 3]
+  A3: [369, 279, 279, 63]  error [0, 0, 0, 0]  layers changed vs T0 []
+  A4: [339, 249, 249, 33]  error [-30, -30, -30, -30]  layers changed vs T0 [0, 1, 2, 3]
+  A5: [331, 250, 250, 34]  error [-38, -29, -29, -29]  layers changed vs T0 [0, 1, 2, 3]
+  B1: [324, 243, 243, 27]  error [-45, -36, -36, -36]  layers changed vs T0 [0, 1, 2, 3]
+  B2: [317, 183, 183, 16]  error [-52, -96, -96, -47]  layers changed vs T0 [0, 1, 2, 3]
+cnn_s (cim_gseq, cnn_s_quantized.tflite 32d791ecf6e111af), RTL every layer: [22446, 23076, 324, 102, 54]
+  T0: [22446, 23076, 324, 102, 54]  error [0, 0, 0, 0, 0]  layers changed vs T0 []
+  A1: [5077, 23068, 316, 100, 46]  error [-17369, -8, -8, -2, -8]  layers changed vs T0 [0, 1, 2, 3, 4]
+  A2: [22446, 20517, 293, 95, 53]  error [0, -2559, -31, -7, -1]  layers changed vs T0 [1, 2, 3, 4]
+  A3: [22446, 23076, 324, 102, 54]  error [0, 0, 0, 0, 0]  layers changed vs T0 []
+  A4: [22416, 23046, 294, 72, 24]  error [-30, -30, -30, -30, -30]  layers changed vs T0 [0, 1, 2, 3, 4]
+  A5: [22408, 23047, 295, 73, 25]  error [-38, -29, -29, -29, -29]  layers changed vs T0 [0, 1, 2, 3, 4]
+  B1: [5040, 23040, 288, 72, 18]  error [-17406, -36, -36, -30, -36]  layers changed vs T0 [0, 1, 2, 3, 4]
+  B2: [2757, 18900, 270, 18, 14]  error [-19689, -4176, -54, -84, -40]  layers changed vs T0 [0, 1, 2, 3, 4]
+
+P1 (A1 changes only CNN-S, only c0): NOT as predicted; layers changed by A1: {'resnet8': [0, 1, 2, 4, 5, 6, 8, 9, 10, 13], 'ad': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 'dnn_s': [0, 1, 2, 3], 'cnn_s': [0, 1, 2, 3, 4]}
+P2 (B2 underestimates every total by >= 10 %): NOT as predicted; dscnn -8.6 %, resnet8 -19.9 %, ad -15.7 %, dnn_s -29.4 %, cnn_s -52.3 %
+written model/flow_results/ablation_timing.json

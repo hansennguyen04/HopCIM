@@ -1,0 +1,53 @@
+{
+ "gate_sha256": "b3bbc96f16b3c98c3f7a6ff118263751743fd5872ec03599e747da54c203c731",
+ "v1": [
+  {
+   "model": "mlperf_dscnn",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  },
+  {
+   "model": "ds_cnn_s",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  },
+  {
+   "model": "ds_cnn_m",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  },
+  {
+   "model": "ds_cnn_l",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  },
+  {
+   "model": "resnet8",
+   "reference": "TFLite reference kernels",
+   "inputs": 10000,
+   "wrong": 0
+  },
+  {
+   "model": "ad",
+   "reference": "TFLite Micro",
+   "inputs": 48608,
+   "wrong": 0
+  },
+  {
+   "model": "dnn_s",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  },
+  {
+   "model": "cnn_s",
+   "reference": "TFLite reference kernels",
+   "inputs": 4890,
+   "wrong": 0
+  }
+ ]
+}
