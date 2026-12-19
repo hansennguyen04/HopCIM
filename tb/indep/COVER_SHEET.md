@@ -10,8 +10,9 @@ hardware that behaves as it says, so **how you read the note matters as much as 
 1. Work from the note. Please do not look at, or ask for, the HopCIM repository, its sequencer, its results or its paper draft.
 2. Put every question in writing in `questions.md`, also small ones. We answer in the same file. We will not show you our design.
 3. If the note is unclear, ask, or write down what you assumed.
-4. You may use any tools. If you use an AI assistant, write down which one and for what. It must not have access to the HopCIM repository.
-5. Hand over `gseq_x.sv` when the practice programs pass. We then run programs you have not seen. If outputs are wrong, we tell you which program and how many bytes.
+4. You may use an AI assistant, with these conditions: **not Claude, in any product** (Claude helped to write our own module, so the two would not be independent; check which model your editor uses);
+   your own account and computer; keep the full conversations. If only Claude is available to you, tell us before you start. Other tools are free.
+5. Hand over `gseq_x.sv`, the AI conversations, and half a page in your own words on how your module works, when the practice programs pass, at the latest on **19 February 2027**. We then run programs you have not seen. If outputs are wrong, we tell you which program and how many bytes.
 
 **Section 6 of the note is the important part.** Please make your module follow it as you understand it. The bench does not check it, and we will not tell you our numbers before the end.
 
@@ -21,7 +22,7 @@ hardware that behaves as it says, so **how you read the note matters as much as 
 |---|---|
 | Name, date | |
 | Had you seen HopCIM's sequencer, its cycle counts or its paper before? | |
-| AI assistants used, and for what | |
+| AI assistants used (product, model, version), and for what | |
 | Hours spent, roughly | |
 | What in the note was unclear, and what you assumed | |
 | Signature | |

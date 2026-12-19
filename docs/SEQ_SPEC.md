@@ -1,6 +1,6 @@
 # `gseq_x`: a layer sequencer for a compute-in-memory engine. Design note for an independent implementer
 
-**DRAFT, 2026-12-19. Not frozen.** Rules of the exercise: the cover sheet that comes with this note.
+**Version 1, 2026-12-19.** Rules of the exercise: the cover sheet that comes with this note.
 
 You are asked to write one SystemVerilog module, `gseq_x`, from this note alone. It drives an existing engine (`cim_engine.sv`, supplied) through
 the layers of a small int8 neural network: it fetches input words, starts engine passes, rescales the results and stores them. A bench and a
