@@ -1,0 +1,56 @@
+公曆 20廿六年 十二月 廿日 週日 六時44分十一秒
+docs/FORMAL_COUNT_PLAN.md: OK
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+a03ca16a2e1c76cc89c0963ca043deb845d4e4d9491dd17d40f77a8948610000  rtl/cim_engine.sv
+a605e365b18ac0ddb9cc50ed585cf0cdc076a567cd219088688d1da944154a06  formal/contract.sv
+bc4d653e08cbff9264b9a62c45bd04377b962c1965e4d110b1dfc37133a6f57b  formal/gseq_formal.sv
+b9700df270de820aeac959a0d21da45951470eea930c45a051e9f44946751053  formal/count.sv
+93f6b182645fbd48c463f2351925f7b9a5c619bc770fad99d6ad7140d630f1f8  formal/count_top.sv
+eb838eb01e7cd35d07fe4f66c360760df9c40feb85c56e5a89d02c73df3d023d  formal/tb_formula.sv
+87e1dae9d93e5149d0543f99ce5da2871cd7572da6352227684e6ec17200d309  formal/count_formula.py
+5c67a0449677be54dbaa93fd624121be5c02dbd3bec2a5bfaf5ffda956bc327e  formal/induct_core.py
+494fd5b9807f1880c8714ee87b539f2379f87cc2acab8a48a7d2f56168e47578  formal/count_lists.json
+c9527bf2b62bc868c67f439322d83552b98e4498564846e1cf40fbf3b9048c8c  formal/prove_count.sh
+Yosys 0.72+30 (git sha1 dd2fec0f2, Release, Clang /usr/bin/clang++ 21.1.8)
+      471   $assert
+        4   $assume
+== C1: the theorem on the contract machine, bitwuzla
+bitwuzla base: 942 checks, 942 proved, 0 not; slowest 0.1 s (count.sv:152.20-152.84#25); 1 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 35.4 s (chk.i_time#1); 492 s in all
+471 assertions in the model, 471 steps checked; PASS
+== C2: the same, yices
+yices base: 942 checks, 942 proved, 0 not; slowest 0.0 s (count.sv:152.20-152.84#25); 1 s in all
+yices step, from the lists: 471 checks, 471 proved, 0 not; slowest 29.8 s (count.sv:153.21-153.112#1); 252 s in all
+471 assertions in the model, 471 steps checked; PASS
+== C3: the same beside cim_gseq.sv and cim_engine.sv, 128 tiles, bitwuzla
+     1499   $assert
+        4   $assume
+bitwuzla base: 2998 checks, 2998 proved, 0 not; slowest 0.1 s (gseq_formal.sv:221.41-221.79#1); 1 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 36.1 s (chk.i_time#1); 460 s in all
+bitwuzla step, from the 1026 assertions of gseq_formal.sv: 1028 checks, 1028 proved, 0 not; slowest 14.6 s (gseq_formal.sv:278.22-278.70#1); 19 s in all
+1499 assertions in the model, 1499 steps checked; PASS
+== C3: the same beside cim_gseq.sv and cim_engine.sv, 512 tiles, bitwuzla
+     1499   $assert
+        4   $assume
+bitwuzla base: 2998 checks, 2998 proved, 0 not; slowest 0.1 s (g_off#1); 1 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 31.9 s (count.sv:153.21-153.112#3); 459 s in all
+bitwuzla step, from the 1026 assertions of gseq_formal.sv: 1028 checks, 1028 proved, 0 not; slowest 16.1 s (gseq_formal.sv:278.22-278.70#1); 18 s in all
+1499 assertions in the model, 1499 steps checked; PASS
+== C4: the compiler's number is the formula, every legal record
+10260 programs, 13225 counts: 0 differ from the frozen rule
+1557284 legal records (1541408 convolution, 15876 dense): compiler's cycles differ from the formula on 0; largest 580644 cycles, 64512 passes
+1557284 records: 0 differ from the compiler, 0 illegal
+== C5: a counterexample for each change
+   the induction script must fail on a wrong formula too (36 for 37):
+bitwuzla step, from the lists: 471 checks, 415 proved, 56 not; slowest 25.3 s (chk.i_time#1); 435 s in all
+471 assertions in the model, 471 steps checked; FAIL
+plus36: chk.t_sum in cycle 48; Status: FAILED
+max8: chk.t_sum in cycle 57; Status: FAILED
+last_w: chk.t_sum in cycle 64; Status: FAILED
+engine10: chk.t_sum in cycle 58; Status: FAILED
+next38: chk.t_sum in cycle 87; Status: FAILED
+low33: chk.t_sum in cycle 49; Status: FAILED
+== C6: a finished run of two records, the first paced by the engine, the second by the fetch
+##   0:02:46  Reached cover statement in step 114 at count_top: c6
+##   0:02:49  Status: PASSED
+公曆 20廿六年 十二月 廿日 週日 七時卅一分32秒

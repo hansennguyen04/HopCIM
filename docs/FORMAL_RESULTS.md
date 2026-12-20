@@ -34,6 +34,8 @@ Tools: OSS CAD Suite 2026-12-18 (Yosys 0.72+30), Verilator 5.040.
 
 ## 3. From the contract to the cycle count (on paper, not machine-checked)
 
+**Since 2026-12-20 this step is machine-checked too, with one formula for every layer:** [`FORMAL_COUNT_RESULTS.md`](FORMAL_COUNT_RESULTS.md).
+
 Let `g(k)`, `P(k)` be the last gather cycle and the pass start of vector `k` in the frozen rule (`ad_sched.gseq_cycles`), and `e(k)`, `p(k)` the last write and the pass start in the contract, for a layer whose first
 write is in cycle `d`. The rule's first gather is in cycle 0.
 
