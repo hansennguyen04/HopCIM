@@ -15,6 +15,8 @@ Plan: [`FORMAL_NET2_PLAN.md`](FORMAL_NET2_PLAN.md), fixed by commit `5299d86` be
 
 **ResNet8 is exact: 155,814 cycles, operation by operation,** proved for every input image.
 
+**Since 2026-12-21 the keyword-spotting sequencer is covered too:** [`FORMAL_SEQ_RESULTS.md`](FORMAL_SEQ_RESULTS.md).
+
 ## 1. Gates
 
 | | Gate | Result |

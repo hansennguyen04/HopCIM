@@ -1,0 +1,98 @@
+Mon Dec 21 00:11:23 CST 2026
+docs/FORMAL_SEQ_PLAN.md: OK
+87bf4714806f41b684218535c83efdf839a860a415ccc8670581f353fa4a0755  rtl/cim_seq.sv
+23ef0c6515f1245685ba4d779effea5a86391d988cdb2d6c2289da6477422a2d  rtl/cim_log2fix16.sv
+a03ca16a2e1c76cc89c0963ca043deb845d4e4d9491dd17d40f77a8948610000  rtl/cim_engine.sv
+56e2d7d85e097e915d9f8dd56c601047719c1c9a5388b254bab513cdbafae7cf  model/dwu_prediction.json
+8179ba5c34a8cf84ca6b3c3d3402867d6e149107e0754aece697f8ab1c105053  formal/contract_seq.sv
+44da947bced5b0c93ab333fba2ec370674aa59d23747d578a16c38df52acaf70  formal/seq_bind.sv
+33325ec66feafb459d1ee57f8a8f0012c0181a3bcdb5943e7f44eb5b98b6ccce  formal/seq_check.sv
+2545e489948a6c0691ba8dd0ed9d736a906b6677e922a973ebd19891fd335e00  formal/seq_formal.sv
+f2177fb31b236e310fa3785c55ac6dbaa6b69aa4936ca2439dfdba5a01502fc2  formal/seq_pair.sv
+a8f658ddf17f36926040bfa618f22cce713f63812c2e5e341f818b984fef557d  formal/tb_seq_all.sv
+f1e026bb17418248edf91691cc708d9896888692337b9e24cb31e334e56b2fc3  formal/tb_seq_pair.sv
+36e715a93938d846d3c281aa73ecd460aa5dc44bcb1d39bab8ffd079b7bf4b41  formal/seq_changes.py
+e7ae650a15cca07c9476817cff87fc0c9b8f4be80243d58fe940f35f1657a571  formal/seq_formula.py
+d36e45cd597c7fc090d0411935932369b0530bdde6fa76e863043cd85773cc51  formal/seq_induct.py
+5c67a0449677be54dbaa93fd624121be5c02dbd3bec2a5bfaf5ffda956bc327e  formal/induct_core.py
+9bb74e7b749e9c4a7741ad534778e47cdcae9b62561a4ca6bb03116c306ac934  formal/seq_model.sh
+f4f2848615e320074d0c2f9e833568dbe665440f668704fd649dc1eb6f7fdc01  formal/prove_seq.sh
+Yosys 0.72+30 (git sha1 dd2fec0f2, Release, Clang /usr/bin/clang++ 21.1.8)
+== Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv, 128 tiles, bitwuzla
+      311   $assert
+bitwuzla base: 622 checks, 622 proved, 0 not; slowest 1.3 s (h_bank#7); 3 s in all
+bitwuzla step: 311 checks, 311 proved, 0 not; slowest 13.2 s (t_net); 23 s in all
+311 assertions in the model, 311 steps checked; PASS
+== Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv, 512 tiles, bitwuzla
+      311   $assert
+bitwuzla base: 622 checks, 622 proved, 0 not; slowest 1.3 s (h_n#19); 3 s in all
+bitwuzla step: 311 checks, 311 proved, 0 not; slowest 11.1 s (t_net); 21 s in all
+311 assertions in the model, 311 steps checked; PASS
+== Q3: the same, 128 tiles, yices and z3
+      311   $assert
+yices base: 622 checks, 622 proved, 0 not; slowest 0.2 s (d_rem#5); 16 s in all
+yices step: 311 checks, 311 proved, 0 not; slowest 94.0 s (t_net); 193 s in all
+311 assertions in the model, 311 steps checked; PASS
+z3 base: 622 checks, 622 proved, 0 not; slowest 0.4 s (h_bank#7); 1 s in all
+z3 step: 311 checks, 311 proved, 0 not; slowest 294.5 s (t_net); 344 s in all
+311 assertions in the model, 311 steps checked; PASS
+== Q4: Theorem 3, two copies, 128 tiles, bitwuzla
+      795   $assert
+bitwuzla base: 1590 checks, 1590 proved, 0 not; slowest 0.2 s (i_farn#20); 2 s in all
+bitwuzla step: 795 checks, 795 proved, 0 not; slowest 1.3 s (i_one#25); 5 s in all
+795 assertions in the model, 795 steps checked; PASS
+== Q4: Theorem 3, two copies, 512 tiles, bitwuzla
+      795   $assert
+bitwuzla base: 1590 checks, 1590 proved, 0 not; slowest 0.2 s (i_farn#20); 2 s in all
+bitwuzla step: 795 checks, 795 proved, 0 not; slowest 1.4 s (i_dm#35); 5 s in all
+795 assertions in the model, 795 steps checked; PASS
+   and yices and z3, 128 tiles
+yices base: 1590 checks, 1590 proved, 0 not; slowest 0.0 s (i_one#25); 1 s in all
+yices step: 795 checks, 795 proved, 0 not; slowest 1.3 s (s_tag#1); 13 s in all
+795 assertions in the model, 795 steps checked; PASS
+z3 base: 1590 checks, 1590 proved, 0 not; slowest 0.0 s (i_wait#35); 0 s in all
+z3 step: 795 checks, 795 proved, 0 not; slowest 5.7 s (a.i_pipe); 41 s in all
+795 assertions in the model, 795 steps checked; PASS
+== Q4 and Q5: the formulas against one simulated run for each of the 84 settings, and against the frozen prediction
+Q4: 84 settings simulated, 84 equal to the formulas; network alone 67788, longest run 72505 cycles: PASS
+Q5: formulas [4531, 11260, 4531, 11260, 4531, 11260, 4531, 11260, 4531, 92], sum 67787; frozen prediction [4533, 11260, 4531, 11260, 4531, 11260, 4531, 11260, 4531, 92], total 67789 (2 more: start and interrupt): PASS
+== Q6: the nine changes, and two extra ones
+unchanged design, every statement in every cycle: 200 random runs, 40 more while the CPU writes, 84 settings: no alarm
+change 1, formula with 23 for 22: CAUGHT in simulation by t_total in cycle 67697; proof: FAILS as it must, open: chk.t_total, t_net
+change 2, formula with the engine's constant for the digital unit: CAUGHT in simulation by t_total in cycle 67697; proof: FAILS as it must, open: chk.t_total, t_net
+change 3, formula with 16 results for the final layer: CAUGHT in simulation by t_total in cycle 212628; proof: FAILS as it must, open: chk.t_total
+change 4, formula with 95 cycles per feature row: CAUGHT in simulation by t_total in cycle 72391; proof: FAILS as it must, open: t_last
+change 5, RTL: one idle cycle after every input vector: CAUGHT in simulation by a1_write in cycle 14; proof: FAILS as it must, open: g_req
+    without the checks: 75 of 84 totals change; the network alone takes 72784 for 67788
+change 6, RTL: an input bank is released 4 cycles too early: CAUGHT in simulation by a1_write in cycle 46; proof: FAILS as it must, open: b_cnt
+    without the checks: 0 of 84 totals change
+change 7, RTL: the unit's next weights are loaded one vector too early: CAUGHT in simulation by s3_weight in cycle 5651; proof: FAILS as it must, open: g_w1
+    without the checks: 0 of 84 totals change
+change 8, RTL: the unit hands over the sums of the other bank: CAUGHT in simulation by s4_value in cycle 4544; proof: FAILS as it must, open: s4_value
+    without the checks: 0 of 84 totals change
+change 9, RTL: the loudness step ends early when the window is silent: CAUGHT in simulation by a1_write in cycle 140221; proof: FAILS as it must, open: w_n1, w_ws
+    without the checks: 0 of 84 totals change (no window of these runs is silent)
+change 10, extra, RTL: the unit multiplies with the weights of the neighbouring tap: CAUGHT in simulation by s3_value in cycle 4534; proof: FAILS as it must, open: chk.s3_value
+    without the checks: 0 of 84 totals change
+change 11, extra, RTL: the last result of a pass with an odd number of results is dropped: CAUGHT in simulation by s1_taken in cycle 4553; proof: FAILS as it must, open: q_owed, q_pipe
+    without the checks: 0 of 84 totals change
+Theorem 3 in simulation, unchanged design: 40 rounds, 24 common runs to their end: no assertion failed; with one copy silent: no alarm
+change 9 against Theorem 3, one copy silent: CAUGHT by e_write
+PASS
+   change 9 against Theorem 3, run by run from the reset, no helper statements:
+        6   $assert
+##   0:01:30  Assert failed in seq_pair: e_write
+##   0:01:31  Status: FAILED
+== Q7: the two existing benches with the checker bound to the sequencer
+RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+PASS
+CHECKER: 56 runs, 0 of them with the window path, 2981248 cycles; 276856 engine writes, 110029 engine passes, 1980000 unit words, 220000 unit passes: no alarm
+   every line of the bench is the same as in sim/logs/seq_tb_cim_d4.log, without the checker
+hops 150: 0 lmx16/maximum/flag mismatches
+decisions 101: 0 of 49490 features wrong, 0 logit/class errors
+RESULT: 0 errors
+PASS
+CHECKER: 197 runs, 197 of them with the window path, 7236840 cycles; 795354 engine writes, 260483 engine passes, 4545000 unit words, 505000 unit passes: no alarm
+   every line of the bench is the same as in sim/logs/stream_tb_cim_d4.log, without the checker
+Mon Dec 21 00:35:36 CST 2026
+ALL PASS: Q1 Q2 Q3 Q4 Q5 Q6 Q7
