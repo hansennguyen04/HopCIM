@@ -49,7 +49,7 @@ into the matching results document.
 | `SWEEP_GATES.md` | `SWEEP_RESULTS.md` | the cycle rule on every layer shape that `cim_gseq`'s dense and general convolution modes accept, instead of three networks; the port-level timing contract is in `SEQ_SPEC.md` §6 (draft note) |
 | `FORMAL_PLAN.md` | `FORMAL_RESULTS.md` | machine-checked proof that `cim_gseq` meets its timing contract in every cycle, for every legal program of the dense and general modes; files in `formal/` |
 | `FORMAL_COUNT_PLAN.md` | `FORMAL_COUNT_RESULTS.md` | one formula for the cycles of every legal layer of those modes, proved from the compiler's number to the RTL's `busy_o`; `formal/prove_count.sh` |
-| `FORMAL_NET2_PLAN.md` | `FORMAL_NET2_RESULTS.md` (after the runs) | the same proof for the sequencer's other modes: ResNet8's convolutions, additions, pooling and final layer |
+| `FORMAL_NET2_PLAN.md` | `FORMAL_NET2_RESULTS.md` | the same proof for every mode of the sequencer: ResNet8's convolutions, additions, pooling and final layer added, 155,814 cycles exact; `formal/prove_net2.sh` |
 | `INDEP_GATES.md` | `INDEP_RESULTS.md` (after the hand-over) | the sequencer built by another person from `SEQ_SPEC.md` alone: does the frozen cycle rule still predict every cycle? Never show the implementer this repository |
 
 Other studies: `REUSE_EVALUATION.md` (exact activation reuse), `SAME_AUDIO.md` (rate, phase and confirmation on

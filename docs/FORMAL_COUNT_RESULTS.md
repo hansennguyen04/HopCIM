@@ -45,6 +45,8 @@ RTL as in the sweep and the first proof: `f01dc9869e7459ec…` (sequencer), `a03
 
 With it, in one sentence: it is a proof about the RTL, written by the same authors, and it does not cover the keyword-spotting sequencer or ResNet8's older modes.
 
+**Since 2026-12-20 ResNet8's modes are covered too:** [`FORMAL_NET2_RESULTS.md`](FORMAL_NET2_RESULTS.md).
+
 ## 4. Disclosures
 
 - The outcome was expected: section 2 of the plan lists the comparisons made before it.

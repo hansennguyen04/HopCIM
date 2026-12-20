@@ -409,10 +409,13 @@ GSEQ_TILES = 128                          # tile slots of the board builds (no f
 # docs/NET5_DESIGN.md for the others (rectangular kernels and maps, a stride per axis, VALID padding). Its row tiles gather one word per tap
 # for a map of one channel (bytes, 64 taps a row tile), else the words per pixel as stored (2 per column tile of the layer that wrote it);
 # a dense layer after it reads the map as stored, padded channels included. The pass loop and its constants are not changed.
+# proved (docs/FORMAL_NET2_PLAN.md, 2026-12-20): net5 with the RTL's own cycles for an addition (elements / 2 + 14) and for the final layer after a pooling
+# (64 inputs, up to 10 outputs: 42). Both constants were read from the finished RTL, so this rule is not a prediction made before it.
 GSEQ_RULES = {"b610c36": dict(per_layer=0, first=0, fc="allowance"),
               "cfd1a4b": dict(per_layer=1, first=9, fc="dense"),
               "net4": dict(per_layer=1, first=9, fc="dense", dense_words="rtl"),
-              "net5": dict(per_layer=1, first=9, fc="dense", dense_words="rtl", gconv=True)}
+              "net5": dict(per_layer=1, first=9, fc="dense", dense_words="rtl", gconv=True),
+              "proved": dict(per_layer=1, first=9, fc="dense", dense_words="rtl", gconv=True, add=14, final=42)}
 GSEQ_RULE_LATEST = "net4"
 
 
@@ -492,7 +495,9 @@ def map_gseq(g, rule=GSEQ_RULE_LATEST):
             stored[y["index"]] = (Ho * Wo, G["out_ch"])
             layers.append(L)
             continue
-        if name == "CONV_2D" or (name == "FULLY_CONNECTED" and R_["fc"] == "dense"):
+        if name == "FULLY_CONNECTED" and R_.get("final") and layers and layers[-1]["op"] == "AVERAGE_POOL_2D" and op["inputs"][1]["shape"][1] == 64 and Co <= 10:
+            L.update(engine="CIM (final layer)", rows=64, R=1, C=1, tiles=1, passes=1, words=[8], cycles=R_["final"] + first, rule="42")
+        elif name == "CONV_2D" or (name == "FULLY_CONNECTED" and R_["fc"] == "dense"):
             w = op["inputs"][1]["shape"]                     # conv [Co, kh, kw, Cin]; FC [Co, Cin]
             rows, cin = int(np.prod(w[1:])), w[-1]
             lay = stored.get(x["index"]) if name == "FULLY_CONNECTED" and R_.get("gconv") else None
@@ -514,7 +519,8 @@ def map_gseq(g, rule=GSEQ_RULE_LATEST):
                      rule="1 + words + GAT + D + DONE + results/2 + RQ_LAT + WB + BAR" if ok else "not in this rule: more than one tile")
         elif name == "ADD":
             n = Ho * Wo * Co
-            L.update(engine="adder", elements=n, cycles=-(-n // rs.ADD_LANES) + rs.ADD_LAT + rs.BAR + first, rule="elements / 2 + 12 + 4")
+            more = R_.get("add", rs.ADD_LAT + rs.BAR)
+            L.update(engine="adder", elements=n, cycles=-(-n // rs.ADD_LANES) + more + first, rule="elements / 2 + " + ("14" if "add" in R_ else "12 + 4"))
         elif name == "AVERAGE_POOL_2D":
             n = H * W * -(-C // GSEQ_WORD_CH)
             L.update(engine="pool", words=n, cycles=n + rs.POOL_LAT + rs.BAR + first, rule="input words + 10 + 4")
@@ -677,6 +683,9 @@ def self_check():
             assert sum(x["tiles"] for x in L) == 86 and sum(x["passes"] for x in L) == 15617
             out.append(f"ResNet8, cim_gseq, rule b610c36: {sum(c)} cycles, all 14 operations = model/resnet_prediction.json (frozen before "
                        f"the RTL); RTL {sum(RTL_RESNET8)} (+{sum(RTL_RESNET8) - sum(c)}); tiles 86, passes 15,617 = RTL")
+        elif rule == "proved":
+            assert c == RTL_RESNET8 and sum(c) == 155814, c
+            out.append(f"ResNet8, cim_gseq, rule proved: {sum(c)} cycles, all 14 operations = RTL (docs/FORMAL_NET2_RESULTS.md)")
         else:
             conv = [i for i, x in enumerate(L) if x["op"] == "CONV_2D"]
             assert all(c[i] == RTL_RESNET8[i] for i in conv)
@@ -687,7 +696,7 @@ def self_check():
     ad = json.load(open(os.path.join(HERE, "ad_prediction.json")))
     assert hashlib.sha256(open(path, "rb").read()).hexdigest() == ad["model_sha256"]
     g = parse(path)
-    for rule in ("cfd1a4b", "net4", "net5"):
+    for rule in ("cfd1a4b", "net4", "net5", "proved"):
         L = map_gseq(g, rule)
         c = [x["cycles"] for x in L]
         assert c == [r["cycles"] for r in ad["layers"]] and [x["rule_cycles"] for x in L] == [r["rule"] for r in ad["layers"]] and sum(c) == 2756, c
