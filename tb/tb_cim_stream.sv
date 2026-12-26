@@ -118,9 +118,11 @@ module tb_cim_stream #(
             wr(BASE + 32'h6004 + 32'(8 * ((10 * l + g) * 9 + k)), {8'd0, w[55:32]});
           end
       for (int l = 0; l < ((DWU == 4) ? 4 : 1); l++)
-        for (int g = 0; g < 10; g++)
+        for (int g = 0; g < 10; g++) begin
+          wr(BASE + 32'hD0, 32'h1 | (32'(T0 + 4 + 14 * l + g) << 16));   // NOR: erase the tile before rewriting it
           for (int i = 0; i < 256; i++)
             wr(BASE + 32'h2_0000 + (32'(T0 + 4 + 14 * l + g) << 10) + (32'(i) << 2), 32'h5A3C_96E1 ^ (32'(i) * 32'h9E37_79B1));
+        end
     end
     for (int e = 0; e < 640; e++)
       for (int f = 0; f < 3; f++) wr(BASE + 32'h8000 + (32'(e) << 4) + (32'(f) << 2), params[e * 3 + f]);

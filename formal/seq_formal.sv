@@ -28,12 +28,15 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
 
   logic busy, done, err, all_rows, xw_we, xw_bank, go, xbank, rdy, edone; logic [5:0] xw_row; logic [7:0] xw_mask; logic [23:0] xw_data [8]; logic [TW-1:0] tile; logic [4:0] xbits;
   logic signed [47:0] res [16];
-  cim_seq #(.TW(TW), .XB(24), .RQ_SG(1'b1), .RQ_2L(1'b1), .NO_L8A(1'b1), .FUSE1(1'b0), .DWU(4), .AP(1'b0)) dut (.clk_i(clk), .rst_ni(rst_n), .rst_seq_ni(rst_n), .rst_dwu_ni(rst_n), .start_i(start),
+  cim_seq #(.TW(TW), .XB(24), .RQ_SG(1'b1), .RQ_2L(1'b1), .NO_L8A(1'b1), .FUSE1(1'b0), .DWU(4), .AP(1'b0)) dut (.clk_i(clk), .rst_ni(rst_n), .rst_seq_ni(rst_n), .rst_dwu_ni(rst_n), .dws_er_i(1'b0), .dws_clr_i(1'b0), .dws_rdy_o(), .dws_verr_o(), .dws_cnt_o(), .start_i(start),
       .stop_i(stop), .wp_i(wp), .wp_only_i(wp_only), .wp_frame_i(wp_frame), .wp_reset_i(wp_reset), .net_rdy_i(1'b1), `SEQ_IN(d), .busy_o(busy), .done_o(done), .err_o(err), .wp_all_o(all_rows),
       .layer_o(), .class_o(), .ap_skip_o(), .net_req_o(), .lmx_o(), .wmax_o(), .bmax_take_o(), .lraw_rd_o(), .lraw_addr_o(), .feat_rdata_o(), .act_rdata_o(), .logit_o(),
       .xw_we_o(xw_we), .xw_bank_o(xw_bank), .xw_row_o(xw_row), .xw_mask_o(xw_mask), .xw_data_o(xw_data), .go_o(go), .tile_o(tile), .xbank_o(xbank), .xbits_o(xbits), .eng_ready_i(rdy),
       .eng_done_i(edone), .res_i(res));
-  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(d.w_we), .w_tile_i(d.w_tile[TW-1:0]), .w_row_i(d.w_row), .w_word_i(d.w_word), .w_data_i(d.data), .x_we_i(1'b0), .x_idx_i('0),
+  // NOR branch: the array starts with any contents (rtl/nor_flash.sv under NOR_FORMAL, the weights resident); no program or erase in
+  // the proof (w_we and the erase inputs tied low: docs/nor/NOR_GATES.md 3.6)
+  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(1'b0), .w_tile_i(d.w_tile[TW-1:0]), .w_row_i(d.w_row), .w_word_i(d.w_word), .w_data_i(d.data), .w_rdy_o(), .nor_er_i(1'b0), .nor_er_all_i(1'b0), .nor_er_tile_i('0), .nor_clr_i(1'b0), .nor_verr_o(), .nor_cnt_o(),
+      .x_we_i(1'b0), .x_idx_i('0),
       .x_data_i('0), .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask), .xw_data_i(xw_data), .start_i(go), .tile_i(tile), .xbits_i(xbits), .accum_i(1'b0),
       .xbank_i(xbank), .ready_o(rdy), .done_o(edone), .busy_o(), .res_o(res));
 `define SEQ_SIGNALS(X) .lg_done(X.lg_done), .chg(X.lmx_chg), .issue(X.issue), .du(X.du), .i_b(X.i_b), .g1_b(X.g1_b), .g_req(X.g_req), .g1_k(X.g1_k), .g1_g(X.g1_g), .g_g(X.g_g), \

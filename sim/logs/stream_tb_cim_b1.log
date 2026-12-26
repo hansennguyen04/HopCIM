@@ -5,7 +5,8 @@ decisions 101: 0 of 49490 features wrong, 0 logit/class errors
 cycles go -> interrupt: window path only 207..207 (new frame), 4678..4719 (all 49 frames); with the network 68022..68022 (new frame), 72534..72534 (all)
 RESULT: 0 errors
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_stream.sv:215: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_stream.sv:217: Verilog $finish
+nor_flash 0: 6185848 senses, 17664 program pulses, 17664 verify senses, 0 erases, 0 failed programs
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 85ms; walltime 19.685 s; speed 4.331 ms/s
-- Verilator: cpu 19.691 s on 1 threads; alloced 128 MB
+- Verilator: $finish at 93ms; walltime 23.155 s; speed 4.019 ms/s
+- Verilator: cpu 23.153 s on 1 threads; alloced 128 MB

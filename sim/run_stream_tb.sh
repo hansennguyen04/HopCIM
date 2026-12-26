@@ -14,7 +14,7 @@ EDGE="${2:-}"
 DED=0; [ "$MODE" = ded ] && DED=1
 EXTRA=(); [ "${EC:-0}" = 1 ] && { EXTRA=("$ROOT/tb/energy_counters.sv"); SUF="${SUF}_ec"; }   # HopCIM-AP counters (AP2)
 OBJ="$ROOT/sim/obj_stream_$MODE$EDGE$SUF"
-RTL=("$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
+RTL=("$ROOT/rtl/nor_flash.sv" "$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
 echo "[lint] verilator -Wall cim_endpoint, FE_DED=$DED"
 verilator --lint-only -Wall -I"$ROOT/rtl" -GFE_DED=$DED -GSEQ_S=$S -GSEQ_B1=$B1 -GSEQ_DWU=$DWU -GSEQ_AP=$AP $PD "$PKG" "${RTL[@]}" --top-module cim_endpoint
 echo "[build] testbench"

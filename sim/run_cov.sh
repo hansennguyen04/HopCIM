@@ -7,7 +7,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null
 PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv"
-ALLRTL=(rtl/cim_engine.sv rtl/cim_fe.sv rtl/mfcc_ded.sv rtl/cim_log2fix16.sv rtl/cim_seq.sv rtl/pdm_dec.sv rtl/cim_audio.sv rtl/cim_endpoint.sv)
+ALLRTL=(rtl/nor_flash.sv rtl/cim_engine.sv rtl/cim_fe.sv rtl/mfcc_ded.sv rtl/cim_log2fix16.sv rtl/cim_seq.sv rtl/pdm_dec.sv rtl/cim_audio.sv rtl/cim_endpoint.sv)
 OUT="${OUT:-$ROOT/sim/cov}"; mkdir -p "$OUT"
 one() {
   local sq=0 b1=0 dwu=0 a; local args=(); for a in "$@"; do if [ "$a" = s ]; then sq=1; elif [ "$a" = b1 ]; then sq=1; b1=1; elif [ "$a" = d1 ]; then sq=1; dwu=1; elif [ "$a" = d4 ]; then sq=1; dwu=4; else args+=("$a"); fi; done; set -- "${args[@]}"
@@ -18,7 +18,7 @@ one() {
     audio)  tag=audio_dir; top=tb_cim_audio_dir; files=(rtl/pdm_dec.sv rtl/cim_audio.sv); tb=tb/tb_cim_audio_dir.sv; defs=(-DSVA_AUDIO -DSVA_PDM) ;;
     log2)   tag=log2; top=tb_cim_log2fix16; files=(rtl/cim_log2fix16.sv); tb=tb/tb_cim_log2fix16.sv ;;
     pdm)    tag=pdm; top=tb_pdm_dec; files=(rtl/pdm_dec.sv); tb=tb/tb_pdm_dec.sv; defs=(-DSVA_PDM) ;;
-    engine) tag=engine; top=tb_cim_engine; files=(rtl/cim_engine.sv); tb=tb/tb_cim_engine.sv; defs=(-DSVA_ENGINE) ;;
+    engine) tag=engine; top=tb_cim_engine; files=(rtl/nor_flash.sv rtl/cim_engine.sv); tb=tb/tb_cim_engine.sv; defs=(-DSVA_ENGINE) ;;
     endpoint) tag=endpoint; top=tb_cim_endpoint; files=("${ALLRTL[@]}"); tb=tb/tb_cim_endpoint.sv; defs=(-DSVA_ENGINE -DSVA_SOC -DSVA_AUDIO -DSVA_PDM) ;;
     fe|seq|stream) tag=${bench}_$mode; top=tb_cim_$bench; files=("${ALLRTL[@]}"); tb=tb/tb_cim_$bench.sv; gens=(-GDED=$ded); defs=(-DSVA_ENGINE -DSVA_SOC -DSVA_AUDIO -DSVA_PDM) ;;
     mic)    tag=mic_${mode}_div${div}_k$k; top=tb_cim_mic; files=("${ALLRTL[@]}"); tb=tb/tb_cim_mic.sv; gens=(-GDED=$ded -GCLKDIV=$div -GNET_K=$k); defs=(-DSVA_ENGINE -DSVA_SOC -DSVA_AUDIO -DSVA_PDM) ;;

@@ -8,16 +8,16 @@ export OSS_CAD="${OSS_CAD:-$HOME/tools/oss-cad-suite-20261218/oss-cad-suite}"; S
 has() { [[ " $GATES " == *" $1 "* ]]; }
 model() {  # <out dir> <top> <defines> <yosys -G option> <sources...>
   local d="$1" top="$2" def="$3" g="$4"; shift 4; mkdir -p "$d"
-  (cd "$d" && "$OSS_CAD/bin/yosys" -Q -m slang -l yosys.log -p "read_slang --allow-use-before-declare $def --top $top $g $*; hierarchy -top $top
+  (cd "$d" && "$OSS_CAD/bin/yosys" -Q -m slang -l yosys.log -p "read_slang --allow-use-before-declare -D NOR_FORMAL $def --top $top $g $*; hierarchy -top $top
     flatten; proc; setundef -undriven -anyseq; opt_clean; async2sync; chformal -lower; opt -full; opt_clean -purge; memory_nordff; dffunmap; opt_clean; stat; setundef -undriven -anyseq; check -assert; write_smt2 -wires model.smt2" > /dev/null) || { grep -A12 -i error "$d/yosys.log"; return 1; }
   grep -E "assert|assume" "$d/yosys.log" | tail -2
 }
-rtl() { model "$OUT/rtl_$1" count_rtl_all "-D RTL -D INV" "-G TW=$1" "$R/rtl/cim_gseq.sv" "$R/rtl/cim_engine.sv" "$F/contract_all.sv" "$F/gseq_formal_all.sv" "$F/count_all.sv" "$F/count_top_all.sv"; }
+rtl() { model "$OUT/rtl_$1" count_rtl_all "-D RTL -D INV" "-G TW=$1" "$R/rtl/cim_gseq.sv" "$R/rtl/nor_flash.sv" "$R/rtl/cim_engine.sv" "$F/contract_all.sv" "$F/gseq_formal_all.sv" "$F/count_all.sv" "$F/count_top_all.sv"; }
 alone() { model "$OUT/$1" "$2" "-D CONTRACT_ONLY $3" "" "$F/contract.sv" "$F/contract_all.sv" "$F/count_all.sv" "$F/count_top_all.sv"; }
 induct() { python3 -I "$F/net2_induct.py" "$OUT/$1/model.smt2" "$2" "$3" "${PROCS:-4}" "${LIMIT:-1800}"; }   # PROCS: solver processes at a time; LIMIT: seconds for one statement
-date; (cd "$R"; sha256sum -c formal/NET2_PLAN.sha256 2>/dev/null; sha256sum rtl/cim_gseq.sv rtl/cim_engine.sv model/hopcim_flow.py formal/contract.sv formal/*_all.sv formal/net2_* formal/induct_core.py formal/prove_net2.sh); "$OSS_CAD/bin/yosys" -V
+date; (cd "$R"; sha256sum -c formal/NET2_PLAN.sha256 2>/dev/null; sha256sum rtl/cim_gseq.sv rtl/nor_flash.sv rtl/cim_engine.sv model/hopcim_flow.py formal/contract.sv formal/*_all.sv formal/net2_* formal/induct_core.py formal/prove_net2.sh); "$OSS_CAD/bin/yosys" -V
 if has R1 || has R2; then for TW in 7 9; do
-  echo "== R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv, every mode, $((1 << TW)) tiles, bitwuzla"; rtl $TW || exit 1; induct rtl_$TW count_rtl_all bitwuzla
+  echo "== R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), every mode, $((1 << TW)) tiles, bitwuzla"; rtl $TW || exit 1; induct rtl_$TW count_rtl_all bitwuzla
 done; fi
 has R3 && { echo "== R3: the same, 128 tiles, other solvers: ${SECOND:-yices,z3}"; rtl 7 || exit 1; induct rtl_7 count_rtl_all "${SECOND:-yices,z3}"; }
 if has R4; then

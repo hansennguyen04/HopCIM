@@ -45,6 +45,14 @@
 //   0x0_00C4 AP_NSKIP  R  skipped decisions since the stream start
 //   0x0_00C8 AP_NSKIP_D R AP_NSKIP at the last launched decision
 //   0x0_00CC AP_F      R  the level tracker F (threshold = 2.5 F)
+//   NOR-flash branch (docs/nor/NOR_DESIGN.md): the CIM weights and the DW store are NOR-flash arrays
+//   0x0_00D0 NOR_CTRL  W  [0] erase engine tile [16+:TW], [1] erase every engine tile, [2] erase the DW store,
+//                         [3] clear both verify errors; held while a flash is busy or a unit runs
+//   0x0_00D4 NOR_STATUS R [0] engine array ready, [1] engine verify error, [2] DW store ready, [3] DW verify error
+//   0x0_00D8 NOR_ESENSE R engine senses   0x0DC NOR_EPULSE R engine program pulses   0x0E0 NOR_EFAIL R engine failures
+//   0x0_00E4 NOR_DSENSE R DW store senses 0x0E8 NOR_DPULSE R DW program pulses       0x0EC NOR_DFAIL R DW failures
+//   WEIGHTS and DWSTORE writes are program requests: held until their array is ready (about 45 cycles each). Unit
+//   starts (CPU and live audio) are held while either array programs or erases.
 //   0x0_1000 X         W  64 words: input x[r] = wdata[23:0] (word r)
 //   0x0_2000 SAMPLES   RW 1024 words: audio ring, sample i = wdata[15:0] (word i); reads (sign-extended)
 //                         are held while a front-end runs
@@ -123,6 +131,9 @@ module cim_endpoint
   assign is_nimg  = SEQ_NET2 && (off[17:12] == 6'h0F);
 
   logic wr, go, fe_go, seq_go, net_go, data_wr, seq_mem, samp_rd, gnt;
+  logic nor_wr, nor_idle, eng_w_rdy, eng_verr, dws_rdy, dws_verr;  // NOR
+  logic [31:0] eng_ncnt [5], dws_ncnt [5];
+  assign nor_idle = eng_w_rdy && dws_rdy;
   logic gs_busy, gs_done, gs_err, gs_dbg;
   logic [1:0]    nbank;                                // SEQ_DENSE: CPU address bank (tiles 128 b .., parameter entries 512 b ..)
   logic [TW-1:0] cpu_wtile, cpu_ptile;                 // tile of a WEIGHTS write, of a CTRL go
@@ -172,18 +183,20 @@ module cim_endpoint
   assign fe_go   = wr && is_reg && (off[7:0] == 8'h10) && obi_req_i.wdata[31];
   assign seq_go  = wr && is_reg && (off[7:0] == 8'h20) && obi_req_i.wdata[31];
   assign net_go  = wr && is_nreg && (off[9:0] == 10'h200) && obi_req_i.wdata[31];
+  assign nor_wr  = wr && is_reg && (off[7:0] == 8'hD0);
   assign data_wr = wr && (is_x || is_w);
   assign seq_mem = obi_req_i.req && (obi_req_i.we ? (is_feat || is_prm || is_dws || is_nreg || is_nprm || is_nimg || (SEQ_DENSE && is_act)) :
                                                       (is_act || is_feat || is_lraw));
   assign samp_rd = obi_req_i.req && !obi_req_i.we && is_samp;
   always_comb begin
     if (go)           gnt = obi_req_i.req && eng_ready && !fe_owns && !sq_busy;
-    else if (fe_go)   gnt = obi_req_i.req && !fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all;
+    else if (fe_go)   gnt = obi_req_i.req && !fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all && nor_idle;
     else if (seq_go)  gnt = obi_req_i.req && !sq_busy && !fe_owns && !eng_busy &&
-                            !(obi_req_i.wdata[28] && fe_busy) && rdy_cpu_seq;
-    else if (net_go)  gnt = obi_req_i.req && !sq_busy && !fe_owns && !eng_busy;
-    else if (data_wr) gnt = obi_req_i.req && (lock == 4'd0) && !fe_owns && !sq_busy;
-    else if (seq_mem) gnt = obi_req_i.req && !sq_busy;
+                            !(obi_req_i.wdata[28] && fe_busy) && rdy_cpu_seq && nor_idle;
+    else if (net_go)  gnt = obi_req_i.req && !sq_busy && !fe_owns && !eng_busy && nor_idle;
+    else if (nor_wr)  gnt = obi_req_i.req && nor_idle && !fe_busy && !sq_busy && !eng_busy;
+    else if (data_wr) gnt = obi_req_i.req && (lock == 4'd0) && !fe_owns && !sq_busy && (!is_w || eng_w_rdy);
+    else if (seq_mem) gnt = obi_req_i.req && !sq_busy && !(obi_req_i.we && is_dws && !dws_rdy);
     else if (samp_rd) gnt = obi_req_i.req && !fe_busy;  // the ring's read port is the front-end's
     else              gnt = obi_req_i.req;
   end
@@ -288,11 +301,11 @@ module cim_endpoint
       .ring_addr_o(aud_ring_addr),
       .ring_data_o(aud_ring_data),
       .bmax_o     (aud_bmax),
-      .fe_ok_i    (!fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all),
+      .fe_ok_i    (!fe_busy && (FE_DED || (!eng_busy && !sq_busy)) && rdy_fe_all && nor_idle),
       .fe_done_i  (fe_done),
       .fe_go_o    (aud_fe_go),
       .fe_base_o  (aud_fe_base),
-      .seq_ok_i   (!sq_busy && !fe_busy && !eng_busy && rdy_seq_all),
+      .seq_ok_i   (!sq_busy && !fe_busy && !eng_busy && rdy_seq_all && nor_idle),
       .seq_done_i (seq_done),
       .seq_class_i(seq_class),
       .seq_go_o   (aud_seq_go),
@@ -359,6 +372,11 @@ module cim_endpoint
       .dws_word_i  (off[11:3]),
       .dws_half_i  (off[2]),
       .dws_data_i  (obi_req_i.wdata),
+      .dws_er_i    (gnt && nor_wr && obi_req_i.wdata[2]),
+      .dws_clr_i   (gnt && nor_wr && obi_req_i.wdata[3]),
+      .dws_rdy_o   (dws_rdy),
+      .dws_verr_o  (dws_verr),
+      .dws_cnt_o   (dws_ncnt),
       .feat_rdata_o(feat_rdata),
       .act_re_i    (gnt && !obi_req_i.we && is_act),
       .act_buf_i   (off[15]),
@@ -455,6 +473,13 @@ module cim_endpoint
       .w_row_i  (off[9:4]),
       .w_word_i (off[3:2]),
       .w_data_i (obi_req_i.wdata),
+      .w_rdy_o  (eng_w_rdy),
+      .nor_er_i (gnt && nor_wr && (obi_req_i.wdata[0] || obi_req_i.wdata[1])),
+      .nor_er_all_i (obi_req_i.wdata[1]),
+      .nor_er_tile_i(obi_req_i.wdata[16 +: TW]),
+      .nor_clr_i(gnt && nor_wr && obi_req_i.wdata[3]),
+      .nor_verr_o(eng_verr),
+      .nor_cnt_o(eng_ncnt),
       .x_we_i   (fe_owns ? fe_x_we : (gnt && wr && is_x)),
       .x_idx_i  (fe_owns ? fe_x_idx : off[7:2]),
       .x_data_i (fe_owns ? fe_x_data : obi_req_i.wdata[23:0]),
@@ -616,6 +641,13 @@ module cim_endpoint
         8'hC4:      rdata_d = {16'd0, aud_nskip};
         8'hC8:      rdata_d = {16'd0, aud_nskip_d};
         8'hCC:      rdata_d = {16'd0, aud_ap_f};
+        8'hD4:      rdata_d = {28'd0, dws_verr, dws_rdy, eng_verr, eng_w_rdy};
+        8'hD8:      rdata_d = eng_ncnt[0];
+        8'hDC:      rdata_d = eng_ncnt[1];
+        8'hE0:      rdata_d = eng_ncnt[4];
+        8'hE4:      rdata_d = dws_ncnt[0];
+        8'hE8:      rdata_d = dws_ncnt[1];
+        8'hEC:      rdata_d = dws_ncnt[4];
         8'b01??_??00: rdata_d = res_lat[off[5:2]][31:0];
         8'b10??_??00: rdata_d = {{16{res_lat[off[5:2]][47]}}, res_lat[off[5:2]][47:32]};
         default:    rdata_d = 32'd0;

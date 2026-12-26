@@ -8,9 +8,9 @@ export OSS_CAD="${OSS_CAD:-$HOME/tools/oss-cad-suite-20261218/oss-cad-suite}"; s
 has() { [[ " $GATES " == *" $1 "* ]]; }
 induct() { python3 -I "$F/seq_induct.py" "$OUT/$1/model.smt2" "$2" "$3" "${PROCS:-4}" "${LIMIT:-1800}" || FAILED=1; }
 verilate() { (source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" > /dev/null 2>&1; verilator --binary --timing --assert -DSIM -Wno-fatal -j 4 -MAKEFLAGS "OBJCACHE=" -I"$R/rtl" "${@:2}" > "$1.log" 2>&1) || { grep %Error "$1.log" | head; FAILED=1; }; }
-export LC_ALL=C; FAILED=0; date; (cd "$R"; sha256sum -c formal/SEQ_PLAN.sha256; sha256sum rtl/cim_seq.sv rtl/cim_log2fix16.sv rtl/cim_engine.sv model/dwu_prediction.json formal/contract_seq.sv formal/seq_*.sv formal/tb_seq_*.sv formal/seq_*.py formal/induct_core.py formal/seq_model.sh formal/prove_seq.sh); "$OSS_CAD/bin/yosys" -V
+export LC_ALL=C; FAILED=0; date; (cd "$R"; sha256sum -c formal/SEQ_PLAN.sha256; sha256sum rtl/cim_seq.sv rtl/cim_log2fix16.sv rtl/nor_flash.sv rtl/cim_engine.sv model/dwu_prediction.json formal/contract_seq.sv formal/seq_*.sv formal/tb_seq_*.sv formal/seq_*.py formal/induct_core.py formal/seq_model.sh formal/prove_seq.sh); "$OSS_CAD/bin/yosys" -V
 if has Q1 || has Q2; then for TW in 7 9; do
-  echo "== Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv, $((1 << TW)) tiles, bitwuzla"; TW=$TW model "$OUT/one_$TW" seq_formal "-D INV" || exit 1; induct one_$TW seq_formal bitwuzla
+  echo "== Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv (with nor_flash.sv), $((1 << TW)) tiles, bitwuzla"; TW=$TW model "$OUT/one_$TW" seq_formal "-D INV" || exit 1; induct one_$TW seq_formal bitwuzla
 done; fi
 if has Q3; then echo "== Q3: the same, 128 tiles, yices and z3"; TW=7 model "$OUT/one_7" seq_formal "-D INV" || exit 1; for s in yices z3; do induct one_7 seq_formal $s; done; fi
 if has Q4; then

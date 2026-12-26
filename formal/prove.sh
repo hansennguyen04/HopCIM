@@ -4,7 +4,7 @@
 set -uo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p "$1"; OUT="$(realpath "$1")"; W="$(realpath "$2")"; V="$(realpath "$3")"; F="$R/formal"; G="$R/rtl/cim_gseq.sv"
 export OSS_CAD="${OSS_CAD:-$HOME/tools/oss-cad-suite-20261218/oss-cad-suite}"; SMT="$OSS_CAD/bin/yosys-smtbmc --noprogress"
-date; (cd "$R"; sha256sum -c formal/PLAN.sha256 2>/dev/null; sha256sum rtl/cim_gseq.sv rtl/cim_engine.sv formal/*.sv formal/*.sh formal/induct.py); "$OSS_CAD/bin/yosys" -V
+date; (cd "$R"; sha256sum -c formal/PLAN.sha256 2>/dev/null; sha256sum rtl/cim_gseq.sv rtl/nor_flash.sv rtl/cim_engine.sv formal/*.sv formal/*.sh formal/induct.py); "$OSS_CAD/bin/yosys" -V
 for TW in 9 7; do                                     # 512 tiles as in the sweep, 128 as on the board
   export TW; "$F/flow.sh" "$OUT/tw$TW" "$G" "-D INV" | grep -E "assert|assume"; cd "$OUT/tw$TW"
   echo "== F1, $((1 << TW)) tiles, bitwuzla: the first cycles, then the induction step"

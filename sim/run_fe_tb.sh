@@ -9,7 +9,7 @@ PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_ob
 MODE="${1:-cim}"
 DED=0; [ "$MODE" = ded ] && DED=1
 OBJ="$ROOT/sim/obj_fe_$MODE"
-RTL=("$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
+RTL=("$ROOT/rtl/nor_flash.sv" "$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
 echo "[lint] verilator -Wall cim_endpoint, FE_DED=$DED"
 verilator --lint-only -Wall -I"$ROOT/rtl" -GFE_DED=$DED "$PKG" "${RTL[@]}" --top-module cim_endpoint
 echo "[build] testbench"

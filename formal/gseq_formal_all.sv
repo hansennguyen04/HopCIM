@@ -38,7 +38,10 @@ module gseq_formal_all #(parameter int unsigned TW = 9) (
       .img_we_i(img_we), .img_addr_i(img_addr), .img_data_i(img_data), .dbg_re_i(dbg_re), .dbg_addr_i(dbg_addr), .dbg_rdata_o(), .act_we_i(act_we), .act_wdata_i(act_wdata),
       .logit_addr_i(logit_addr), .logit_o(), .xw_we_o(xw_we), .xw_bank_o(xw_bank), .xw_row_o(xw_row), .xw_mask_o(xw_mask), .xw_data_o(xw_data), .go_o(go), .tile_o(tile),
       .accum_o(accum), .xbank_o(xbank), .xbits_o(xbits), .eng_ready_i(rdy), .eng_done_i(edone), .res_i(res));
-  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(w_we), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word), .w_data_i(w_data),
+  // NOR branch: the array starts with any contents (rtl/nor_flash.sv under NOR_FORMAL, the weights resident); no program or erase in
+  // the proof (w_we and the erase inputs tied low: docs/nor/NOR_GATES.md 3.6)
+  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(1'b0), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word), .w_data_i(w_data),
+      .w_rdy_o(), .nor_er_i(1'b0), .nor_er_all_i(1'b0), .nor_er_tile_i('0), .nor_clr_i(1'b0), .nor_verr_o(), .nor_cnt_o(),
       .x_we_i(1'b0), .x_idx_i('0), .x_data_i('0), .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask), .xw_data_i(xw_data), .start_i(go), .tile_i(tile),
       .xbits_i(xbits), .accum_i(accum), .xbank_i(xbank), .ready_o(rdy), .done_o(edone), .busy_o(), .res_o(res));
 

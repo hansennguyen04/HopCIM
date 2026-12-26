@@ -88,7 +88,10 @@ module cim_seq #(
     parameter bit          NO_L8A = 1'b0,
     parameter bit          FUSE1  = 1'b0,            // B1: L1 -> L2 fused (see above)
     parameter int unsigned DWU    = 0,               // digital depthwise unit: 0 off, 1 L1, 4 every depthwise layer
-    parameter bit          AP     = 1'b0             // HopCIM-AP level gate (see above)
+    parameter bit          AP     = 1'b0,            // HopCIM-AP level gate (see above)
+    parameter int unsigned NOR_PROG_CYC   = 41,      // NOR: the DW store's program pulse, verify pulses, erase time
+    parameter int unsigned NOR_MAX_PULSES = 4,
+    parameter int unsigned NOR_ERASE_CYC  = 4096
 ) (
     input  logic               clk_i,
     input  logic               rst_ni,
@@ -140,6 +143,13 @@ module cim_seq #(
     input  logic [8:0]         dws_word_i,
     input  logic               dws_half_i,
     input  logic [31:0]        dws_data_i,
+    // NOR (branch hopcim-digital-nor-cim): the store is a NOR-flash array; a store write is a program request, taken
+    // only when dws_rdy_o (it runs while no run is in progress); erase (the whole store, one sector) before rewriting
+    input  logic               dws_er_i,
+    input  logic               dws_clr_i,            // clears dws_verr_o
+    output logic               dws_rdy_o,
+    output logic               dws_verr_o,           // a program failed its verify (sticky)
+    output logic [31:0]        dws_cnt_o [5],        // senses, program pulses, verify senses, erases, failures
     /* verilator lint_on UNUSEDSIGNAL */
     output logic [31:0]        feat_rdata_o,         // FEAT word at feat_addr_i, the cycle after (CPU)
     input  logic               act_re_i,             // ACT read of buffer, position, channel
@@ -1080,8 +1090,9 @@ module cim_seq #(
 
   // ================================================================== DWU: digital depthwise unit
   if (DWU != 0) begin : g_dwu
-    (* ram_style = "block" *) logic [31:0] st_lo [512];    // store: bits [31:0] and [55:32] of word w
-    (* ram_style = "block" *) logic [23:0] st_hi [512];
+    // the store (NOR flash): sub-array 0 holds bits [31:0] of word w, sub-array 1 bits [55:32] (its top 8 cells stay
+    // erased); one sense reads both, into the sense amplifiers' latch, held until the next sense
+    logic [31:0] dws_q [2];
     (* ram_style = "registers" *) logic [55:0] wreg [9];   // the group's taps: wreg[k][8 i +: 8], lane i
     logic signed [19:0] acc [2][7];                        // per X bank
     logic        pl_on;                                    // network start: loading group 0 of L1
@@ -1131,13 +1142,39 @@ module cim_seq #(
         dwu_done <= issue && du;                           // done one cycle after the issue
       end
     end
+    nor_flash #(.NSUB(2), .W(32), .DEPTH(512), .SECTOR(512), .PROG_CYC(NOR_PROG_CYC), .MAX_PULSES(NOR_MAX_PULSES),
+                .ERASE_CYC(NOR_ERASE_CYC), .ID(1)) i_dws (
+        .clk_i,
+        .rst_ni,
+        .rd_en_i   (dl_v),                                 // the store read: a sense
+        .rd_addr_i (dl_word),
+        .rd_data_o (dws_q),
+        .go_i      (!run),                                 // a program or erase starts while no run is in progress
+        .pg_req_i  (dws_we_i),
+        .pg_sub_i  (dws_half_i),
+        .pg_addr_i (dws_word_i),
+        .pg_data_i (dws_half_i ? {8'hFF, dws_data_i[23:0]} : dws_data_i),
+        .er_req_i  (dws_er_i && !dws_we_i),
+        .er_all_i  (1'b1),
+        .er_addr_i (9'd0),
+        .clr_i     (dws_clr_i),
+        .rdy_o     (dws_rdy_o),
+        /* verilator lint_off PINCONNECTEMPTY */
+        .active_o  (),
+        /* verilator lint_on PINCONNECTEMPTY */
+        .verr_o    (dws_verr_o),
+        .n_sense_o (dws_cnt_o[0]),
+        .n_pulse_o (dws_cnt_o[1]),
+        .n_verify_o(dws_cnt_o[2]),
+        .n_erase_o (dws_cnt_o[3]),
+        .n_fail_o  (dws_cnt_o[4])
+    );
+    /* verilator lint_off UNUSEDSIGNAL */
+    logic [7:0] dws_hi_pad;                                // the erased top cells of sub-array 1
+    /* verilator lint_on UNUSEDSIGNAL */
+    assign {dws_hi_pad, st_rd} = {dws_q[1], dws_q[0]};     // valid the cycle after the sense, as the read was
     always_ff @(posedge clk_i) begin
-      if (dws_we_i && !dws_half_i) st_lo[dws_word_i] <= dws_data_i;
-      if (dws_we_i && dws_half_i)  st_hi[dws_word_i] <= dws_data_i[23:0];
-      if (dl_v) begin                                      // the store read (block RAM with a read enable)
-        st_rd <= {st_hi[dl_word], st_lo[dl_word]};
-        wk_q  <= dl_k;
-      end
+      if (dl_v) wk_q <= dl_k;
       if (wv_q) wreg[wk_q] <= st_rd;                       // written the cycle after the read
       if (issue && du) gb_q <= i_b;
     end
@@ -1157,6 +1194,11 @@ module cim_seq #(
     assign dwu_done = 1'b0;
     assign dwu_rd   = 1'b0;
     assign dwu_c    = 1'b0;
+    assign dws_rdy_o  = 1'b1;
+    assign dws_verr_o = 1'b0;
+    for (genvar k = 0; k < 5; k++) begin : g_dws_cnt0
+      assign dws_cnt_o[k] = 32'd0;
+    end
     for (genvar i = 0; i < 7; i++) begin : g_res0
       assign dwu_res[i] = 20'sd0;
     end

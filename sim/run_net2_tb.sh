@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null
 PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv"
 NIMG="${1:-4}"; IMG0="${2:-0}"; DWU="${DWU:-0}"; TAG="net2_d$DWU"; OBJ="$ROOT/sim/obj_net2_d$DWU"
-RTL=("$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_gseq.sv" "$ROOT/rtl/cim_endpoint.sv")
+RTL=("$ROOT/rtl/nor_flash.sv" "$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_gseq.sv" "$ROOT/rtl/cim_endpoint.sv")
 if [ ! -x "$OBJ/Vtb_cim_net2" ] || [ "${REBUILD:-0}" = 1 ]; then
   echo "[lint] verilator -Wall cim_endpoint, SEQ_NET2"
   verilator --lint-only -Wall -I"$ROOT/rtl" -GSEQ_S=1 -GSEQ_DWU=$DWU -GSEQ_NET2=1 "$PKG" "${RTL[@]}" --top-module cim_endpoint

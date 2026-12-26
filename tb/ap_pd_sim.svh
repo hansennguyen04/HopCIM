@@ -15,6 +15,9 @@
 //      PD_ACT  cim_seq: the 7 ACT lanes; PD_DWU: the depthwise unit's accumulators and weight register
 //    The lraw output buffer of cim_fe, the window path's block-maximum ring, the lraw ring, FEAT, the parameters, the
 //    DW store, the logits and the CIM weights stay powered and are never touched.
+//    NOR-flash branch: the CIM weights (PD_CIM) and the DW store (PD_DWU) are NOR-flash arrays in the switched domains;
+//    each turn-off and turn-on is a power event of the array (rtl/nor_flash.sv), which keeps its cells (non-volatile);
+//    with +define+NOR_VOLATILE (negative control) the cells are scrambled like the volatile memories above.
 // 2. An independent monitor stops the run (PD_SIM ERROR, FAIL) if a unit is started on a domain that has been on for
 //    fewer than W cycles, or runs on one on for W cycles or fewer (front-end: PD_FE and PD_CIM; sequencer: PD_SEQ and
 //    PD_CIM; network: PD_ACT/PD_DWU), if the sequencer,
@@ -93,6 +96,15 @@
     for (int k = 0; k < 9; k++) dut.i_seq.g_dwu.wreg[k] = 56'(r64());   // (the pass sums read the accumulators)
   endtask
 
+  task automatic pds_nor(input int d);                // NOR: a power event of the flash arrays in domain d
+    if (d == 1) begin
+      if (dut.pon[1]) dut.i_engine.i_nor.pwr_ons++; else dut.i_engine.i_nor.pwr_offs++;
+    end
+    if (d == 3) begin
+      if (dut.pon[3]) dut.i_seq.g_dwu.i_dws.pwr_ons++; else dut.i_seq.g_dwu.i_dws.pwr_offs++;
+    end
+  endtask
+
   task automatic pds_stop(input string what);
     $display("PD_SIM ERROR at cycle %0d: %s (domains on %b, ages FE %0d CIM %0d SEQ %0d ACT/DWU %0d)", pds_cyc, what,
              dut.pon, pds_age[0], pds_age[1], pds_age[2], pds_age[3]);
@@ -111,6 +123,7 @@
           2: pds_seq();
           default: pds_ad();
         endcase
+        pds_nor(d);
       end
       pds_age[d] = (dut.dom_en && dut.pon[d]) ? pds_age[d] + 1 : 0;
     end

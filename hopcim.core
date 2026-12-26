@@ -15,6 +15,7 @@ filesets:
     - rtl/ded_tables.svh: {is_include_file: true}
     - rtl/wp_tables.svh: {is_include_file: true}
     - rtl/pdm_tables.svh: {is_include_file: true}
+    - rtl/nor_flash.sv
     - rtl/cim_engine.sv
     - rtl/cim_fe.sv
     - rtl/mfcc_ded.sv

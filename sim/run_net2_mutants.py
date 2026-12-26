@@ -21,7 +21,7 @@ for i,(name,a,b) in enumerate(MUT):
     open(d+'/rtl/cim_gseq.sv','w').write(src.replace(a,b))
     cmd=f"""cd {d}; source $HOME/APlus_Project/planenest/hw/xheep_env.sh >/dev/null 2>&1
 PKG=$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv
-R={d}/rtl; verilator --binary --timing -Wno-fatal -j 8 -O2 --top-module tb_cim_net2 -GDWU=0 -Mdir {d}/obj -MAKEFLAGS OBJCACHE= -I$R $PKG $R/cim_engine.sv $R/cim_fe.sv $R/mfcc_ded.sv $R/cim_log2fix16.sv $R/cim_seq.sv $R/pdm_dec.sv $R/cim_audio.sv $R/cim_gseq.sv $R/cim_endpoint.sv tb/tb_cim_net2.sv > build.log 2>&1
+R={d}/rtl; verilator --binary --timing -Wno-fatal -j 8 -O2 --top-module tb_cim_net2 -GDWU=0 -Mdir {d}/obj -MAKEFLAGS OBJCACHE= -I$R $PKG $R/nor_flash.sv $R/cim_engine.sv $R/cim_fe.sv $R/mfcc_ded.sv $R/cim_log2fix16.sv $R/cim_seq.sv $R/pdm_dec.sv $R/cim_audio.sv $R/cim_gseq.sv $R/cim_endpoint.sv tb/tb_cim_net2.sv > build.log 2>&1
 timeout 60 ./obj/Vtb_cim_net2 +NIMG=1 +IMG0=0 > run.log 2>&1 || echo 'TIMEOUT_OR_ERROR' >> run.log; tail -3 run.log | head -2"""
     p=subprocess.run(['bash','-c',cmd],capture_output=True,text=True,timeout=1800)
     log=open(d+'/run.log').read() if os.path.exists(d+'/run.log') else ''

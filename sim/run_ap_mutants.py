@@ -48,7 +48,7 @@ def one(letter):
         src = open(os.path.join(R, f)).read()
         assert src.count(a) == 1, (letter, src.count(a))
         open(os.path.join(d, f), "w").write(src.replace(a, b))
-    rtl = " ".join(f"$R/{m}.sv" for m in ("cim_engine", "cim_fe", "mfcc_ded", "cim_log2fix16", "cim_seq", "pdm_dec",
+    rtl = " ".join(f"$R/{m}.sv" for m in ("nor_flash", "cim_engine", "cim_fe", "mfcc_ded", "cim_log2fix16", "cim_seq", "pdm_dec",
                                           "cim_audio", "cim_endpoint"))
     cmd = f"""cd {d}; source $HOME/APlus_Project/planenest/hw/xheep_env.sh >/dev/null 2>&1
 PKG=$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv; R={d}/rtl

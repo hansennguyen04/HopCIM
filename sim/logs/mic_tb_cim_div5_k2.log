@@ -1,9 +1,10 @@
 audio path enabled (FE_DED = 0, PDM clock = clk / 5, network every 2 hops): 3072000 PDM bits, 51 decisions expected
-decisions: 0 of 51 wrong, 0 at a wrong hop; ring: 0 of 731 samples wrong; 150 hops; last decision at cycle 15492295
+decisions: 0 of 51 wrong, 0 at a wrong hop; ring: 0 of 731 samples wrong; 150 hops; last decision at cycle 16269467
 restart: first decision at hop 49, count 1
 RESULT: 0 errors
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_mic.sv:211: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:213: Verilog $finish
+nor_flash 0: 3210432 senses, 17664 program pulses, 17664 verify senses, 0 erases, 0 failed programs
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 207ms; walltime 44.667 s; speed 4.635 ms/s
-- Verilator: cpu 44.663 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 215ms; walltime 49.901 s; speed 4.304 ms/s
+- Verilator: cpu 49.900 s on 1 threads; alloced 130 MB

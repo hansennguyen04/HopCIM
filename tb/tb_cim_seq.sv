@@ -295,11 +295,13 @@ module tb_cim_seq #(
             wr(BASE + 32'h6004 + 32'(8 * ((10 * l + g) * 9 + k)), {8'd0, w[55:32]});
           end
       for (int l = 0; l < ((DWU == 4) ? 4 : 1); l++)
-        for (int g = 0; g < 10; g++)
+        for (int g = 0; g < 10; g++) begin
+          wr(BASE + 32'hD0, 32'h1 | (32'(T0 + 4 + 14 * l + g) << 16));   // NOR: erase the tile before rewriting it
           for (int r = 0; r < 64; r++)
             for (int q = 0; q < 4; q++)
               wr(BASE + 32'h2_0000 + (32'(T0 + 4 + 14 * l + g) << 10) + (32'(r) << 4) + (32'(q) << 2),
                  32'h5A3C_96E1 ^ (32'(r * 4 + q) * 32'h9E37_79B1));
+        end
     end
     wr(BASE + 32'h28, meta[1]);
     wr(BASE + 32'h08, 32'h4);                         // IRQ_EN: sequencer done

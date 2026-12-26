@@ -13,7 +13,7 @@ import subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M, OBJ = os.path.join(R, "sim", "net5_mut"), os.path.join(R, "sim", "obj_net5", "Vtb_cim_dense")
 PKG = os.path.expanduser("~/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv")
-SRC = "cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint".split()
+SRC = "nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint".split()
 VEC = os.path.join(R, "tb", "net5_vec")
 RTL = [("a byte mode always reads lane 0", "ar_q[o_src][8*s1_lane +: 8]", "ar_q[o_src][7:0]"),
        ("b taps restart at every row tile",

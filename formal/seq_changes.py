@@ -22,7 +22,7 @@ CHANGES = [  # number, what, macro for the formula, RTL text, its replacement
 def sim(name, seq, defs, top="tb_seq_all", check="--assert"):
     d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); open(d + "/cim_seq.sv", "w").write(seq); own = ["contract_seq.sv", "seq_check.sv", "seq_formal.sv"] + (["seq_pair.sv"] if top == "tb_seq_pair" else []) + [top + ".sv"]
     cmd = ["verilator", "--binary", "--timing", check, "-Wno-fatal", "-O3", "-j", "4", "-DSIM", *[f"-D{x}" for x in defs], f"-I{R}/rtl", "--top-module", top, "-Mdir", d + "/obj", "-MAKEFLAGS", "OBJCACHE=",
-           f"{R}/rtl/cim_log2fix16.sv", d + "/cim_seq.sv", f"{R}/rtl/cim_engine.sv", *[f"{F}/{x}" for x in own]]
+           f"{R}/rtl/cim_log2fix16.sv", d + "/cim_seq.sv", f"{R}/rtl/nor_flash.sv", f"{R}/rtl/cim_engine.sv", *[f"{F}/{x}" for x in own]]
     subprocess.run(["bash", "-c", 'source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" > /dev/null 2>&1; exec "$@"', "x", *cmd], check=True, stdout=open(d + "/build.log", "w"), stderr=subprocess.STDOUT)
     return f"{d}/obj/V{top}"
 

@@ -2,8 +2,10 @@ loaded 128 tiles
 directed: 17 passes checked, 0 errors, 0 timing errors
 random: 2401 passes checked, 0 errors
 RESULT: 3001 passes checked, 0 value mismatches, 0 done-timing errors; 1748 back-to-back starts checked, 0 issue-interval errors
+NOR: 24008 senses (8 per pass: 24008), 32768 program pulses, 32768 verify senses, 0 failures, verify error 0
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_engine.sv:251: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_engine.sv:261: Verilog $finish
+nor_flash 0: 24008 senses, 32768 program pulses, 32768 verify senses, 0 erases, 0 failed programs
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 1ms; walltime 0.209 s; speed 6.276 ms/s
-- Verilator: cpu 0.209 s on 1 threads; alloced 127 MB
+- Verilator: $finish at 16ms; walltime 3.342 s; speed 4.807 ms/s
+- Verilator: cpu 3.341 s on 1 threads; alloced 127 MB

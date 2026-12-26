@@ -15,7 +15,7 @@ EXTRA=(); [ "${HOPMON:-0}" = 1 ] && { EXTRA+=("$ROOT/tb/hop_monitor.sv"); TAG="$
 [ "${EC:-0}" = 1 ] && { EXTRA+=("$ROOT/tb/energy_counters.sv"); TAG="${TAG}_ec"; }
 [ "${PDSIM:-0}" = 1 ] && { DEFS="${DEFS:-} +define+PD_SIM"; TAG="${TAG}_pd"; }
 OBJ="$ROOT/sim/obj_ap_$TAG"
-RTL=("$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
+RTL=("$ROOT/rtl/nor_flash.sv" "$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_endpoint.sv")
 echo "[lint] verilator -Wall cim_endpoint, SEQ_AP=1, PDM_CLKDIV=$DIV"
 verilator --lint-only -Wall -I"$ROOT/rtl" -GPDM_CLKDIV=$DIV -GSEQ_S=1 -GSEQ_DWU=4 -GSEQ_AP=1 ${DEFS:-} "$PKG" "${RTL[@]}" --top-module cim_endpoint
 echo "[build] testbench"

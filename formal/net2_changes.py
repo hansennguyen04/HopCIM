@@ -22,7 +22,7 @@ CHANGES = [  # number, what, macro for the formula, RTL text, its replacement
 
 def build(name, seq, defs, check="--assert"):
     d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); open(d + "/cim_gseq.sv", "w").write(seq); src = [f"{R}/{x}" for x in
-        ("rtl/cim_engine.sv", "formal/contract_all.sv", "formal/gseq_formal_all.sv", "formal/count_all.sv", "formal/count_top_all.sv", "formal/tb_all.sv")]
+        ("rtl/nor_flash.sv", "rtl/cim_engine.sv", "formal/contract_all.sv", "formal/gseq_formal_all.sv", "formal/count_all.sv", "formal/count_top_all.sv", "formal/tb_all.sv")]
     cmd = ["verilator", "--binary", "--timing", check, "-Wno-fatal", "-O3", "-j", "4", "-DSIM", "-DRTL", *[f"-D{x}" for x in defs], "--top-module", "tb_all", "-Mdir", d + "/obj", "-MAKEFLAGS", "OBJCACHE=", d + "/cim_gseq.sv", *src]
     subprocess.run(["bash", "-c", 'source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" > /dev/null 2>&1; exec "$@"', "x", *cmd], check=True, stdout=open(d + "/build.log", "w"), stderr=subprocess.STDOUT)
     return d + "/obj/Vtb_all"

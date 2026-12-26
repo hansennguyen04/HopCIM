@@ -12,11 +12,27 @@
 // The emulation computes 8 rows x 16 columns per cycle (128 multipliers) from BRAM-resident
 // weights; results are bit-exact, the SoC-visible timing is that of the modelled CIM, and no
 // CIM energy or area is emulated.
+//
+// Digital NOR-flash version (branch hopcim-digital-nor-cim, docs/nor/NOR_DESIGN.md): the weights live in a NOR-flash
+// array (rtl/nor_flash.sv), the only copy, sensed by every pass (8 senses of 1,024 bits) straight into the
+// multipliers. Changes to the contract: (1) SENSE_CYC = C cycles to sense a tile: the pass streams C - 1 cycles later,
+// so done comes at t0 + D + C + 4 and the next start at t0 + D + C - 1 (C = 1, the default: the original contract);
+// (2) ready_o is also low while the array programs or erases (or holds a request); (3) a weight write is a program
+// request, taken only when w_rdy_o (it runs once no pass is in flight); programming can only clear bits, so a tile is
+// erased (nor_er_i) before it is rewritten.
 
 module cim_engine #(
     parameter int unsigned TILES = 64,               // resident tiles (1 KiB of weights each)
     parameter int unsigned XB    = 24,               // maximum input width
     parameter int unsigned ACCW  = 48,               // accumulator width
+`ifdef NOR_SENSE_CYC
+    parameter int unsigned SENSE_CYC  = `NOR_SENSE_CYC,  // NOR: cycles to sense a tile (1..8)
+`else
+    parameter int unsigned SENSE_CYC  = 1,
+`endif
+    parameter int unsigned PROG_CYC   = 41,          // NOR: cycles per program pulse (about 10 us at 4.096 MHz)
+    parameter int unsigned MAX_PULSES = 4,           // NOR: program-verify pulses before a verify error
+    parameter int unsigned ERASE_CYC  = 4096,        // NOR: sector (tile) erase time before the word clears
     localparam int unsigned TW   = $clog2(TILES)
 ) (
     input  logic                   clk_i,
@@ -27,6 +43,14 @@ module cim_engine #(
     input  logic [5:0]             w_row_i,
     input  logic [1:0]             w_word_i,
     input  logic [31:0]            w_data_i,
+    output logic                   w_rdy_o,          // NOR: a program (w_we_i) or erase request is taken now
+    // NOR: erase tile nor_er_tile_i, or the whole array (nor_er_all_i); taken when w_rdy_o and no w_we_i
+    input  logic                   nor_er_i,
+    input  logic                   nor_er_all_i,
+    input  logic [TW-1:0]          nor_er_tile_i,
+    input  logic                   nor_clr_i,         // NOR: clears nor_verr_o
+    output logic                   nor_verr_o,        // NOR: a program failed its verify (sticky)
+    output logic [31:0]            nor_cnt_o [5],     // NOR: senses, program pulses, verify senses, erases, failures
     // input vector register file (the pass's bank must stay stable for 9 edges after the pass is
     // accepted). Port 1 writes row x_idx_i of bank 0 (CPU, front-end). Port 2 writes up to 8
     // consecutive rows xw_row_i .. xw_row_i + 7 of bank xw_bank_i at once (layer sequencer):
@@ -91,10 +115,16 @@ module cim_engine #(
   logic [4:0]    xb_q, dm8_q, gap;
   logic          acc_q, xbank_q;
   logic [4:0]    b_in, d_in;
+  logic          nor_rdy;                            // NOR: the array is idle (nothing programs, erases or waits)
+  localparam int unsigned SCW = (SENSE_CYC > 1) ? $clog2(SENSE_CYC) : 1;
+  if ((SENSE_CYC < 1) || (SENSE_CYC > 8)) begin : g_sense_cfg  // the 5-bit gap holds D - 1 + C - 1 <= 30
+    $error("cim_engine: SENSE_CYC is 1..8");
+  end
+  logic [SCW-1:0] swait;                             // NOR: sense cycles left before the pass streams (C > 1)
 
   assign b_in    = eff_bits(xbits_i);
   assign d_in    = pass_d(b_in);
-  assign ready_o = (gap == 5'd0);
+  assign ready_o = (gap == 5'd0) && nor_rdy;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -106,47 +136,78 @@ module cim_engine #(
       acc_q   <= 1'b0;
       xbank_q <= 1'b0;
       gap     <= 5'd0;
+      swait   <= '0;
     end else begin
       if (gap != 5'd0) gap <= gap - 5'd1;
       if (issuing) begin
         grp <= grp + 3'd1;
         if (grp == 3'd7) issuing <= 1'b0;
       end
+      if (swait != '0) begin                         // C > 1: the tile is being sensed
+        swait <= swait - SCW'(1);
+        if (swait == SCW'(1)) begin
+          issuing <= 1'b1;
+          grp     <= 3'd0;
+        end
+      end
       if (start_i && ready_o) begin                  // overrides the end of the previous pass
-        issuing <= 1'b1;
-        grp     <= 3'd0;
+        if (SENSE_CYC <= 1) begin
+          issuing <= 1'b1;
+          grp     <= 3'd0;
+        end else swait <= SCW'(SENSE_CYC - 1);
         tile_q  <= tile_i;
         xb_q    <= b_in;
         dm8_q   <= d_in - 5'd8;
         acc_q   <= accum_i;
         xbank_q <= xbank_i;
-        gap     <= d_in - 5'd1;
+        gap     <= d_in - 5'd1 + 5'(SENSE_CYC - 1);
       end
     end
   end
 
-  // ------------------------------------------------------------------ weight lanes (BRAM)
-  // Lane l holds rows 8g+l of every tile, split into four 32-bit word banks (columns 4q..4q+3)
-  // so that every write is full width: Vivado maps 32-bit partial writes of a 128-bit word to
-  // LUTRAM. One bank is a 512 x 32 RAMB18; 8 lanes x 4 banks = 32 RAMB18. The read address is
-  // registered (stage 1) rather than the read data: a data register here is absorbed into the
-  // DSP B pipeline, which leaves an asynchronous read that only LUTRAM can implement.
+  // ------------------------------------------------------------------ weight array: NOR flash (sensed per pass)
+  // Sub-array 4l + q holds what the original's lane l, word bank q held: column word q (columns 4q..4q+3) of rows
+  // 8g + l of every tile, at address {tile, g}. One sense of {tile, g} gives the 1,024 bits of row group g; the 8
+  // senses of a pass stream the tile into the stage-2 operand registers exactly as the original streamed its block
+  // RAM (FPGA: 32 block RAMs, as before). A program is one 32-bit word of one sub-array; a sector is one tile.
   logic [AW-1:0] raddr, waddr;
-  logic [31:0]   wword [LANES][4];                   // bank outputs (stage 1)
+  logic [31:0]   wword [LANES][4];                   // sensed words (stage 1)
+  logic [31:0]   nor_q [LANES*4];
   assign raddr = {tile_q, grp};
   assign waddr = {w_tile_i, w_row_i[5:3]};
-
   for (genvar l = 0; l < int'(LANES); l++) begin : g_lane
     for (genvar q = 0; q < 4; q++) begin : g_word
-      (* ram_style = "block" *) logic [31:0] mem [TILES*8];
-      logic [AW-1:0] ra_q;
-      always_ff @(posedge clk_i) begin
-        if (w_we_i && (w_row_i[2:0] == 3'(l)) && (w_word_i == 2'(q))) mem[waddr] <= w_data_i;
-        if (issuing) ra_q <= raddr;
-      end
-      assign wword[l][q] = mem[ra_q];
+      assign wword[l][q] = nor_q[4*l+q];
     end
   end
+  nor_flash #(.NSUB(LANES*4), .W(32), .DEPTH(TILES*8), .SECTOR(8), .PROG_CYC(PROG_CYC), .MAX_PULSES(MAX_PULSES),
+              .ERASE_CYC(ERASE_CYC), .ID(0)) i_nor (
+      .clk_i,
+      .rst_ni,
+      .rd_en_i   (issuing),
+      .rd_addr_i (raddr),
+      .rd_data_o (nor_q),
+      .go_i      (!busy_o),                          // a program or erase starts once no pass is in flight
+      .pg_req_i  (w_we_i),
+      .pg_sub_i  ({w_row_i[2:0], w_word_i}),
+      .pg_addr_i (waddr),
+      .pg_data_i (w_data_i),
+      .er_req_i  (nor_er_i && !w_we_i),
+      .er_all_i  (nor_er_all_i),
+      .er_addr_i ({nor_er_tile_i, 3'd0}),
+      .clr_i     (nor_clr_i),
+      .rdy_o     (nor_rdy),
+      /* verilator lint_off PINCONNECTEMPTY */
+      .active_o  (),
+      /* verilator lint_on PINCONNECTEMPTY */
+      .verr_o    (nor_verr_o),
+      .n_sense_o (nor_cnt_o[0]),
+      .n_pulse_o (nor_cnt_o[1]),
+      .n_verify_o(nor_cnt_o[2]),
+      .n_erase_o (nor_cnt_o[3]),
+      .n_fail_o  (nor_cnt_o[4])
+  );
+  assign w_rdy_o = nor_rdy;
 
   // ------------------------------------------------------------------ pipeline
   logic  v1, v2, v3, v4;
@@ -241,7 +302,7 @@ module cim_engine #(
   logic       pending;
   logic [4:0] wait_cnt;
   assign done_o = pending && (wait_cnt == 5'd0);
-  assign busy_o = issuing || v1 || v2 || v3 || v4 || pending;
+  assign busy_o = (swait != '0) || issuing || v1 || v2 || v3 || v4 || pending;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin

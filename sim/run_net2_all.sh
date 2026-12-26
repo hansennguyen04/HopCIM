@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null
 PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv"
 OBJ="$ROOT/sim/obj_net2_all"; OUT="$ROOT/sim/net2_all_vec"; rm -rf "$OUT"; mkdir -p "$OUT"
-RTL=("$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_gseq.sv" "$ROOT/rtl/cim_endpoint.sv")
+RTL=("$ROOT/rtl/nor_flash.sv" "$ROOT/rtl/cim_engine.sv" "$ROOT/rtl/cim_fe.sv" "$ROOT/rtl/mfcc_ded.sv" "$ROOT/rtl/cim_log2fix16.sv" "$ROOT/rtl/cim_seq.sv" "$ROOT/rtl/pdm_dec.sv" "$ROOT/rtl/cim_audio.sv" "$ROOT/rtl/cim_gseq.sv" "$ROOT/rtl/cim_endpoint.sv")
 verilator --binary --timing -Wno-fatal -j 8 -O2 --top-module tb_cim_net2_all -Mdir "$OBJ" -MAKEFLAGS "OBJCACHE=" -I"$ROOT/rtl" "$PKG" "${RTL[@]}" "$ROOT/tb/tb_cim_net2_all.sv" > "$ROOT/sim/logs/build_net2_all.log" 2>&1
 PY="$HOME/venvs/planenest/bin/python"
 cd "$ROOT/model"
