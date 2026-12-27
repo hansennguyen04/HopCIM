@@ -1,0 +1,10 @@
+{
+ "query_id": "B2",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"RISC-V in-memory computing accelerator\", \"filter\": \"from-pub-date:2024,until-pub-date:2026\", \"rows\": 50, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-14T16:16:52+00:00",
+ "error": "",
+ "raw_file": "B2_crossref.json",
+ "http_status": 200
+}

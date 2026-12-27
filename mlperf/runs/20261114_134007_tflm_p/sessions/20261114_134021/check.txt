@@ -1,0 +1,9 @@
+session runs/20261114_134007_tflm_p/sessions/20261114_134021: mode p, 5 result vectors
+board output = TFLite Micro output (int8, exact): 5 of 5
+window 1: tst_000000_Stop_7.bin, 3 inferences (1 warm-up) in 14.698786 s = 0.204 inf./s, 4899595.3 us each
+window 2: tst_000001_Left_2.bin, 3 inferences (1 warm-up) in 14.700006 s = 0.204 inf./s, 4900002.0 us each
+window 3: tst_000002_Right_6.bin, 3 inferences (1 warm-up) in 14.697414 s = 0.204 inf./s, 4899138.0 us each
+window 4: tst_000003_Up_8.bin, 3 inferences (1 warm-up) in 14.702662 s = 0.204 inf./s, 4900887.3 us each
+window 5: tst_000004_On_5.bin, 3 inferences (1 warm-up) in 14.699284 s = 0.204 inf./s, 4899761.3 us each
+median throughput 0.204 inf./s (4899.761 ms per inference); runner's results.txt: 0.204; every window >= 10 s: True
+CHECK PASS

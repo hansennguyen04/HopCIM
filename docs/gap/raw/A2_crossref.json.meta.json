@@ -1,0 +1,10 @@
+{
+ "query_id": "A2",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"compute-in-memory keyword spotting\", \"filter\": \"from-pub-date:2024,until-pub-date:2026\", \"rows\": 50, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-14T16:15:12+00:00",
+ "error": "",
+ "raw_file": "A2_crossref.json",
+ "http_status": 200
+}

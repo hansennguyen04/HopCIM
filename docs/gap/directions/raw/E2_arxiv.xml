@@ -1,0 +1,338 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/pwqyyHEZqMEBpl9PubLfw2pTWg4</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"compute in memory" OR all:"in-memory computing") AND (all:"systolic array" OR all:"digital accelerator") AND (all:when OR all:compare) AND all:energy) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:14:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+(all:%22compute+in+memory%22+OR+all:%22in-memory+computing%22))+AND+((all:%22systolic+array%22+OR+all:%22digital+accelerator%22)+AND+((all:when+OR+all:compare)+AND+all:energy)))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>11</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2503.00461v1</id>
+    <title>Leveraging Compute-in-Memory for Efficient Generative Model Inference in TPUs</title>
+    <updated>2025-03-01T12:03:25Z</updated>
+    <link href="https://arxiv.org/abs/2503.00461v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.00461v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the rapid advent of generative models, efficiently deploying these models on specialized hardware has become critical. Tensor Processing Units (TPUs) are designed to accelerate AI workloads, but their high power consumption necessitates innovations for improving efficiency. Compute-in-memory (CIM) has emerged as a promising paradigm with superior area and energy efficiency. In this work, we present a TPU architecture that integrates digital CIM to replace conventional digital systolic arrays in matrix multiply units (MXUs). We first establish a CIM-based TPU architecture model and simulator to evaluate the benefits of CIM for diverse generative model inference. Building upon the observed design insights, we further explore various CIM-based TPU architectural design choices. Up to 44.2% and 33.8% performance improvement for large language model and diffusion transformer inference, and 27.3x reduction in MXU energy consumption can be achieved with different design choices, compared to the baseline TPUv4i architecture.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-01T12:03:25Z</published>
+    <arxiv:comment>Accepted to appear at DATE 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Zhantong Zhu</name>
+    </author>
+    <author>
+      <name>Hongou Li</name>
+    </author>
+    <author>
+      <name>Wenjie Ren</name>
+    </author>
+    <author>
+      <name>Meng Wu</name>
+    </author>
+    <author>
+      <name>Le Ye</name>
+    </author>
+    <author>
+      <name>Ru Huang</name>
+    </author>
+    <author>
+      <name>Tianyu Jia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.00395v1</id>
+    <title>ONE-SA: Enabling Nonlinear Operations in Systolic Arrays for Efficient and Flexible Neural Network Inference</title>
+    <updated>2024-02-01T07:32:00Z</updated>
+    <link href="https://arxiv.org/abs/2402.00395v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.00395v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The computation and memory-intensive nature of DNNs limits their use in many mobile and embedded contexts. Application-specific integrated circuit (ASIC) hardware accelerators employ matrix multiplication units (such as the systolic arrays) and dedicated nonlinear function units to speed up DNN computations. A close examination of these ASIC accelerators reveals that the designs are often specialized and lack versatility across different networks, especially when the networks have different types of computation. In this paper, we introduce a novel systolic array architecture, which is capable of executing nonlinear functions. By encompassing both inherent linear and newly enabled nonlinear functions within the systolic arrays, the proposed architecture facilitates versatile network inferences, substantially enhancing computational power and energy efficiency. Experimental results show that employing this systolic array enables seamless execution of entire DNNs, incurring only a negligible loss in the network inference accuracy. Furthermore, assessment and evaluation with FPGAs reveal that integrating nonlinear computation capacity into a systolic array does not introduce extra notable (less than 1.5%) block memory memories (BRAMs), look-up-tables (LUTs), or digital signal processors (DSPs) but a mere 13.3% - 24.1% more flip flops (FFs). In comparison to existing methodologies, executing the networks with the proposed systolic array, which enables the flexibility of different network models, yields up to 25.73x, 5.21x, and 1.54x computational efficiency when compared to general-purpose CPUs, GPUs, and SoCs respectively, while achieving comparable (83.4% - 135.8%) performance with the conventional accelerators which are designed for specific neural network models.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-01T07:32:00Z</published>
+    <arxiv:comment>Accepted to DATE 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Ruiqi Sun</name>
+    </author>
+    <author>
+      <name>Yinchen Ni</name>
+    </author>
+    <author>
+      <name>Xin He</name>
+    </author>
+    <author>
+      <name>Jie Zhao</name>
+    </author>
+    <author>
+      <name>An Zou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.12480v1</id>
+    <title>MXFormer: A Microscaling Floating-Point Charge-Trap Transistor Compute-in-Memory Transformer Accelerator</title>
+    <updated>2026-02-12T23:38:08Z</updated>
+    <link href="https://arxiv.org/abs/2602.12480v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.12480v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The proliferation of Transformer models is often constrained by the significant computational and memory bandwidth demands of deployment. To address this, we present MXFormer, a novel, hybrid, weight-stationary Compute-in-Memory (CIM) accelerator that provides high throughput and efficiency for fixed-model inference on large short-sequence Transformers. Our architecture's foundation is the use of ultra-dense Charge-Trap Transistors (CTTs) in Microscaling MXFP4 CIM arrays, uniquely enabling the on-chip storage of up to hundreds of millions of parameters in Fully Weight Stationary (FWS) fashion.
+  We introduce a statically partitioned design with 12 Transformer blocks connected by a deeply pipelined dataflow. Static-weight layers (MLPs and linear projections) execute on highly parallel analog CTT arrays using an MXFP4-native flow with per-block exponent alignment and a 10-bit SAR ADC. Dynamic computations are handled in fully accurate digital blocks that utilize MXFP-enabled systolic arrays for scaled dot-product attention and vector units for LayerNorm and FlashAttention-style Softmax.
+  By eliminating all weight movement, the deeply pipelined MXFormer architecture yields very high single-stream throughput and efficiency, processing 58275 FPS on ViT-L/32 (dual-chip) or 41269 FPS on ViT-B/16 (single chip). MXFormer outperforms comparable state-of-the-art non-FWS digital, hybrid and photonic Transformer accelerators ~3.3x-60.5x in compute density and ~1.7x-2.5x in energy efficiency. Against FWS accelerators, MXFormer improves compute density by ~20.9x and resident weight storage density by ~2x, while preserving near-digital accuracy (drop of &lt;1%) without any model retraining.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-12T23:38:08Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>George Karfakis</name>
+    </author>
+    <author>
+      <name>Samyak Chakrabarty</name>
+    </author>
+    <author>
+      <name>Vinod Kurian Jacob</name>
+    </author>
+    <author>
+      <name>Siyun Qiao</name>
+    </author>
+    <author>
+      <name>Subramanian S. Iyer</name>
+    </author>
+    <author>
+      <name>Sudhakar Pamarti</name>
+    </author>
+    <author>
+      <name>Puneet Gupta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2201.01089v1</id>
+    <title>A Heterogeneous In-Memory Computing Cluster For Flexible End-to-End Inference of Real-World Deep Neural Networks</title>
+    <updated>2022-01-04T11:12:01Z</updated>
+    <link href="https://arxiv.org/abs/2201.01089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.01089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deployment of modern TinyML tasks on small battery-constrained IoT devices requires high computational energy efficiency. Analog In-Memory Computing (IMC) using non-volatile memory (NVM) promises major efficiency improvements in deep neural network (DNN) inference and serves as on-chip memory storage for DNN weights. However, IMC's functional flexibility limitations and their impact on performance, energy, and area efficiency are not yet fully understood at the system level. To target practical end-to-end IoT applications, IMC arrays must be enclosed in heterogeneous programmable systems, introducing new system-level challenges which we aim at addressing in this work. We present a heterogeneous tightly-coupled clustered architecture integrating 8 RISC-V cores, an in-memory computing accelerator (IMA), and digital accelerators. We benchmark the system on a highly heterogeneous workload such as the Bottleneck layer from a MobileNetV2, showing 11.5x performance and 9.5x energy efficiency improvements, compared to highly optimized parallel execution on the cores. Furthermore, we explore the requirements for end-to-end inference of a full mobile-grade DNN (MobileNetV2) in terms of IMC array resources, by scaling up our heterogeneous architecture to a multi-array accelerator. Our results show that our solution, on the end-to-end inference of the MobileNetV2, is one order of magnitude better in terms of execution latency than existing programmable architectures and two orders of magnitude better than state-of-the-art heterogeneous solutions integrating in-memory computing analog cores.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-04T11:12:01Z</published>
+    <arxiv:comment>14 pages (not including final biography page), 13 figures (excluded authors pictures)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Angelo Garofalo</name>
+    </author>
+    <author>
+      <name>Gianmarco Ottavi</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+    <author>
+      <name>Geethan Karunaratne</name>
+    </author>
+    <author>
+      <name>Irem Boybat</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.03375v1</id>
+    <title>Kernel Approximation using Analog In-Memory Computing</title>
+    <updated>2024-11-05T16:18:47Z</updated>
+    <link href="https://arxiv.org/abs/2411.03375v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.03375v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Kernel functions are vital ingredients of several machine learning algorithms, but often incur significant memory and computational costs. We introduce an approach to kernel approximation in machine learning algorithms suitable for mixed-signal Analog In-Memory Computing (AIMC) architectures. Analog In-Memory Kernel Approximation addresses the performance bottlenecks of conventional kernel-based methods by executing most operations in approximate kernel methods directly in memory. The IBM HERMES Project Chip, a state-of-the-art phase-change memory based AIMC chip, is utilized for the hardware demonstration of kernel approximation. Experimental results show that our method maintains high accuracy, with less than a 1% drop in kernel-based ridge classification benchmarks and within 1% accuracy on the Long Range Arena benchmark for kernelized attention in Transformer neural networks. Compared to traditional digital accelerators, our approach is estimated to deliver superior energy efficiency and lower power consumption. These findings highlight the potential of heterogeneous AIMC architectures to enhance the efficiency and scalability of machine learning applications.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-05T16:18:47Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Julian Büchel</name>
+    </author>
+    <author>
+      <name>Giacomo Camposampiero</name>
+    </author>
+    <author>
+      <name>Athanasios Vasilopoulos</name>
+    </author>
+    <author>
+      <name>Corey Lammie</name>
+    </author>
+    <author>
+      <name>Manuel Le Gallo</name>
+    </author>
+    <author>
+      <name>Abbas Rahimi</name>
+    </author>
+    <author>
+      <name>Abu Sebastian</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.21394v3</id>
+    <title>Systolic Array-based Accelerator for Structured State-Space Models</title>
+    <updated>2025-08-07T01:52:45Z</updated>
+    <link href="https://arxiv.org/abs/2507.21394v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.21394v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Sequence modeling is crucial for AI to understand temporal data and detect complex time-dependent patterns. While recurrent neural networks (RNNs), convolutional neural networks (CNNs), and Transformers have advanced in capturing long-range dependencies, they struggle with achieving high accuracy with very long sequences due to limited memory retention (fixed context window). State-Space Models (SSMs) leverage exponentially decaying memory enabling lengthy context window and so they process very long data sequences more efficiently than recurrent and Transformer-based models. Unlike traditional neural models like CNNs and RNNs, SSM-based models require solving differential equations through continuous integration, making training and inference both compute- and memory-intensive on conventional CPUs and GPUs. In this paper we introduce a specialized hardware accelerator, EpochCore, for accelerating SSMs. EpochCore is based on systolic arrays (SAs) and is designed to enhance the energy efficiency and throughput of inference of SSM-based models for long-range sequence tasks. Within the SA, we propose a versatile processing element (PE) called LIMA-PE to perform traditional and specialized MAC operations to support traditional DNNs and SSMs. To complement the EpochCore microarchitecture, we propose a novel dataflow, ProDF, which enables highly efficient execution of SSM-based models. By leveraging the LIMA-PE microarchitecture and ProDF, EpochCore achieves on average 2000x improvement in performance on LRA datasets compared to a GPU and 250x gains in performance and 45x improvement in energy efficiency, over traditional SA-based accelerators (TPU).</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-29T00:01:57Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shiva Raja</name>
+    </author>
+    <author>
+      <name>Cansu Demirkiran</name>
+    </author>
+    <author>
+      <name>Aakash Sarkar</name>
+    </author>
+    <author>
+      <name>Milos Popovic</name>
+    </author>
+    <author>
+      <name>Ajay Joshi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.05217v1</id>
+    <title>ENOS: Energy-Aware Network Operator Search for Hybrid Digital and Compute-in-Memory DNN Accelerators</title>
+    <updated>2021-04-12T05:57:06Z</updated>
+    <link href="https://arxiv.org/abs/2104.05217v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.05217v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work proposes a novel Energy-Aware Network Operator Search (ENOS) approach to address the energy-accuracy trade-offs of a deep neural network (DNN) accelerator. In recent years, novel inference operators have been proposed to improve the computational efficiency of a DNN. Augmenting the operators, their corresponding novel computing modes have also been explored. However, simplification of DNN operators invariably comes at the cost of lower accuracy, especially on complex processing tasks. Our proposed ENOS framework allows an optimal layer-wise integration of inference operators and computing modes to achieve the desired balance of energy and accuracy. The search in ENOS is formulated as a continuous optimization problem, solvable using typical gradient descent methods, thereby scalable to larger DNNs with minimal increase in training cost. We characterize ENOS under two settings. In the first setting, for digital accelerators, we discuss ENOS on multiply-accumulate (MAC) cores that can be reconfigured to different operators. ENOS training methods with single and bi-level optimization objectives are discussed and compared. We also discuss a sequential operator assignment strategy in ENOS that only learns the assignment for one layer in one training step, enabling greater flexibility in converging towards the optimal operator allocations. Furthermore, following Bayesian principles, a sampling-based variational mode of ENOS is also presented. ENOS is characterized on popular DNNs ShuffleNet and SqueezeNet on CIFAR10 and CIFAR100.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-12T05:57:06Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Shamma Nasrin</name>
+    </author>
+    <author>
+      <name>Ahish Shylendra</name>
+    </author>
+    <author>
+      <name>Yuti Kadakia</name>
+    </author>
+    <author>
+      <name>Nick Iliev</name>
+    </author>
+    <author>
+      <name>Wilfred Gomes</name>
+    </author>
+    <author>
+      <name>Theja Tulabandhula</name>
+    </author>
+    <author>
+      <name>Amit Ranjan Trivedi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.08794v2</id>
+    <title>Xpikeformer: Hybrid Analog-Digital Hardware Acceleration for Spiking Transformers</title>
+    <updated>2025-04-03T13:22:17Z</updated>
+    <link href="https://arxiv.org/abs/2408.08794v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.08794v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integration of neuromorphic computing and transformers through spiking neural networks (SNNs) offers a promising path to energy-efficient sequence modeling, with the potential to overcome the energy-intensive nature of the artificial neural network (ANN)-based transformers. However, the algorithmic efficiency of SNN-based transformers cannot be fully exploited on GPUs due to architectural incompatibility. This paper introduces Xpikeformer, a hybrid analog-digital hardware architecture designed to accelerate SNN-based transformer models. The architecture integrates analog in-memory computing (AIMC) for feedforward and fully connected layers, and a stochastic spiking attention (SSA) engine for efficient attention mechanisms. We detail the design, implementation, and evaluation of Xpikeformer, demonstrating significant improvements in energy consumption and computational efficiency. Through image classification tasks and wireless communication symbol detection tasks, we show that Xpikeformer can achieve inference accuracy comparable to the GPU implementation of ANN-based transformers. Evaluations reveal that Xpikeformer achieves $13\times$ reduction in energy consumption at approximately the same throughput as the state-of-the-art (SOTA) digital accelerator for ANN-based transformers. Additionally, Xpikeformer achieves up to $1.9\times$ energy reduction compared to the optimal digital ASIC projection of SOTA SNN-based transformers.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-16T15:07:54Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Zihang Song</name>
+    </author>
+    <author>
+      <name>Prabodh Katti</name>
+    </author>
+    <author>
+      <name>Osvaldo Simeone</name>
+    </author>
+    <author>
+      <name>Bipin Rajendran</name>
+    </author>
+    <arxiv:doi>10.1109/TVLSI.2025.3552534</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TVLSI.2025.3552534" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.16158v1</id>
+    <title>FireFly v2: Advancing Hardware Support for High-Performance Spiking Neural Network with a Spatiotemporal FPGA Accelerator</title>
+    <updated>2023-09-28T04:17:02Z</updated>
+    <link href="https://arxiv.org/abs/2309.16158v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.16158v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spiking Neural Networks (SNNs) are expected to be a promising alternative to Artificial Neural Networks (ANNs) due to their strong biological interpretability and high energy efficiency. Specialized SNN hardware offers clear advantages over general-purpose devices in terms of power and performance. However, there's still room to advance hardware support for state-of-the-art (SOTA) SNN algorithms and improve computation and memory efficiency. As a further step in supporting high-performance SNNs on specialized hardware, we introduce FireFly v2, an FPGA SNN accelerator that can address the issue of non-spike operation in current SOTA SNN algorithms, which presents an obstacle in the end-to-end deployment onto existing SNN hardware. To more effectively align with the SNN characteristics, we design a spatiotemporal dataflow that allows four dimensions of parallelism and eliminates the need for membrane potential storage, enabling on-the-fly spike processing and spike generation. To further improve hardware acceleration performance, we develop a high-performance spike computing engine as a backend based on a systolic array operating at 500-600MHz. To the best of our knowledge, FireFly v2 achieves the highest clock frequency among all FPGA-based implementations. Furthermore, it stands as the first SNN accelerator capable of supporting non-spike operations, which are commonly used in advanced SNN algorithms. FireFly v2 has doubled the throughput and DSP efficiency when compared to our previous version of FireFly and it exhibits 1.33 times the DSP efficiency and 1.42 times the power efficiency compared to the current most advanced FPGA accelerators.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-28T04:17:02Z</published>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Jindong Li</name>
+    </author>
+    <author>
+      <name>Guobin Shen</name>
+    </author>
+    <author>
+      <name>Dongcheng Zhao</name>
+    </author>
+    <author>
+      <name>Qian Zhang</name>
+    </author>
+    <author>
+      <name>Yi Zeng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.04648v1</id>
+    <title>Optimized Bistable Vortex Memory Arrays for Superconducting In-Memory Matrix-Vector Multiplication</title>
+    <updated>2025-07-07T04:02:57Z</updated>
+    <link href="https://arxiv.org/abs/2507.04648v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.04648v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Building upon previously introduced Bistable Vortex Memory (BVM) as a novel, nonvolatile, high-density, and scalable superconductor memory technology, this work presents a methodology that uses BVM arrays to address challenges in data-driven algorithms and neural networks, specifically focusing on matrix-vector multiplication (MVM). The BVM approach introduces a novel superconductor-based methodology for in-memory arithmetic, achieving ultra-high-speed and energy-efficient computation by utilizing BVM arrays for in-memory computation. The design employs a tiled multiplier structure where BVM's inherent current summation capability is combined with Quantizer Buffer (QB) cells to convert the analog accumulated current into a variable number of digital Single Flux Quantum (SFQ) pulses. These pulses are then processed by T1 adder cells, which handle binary addition and carry propagation, thereby forming a complete functional multiplier unit. This paper thus presents an efficient MVM architecture that uses these BVM-based multipliers in a systolic array configuration to enable parallel computation. A key innovation is an optimized BVM array structure specifically tailored for multiplication applications, involving a restructuring of Sense Lines (SLs) with diagonal connections to reduce area and an adjusted input scheme to enhance computational efficiency compared to the general-purpose BVM array design. We demonstrate the efficacy of this approach with a 4-bit multiplier operating at 20 GHz with 50 ps latency and an MVM structure demonstrating operation at 20 GHz. Furthermore, we showcase how this multiplier design can be extended to support Multiply-Accumulate (MAC) operations. This work paves the way for power-efficient neural networks by enabling high-speed in-memory computation.</summary>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-07T04:02:57Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:2406.08871</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.supr-con"/>
+    <author>
+      <name>Mustafa Altay Karamuftuoglu</name>
+    </author>
+    <author>
+      <name>Changxu Song</name>
+    </author>
+    <author>
+      <name>Beyza Zeynep Ucpinar</name>
+    </author>
+    <author>
+      <name>Sasan Razmkhah</name>
+    </author>
+    <author>
+      <name>Massoud Pedram</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.03060v1</id>
+    <title>Exploration of Systolic-Vector Architecture with Resource Scheduling for Dynamic ML Workloads</title>
+    <updated>2022-06-07T07:25:47Z</updated>
+    <link href="https://arxiv.org/abs/2206.03060v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.03060v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As artificial intelligence (AI) and machine learning (ML) technologies disrupt a wide range of industries, cloud datacenters face ever-increasing demand in inference workloads. However, conventional CPU-based servers cannot handle excessive computational requirements of deep neural network (DNN) models, while GPU-based servers suffer from huge power consumption and high operating cost. In this paper, we present a scalable systolic-vector architecture that can cope with dynamically changing DNN workloads in cloud datacenters. We first devise a lightweight DNN model description format called unified model format (UMF) that enables general model representation and fast decoding in hardware accelerator. Based on this model format, we propose a heterogeneous architecture that features a load balancer that performs a high-level workload distribution and multiple systolic-vector clusters, in which each cluster consists of a programmable scheduler, throughput-oriented systolic arrays, and function-oriented vector processors. We also propose a heterogeneity-aware scheduling algorithm that enables concurrent execution of multiple DNN workloads while maximizing heterogeneous hardware utilization based on computation and memory access time estimation. Finally, we build an architecture simulation framework based on actual synthesis and place-and-route implementation results and conduct design space exploration for the proposed architecture. As a result, the proposed systolic-vector architecture achieves 10.9x higher throughput performance and 30.17x higher energy efficiency than a compatible GPU on realistic ML workloads. The proposed heterogeneity-aware scheduling algorithm improves the throughput and energy efficiency by 81% and 20%, respectively, compared to a standard round-robin scheduling.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-07T07:25:47Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Jung-Hoon Kim</name>
+    </author>
+    <author>
+      <name>Sungyeob Yoo</name>
+    </author>
+    <author>
+      <name>Seungjae Moon</name>
+    </author>
+    <author>
+      <name>Joo-Young Kim</name>
+    </author>
+  </entry>
+</feed>

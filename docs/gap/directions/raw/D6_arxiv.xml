@@ -1,0 +1,482 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/j8Znq6rIYDSe2bfBOiSGLXZrDA8</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"in-memory computing") AND (all:leakage OR all:"duty cycle" OR all:"always-on") AND (all:TinyML OR all:edge) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:11:46Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+all:%22in-memory+computing%22)+AND+((all:leakage+OR+(all:%22duty+cycle%22+OR+all:%22always-on%22))+AND+(all:TinyML+OR+all:edge)))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>17</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2111.06503v1</id>
+    <title>AnalogNets: ML-HW Co-Design of Noise-robust TinyML Models and Always-On Analog Compute-in-Memory Accelerator</title>
+    <updated>2021-11-10T10:24:46Z</updated>
+    <link href="https://arxiv.org/abs/2111.06503v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.06503v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Always-on TinyML perception tasks in IoT applications require very high energy efficiency. Analog compute-in-memory (CiM) using non-volatile memory (NVM) promises high efficiency and also provides self-contained on-chip model storage. However, analog CiM introduces new practical considerations, including conductance drift, read/write noise, fixed analog-to-digital (ADC) converter gain, etc. These additional constraints must be addressed to achieve models that can be deployed on analog CiM with acceptable accuracy loss. This work describes $\textit{AnalogNets}$: TinyML models for the popular always-on applications of keyword spotting (KWS) and visual wake words (VWW). The model architectures are specifically designed for analog CiM, and we detail a comprehensive training methodology, to retain accuracy in the face of analog non-idealities, and low-precision data converters at inference time. We also describe AON-CiM, a programmable, minimal-area phase-change memory (PCM) analog CiM accelerator, with a novel layer-serial approach to remove the cost of complex interconnects associated with a fully-pipelined design. We evaluate the AnalogNets on a calibrated simulator, as well as real hardware, and find that accuracy degradation is limited to 0.8$\%$/1.2$\%$ after 24 hours of PCM drift (8-bit) for KWS/VWW. AnalogNets running on the 14nm AON-CiM accelerator demonstrate 8.58/4.37 TOPS/W for KWS/VWW workloads using 8-bit activations, respectively, and increasing to 57.39/25.69 TOPS/W with $4$-bit activations.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-10T10:24:46Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Chuteng Zhou</name>
+    </author>
+    <author>
+      <name>Fernando Garcia Redondo</name>
+    </author>
+    <author>
+      <name>Julian Büchel</name>
+    </author>
+    <author>
+      <name>Irem Boybat</name>
+    </author>
+    <author>
+      <name>Xavier Timoneda Comas</name>
+    </author>
+    <author>
+      <name>S. R. Nandakumar</name>
+    </author>
+    <author>
+      <name>Shidhartha Das</name>
+    </author>
+    <author>
+      <name>Abu Sebastian</name>
+    </author>
+    <author>
+      <name>Manuel Le Gallo</name>
+    </author>
+    <author>
+      <name>Paul N. Whatmough</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.07514v1</id>
+    <title>High-Throughput In-Memory Computing for Binary Deep Neural Networks with Monolithically Integrated RRAM and 90nm CMOS</title>
+    <updated>2019-09-16T22:55:00Z</updated>
+    <link href="https://arxiv.org/abs/1909.07514v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.07514v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning hardware designs have been bottlenecked by conventional memories such as SRAM due to density, leakage and parallel computing challenges. Resistive devices can address the density and volatility issues, but have been limited by peripheral circuit integration. In this work, we demonstrate a scalable RRAM based in-memory computing design, termed XNOR-RRAM, which is fabricated in a 90nm CMOS technology with monolithic integration of RRAM devices between metal 1 and 2. We integrated a 128x64 RRAM array with CMOS peripheral circuits including row/column decoders and flash analog-to-digital converters (ADCs), which collectively become a core component for scalable RRAM-based in-memory computing towards large deep neural networks (DNNs). To maximize the parallelism of in-memory computing, we assert all 128 wordlines of the RRAM array simultaneously, perform analog computing along the bitlines, and digitize the bitline voltages using ADCs. The resistance distribution of low resistance states is tightened by write-verify scheme, and the ADC offset is calibrated. Prototype chip measurements show that the proposed design achieves high binary DNN accuracy of 98.5% for MNIST and 83.5% for CIFAR-10 datasets, respectively, with energy efficiency of 24 TOPS/W and 158 GOPS throughput. This represents 5.6X, 3.2X, 14.1X improvements in throughput, energy-delay product (EDP), and energy-delay-squared product (ED2P), respectively, compared to the state-of-the-art literature. The proposed XNOR-RRAM can enable intelligent functionalities for area-/energy-constrained edge computing devices.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-16T22:55:00Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Shihui Yin</name>
+    </author>
+    <author>
+      <name>Xiaoyu Sun</name>
+    </author>
+    <author>
+      <name>Shimeng Yu</name>
+    </author>
+    <author>
+      <name>Jae-sun Seo</name>
+    </author>
+    <arxiv:doi>10.1109/TED.2020.3015178</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TED.2020.3015178" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.13088v1</id>
+    <title>Securing LLMs in the Wild: Privacy and Security Challenges at the Edge</title>
+    <updated>2026-07-13T16:45:04Z</updated>
+    <link href="https://arxiv.org/abs/2607.13088v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.13088v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) are rapidly moving from research settings into the wild, deployed on enterprise infrastructure, personal devices, and edge platforms. While cloud deployments offer scalable compute, concerns over data sovereignty, compliance, latency, and third-party dependence are driving organizations toward edge and on-premise LLMs. This shift introduces new security and privacy challenges: limited compute and memory force aggressive optimizations, including quantization, pruning, model partitioning, and parameter-efficient adaptation, each of which can introduce vulnerabilities and reshape the threat landscape. We describe this tension as the Security-Efficiency Paradox, mechanisms that improve efficiency may weaken robustness, expose new attack surfaces, or increase privacy risks. We examine how compression can degrade safety alignment, how partitioned inference enables reconstruction attacks, and how continuous local adaptation may cause privacy leakage and model drift. To analyze these risks, we introduce a deployment-centric taxonomy organized around three architectural constraints: the Memory Wall, the Quadratic Wall, and the Compute Wall. We derive a unified constraint model that quantifies when unsafe optimizations become unavoidable, linking each wall to specific attack surfaces. Building on this model, we propose the Secure Operational Efficiency Score (SOES), a holistic metric balancing task accuracy, jailbreak resistance, and privacy against energy, memory, and latency, enabling practitioners to configure edge LLMs under real-world hardware limits. We further present a practical decision procedure and targeted mitigations for each optimization-induced vulnerability. Together, these contributions provide a co-designed framework for jointly evaluating security, privacy, and efficiency, laying a foundation for securing edge-native intelligent systems.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-13T16:45:04Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Ren-Yi Huang</name>
+    </author>
+    <author>
+      <name>Mingchen Li</name>
+    </author>
+    <author>
+      <name>Dumindu Samaraweera</name>
+    </author>
+    <author>
+      <name>Morris Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.07877v2</id>
+    <title>Edge-ASR: Towards Low-Bit Quantization of Automatic Speech Recognition Models</title>
+    <updated>2025-08-01T20:13:43Z</updated>
+    <link href="https://arxiv.org/abs/2507.07877v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.07877v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in Automatic Speech Recognition (ASR) have demonstrated remarkable accuracy and robustness in diverse audio applications, such as live transcription and voice command processing. However, deploying these models on resource-constrained edge devices (e.g., IoT device, wearables) still presents substantial challenges due to strict limits on memory, compute and power. Quantization, particularly Post-Training Quantization (PTQ), offers an effective way to reduce model size and inference cost without retraining. Despite its importance, the performance implications of various advanced quantization methods and bit-width configurations on ASR models remain unclear. In this work, we present a comprehensive benchmark of eight state-of-the-art (SOTA) PTQ methods applied to two leading edge-ASR model families, Whisper and Moonshine. We systematically evaluate model performances (i.e., accuracy, memory I/O and bit operations) across seven diverse datasets from the open ASR leader-board, analyzing the impact of quantization and various configurations on both weights and activations. Built on an extension of the LLM compression toolkit, our framework integrates edge-ASR models, diverse advanced quantization algorithms, a unified calibration and evaluation data pipeline, with detailed analysis tools. Our results characterize the trade-offs between efficiency and accuracy, demonstrating that even $3$-bit quantization can succeed on high capacity models when using advanced PTQ techniques. These findings provide valuable insights for optimizing ASR models on low-power, always-on edge devices.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-10T16:00:27Z</published>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Chen Feng</name>
+    </author>
+    <author>
+      <name>Yicheng Lin</name>
+    </author>
+    <author>
+      <name>Shaojie Zhuo</name>
+    </author>
+    <author>
+      <name>Chenzheng Su</name>
+    </author>
+    <author>
+      <name>Ramchalam Kinattinkara Ramakrishnan</name>
+    </author>
+    <author>
+      <name>Zhaocong Yuan</name>
+    </author>
+    <author>
+      <name>Xiaopeng Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.05637v1</id>
+    <title>A recipe for creating ideal hybrid memristive-CMOS neuromorphic computing systems</title>
+    <updated>2019-12-11T21:24:00Z</updated>
+    <link href="https://arxiv.org/abs/1912.05637v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.05637v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The development of memristive device technologies has reached a level of maturity to enable the design of complex and large-scale hybrid memristive-CMOS neural processing systems. These systems offer promising solutions for implementing novel in-memory computing architectures for machine learning and data analysis problems. We argue that they are also ideal building blocks for the integration in neuromorphic electronic circuits suitable for ultra-low power brain-inspired sensory processing systems, therefore leading to the innovative solutions for always-on edge-computing and Internet-of-Things (IoT) applications. Here we present a recipe for creating such systems based on design strategies and computing principles inspired by those used in mammalian brains. We enumerate the specifications and properties of memristive devices required to support always-on learning in neuromorphic computing systems and to minimize their power consumption. Finally, we discuss in what cases such neuromorphic systems can complement conventional processing ones and highlight the importance of exploiting the physics of both the memristive devices and of the CMOS circuits interfaced to them.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-11T21:24:00Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Elisabetta Chicca</name>
+    </author>
+    <author>
+      <name>Giacomo Indiveri</name>
+    </author>
+    <arxiv:doi>10.1063/1.5142089</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.5142089" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.27319v1</id>
+    <title>An Instruction Set Architecture for IMPLY-based Memristive Processing-in-Array</title>
+    <updated>2026-06-25T17:32:30Z</updated>
+    <link href="https://arxiv.org/abs/2606.27319v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.27319v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The push towards expanded ultra-low-power edge computing necessitates hardware capable of operating under extremely strict energy constraints. Traditional Complementary Metal-Oxide-Semiconductor (CMOS) microcontrollers are fundamentally limited in this domain by the von Neumann bottleneck and by the static power leakage inherent to volatile memory. Memristive In-Memory Computing (IMC) offers a promising solution to these inefficiencies by unifying data storage and computation into a single non-volatile component. However, the State of the Art (SoA) predominantly focuses on accelerators designed to be a co-processor for data-intensive computation. This leaves the prospect of standalone, general-purpose IMC microcontroller architectures underexplored. This thesis proposes such an architecture tailored for ultra-low-power edge devices, alongside an instruction set closely derived from the RV32I standard. Using the IMPLY stateful logic paradigm, a complete implementation of the proposed instruction set is provided, and the novel addressing schema required to support computation in the memristive crossbar array is described as well. Then, the energy use and other circuit-level metrics of the proposed architecture are evaluated through simulation and compared against those of traditional microcontrollers. Finally, the functional viability of the design is demonstrated through an application case study, describing how the proposed design could be used in an intelligent environmental sensor node.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-25T17:32:30Z</published>
+    <arxiv:comment>Based on the BSc thesis of Liam Splittgerber at TU Wien, June 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Liam Splittgerber</name>
+    </author>
+    <author>
+      <name>Fabian Seiler</name>
+    </author>
+    <author>
+      <name>Nima TaheriNejad</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.04665v1</id>
+    <title>A 14uJ/Decision Keyword Spotting Accelerator with In-SRAM-Computing and On Chip Learning for Customization</title>
+    <updated>2022-05-10T04:42:20Z</updated>
+    <link href="https://arxiv.org/abs/2205.04665v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.04665v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Keyword spotting has gained popularity as a natural way to interact with consumer devices in recent years. However, because of its always-on nature and the variety of speech, it necessitates a low-power design as well as user customization. This paper describes a low-power, energy-efficient keyword spotting accelerator with SRAM based in-memory computing (IMC) and on-chip learning for user customization. However, IMC is constrained by macro size, limited precision, and non-ideal effects. To address the issues mentioned above, this paper proposes bias compensation and fine-tuning using an IMC-aware model design. Furthermore, because learning with low-precision edge devices results in zero error and gradient values due to quantization, this paper proposes error scaling and small gradient accumulation to achieve the same accuracy as ideal model training. The simulation results show that with user customization, we can recover the accuracy loss from 51.08\% to 89.76\% with compensation and fine-tuning and further improve to 96.71\% with customization. The chip implementation can successfully run the model with only 14$uJ$ per decision. When compared to the state-of-the-art works, the presented design has higher energy efficiency with additional on-chip model customization capabilities for higher accuracy.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-10T04:42:20Z</published>
+    <arxiv:comment>10 pages, 18 figures, to be published in IEEE Transaction on VLSI, 2022</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>in IEEE Transactions on VLSI, vol. 30, no. 9, pp. 1184-1192, Sept. 2022</arxiv:journal_ref>
+    <author>
+      <name>Yu-Hsiang Chiang</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Shyh Jye Jou</name>
+    </author>
+    <arxiv:doi>10.1109/TVLSI.2022.3172685</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TVLSI.2022.3172685" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.12260v1</id>
+    <title>Towards Efficient RRAM-based Quantized Neural Networks Hardware: State-of-the-art and Open Issues</title>
+    <updated>2022-09-25T16:35:18Z</updated>
+    <link href="https://arxiv.org/abs/2209.12260v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.12260v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The increasing amount of data processed on edge and the demand for reducing the energy consumption for large neural network architectures have initiated the transition from traditional von Neumann architectures towards in-memory computing paradigms. Quantization is one of the methods to reduce power and computation requirements for neural networks by limiting bit precision. Resistive Random Access Memory (RRAM) devices are great candidates for Quantized Neural Networks (QNN) implementations. As the number of possible conductive states in RRAMs is limited, a certain level of quantization is always considered when designing RRAM-based neural networks. In this work, we provide a comprehensive analysis of state-of-the-art RRAM-based QNN implementations, showing where RRAMs stand in terms of satisfying the criteria of efficient QNN hardware. We cover hardware and device challenges related to QNNs and show the main unsolved issues and possible future research directions.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-25T16:35:18Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>O. Krestinskaya</name>
+    </author>
+    <author>
+      <name>L. Zhang</name>
+    </author>
+    <author>
+      <name>K. N. Salama</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.07128v3</id>
+    <title>Hello Edge: Keyword Spotting on Microcontrollers</title>
+    <updated>2018-02-14T19:24:55Z</updated>
+    <link href="https://arxiv.org/abs/1711.07128v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.07128v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Keyword spotting (KWS) is a critical component for enabling speech based user interactions on smart devices. It requires real-time response and high accuracy for good user experience. Recently, neural networks have become an attractive choice for KWS architecture because of their superior accuracy compared to traditional speech processing algorithms. Due to its always-on nature, KWS application has highly constrained power budget and typically runs on tiny microcontrollers with limited memory and compute capability. The design of neural network architecture for KWS must consider these constraints. In this work, we perform neural network architecture evaluation and exploration for running KWS on resource-constrained microcontrollers. We train various neural network architectures for keyword spotting published in literature to compare their accuracy and memory/compute requirements. We show that it is possible to optimize these neural network architectures to fit within the memory and compute constraints of microcontrollers without sacrificing accuracy. We further explore the depthwise separable convolutional neural network (DS-CNN) and compare it against other neural network architectures. DS-CNN achieves an accuracy of 95.4%, which is ~10% higher than the DNN model with similar number of parameters.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-20T03:19:03Z</published>
+    <arxiv:comment>Code available in github at https://github.com/ARM-software/ML-KWS-for-MCU</arxiv:comment>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Yundong Zhang</name>
+    </author>
+    <author>
+      <name>Naveen Suda</name>
+    </author>
+    <author>
+      <name>Liangzhen Lai</name>
+    </author>
+    <author>
+      <name>Vikas Chandra</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.03149v1</id>
+    <title>RACE-AIMC: Selective Inference for Heterogeneous Analog In-Memory Accelerators at the Edge</title>
+    <updated>2026-09-02T20:30:32Z</updated>
+    <link href="https://arxiv.org/abs/2609.03149v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.03149v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog in-memory computing (AIMC) speeds up neural-network inference by doing the arithmetic directly inside a memory array, instead of shuttling weights back and forth between memory and a processor. This saves energy, but the physical devices that store the weights are imperfect: programming errors, electrical noise, limited-resolution converters, and outright broken cells all distort the computation, and every physical chip is distorted in its own way. A designer with several such chips available faces an uncomfortable choice: run all of them and combine the answers (safe, but wasteful of energy), or trust a single chip blindly (cheap, but with no guarantee on how often it is wrong). This paper introduces RACE-AIMC (Risk-Aware Certified Ensemble for AIMC), a framework that resolves this choice with statistics rather than guesswork. Offline, RACE-AIMC studies a pool of physical accelerators, picks the single best one for a given energy budget, and computes a mathematically exact upper bound on how often that accelerator will be wrong when it chooses to answer. Online, only that one accelerator is switched on; a lightweight check decides whether to accept its answer or defer to a fallback. In our simulations using a noisy weight mapping and multiple independent test runs, every certified bound stayed under a 10% error target (mean bound 7.83% +- 0.89%, with 70.88% +- 0.98% of inputs answered directly). The resulting system matches the accuracy of a clean digital baseline while cutting modeled energy use by 69.02% relative to always running every accelerator in the pool.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-02T20:30:32Z</published>
+    <arxiv:comment>6 pages, 2 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Osama Yousuf</name>
+    </author>
+    <author>
+      <name>Martin Lueker-Boden</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.14203v5</id>
+    <title>EdgeBERT: Sentence-Level Energy Optimizations for Latency-Aware Multi-Task NLP Inference</title>
+    <updated>2021-09-06T03:48:22Z</updated>
+    <link href="https://arxiv.org/abs/2011.14203v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.14203v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformer-based language models such as BERT provide significant accuracy improvement for a multitude of natural language processing (NLP) tasks. However, their hefty computational and memory demands make them challenging to deploy to resource-constrained edge platforms with strict latency requirements. We present EdgeBERT, an in-depth algorithm-hardware co-design for latency-aware energy optimization for multi-task NLP. EdgeBERT employs entropy-based early exit predication in order to perform dynamic voltage-frequency scaling (DVFS), at a sentence granularity, for minimal energy consumption while adhering to a prescribed target latency. Computation and memory footprint overheads are further alleviated by employing a calibrated combination of adaptive attention span, selective network pruning, and floating-point quantization. Furthermore, in order to maximize the synergistic benefits of these algorithms in always-on and intermediate edge computing settings, we specialize a 12nm scalable hardware accelerator system, integrating a fast-switching low-dropout voltage regulator (LDO), an all-digital phase-locked loop (ADPLL), as well as, high-density embedded non-volatile memories (eNVMs) wherein the sparse floating-point bit encodings of the shared multi-task parameters are carefully stored. Altogether, latency-aware multi-task NLP inference acceleration on the EdgeBERT hardware system generates up to 7x, 2.5x, and 53x lower energy compared to the conventional inference without early stopping, the latency-unbounded early exit approach, and CUDA adaptations on an Nvidia Jetson Tegra X2 mobile GPU, respectively.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-28T19:21:47Z</published>
+    <arxiv:comment>12 pages plus references. Paper to appear at the 54th IEEE/ACM International Symposium on Microarchitecture (MICRO 2021)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Thierry Tambe</name>
+    </author>
+    <author>
+      <name>Coleman Hooper</name>
+    </author>
+    <author>
+      <name>Lillian Pentecost</name>
+    </author>
+    <author>
+      <name>Tianyu Jia</name>
+    </author>
+    <author>
+      <name>En-Yu Yang</name>
+    </author>
+    <author>
+      <name>Marco Donato</name>
+    </author>
+    <author>
+      <name>Victor Sanh</name>
+    </author>
+    <author>
+      <name>Paul N. Whatmough</name>
+    </author>
+    <author>
+      <name>Alexander M. Rush</name>
+    </author>
+    <author>
+      <name>David Brooks</name>
+    </author>
+    <author>
+      <name>Gu-Yeon Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.01541v1</id>
+    <title>Efficient Fine-Tuning of BERT Models on the Edge</title>
+    <updated>2022-05-03T14:51:53Z</updated>
+    <link href="https://arxiv.org/abs/2205.01541v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.01541v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Resource-constrained devices are increasingly the deployment targets of machine learning applications. Static models, however, do not always suffice for dynamic environments. On-device training of models allows for quick adaptability to new scenarios. With the increasing size of deep neural networks, as noted with the likes of BERT and other natural language processing models, comes increased resource requirements, namely memory, computation, energy, and time. Furthermore, training is far more resource intensive than inference. Resource-constrained on-device learning is thus doubly difficult, especially with large BERT-like models. By reducing the memory usage of fine-tuning, pre-trained BERT models can become efficient enough to fine-tune on resource-constrained devices. We propose Freeze And Reconfigure (FAR), a memory-efficient training regime for BERT-like models that reduces the memory usage of activation maps during fine-tuning by avoiding unnecessary parameter updates. FAR reduces fine-tuning time on the DistilBERT model and CoLA dataset by 30%, and time spent on memory operations by 47%. More broadly, reductions in metric performance on the GLUE and SQuAD datasets are around 1% on average.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-03T14:51:53Z</published>
+    <arxiv:comment>4 pages, 2 figures, 3 tables. To be published in ISCAS 2022 and made available on IEEE Xplore</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Danilo Vucetic</name>
+    </author>
+    <author>
+      <name>Mohammadreza Tayaranian</name>
+    </author>
+    <author>
+      <name>Maryam Ziaeefard</name>
+    </author>
+    <author>
+      <name>James J. Clark</name>
+    </author>
+    <author>
+      <name>Brett H. Meyer</name>
+    </author>
+    <author>
+      <name>Warren J. Gross</name>
+    </author>
+    <arxiv:doi>10.1109/ISCAS48785.2022.9937567</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ISCAS48785.2022.9937567" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.18460v2</id>
+    <title>GeFL: Model-Agnostic Federated Learning with Generative Models</title>
+    <updated>2025-05-17T02:40:42Z</updated>
+    <link href="https://arxiv.org/abs/2412.18460v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.18460v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Federated learning (FL) is a distributed training paradigm that enables collaborative learning across clients without sharing local data, thereby preserving privacy. However, the increasing scale and complexity of modern deep models often exceed the computational or memory capabilities of edge devices. Furthermore, clients may be constrained to use heterogeneous model architectures due to hardware variability (e.g., ASICs, FPGAs) or proprietary requirements that prevent the disclosure or modification of local model structures. These practical considerations motivate the need for model-heterogeneous FL, where clients participate using distinct model architectures. In this work, we propose Generative Model-Aided Federated Learning (GeFL), a framework that enables cross-client knowledge sharing via a generative model trained in a federated manner. This generative model captures global data semantics and facilitates local training without requiring model homogeneity across clients. While GeFL achieves strong performance, empirical analysis reveals limitations in scalability and potential privacy leakage due to generative sample memorization. To address these concerns, we propose GeFL-F, which utilizes feature-level generative modeling. This approach enhances scalability to large client populations and mitigates privacy risks. Extensive experiments across image classification tasks demonstrate that both GeFL and GeFL-F offer competitive performance in heterogeneous settings. Code is available at [1].</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-24T14:39:47Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Honggu Kang</name>
+    </author>
+    <author>
+      <name>Seohyeon Cha</name>
+    </author>
+    <author>
+      <name>Joonhyuk Kang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.05172v1</id>
+    <title>Trainable Bitwise Soft Quantization for Input Feature Compression</title>
+    <updated>2026-03-05T13:40:55Z</updated>
+    <link href="https://arxiv.org/abs/2603.05172v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.05172v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The growing demand for machine learning applications in the context of the Internet of Things calls for new approaches to optimize the use of limited compute and memory resources. Despite significant progress that has been made w.r.t. reducing model sizes and improving efficiency, many applications still require remote servers to provide the required resources. However, such approaches rely on transmitting data from edge devices to remote servers, which may not always be feasible due to bandwidth, latency, or energy constraints. We propose a task-specific, trainable feature quantization layer that compresses the input features of a neural network. This can significantly reduce the amount of data that needs to be transferred from the device to a remote server. In particular, the layer allows each input feature to be quantized to a user-defined number of bits, enabling a simple on-device compression at the time of data collection. The layer is designed to approximate step functions with sigmoids, enabling trainable quantization thresholds. By concatenating outputs from multiple sigmoids, introduced as bitwise soft quantization, it achieves trainable quantized values when integrated with a neural network. We compare our method to full-precision inference as well as to several quantization baselines. Experiments show that our approach outperforms standard quantization methods, while maintaining accuracy levels close to those of full-precision models. In particular, depending on the dataset, compression factors of $5\times$ to $16\times$ can be achieved compared to $32$-bit input without significant performance loss.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-05T13:40:55Z</published>
+    <arxiv:comment>Accepted to CPAL 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Karsten Schrödter</name>
+    </author>
+    <author>
+      <name>Jan Stenkamp</name>
+    </author>
+    <author>
+      <name>Nina Herrmann</name>
+    </author>
+    <author>
+      <name>Fabian Gieseke</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1807.10610v3</id>
+    <title>Non-local Low-rank Cube-based Tensor Factorization for Spectral CT Reconstruction</title>
+    <updated>2018-10-28T05:31:46Z</updated>
+    <link href="https://arxiv.org/abs/1807.10610v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1807.10610v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spectral computed tomography (CT) reconstructs material-dependent attenuation images with the projections of multiple narrow energy windows, it is meaningful for material identification and decomposition. Unfortunately, the multi-energy projection dataset always contains strong complicated noise and result in the projections has a lower signal-noise-ratio (SNR). Very recently, the spatial-spectral cube matching frame (SSCMF) was proposed to explore the non-local spatial-spectrum similarities for spectral CT. The method constructs such a group by clustering up a series of non-local spatial-spectrum cubes. The small size of spatial patch for such a group make SSCMF fails to encode the sparsity and low-rank properties. In addition, the hard-thresholding and collaboration filtering operation in the SSCMF are also rough to recover the image features and spatial edges. While for all steps are operated on 4-D group, we may not afford such huge computational and memory load in practical. To avoid the above limitation and further improve image quality, we first formulate a non-local cube-based tensor instead of the group to encode the sparsity and low-rank properties. Then, as a new regularizer, Kronecker-Basis-Representation (KBR) tensor factorization is employed into a basic spectral CT reconstruction model to enhance the ability of extracting image features and protecting spatial edges, generating the non-local low-rank cube-based tensor factorization (NLCTF) method. Finally, the split-Bregman strategy is adopted to solve the NLCTF model. Both numerical simulations and realistic preclinical mouse studies are performed to validate and assess the NLCTF algorithm. The results show that the NLCTF method outperforms the other competitors.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-07-24T14:15:03Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weiwen Wu</name>
+    </author>
+    <author>
+      <name>Fenglin Liu</name>
+    </author>
+    <author>
+      <name>Yanbo Zhang</name>
+    </author>
+    <author>
+      <name>Qian Wang</name>
+    </author>
+    <author>
+      <name>Hengyong Yu</name>
+    </author>
+    <arxiv:doi>10.1109/TMI.2018.2878226</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TMI.2018.2878226" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.03148v1</id>
+    <title>Lightweight Chunk Selection for Mobile Retrieval-Augmented Generation</title>
+    <updated>2026-08-04T05:26:25Z</updated>
+    <link href="https://arxiv.org/abs/2608.03148v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.03148v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>RAG improves the factual grounding of LLM by incorporating external knowledge, but deploying RAG on mobile and edge devices remains challenging because retrieved context increases computation and memory. A direct way to reduce this cost is to retain only one retrieved chunk before generation, but the top-ranked retrieved chunk is not always the most evidence-supporting one, since retrieval similarity does not necessarily imply evidential sufficiency. Existing context-reduction methods can improve context quality, but often require additional LLMs or compressors that are costly under a strict mobile budget. In this paper, we study lightweight RAG chunk selection as an evidence-alignment problem. Our selector combines three complementary feature sources: question hidden states that represent LLM-side query intent, MoE routing-derived expert signals that capture the generator's internal routing structure, and retrieved chunk embeddings that preserve candidate-side evidence geometry. A compact multilayer perceptron maps these features to an evidence prototype in the chunk embedding space, and the candidate most aligned with this prototype is selected by cosine similarity. For stricter deployment budgets, we further introduce an optional task-aware feature selection strategy to reduce the selector input dimension. To support supervised evaluation, we construct semantic chunk-correctness labels based on evidence sufficiency rather than answer-string containment. Experiments show that the proposed selector consistently improves rank-1 evidence selection over mobile-applicable baselines by an average of 2.5%. These results suggest that using LLM-side query representations and MoE routing information and aligning them with retrieval-side candidate embedding is an effective and parameter-efficient strategy for mobile-applicable RAG chunk selection.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T05:26:25Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sicong Chang</name>
+    </author>
+    <author>
+      <name>Yidan Shen</name>
+    </author>
+    <author>
+      <name>Wen Yu</name>
+    </author>
+    <author>
+      <name>Jiefu Chen</name>
+    </author>
+    <author>
+      <name>Xin Fu</name>
+    </author>
+    <author>
+      <name>Renjie Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.11312v1</id>
+    <title>Engineering an algorithm for constructing low-stretch geometric graphs with near-greedy average-degrees</title>
+    <updated>2023-05-18T21:25:00Z</updated>
+    <link href="https://arxiv.org/abs/2305.11312v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.11312v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We design and engineer Fast-Sparse-Spanner, a simple and practical (fast and memory-efficient) algorithm for constructing sparse low stretch-factor geometric graphs on large pointsets in the plane. To our knowledge, this is the first practical algorithm to construct fast low stretch-factor graphs on large pointsets with average-degrees (hence, the number of edges) competitive with that of greedy-spanners, the sparsest known class of Euclidean geometric spanners.
+  To evaluate our implementation in terms of computation speed, memory usage, and quality of output, we performed extensive experiments with synthetic and real-world pointsets, and by comparing it to our closest competitor Bucketing, the fastest known greedy-spanner algorithm for pointsets in the plane, devised by Alewijnse et al. (Algorithmica, 2017). We always found that Fast-Sparse-Spanner generated near-greedy t-spanners while being fast and memory-efficient. Our experiment with constructing a 1.1-spanner on a large synthetic pointset with 128K points uniformly distributed within a square shows more than a 41-fold speedup with roughly a third of the memory usage of that of Bucketing, but with only a 3% increase in the average-degree of the resulting graph. In terms of diameter, the graphs generated by Fast-Sparse-Spanner beat greedy-spanners in most cases (have substantially lower diameter) while maintaining near-greedy average-degree.
+  As a byproduct of our research, we design and engineer Fast-Stretch-Factor, a practical parallelizable algorithm that can measure the stretch-factor of any graph generated by Fast-Sparse-Spanner. Our experiments show that it is much faster than the naive Dijkstra-based stretch-factor measurement algorithm.</summary>
+    <category term="cs.CG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-18T21:25:00Z</published>
+    <arxiv:comment>31 pages, 38 figures; The abstract has been shortened to meet arXiv requirements</arxiv:comment>
+    <arxiv:primary_category term="cs.CG"/>
+    <author>
+      <name>FNU Shariful</name>
+    </author>
+    <author>
+      <name>Justin Weathers</name>
+    </author>
+    <author>
+      <name>Anirban Ghosh</name>
+    </author>
+    <author>
+      <name>Giri Narasimhan</name>
+    </author>
+  </entry>
+</feed>

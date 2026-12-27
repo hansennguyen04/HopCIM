@@ -1,0 +1,10 @@
+{
+ "query_id": "E1",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"digital compute-in-memory design space exploration memory-to-compute ratio storage compute density\", \"filter\": \"from-pub-date:2016,until-pub-date:2026\", \"rows\": 25, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-17T11:13:49+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E1_crossref.json"
+}

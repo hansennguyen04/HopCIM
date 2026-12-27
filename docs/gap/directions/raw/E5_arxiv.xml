@@ -1,0 +1,303 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/13YzeHi0g9CtfZ3Cv6YupCFakWg</id>
+  <title>arXiv Query: search_query=( (all:requantization OR all:requantisation) AND (all:hardware OR all:accelerator) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:15:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:requantization+OR+all:requantisation)+AND+(all:hardware+OR+all:accelerator))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.22352v3</id>
+    <title>GRAU: A Generic Runtime-Reconfigurable Activation-Requantization Unit for Quantized Neural Network Accelerators</title>
+    <updated>2026-10-19T14:44:04Z</updated>
+    <link href="https://arxiv.org/abs/2602.22352v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.22352v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As neural networks continue to scale, low-precision quantization is widely adopted in edge accelerators, but conventional multi-threshold activation hardware requires 2^n-1 thresholds for n-bit integer outputs, leading to rapidly increasing hardware costs. We propose GRAU, a Generic Runtime-Reconfigurable Activation-Requantization Unit that fuses batch normalization, nonlinear activation, and requantization through piecewise-linear fitting with Power-of-Two slopes. GRAU requires only basic comparators and 1-bit right shifters, while supporting mixed-precision quantization and runtime switching among post-accumulation functions, including modern nonlinear activations such as SiLU and GELU. Compared with multi-threshold activation-requantization units, GRAU reduces LUT consumption by approximately 90% or more while improving hardware efficiency, flexibility, and scalability. We further explore the trade-off between accuracy and hardware cost across different approximation settings and provide an open-source toolchain for GRAU-aware network training.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-25T19:18:22Z</published>
+    <arxiv:comment>Accepted by FPT 2026 Special Session</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yuhao Liu</name>
+    </author>
+    <author>
+      <name>Salim Ullah</name>
+    </author>
+    <author>
+      <name>Akash Kumar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.12930v1</id>
+    <title>Tender: Accelerating Large Language Models via Tensor Decomposition and Runtime Requantization</title>
+    <updated>2024-06-16T09:51:55Z</updated>
+    <link href="https://arxiv.org/abs/2406.12930v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.12930v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) demonstrate outstanding performance in various tasks in machine learning and have thus become one of the most important workloads in today's computing landscape. However, deploying LLM inference poses challenges due to the high compute and memory requirements stemming from the enormous model size and the difficulty of running it in the integer pipelines. In this paper, we present Tender, an algorithm-hardware co-design solution that enables efficient deployment of LLM inference at low precision. Based on our analysis of outlier values in LLMs, we propose a decomposed quantization technique in which the scale factors of decomposed matrices are powers of two apart. The proposed scheme allows us to avoid explicit requantization (i.e., dequantization/quantization) when accumulating the partial sums from the decomposed matrices, with a minimal extension to the commodity tensor compute hardware. Our evaluation shows that Tender achieves higher accuracy and inference performance compared to the state-of-the-art methods while also being significantly less intrusive to the existing accelerators.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-16T09:51:55Z</published>
+    <arxiv:comment>To appear at the 51st International Symposium on Computer Architecture (ISCA 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jungi Lee</name>
+    </author>
+    <author>
+      <name>Wonbeom Lee</name>
+    </author>
+    <author>
+      <name>Jaewoong Sim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.24234v1</id>
+    <title>Hardware Acceleration of Vision-Language-Action Models with Weight Precision Rising over the Flow Steps</title>
+    <updated>2026-11-18T11:08:48Z</updated>
+    <link href="https://arxiv.org/abs/2611.24234v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.24234v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language-action (VLA) models such as GR00T control robots through an action head: a diffusion transformer that turns noise into a chunk of actions in a few flow-matching steps. Every step re-reads all of the head's weights from DRAM but applies each weight to only about fifty tokens. Inference is therefore memory-bound, and its latency and energy are largely determined by the total number of transferred weight bits. We show that later flow steps attenuate the quantization errors of earlier steps, so the weight precision of an action head should rise over the steps. With plain per-channel rounding and without calibration or training, widths rising over the steps from 2 to 4 bits preserve the closed-loop success of robot policies. These widths transfer 25% fewer bits than 4-bit weights at every step. However, we show that on Jetson AGX Thor, current GPU kernels cannot exploit this per-step precision due to fixed overheads. We therefore present a programmable accelerator whose latency and energy both scale with the transferred weight bits. It decodes entropy-coded weights for bit-serial sub-arrays at the DRAM rate. Because the width changes per step, a run-time allocator divides these sub-arrays between the linear layers and the attention to balance their workloads. The same sub-arrays are thus capable of running action heads of different families and sizes, as well as a vision-language model. On the DRAM side, a requantizer and an entropy encoder at each bank let one stored 8-bit copy replace the copies of all widths. Simulated with LPDDR5X timing, our RTL implementation runs the GR00T N1.6 action head in 8.02 ms per inference with 2, 3, 3 and 4 bits in its four flow steps. With a copy per width and 50% of Thor's memory bandwidth, the accelerator runs this schedule 1.7x faster than Thor in NVFP4, at 9.1x less energy and equal closed-loop success.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T11:08:48Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Robin Geens</name>
+    </author>
+    <author>
+      <name>Simon Haepers</name>
+    </author>
+    <author>
+      <name>Jonas Crols</name>
+    </author>
+    <author>
+      <name>Chao Fang</name>
+    </author>
+    <author>
+      <name>Marian Verhelst</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00510v1</id>
+    <title>Self-Improving AI Agents on Heterogeneous Edge-Cloud Hardware: Fundamentals, Framework, and Case Study</title>
+    <updated>2026-11-30T23:01:24Z</updated>
+    <link href="https://arxiv.org/abs/2612.00510v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.00510v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recognizing the improvements that online self-improvement can bring to edge artificial intelligence (AI) agents, this article explores its integration with heterogeneous edge-cloud hardware, focusing on potential applications and challenges. Online self-improvement, with its capabilities of learning from deployment experience and adapting to individual users, improves various applications when combined with edge AI, such as personal assistants on phones and computers and fleets of vehicles and robots. Despite these promising applications, online self-improvement on heterogeneous hardware faces several challenges, such as each class of edge hardware and inference engine, called a tier, executing a different numerical copy of the same policy, learning from a family of behavior policies, as well as slow delivery of updates to low-bit tiers. To address these challenges, we propose a precision-aware framework, termed TIERFLOW (Twin-Informed Execution-aware Reinforcement learning with Frozen-grid Low-bit Online Weight delivery), to keep the policy that every tier executes close to the learner. By keeping a twin of each tier, an exact copy of its low-bit weights, at the learner and freezing each tier's quantization grid, the framework trains on the policy each tier actually runs and ships only what has changed, which stabilizes online learning and reduces delivery time and traffic. In a case study of self-improving multimodal agents on an edge-cloud testbed, TIERFLOW is then compared end to end with requantize-and-ship and adapter-based pipelines and achieves the highest task success on every tier with the least update traffic. Finally, we outline open research directions for self-improving AI agents on heterogeneous hardware.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T23:01:24Z</published>
+    <arxiv:comment>9 pages, 5 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Beining Wu</name>
+    </author>
+    <author>
+      <name>Zihao Ding</name>
+    </author>
+    <author>
+      <name>Jun Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.18025v4</id>
+    <title>Adaptive Quantized Planetary Crater Detection System for Autonomous Space Exploration</title>
+    <updated>2026-04-20T09:53:07Z</updated>
+    <link href="https://arxiv.org/abs/2508.18025v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.18025v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous planetary exploration demands real-time, high-fidelity environmental perception. Standard deep learning models require massive computational resources. Conversely, space-qualified onboard computers operate under strict power, thermal, and memory limits. This disparity creates a severe engineering bottleneck, preventing the deployment of highly capable perception architectures on extraterrestrial exploration platforms. In this foundational concept paper, we propose the theoretical architecture for the Adaptive Quantized Planetary Crater Detection System (AQ-PCDSys) to resolve this bottleneck. We present a mathematical blueprint integrating an INT8 Quantized Neural Network (QNN) designed specifically for Quantization Aware Training (QAT). To address sensor fragility, we mathematically formalize an Adaptive Multi-Sensor Fusion (AMF) module. By deriving the exact integer requantization multiplier required for spatial attention gating, this module actively selects and fuses Optical Imagery (OI) and Digital Elevation Models (DEMs) at the feature level, ensuring reliable perception during extreme cross-illuminations and optical hardware dropouts. Furthermore, the architecture introduces anchor-free, center-to-edge regression heads, protected by a localized FP16 coordinate conversion, to accurately frame asymmetrical lunar craters without catastrophic integer truncation. Rather than presenting physical hardware telemetry, this manuscript establishes the theoretical bounds, structural logic, and mathematical justifications for the architecture. We outline a rigorous Hardware-in-the-Loop (HITL) evaluation protocol to define the exact testing criteria required for future empirical validation, paving the way for next-generation space-mission software design.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-25T13:44:00Z</published>
+    <arxiv:comment>14 pages, 7 figures. A foundational architectural blueprint for a deep-learning-based planetary crater detection system utilizing INT8 quantization and adaptive multi-sensor fusion for resource-constrained spaceflight hardware</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Aditri Paul</name>
+    </author>
+    <author>
+      <name>Archan Paul</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.21695v1</id>
+    <title>ShiftQAT: Quantization-Aware Training for the Numerical Contract of a Fixed-Function Edge CNN Accelerator</title>
+    <updated>2026-10-15T11:17:53Z</updated>
+    <link href="https://arxiv.org/abs/2610.21695v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.21695v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fixed-function CNN accelerators make edge inference fast and energy-efficient, but they execute only networks that obey a precise numerical contract. On the MAX7800x family, this contract requires power-of-two, per-tensor, symmetric scales, 8-bit activations and biases, integer-only arithmetic, and one statically configured shift per layer. We present ShiftQAT, the quantization-aware training (QAT) flow we developed for this family, which produces networks satisfying the contract by construction. It is the default training path of ai8x-training, the family's open-source training toolchain. ShiftQAT resolves residual, concatenation, and weight-sharing dependencies so that activation scales propagate statically and each layer's requantization reduces to one offline-configured shift. It also trains weights and biases on a joint power-of-two grid that fits the 8-bit bias budget. Among the compared methods, only ShiftQAT satisfies all of the contract's scaling constraints, including signed 8-bit activation storage. Even so, on ImageNet it matches the W8A8 accuracy drop of less constrained QAT methods and stays within 2.9 percentage points of FP32 at W4A8. On MAX78002 silicon, ShiftQAT-trained MobileNetV2 and ResNet-18 classify ImageNet images in 14.6 and 8.4 ms at 5.1 and 2.8 mJ per inference.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-15T11:17:53Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Oguzhan Buyuksolak</name>
+    </author>
+    <author>
+      <name>Osman Erman Okman</name>
+    </author>
+    <author>
+      <name>Mehmet Gorkem Ulkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.28239v4</id>
+    <title>A Switch-Centric In-Network Architecture for Accelerating LLM Inference in Shared-Memory Network</title>
+    <updated>2026-08-04T08:18:13Z</updated>
+    <link href="https://arxiv.org/abs/2603.28239v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.28239v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tensor parallelism (TP) has become a key technique for latency-sensitive LLM inference, but it introduces frequent, tightly synchronized All-Reduce operations that lie directly on the inference critical path, making inter-GPU communication a major performance bottleneck. In-network computing offers a promising approach to mitigating this bottleneck. However, we observe that the existing solution, NVLink SHARP (NVLS), is fundamentally constrained by its GPU-driven execution model that exposes in-network computing as GPU-issued, element-granular memory operations rather than a switch-orchestrated collective. This design forces redundant switch-GPU-switch data movement and cannot perform scale-aware quantized All-Reduce due to its lack of cross-element coordination. To address these limitations, we propose SCIN, the first switch-centric in-network computing architecture for multi-accelerator shared-memory networks. SCIN replaces GPU-driven collective orchestration with an in-switch accelerator (ISA) that directly initiates memory transactions and orchestrates the complete All-Reduce operation. This switch-driven execution eliminates redundant data movement inherent in NVLS, shortens synchronization paths, and fully offloads collective execution from GPUs. Furthermore, centralized ISA control enables cross-element coordination between quantized data and their scale factors. SCIN exploits this capability through a pipelined dequantization-reduction-requantization datapath, enabling scale-aware in-network quantized All-Reduce and nearly halving communication volume with negligible accuracy degradation. We implement SCIN on a multi-FPGA prototype to validate its feasibility. For a simulated 8-GPU system, SCIN accelerates small- and large-message All-Reduce by up to 1.8x and 2.6x over NVLS, respectively, translating into up to 1.12x TPOT and 1.42x TTFT speedups.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-30T09:59:11Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Aojie Jiang</name>
+    </author>
+    <author>
+      <name>Kang Zhu</name>
+    </author>
+    <author>
+      <name>Zhiheng Zhang</name>
+    </author>
+    <author>
+      <name>Zhengxu Su</name>
+    </author>
+    <author>
+      <name>Juntao Liu</name>
+    </author>
+    <author>
+      <name>Yuan Du</name>
+    </author>
+    <author>
+      <name>Li Du</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.11788v5</id>
+    <title>Understanding the Performance Horizon of the Latest ML Workloads with NonGEMM Workloads</title>
+    <updated>2025-04-16T05:47:53Z</updated>
+    <link href="https://arxiv.org/abs/2404.11788v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.11788v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Among ML operators today, GEneralMatrix Multiplication (GEMM)-based operators are known to be key operators that build the main backbone of ML models. As their computational overhead dominates the overall execution time (e.g., 42.8% - 96.6% in our results), GEMM operators have been the prime optimization targets for fast ML inference. This led to advanced GPUs and accelerators available today, which provided significant boost in the GEMM performance compared to CPUs, aligned with the lesson from Amdahl's law. However, accelerating GEMM has significantly shifted the Amdahl's law's landscape for ML inference; due to the decreased GEMM execution time, the relative execution time of non-GEMM operators is now significant. Although the importance of non-GEMM performance is increasing, we have little knowledge about the non-GEMM performance horizon in the latest hardware platforms and models. Therefore, to guide non-GEMM-oriented optimizations, we conduct a thorough performance analysis of 17 widely adopted ML models in Hugging Face and Torchvision on workstation and data center platforms with/without GPUs. We discover that non-GEMM performance bottleneck is a considerable issue across all the platforms and models, accounting for 11.3% to 73.6% of total latency, on average. The challenge significantly aggravates when we apply quantization, which is a common model compression technique, due to the boosted GEMM performance and extra non-GEMM operators for dequantization and requantization. To provide insights into non-GEMM optimization targets, we demystify the most dominant non-GEMM operators for each model and deployment software. We also show that widely adopted optimizations such as operator fusion do not completely address the non-GEMM performance bottleneck, where non-GEMM operators still account for 15% to 48% of total latency.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-17T22:44:22Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Rachid Karami</name>
+    </author>
+    <author>
+      <name>Sheng-Chun Kao</name>
+    </author>
+    <author>
+      <name>Hyoukjun Kwon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.03402v2</id>
+    <title>Efficiency of 16-Bit Quantization for Temporal Convolutional Networks Approaches on ARMv7E-M Microcontrollers</title>
+    <updated>2026-12-10T11:55:48Z</updated>
+    <link href="https://arxiv.org/abs/2610.03402v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.03402v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deploying Temporal Convolutional Networks (TCNs) on resource-constrained hardware is critical for real-time industrial and biomedical edge applications. However, existing embedded AI frameworks rely on low-resolution quantization schemes, leading to a decline in accuracy. This work presents W16A16, a high-speed and energy-efficient inference approach with 16-bit weights and 16-bit activations on ARMv7E-M microcontrollers. By exploiting hardware dual-MAC instructions and a 96-bit cross-register requantization method, our approach achieves faster speed and lower energy consumption at both the layer and model levels than mixed-precision W8A16 (8-bit weights, 16-bit activations) while outperforming W8A8 (8-bit weights and activation quantization) in terms of accuracy. Furthermore, W16A16 outperforms both baselines in terms of numerical fidelity and signal-to-noise ratio, while reducing peak SRAM consumption compared to W8A16. The main overhead of W16A16 is in terms of higher Flash memory for the weights. We analyze the architecture of ARMv7E-M to explain the underlying principles behind the performance advantages of the proposed 16-bit approach, and evaluate the empirical accuracy for regression and classification tasks under both post-training quantization (PTQ) and quantization-aware training (QAT), as well as empirical memory, inference time and energy consumption in hardware evaluations on Cortex-M7 (STM32H723ZG) and Cortex-M4 (GD32F450VET) MCUs.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T14:50:26Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Rui Liu</name>
+    </author>
+    <author>
+      <name>Benjamin Paaßen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.21513v2</id>
+    <title>IntAttention: A Fully Integer Attention Pipeline for Efficient Edge Inference</title>
+    <updated>2026-05-29T08:25:08Z</updated>
+    <link href="https://arxiv.org/abs/2511.21513v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.21513v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deploying Transformer models on edge devices is limited by latency and energy budgets. While INT8 quantization effectively accelerates the primary matrix multiplications, it exposes the softmax-related path as the dominant bottleneck. This stage incurs a costly dequantize -&gt; softmax -&gt; requantize detour, which can account for up to 65% of total attention latency and disrupts the end-to-end integer dataflow critical for edge hardware efficiency. To address this limitation, we present IntAttention, the first fully integer attention pipeline that serves as a training-free drop-in replacement. At the core of our approach lies IndexSoftmax, a hardware-friendly operator that replaces floating-point exponentials entirely within the integer domain. IntAttention integrates sparsity-aware clipping, a 32-entry lookup table approximation, and direct integer normalization, thereby eliminating datatype conversion overhead along the attention path. Experiments on Armv8 CPUs show that our method achieves up to 3.7x speedup and 61% energy reduction over FP16 baselines, and up to 2.0x speedup over conventional INT8 attention pipelines. Across diverse language and vision models, as well as additional reasoning and long-context evaluations, IntAttention maintains strong overall fidelity and demonstrates a more favorable trade-off than existing LUT-based softmax approximations. Code is available at https://github.com/WanliZhong/IntAttention</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-26T15:46:22Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Wanli Zhong</name>
+    </author>
+    <author>
+      <name>Haibo Feng</name>
+    </author>
+    <author>
+      <name>Zirui Zhou</name>
+    </author>
+    <author>
+      <name>Hanyang Peng</name>
+    </author>
+    <author>
+      <name>Shiqi Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.01901v1</id>
+    <title>Identifying Sensitive Weights via Post-quantization Integral</title>
+    <updated>2025-02-28T07:04:19Z</updated>
+    <link href="https://arxiv.org/abs/2503.01901v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.01901v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Serving Large Language Models (LLMs) is costly. However, post-training weight quantization can address this problem by both compressing their sizes for limited memory and saving bandwidth for acceleration. As not all weight dimensions are equally important, those methods typically rely on a sensitivity metric, which indicates the element-wise influence of weights on loss function and is used to preprocess original weights for better quantization. In this work, we conduct an empirical study on the accuracy of the sensitivity metric, and find that existing gradient and Hessian based metrics are very inaccurate: they underestimate quantization's impact on the loss function by orders of magnitude, mainly due to the small convergence radius of local 2nd order approximation, \ie, gradient and Hessian term in Taylor's formula. To tackle this problem, we propose Post-quantization Integral (PQI), an accurate metric to estimate posterior sensitivity in a fine-grained manner. To leverage this accurate metric, we further propose ReQuant, a simple yet powerful framework that mainly consists of two Dense-and-Sparse detach components: self-adaptive outlier selection and step-wise significant weights detach. Results show that ReQuant boosts state-of-the-art post-training quantization methods, with a pronounced improvement of 2.66 perplexity gain on Llama 3.2 1B with QTIP.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-28T07:04:19Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yuezhou Hu</name>
+    </author>
+    <author>
+      <name>Weiyu Huang</name>
+    </author>
+    <author>
+      <name>Zichen Liang</name>
+    </author>
+    <author>
+      <name>Chang Chen</name>
+    </author>
+    <author>
+      <name>Jintao Zhang</name>
+    </author>
+    <author>
+      <name>Jun Zhu</name>
+    </author>
+    <author>
+      <name>Jianfei Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.09176v1</id>
+    <title>DQT: Dynamic Quantization Training via Dequantization-Free Nested Integer Arithmetic</title>
+    <updated>2025-08-07T07:31:48Z</updated>
+    <link href="https://arxiv.org/abs/2508.09176v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.09176v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The deployment of deep neural networks on resource-constrained devices relies on quantization. While static, uniform quantization applies a fixed bit-width to all inputs, it fails to adapt to their varying complexity. Dynamic, instance-based mixed-precision quantization promises a superior accuracy-efficiency trade-off by allocating higher precision only when needed. However, a critical bottleneck remains: existing methods require a costly dequantize-to-float and requantize-to-integer cycle to change precision, breaking the integer-only hardware paradigm and compromising performance gains. This paper introduces Dynamic Quantization Training (DQT), a novel framework that removes this bottleneck. At the core of DQT is a nested integer representation where lower-precision values are bit-wise embedded within higher-precision ones. This design, coupled with custom integer-only arithmetic, allows for on-the-fly bit-width switching through a near-zero-cost bit-shift operation. This makes DQT the first quantization framework to enable both dequantization-free static mixed-precision of the backbone network, and truly efficient dynamic, instance-based quantization through a lightweight controller that decides at runtime how to quantize each layer. We demonstrate DQT state-of-the-art performance on ResNet18 on CIFAR-10 and ResNet50 on ImageNet. On ImageNet, our 4-bit dynamic ResNet50 achieves 77.00% top-1 accuracy, an improvement over leading static (LSQ, 76.70%) and dynamic (DQNET, 76.94%) methods at a comparable BitOPs budget. Crucially, DQT achieves this with a bit-width transition cost of only 28.3M simple bit-shift operations, a drastic improvement over the 56.6M costly Multiply-Accumulate (MAC) floating-point operations required by previous dynamic approaches - unlocking a new frontier in efficient, adaptive AI.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-07T07:31:48Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Hazem Hesham Yousef Shalby</name>
+    </author>
+    <author>
+      <name>Fabrizio Pittorino</name>
+    </author>
+    <author>
+      <name>Francesca Palermo</name>
+    </author>
+    <author>
+      <name>Diana Trojaniello</name>
+    </author>
+    <author>
+      <name>Manuel Roveri</name>
+    </author>
+    <arxiv:doi>10.1609/aaai.v40i30.39717</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1609/aaai.v40i30.39717" title="doi"/>
+  </entry>
+</feed>

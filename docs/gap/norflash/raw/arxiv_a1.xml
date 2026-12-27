@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/d4bGzlbPYZeKiVkWJ5A9B4UzZLs</id>
+  <title>arXiv Query: search_query=all:"NOR flash" AND (all:"in-memory" OR all:"compute-in-memory")&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-12-25T14:34:12Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22NOR+flash%22+AND+(all:%22in-memory%22+OR+all:%22compute-in-memory%22)&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>10</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1611.03379v1</id>
+    <title>Temperature-Insensitive Analog Vector-by-Matrix Multiplier Based on 55 nm NOR Flash Memory Cells</title>
+    <updated>2016-11-10T16:16:33Z</updated>
+    <link href="https://arxiv.org/abs/1611.03379v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1611.03379v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have fabricated and successfully tested an analog vector-by-matrix multiplier, based on redesigned 10x12 arrays of 55 nm commercial NOR flash memory cells. The modified arrays enable high-precision individual analog tuning of each cell, with sub-1% accuracy, while keeping the highly optimized cells, with their long-term state retention, intact. The array has an area of 0.33 um^2 per cell, and is at least one order of magnitude more dense than the reported prior implementations of nonvolatile analog memories. The demonstrated vector-by-vector multiplier, using gate coupling to additional periphery cells, has ~2% precision, limited by the aggregate effect of cell noise, retention, mismatch, process variations, tuning precision, and capacitive crosstalk. A differential version of the multiplier has allowed us to demonstrate sub-3% temperature drift of the output signal in the range between 25C and 85C.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-11-10T16:16:33Z</published>
+    <arxiv:comment>4 pages, 11 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>X. Guo</name>
+    </author>
+    <author>
+      <name>F. Merrikh Bayat</name>
+    </author>
+    <author>
+      <name>M. Prezioso</name>
+    </author>
+    <author>
+      <name>Y. Chen</name>
+    </author>
+    <author>
+      <name>B. Nguyen</name>
+    </author>
+    <author>
+      <name>N. Do</name>
+    </author>
+    <author>
+      <name>D. B. Strukov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1811.07115v1</id>
+    <title>Unsupervised Online Learning With Multiple Postsynaptic Neurons Based on Spike-Timing-Dependent Plasticity Using a TFT-Type NOR Flash Memory Array</title>
+    <updated>2018-11-17T07:48:27Z</updated>
+    <link href="https://arxiv.org/abs/1811.07115v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1811.07115v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a two-layer fully connected neuromorphic system based on a thin-film transistor (TFT)-type NOR flash memory array with multiple postsynaptic (POST) neurons. Unsupervised online learning by spike-timing-dependent plasticity (STDP) on the binary MNIST handwritten datasets is implemented, and its recognition result is determined by measuring firing rate of POST neurons. Using a proposed learning scheme, we investigate the impact of the number of POST neurons in terms of recognition rate. In this neuromorphic system, lateral inhibition function and homeostatic property are exploited for competitive learning of multiple POST neurons. The simulation results demonstrate unsupervised online learning of the full black-and-white MNIST handwritten digits by STDP, which indicates the performance of pattern recognition and classification without preprocessing of input patterns.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-11-17T07:48:27Z</published>
+    <arxiv:comment>6 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Soochang Lee</name>
+    </author>
+    <author>
+      <name>Chul-Heung Kim</name>
+    </author>
+    <author>
+      <name>Seongbin Oh</name>
+    </author>
+    <author>
+      <name>Byung-Gook Park</name>
+    </author>
+    <author>
+      <name>Jong-Ho Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.40000v3</id>
+    <title>NORmal: Architecting 3D Ferroelectric NOR Flash as Main Memory -- From Co-Fabricated BEOL Arrays to 200B-Class Multi-Agent LLMs in a Smartphone</title>
+    <updated>2026-11-03T09:53:20Z</updated>
+    <link href="https://arxiv.org/abs/2610.40000v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.40000v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Smartphone agents increasingly work as teams, in which a large planner directs parallel workers across long sessions. Running such a team on the device requires 200B-class models and contexts that exceed phone DRAM many times over, yet existing tiers treat flash as storage: UFS starves per-token weight streaming, and mobile High-Bandwidth Flash (HBF) needs a redesigned SoC and cannot absorb continuous KV writes. We show that a non-volatile memory can join an unmodified LPDDR6 bus as a plain rank only if its access latency fits the DRAM timing window, a condition no NAND tier meets. We present NORmal, to our knowledge the first main-memory architecture for 3D ferroelectric NOR flash. We have fabricated and experimentally characterized back-end-of-line (BEOL) 3D FeNOR arrays that co-integrate dense 3-bit MLC and fast, high-endurance in-place-writable SLC with sub-7.5 ns sensing. NORmal turns these co-fabricated arrays into a byte-addressable, deterministic-timing load/store rank on an unmodified LPDDR6 interface through an under-array DRAM-emulation bridge, staggered bank reads with zero-cycle weight swizzling, and posted SLC writes. Across this rank and DRAM, NORmal places agent state by mutability and lifetime rather than by hotness, serving 200B-class models and persistent planner contexts in place while dynamically partitioning subchannels across agent phases. In serving-level simulation on production agent traces, NORmal is 8.9$\times$--28.0$\times$ faster than UFS offloading, within 0.4% of an unlimited-DRAM ideal, and 2.8$\times$--6.3$\times$ faster than HBF on sessions beyond 256K tokens, with 8.1$\times$--17.8$\times$ less memory energy per token.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-29T13:19:45Z</published>
+    <arxiv:comment>13 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Zhuoran Li</name>
+    </author>
+    <author>
+      <name>Zhuohang Bian</name>
+    </author>
+    <author>
+      <name>Yibo Zhao</name>
+    </author>
+    <author>
+      <name>Xuxiao Yang</name>
+    </author>
+    <author>
+      <name>Youwei Zhuo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1306.5350v1</id>
+    <title>Error Correction for NOR Memory Devices with Exponentially Distributed Read Noise</title>
+    <updated>2013-06-22T19:46:02Z</updated>
+    <link href="https://arxiv.org/abs/1306.5350v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1306.5350v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The scaling of high density NOR Flash memory devices with multi level cell (MLC) hits the reliability break wall because of relatively high intrinsic bit error rate (IBER). The chip maker companies offer two solutions to meet the output bit error rate (OBER) specification: either partial coverage with error correction code (ECC) or data storage in single level cell (SLC) with significant increase of the die cost.  The NOR flash memory allows to write information in small portions, therefore the full error protection becomes costly due to high required redundancy, e.g. $\sim$50%. This is very different from the NAND flash memory writing at once large chunks of information; NAND ECC requires just $\sim$10% redundancy. This paper gives an analysis of a novel error protection scheme applicable to NOR storage of one byte. The method does not require any redundant cells, but assumes 5th program level. The information is mapped to states in the 4-dimensional space separated by the minimal Manhattan distance equal 2. This code preserves the information capacity: one byte occupies four memory cells. We demonstrate the OBER $\sim$ IBER$^{3/2}$ scaling law, where IBER is calculated for the 4-level MLC memory. As an example, the 4-level MLC with IBER $\sim10^{-9}$, which is unacceptable for high density products, can be converted to OBER $\sim10^{-12}$. We assume that the IBER is determined by the exponentially distributed read noise. This is the case for NOR Flash memory devices, since the exponential tails are typical for the random telegraph signal (RTS) noise and for most of the charge loss, charge gain, and charge sharing data losses.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-06-22T19:46:02Z</published>
+    <arxiv:comment>4 pages, Submitted to IEEE Transactions on Information Theory</arxiv:comment>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Daniel L. Miller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.21912v1</id>
+    <title>Emerging memory technologies at room/cryogenic temperature</title>
+    <updated>2026-05-21T02:33:30Z</updated>
+    <link href="https://arxiv.org/abs/2605.21912v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.21912v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As conventional technology scaling approaches physical and power limitations, modern computing systems increasingly face performance bottlenecks arising from memory latency, energy consumption, scalability constraints, and data movement overheads. Simultaneously, emerging workloads such as machine learning, graph analytics, and scientific computing demand memory technologies with higher bandwidth, lower latency, improved energy efficiency, and greater storage density. These challenges have motivated extensive research into both room-temperature memories and cryogenic memory systems targeted toward superconducting and quantum computing platforms.
+  This chapter presents an overview of volatile and non-volatile memory technologies operating across room-temperature and cryogenic environments. The discussion includes SRAM, DRAM, embedded DRAM (eDRAM), NAND/NOR Flash, Resistive Random Access Memory (RRAM), Magneto-resistive Random Access Memory (MRAM), and Ferroelectric Field-Effect Transistor (FeFET)-based memories. In addition, cryogenic technologies including UTBB-SOI-based pseudo-static storage circuits and Josephson Junction Field-Effect Transistor (JJFET)-based devices are discussed in the context of ultra-low-temperature computing systems. The chapter highlights the operational principles, read/write mechanisms, retention behavior, and tradeoffs among area, performance, scalability, and energy efficiency across these memory technologies, while examining challenges and opportunities for future room-temperature and cryogenic computing architectures.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-21T02:33:30Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Siddhartha Raman Sundara Raman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1410.4781v1</id>
+    <title>Redesigning Commercial Floating-Gate Memory for Analog Computing Applications</title>
+    <updated>2014-10-16T02:16:01Z</updated>
+    <link href="https://arxiv.org/abs/1410.4781v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1410.4781v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have modified a commercial NOR flash memory array to enable high-precision tuning of individual floating-gate cells for analog computing applications. The modified array area per cell in a 180 nm process is about 1.5 um^2. While this area is approximately twice the original cell size, it is still at least an order of magnitude smaller than in the state-of-the-art analog circuit implementations. The new memory cell arrays have been successfully tested, in particular confirming that each cell may be automatically tuned, with ~1% precision, to any desired subthreshold readout current value within an almost three-orders-of-magnitude dynamic range, even using an unoptimized tuning algorithm. Preliminary results for a four-quadrant vector-by-matrix multiplier, implemented with the modified memory array gate-coupled with additional peripheral floating-gate transistors, show highly linear transfer characteristics over a broad range of input currents.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-10-16T02:16:01Z</published>
+    <arxiv:comment>4 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <arxiv:journal_ref>Proc. ISCAS'15, Lisbon, Portugal, May 2015, pp. 1921-1924</arxiv:journal_ref>
+    <author>
+      <name>F. Merrikh Bayat</name>
+    </author>
+    <author>
+      <name>X. Guo</name>
+    </author>
+    <author>
+      <name>H. A. Ommani</name>
+    </author>
+    <author>
+      <name>N. Do</name>
+    </author>
+    <author>
+      <name>K. K. Likharev</name>
+    </author>
+    <author>
+      <name>D. B. Strukov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1610.02091v2</id>
+    <title>Sub-1-us, Sub-20-nJ Pattern Classification in a Mixed-Signal Circuit Based on Embedded 180-nm Floating-Gate Memory Cell Arrays</title>
+    <updated>2016-10-10T23:27:06Z</updated>
+    <link href="https://arxiv.org/abs/1610.02091v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1610.02091v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have designed, fabricated, and successfully tested a prototype mixed-signal, 28x28-binary-input, 10-output, 3-layer neuromorphic network ("MLP perceptron"). It is based on embedded nonvolatile floating-gate cell arrays redesigned from a commercial 180-nm NOR flash memory. The arrays allow precise (~1%) individual tuning of all memory cells, having long-term analog-level retention and low noise. Each array performs a very fast and energy-efficient analog vector-by-matrix multiplication, which is the bottleneck for signal propagation in most neuromorphic networks. All functional components of the prototype circuit, including 2 synaptic arrays with 101,780 floating-gate synaptic cells, 74 analog neurons, and the peripheral circuitry for weight adjustment and I/O operations, have a total area below 1 mm^2. Its testing on the common MNIST benchmark set (at this stage, with a relatively low weight import precision) has shown a classification fidelity of 94.65%, close to the 96.2% obtained in simulation. The classification of one pattern takes less than 1 us time and ~20 nJ energy - both numbers much better than for digital implementations of the same task. Estimates show that this performance may be further improved using a better neuron design and a more advanced memory technology, leading to a &gt;10^2 advantage in speed and a &gt;10^4 advantage in energy efficiency over the state-of-the-art purely digital (GPU and custom) circuits, at classification of large, complex patterns.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-10-06T22:50:47Z</published>
+    <arxiv:comment>4 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>F. Merrikh Bayat</name>
+    </author>
+    <author>
+      <name>X. Guo</name>
+    </author>
+    <author>
+      <name>M. Klachko</name>
+    </author>
+    <author>
+      <name>M. Prezioso</name>
+    </author>
+    <author>
+      <name>K. K. Likharev</name>
+    </author>
+    <author>
+      <name>D. B. Strukov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.10673v1</id>
+    <title>Energy-Efficient Time-Domain Vector-by-Matrix Multiplier for Neurocomputing and Beyond</title>
+    <updated>2017-11-29T04:05:02Z</updated>
+    <link href="https://arxiv.org/abs/1711.10673v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.10673v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose an extremely energy-efficient mixed-signal approach for performing vector-by-matrix multiplication in a time domain. In such implementation, multi-bit values of the input and output vector elements are represented with time-encoded digital signals, while multi-bit matrix weights are realized with current sources, e.g. transistors biased in subthreshold regime. With our approach, multipliers can be chained together to implement large-scale circuits completely in a time domain. Multiplier operation does not rely on energy-taxing static currents, which are typical for peripheral and input/output conversion circuits of the conventional mixed-signal implementations. As a case study, we have designed a multilayer perceptron, based on two layers of 10x10 four-quadrant vector-by-matrix multipliers, in 55-nm process with embedded NOR flash memory technology, which allows for compact implementation of adjustable current sources. Our analysis, based on memory cell measurements, shows that at high computing speed the drain-induced barrier lowering is a major factor limiting multiplier precision to ~6 bit. Post-layout estimates for a conservative 6-bit digital input/output NxN multiplier designed in 55 nm process, including I/O circuitry for converting between digital and time domain representations, show ~7 fJ/Op for N&gt;200, which can be further lowered well below 1 fJ/Op for more optimal and aggressive design.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-29T04:05:02Z</published>
+    <arxiv:comment>6 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Mohammad Bavandpour</name>
+    </author>
+    <author>
+      <name>Mohammad Reza Mahmoodi</name>
+    </author>
+    <author>
+      <name>Dmitri B. Strukov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.05327v1</id>
+    <title>IMPACT:InMemory ComPuting Architecture Based on Y-FlAsh Technology for Coalesced Tsetlin Machine Inference</title>
+    <updated>2024-12-04T12:22:52Z</updated>
+    <link href="https://arxiv.org/abs/2412.05327v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.05327v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The increasing demand for processing large volumes of data for machine learning models has pushed data bandwidth requirements beyond the capability of traditional von Neumann architecture. In-memory computing (IMC) has recently emerged as a promising solution to address this gap by enabling distributed data storage and processing at the micro-architectural level, significantly reducing both latency and energy. In this paper, we present the IMPACT: InMemory ComPuting Architecture Based on Y-FlAsh Technology for Coalesced Tsetlin Machine Inference, underpinned on a cutting-edge memory device, Y-Flash, fabricated on a 180 nm CMOS process. Y-Flash devices have recently been demonstrated for digital and analog memory applications, offering high yield, non-volatility, and low power consumption. The IMPACT leverages the Y-Flash array to implement the inference of a novel machine learning algorithm: coalesced Tsetlin machine (CoTM) based on propositional logic. CoTM utilizes Tsetlin automata (TA) to create Boolean feature selections stochastically across parallel clauses. The IMPACT is organized into two computational crossbars for storing the TA and weights. Through validation on the MNIST dataset, IMPACT achieved 96.3% accuracy. The IMPACT demonstrated improvements in energy efficiency, e.g., 2.23X over CNN-based ReRAM, 2.46X over Neuromorphic using NOR-Flash, and 2.06X over DNN-based PCM, suited for modern ML inference applications.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T12:22:52Z</published>
+    <arxiv:comment>27 Pages, 14 Figures, 6 Tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Omar Ghazal</name>
+    </author>
+    <author>
+      <name>Wei Wang</name>
+    </author>
+    <author>
+      <name>Shahar Kvatinsky</name>
+    </author>
+    <author>
+      <name>Farhad Merchant</name>
+    </author>
+    <author>
+      <name>Alex Yakovlev</name>
+    </author>
+    <author>
+      <name>Rishad Shafik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1106.3804v2</id>
+    <title>Data Acquisition System for the UFFO Pathfinder</title>
+    <updated>2011-06-28T09:07:05Z</updated>
+    <link href="https://arxiv.org/abs/1106.3804v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1106.3804v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Ultra-Fast Flash Observatory (UFFO) Pathfinder is a payload on the Russian Lomonosov satellite, scheduled to be launched in November 2011. The Observatory is designed to detect early UV/Optical photons from Gamma-Ray Bursts (GRBs). There are two telescopes and one main data acquisition system: the UFFO Burst Alert &amp; Trigger Telescope (UBAT), the Slewing Mirror Telescope (SMT), and the UFFO Data Acquisition (UDAQ) system. The UDAQ controls and manages the operation and communication of each telescope, and is also in charge of the interface with the satellite. It will write the data taken by each telescope to the NOR flash memory and sends them to the satellite via the Bus-Interface system (BI). It also receives data from the satellite including the coordinates and time of an external trigger from another payload, and distributes them to two telescopes. These functions are implemented in field programmable gates arrays (FPGA) for low power consumption and fast processing without a microprocessor. The UDAQ architecture, control of the system, and data flow will be presented.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-06-20T05:15:35Z</published>
+    <arxiv:comment>4 pages, 7 figures, 2 tables, proceeding paper for the 32nd International Conference on Cosmic Rays (ICRC), Beijing, August 11-18, 2011</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>G. W. Na</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. -B. Ahn</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. S. Choi</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. J. Choi</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Grossan</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Hermann</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Jeong</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Jung</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. E. Kim</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. -W. Kim</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. W. Kim</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Lee</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Lim</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. V. Linder</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. W. Min</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. W. Nam</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. H. Nam</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. I. Panasyuk</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. H. Park</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. F. Smoot</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. D. Suh</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Svertilov</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>N. Vedenkin</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Yashin</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. H. Zhao</name>
+      <arxiv:affiliation>for the Uffo Collaboration</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.7529/ICRC2011/V09/1258</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7529/ICRC2011/V09/1258" title="doi"/>
+  </entry>
+</feed>

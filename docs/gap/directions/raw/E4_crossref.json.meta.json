@@ -1,0 +1,10 @@
+{
+ "query_id": "E4",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"duty-cycled TinyML inference idle energy dominates accelerator leakage event rate\", \"filter\": \"from-pub-date:2016,until-pub-date:2026\", \"rows\": 25, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-17T11:14:57+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E4_crossref.json"
+}

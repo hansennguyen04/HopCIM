@@ -1,0 +1,8 @@
+m-tflm-clock-15360000-Hz
+m-tflm-setup-ok-0
+m-tflm-arena-used-22796-of-65536-bytes
+m-tflm-output-zero-point--128-scale-x256000-1000
+m-tflm-infer-23-failed-0-bad-inputs-0
+m-tflm-input-copy-4969-4969-cycles
+m-tflm-invoke-75220589-75263350-cycles
+m-ready

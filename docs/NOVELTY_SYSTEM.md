@@ -132,9 +132,9 @@ IEEE-Xplore-targeted web search, not a logged-in manual Xplore search, so the th
 ## 3a. Comparison table for the paper: platform, front-end, model, accuracy (2026-11-14)
 
 Every entry re-checked against the full texts on 2026-11-14 (pdftotext of the PDFs in `Literature review/`; work 3 from
-`research_discovery/20261026_application_driven/Novelty affection/`). Added as row 7: CIMR-V, the group's own RISC-V +
-SRAM-CIM KWS work (Guo, Chang et al., arXiv 2503.22072), which the advisor will compare against (proposal §15.3); it is
-not one of the plan's six.
+`research_discovery/20261026_application_driven/Novelty affection/`). Added as row 7: CIMR-V, an NYCU/ITRI RISC-V +
+SRAM-CIM KWS work (Guo, Chang et al., arXiv 2503.22072; not the student's group), which the advisor will compare against
+(proposal §15.3); it is not one of the plan's six.
 
 | # | Work | Evaluated as | Front-end, and where it runs | Network and precision | What runs the network | Host | Published model kept unchanged? | Task and accuracy (how obtained) |
 |---|---|---|---|---|---|---|---|---|

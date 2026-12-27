@@ -1,0 +1,85 @@
+Logging initialized. Writing output to sessions/20261113_235638/log.txt
+Initializing SerialDevice on port: /dev/ttyUSB1 at 460800 baud
+SerialDevice entering port /dev/ttyUSB1, entry_count (before increment) = 0
+Retrieving name from DUT ...
+Device name retrieved: hopcim
+Device profile retrieved: ULPMark for tinyML Firmware V0.0.1
+Device model retrieved: kws01
+SerialDevice exiting port /dev/ttyUSB1, entry_count (before decrement) = 1
+SerialDevice entering port /dev/ttyUSB1, entry_count (before increment) = 0
+1113.235641 ulp-mlperf: Loading file tst_000000_Stop_7.bin segment 0
+1113.235644 ulp-mlperf: Load complete.
+Running inference with 10/300 (warmup/measured) iterations ...
+done
+1113.235658 ulp-mlperf: Performance results for window 1:
+1113.235658 ulp-mlperf:   # Inferences :           300
+1113.235658 ulp-mlperf:   Runtime      :     13.715 sec.
+1113.235658 ulp-mlperf:   Throughput   :     21.873 inf./sec.
+1113.235658 ulp-mlperf:   m-results    : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.996, 0.0, 0.0, 0.0, 0.0]
+1113.235658 ulp-mlperf: Loading file tst_000001_Left_2.bin segment 0
+1113.235701 ulp-mlperf: Load complete.
+Running inference with 10/300 (warmup/measured) iterations ...
+done
+1113.235716 ulp-mlperf: Performance results for window 2:
+1113.235716 ulp-mlperf:   # Inferences :           300
+1113.235716 ulp-mlperf:   Runtime      :     13.954 sec.
+1113.235716 ulp-mlperf:   Throughput   :     21.500 inf./sec.
+1113.235716 ulp-mlperf:   m-results    : [0.0, 0.0, 0.996, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.003]
+1113.235716 ulp-mlperf: Loading file tst_000002_Right_6.bin segment 0
+1113.235719 ulp-mlperf: Load complete.
+Running inference with 10/300 (warmup/measured) iterations ...
+done
+1113.235733 ulp-mlperf: Performance results for window 3:
+1113.235733 ulp-mlperf:   # Inferences :           300
+1113.235733 ulp-mlperf:   Runtime      :     13.763 sec.
+1113.235733 ulp-mlperf:   Throughput   :     21.798 inf./sec.
+1113.235733 ulp-mlperf:   m-results    : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.996, 0.0, 0.0, 0.0, 0.0, 0.0]
+1113.235733 ulp-mlperf: Loading file tst_000003_Up_8.bin segment 0
+1113.235736 ulp-mlperf: Load complete.
+Running inference with 10/300 (warmup/measured) iterations ...
+done
+1113.235750 ulp-mlperf: Performance results for window 4:
+1113.235750 ulp-mlperf:   # Inferences :           300
+1113.235750 ulp-mlperf:   Runtime      :     13.453 sec.
+1113.235750 ulp-mlperf:   Throughput   :     22.300 inf./sec.
+1113.235750 ulp-mlperf:   m-results    : [0.0, 0.0, 0.0, 0.0, 0.003, 0.0, 0.0, 0.0, 0.996, 0.0, 0.0, 0.0]
+1113.235750 ulp-mlperf: Loading file tst_000004_On_5.bin segment 0
+1113.235753 ulp-mlperf: Load complete.
+Running inference with 10/300 (warmup/measured) iterations ...
+done
+1113.235808 ulp-mlperf: Performance results for window 5:
+1113.235808 ulp-mlperf:   # Inferences :           300
+1113.235808 ulp-mlperf:   Runtime      :     13.874 sec.
+1113.235808 ulp-mlperf:   Throughput   :     21.624 inf./sec.
+1113.235808 ulp-mlperf:   m-results    : [0.0, 0.0, 0.0, 0.0, 0.0, 0.996, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+SerialDevice exiting port /dev/ttyUSB1, entry_count (before decrement) = 1
+--------------------
+Performance results for window 1
+# Inferences : 300
+Runtime: 13.715452 sec.
+Throughput: 21.873139871730075 inf./sec.
+Runtime requirements have been met.
+Performance results for window 2
+# Inferences : 300
+Runtime: 13.953694 sec.
+Throughput: 21.49968316633574 inf./sec.
+Runtime requirements have been met.
+Performance results for window 3
+# Inferences : 300
+Runtime: 13.762561 sec.
+Throughput: 21.7982685054039 inf./sec.
+Runtime requirements have been met.
+Performance results for window 4
+# Inferences : 300
+Runtime: 13.452681 sec.
+Throughput: 22.30038755843538 inf./sec.
+Runtime requirements have been met.
+Performance results for window 5
+# Inferences : 300
+Runtime: 13.873674 sec.
+Throughput: 21.62368814489947 inf./sec.
+Runtime requirements have been met.
+1113.235808 ulp-mlperf: ---------------------------------------------------------
+1113.235808 ulp-mlperf: Median throughput is     21.798 inf./sec.
+1113.235808 ulp-mlperf: ---------------------------------------------------------
+Session logged in file sessions/20261113_235638/log.txt

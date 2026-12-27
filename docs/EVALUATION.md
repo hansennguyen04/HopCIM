@@ -63,6 +63,7 @@ Sources:
 | | Cycles per inference | vs CPU-only |
 |---|---:|---:|
 | CPU only, plain C, `-O2` (`hopcim_cpu`, board) | 47,974,801 | 1× |
+| CPU only, TensorFlow Lite Micro's reference kernels, `-O2` (`tflm_mlperf`, board, 256-KiB bitstream; §15) | 75,236,481–75,263,350 | 0.64× |
 | CPU drives CIM passes (`hopcim_net1`, board) | 13,020,998 | 3.7× |
 | **Layer sequencer (`hopcim_seq`, board, go → interrupt)** | **85,420** | **562×** |
 
@@ -222,3 +223,70 @@ depthwise layers. Real time at 4.096 MHz is shown in RTL only (worst hop 80,020 
 `figures/out/` holds four paper figures drawn from the frozen evidence by `figures/make_figures.py`: the CPU-active
 cycles per hop of §2 (A–E), the network cycles of §3, §11 and §12, the estimated energy by component [E], and B1
 against S. `freeze/freeze.py check` fails if a plotted number no longer equals its evidence (`figures/README.md`).
+
+## 14. MLPerf® Tiny's own benchmark runner (2026-11-14; unverified)
+
+MLCommons' public runner (`tiny/benchmark/runner`, unchanged) drove the board over its USB UART with MLPerf Tiny's
+1,000 KWS inputs and scored the answers itself (`MLPERF_TINY.md`). S bitstream, 15.36 MHz, firmware
+`hopcim_mlperf`; the softmax that ends the model runs on the CPU exactly as TFLite Micro computes it.
+
+| | Closed division (MLPerf's MFCC features in) | Open division (raw 1-s clips in, HopCIM's integer MFCC) |
+|---|---|---|
+| Top-1, the runner's | **90.1 % (unverified)**; AUC 0.995 | **90.5 % (unverified)**; AUC 0.995 (905 / 1,000; the reference features give 901) |
+| Board output against its reference | 1,000 of 1,000 equal TFLite Micro's int8 output | 1,000 of 1,000 equal HopCIM's golden model (integer MFCC, network, softmax) |
+| Median throughput, the runner's | **197.902 inferences/s (unverified)**, 5.053 ms | **21.798 inferences/s (unverified)**, 45.875 ms per 1-s clip |
+| Network, go → interrupt | 67,908 cycles, every inference | decision hop (window path + network) 68,170 cycles |
+
+*Result not verified by MLCommons Association.* Only members or test partners can submit; the harness, inputs,
+labels and scoring are MLCommons', the run is not reviewed. Energy mode was not run (it needs a power monitor,
+and FPGA power is not a claim here).
+
+## 15. Public comparisons (2026-11-14)
+
+The baselines of §1–§12 are all built here. Four comparisons use public material instead (`MLPERF_TINY.md` §8–§9,
+`NOVELTY_SYSTEM.md` §3a).
+
+**MLPerf Tiny's published KWS results**, the same model, inputs, runner and scoring, from MLCommons' result
+repositories (75 submissions, rounds 0.5–1.3, `mlperf/public_kws.py`). Cycles per inference = latency × the clock of
+the unit that runs the network, as stated by each submitter:
+
+| System | Runs the network | Clock | Latency | Cycles per inference | Top-1 |
+|---|---|---:|---:|---:|---:|
+| **HopCIM (unverified)** | CIM endpoint + sequencer | 15.36 MHz | 5.053 ms | **77.6 k** | 90.1 % |
+| fpgaConvNet, ZedBoard | FPGA dataflow, XC7Z020 | 100–143 MHz | 0.324 ms | 32–46 k | 91.1 % |
+| Syntiant 9120 | neural-network accelerator | 30.7 MHz | 4.367 ms | 134 k | 91.1 % |
+| fpgaConvNet, Zybo / Cora Z7 | FPGA dataflow, XC7Z010 / XC7Z007S | 125 / 143 MHz | 2.151 / 4.211 ms | 269 k / 602 k | 91.0 % |
+| K1 board | RISC-V 64GCV (vector) | 614.4 MHz | 1.394 ms | 857 k | 90.7 % |
+| Best Cortex-M (M33 + DSP; M85 Helium) | CPU / DSP | 96 / 480 MHz | 16.5 / 3.47 ms | 1.59 M / 1.66 M | 90.1–90.2 % |
+| Reference submission (TFLite Micro, Cortex-M4) | CPU | 120 MHz | 181.9 ms | 21.8 M | 90.1 % |
+| Cortex-M0+ (Bosch) | CPU | 64 MHz | 474.6 ms | 30.4 M | 90.1 % |
+
+*HopCIM: Result not verified by MLCommons Association. Unverified results have not been through an MLPerf® review and
+may use measurement methodologies and/or workload implementations that are inconsistent with the MLPerf
+specification for verified results.* Cycles favour a slow clock (HopCIM's memories answer in one cycle at 15.36 MHz;
+a microcontroller at 100–480 MHz waits for flash and SRAM), so they are a normalisation, never "faster than"; energy is
+not comparable (measured chips against a model estimate [E]). The same FPGA family in the open division: hls4ml/FINN on
+an Arty A7-100T, 0.033 ms with 42,518 LUT, for a retrained 3-bit MLP at 82.5 %.
+
+**A public CPU-only baseline under the same runner** (`MLPERF_TINY.md` §9): TensorFlow Lite Micro, the reference
+submission's runtime, running the same model file on X-HEEP's CV32E20 (the S bitstream with 256 KiB of RAM, patch
+0005; 15.36 MHz). Top-1 90.1 % (unverified), 1,000 of 1,000 outputs equal to TFLite Micro's on the host; HopCIM's
+firmware on the same bitstream gives 197.900 inferences/s and the same 67,908 sequencer cycles:
+
+| Timed inference, runner's median (unverified) | Cycles at 15.36 MHz | Latency |
+|---|---:|---:|
+| TensorFlow Lite Micro on the CV32E20 | 75.26 M | 4,899.8 ms |
+| HopCIM (§14) | 77.6 k | 5.053 ms |
+
+HopCIM's timed inference takes 970 times fewer cycles; the network alone, 1,108 times (`Invoke` 75.24 M against the
+sequencer's 67,908). TFLite Micro's reference kernels are 1.57 times slower than HopCIM's own plain-C network (§3), so
+the CPU baseline used so far was the stronger of the two.
+
+**The literature table** (`NOVELTY_SYSTEM.md` §3a): the six closest KWS works and CIMR-V, by platform, front-end,
+model, compute, host and accuracy. HopCIM is the only one that keeps a published pretrained model unchanged and
+bit-exact, and the only one that computes the standard MFCC exactly on its CIM.
+
+**A public accelerator on the same platform** was looked for and does not exist in usable form: NM-Caesar and NM-Carus
+(near-memory units integrated into X-HEEP, Caon et al., arXiv 2406.14263) have no public RTL (only a binutils/GDB fork
+for NM-Carus's instructions is public), and their paper evaluates kernels and an anomaly-detection model in 65-nm
+post-layout simulation, not keyword spotting.

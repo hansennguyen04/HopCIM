@@ -1,0 +1,28 @@
+Performance results for window 1
+    # Inferences : 3
+    Runtime: 14.698786 sec.
+    Throughput: 0.20409848813364587 inf./sec.
+    Runtime requirements have been met.
+Performance results for window 2
+    # Inferences : 3
+    Runtime: 14.700006 sec.
+    Throughput: 0.20408154935446965 inf./sec.
+    Runtime requirements have been met.
+Performance results for window 3
+    # Inferences : 3
+    Runtime: 14.697414 sec.
+    Throughput: 0.2041175406775641 inf./sec.
+    Runtime requirements have been met.
+Performance results for window 4
+    # Inferences : 3
+    Runtime: 14.702662 sec.
+    Throughput: 0.20404468252075714 inf./sec.
+    Runtime requirements have been met.
+Performance results for window 5
+    # Inferences : 3
+    Runtime: 14.699284 sec.
+    Throughput: 0.20409157343990358 inf./sec.
+    Runtime requirements have been met.
+1114.134204 ulp-mlperf: ---------------------------------------------------------
+1114.134204 ulp-mlperf: Median throughput is      0.204 inf./sec.
+1114.134204 ulp-mlperf: ---------------------------------------------------------

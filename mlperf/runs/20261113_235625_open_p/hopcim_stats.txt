@@ -1,0 +1,9 @@
+m-hopcim-clock-15360000-Hz
+m-hopcim-setup-ok
+m-hopcim-infer-1550-seq-errors-0-bad-inputs-0
+m-hopcim-decision-hop-go-to-interrupt-68170-68170-cycles
+m-hopcim-th_infer-wall-688658-714310-cycles
+m-hopcim-th_infer-cpu-active-214538-220055-cycles
+m-hopcim-sample-write-192050-192050-cycles
+m-hopcim-softmax-4505-10022-cycles
+m-ready

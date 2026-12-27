@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/aBJim9KpoAmqEoQmom5dVISs1XA</id>
+  <title>arXiv Query: search_query=( (all:"bit-exact" OR all:"bit-accurate") AND all:quantized AND all:accelerator) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:11:02Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22bit-exact%22+OR+all:%22bit-accurate%22)+AND+(all:quantized+AND+all:accelerator))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>9</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.23582v1</id>
+    <title>Transformer Accelerator (TFA): A Macro-Op INT8 Hardware Chip for Transformer Inference and Machine Translation</title>
+    <updated>2026-08-06T06:59:25Z</updated>
+    <link href="https://arxiv.org/abs/2608.23582v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.23582v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the Transformer Accelerator (TFA), a synthesizable, parameterizable INT8 memory-to-memory engine for transformer inference. One time-multiplexed datapath handles prompt processing and autoregressive generation. TFA implements matrix multiplication, softmax, RMSNorm, elementwise, and copy/gather operations through eight 512-bit macro-op descriptors. Offline-compiled programs are fetched, validated, and dispatched through AXI interfaces, supporting encoder, decoder, and encoder-decoder models.
+  The RTL combines an output-stationary multiply-accumulate array with ping-pong buffers that overlap DMA and compute, bit-exact reciprocal-square-root and divide units, key-value-cache and embedding addressing, and an abort-safe zero-padding write engine. A UVM environment byte-compares outputs against a bit-exact golden model. Across 25 tests and 34 constrained-random runs, TFA achieved zero mismatches, 100% functional coverage, and 94.96% code coverage.
+  We compiled the t5-small encoder-decoder pipeline for English-to-French, German, and Romanian translation. On ten multilingual proverbs, TFA executed 70,320 descriptors and matched 37.9 MB of golden-model output with zero mismatches. INT8 output matched the floating-point reference token-for-token on five sentences; the rest produced valid alternative translations. Randomized-Hadamard reparameterization recovered about 11 dB of per-tensor INT8 signal-to-noise ratio across layers. The verification configuration achieved about 20x end-to-end speedup over a 22-thread CPU, while larger designs are projected to reduce energy per token by about 1000x. After RAM inference recoding, logic area fell to 2.73 mm2, and the design completed design-rule-clean synthesis and place-and-route on SkyWater sky130. TFA demonstrates end-to-end, bit-exact execution of pretrained transformers using compact hardware and compiler-managed quantization.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-06T06:59:25Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name> Shashank</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.26067v1</id>
+    <title>FuncCode: Compressing Kolmogorov--Arnold Networks in Function Space with Hardware-Aware Quantization</title>
+    <updated>2026-08-04T10:10:47Z</updated>
+    <link href="https://arxiv.org/abs/2609.26067v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.26067v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Kolmogorov--Arnold Networks (KANs) replace scalar edge weights with learnable univariate functions, increasing flexibility but also parameter memory because each edge stores multiple coefficients, often together with a separate base branch. We introduce FuncCode, a basis-agnostic compression approach that forms shared codebooks from sampled edge responses, codes the basis and base branches independently, and exports the resulting codebooks and per-edge indices in a quantized, bit-packed format. Across spline and polynomial KANs, sampled edge responses exhibit $13$--$35\%$ lower effective rank than their coefficient representations. Further replicated controls show that function-space clustering alone is statistically tied with coefficient-space clustering; the consistent accuracy gain comes from preserving the distinct sharing structure of the two branches. On a ten-seed MNIST benchmark, FuncCode compresses spline and GRAM KANs by $31.6\times$ and $17.6\times$ with only $0.31$ and $0.34$ pp accuracy loss. On a 6.1M-edge convolutional KAGN, it achieves $19.9\times$ compression while remaining within $0.54$ pp of dense accuracy on CIFAR-10 and $1.89$ pp on CIFAR-100. After compression, per-edge indices account for up to $99.4\%$ of stored weight bits, making the representation index-bound. Across nine bit-exact FPGA accelerators, FuncCode reduces SplineKAN post-route weight memory by $3.87\times$ relative to dense INT4, without increasing cycle count or latency. The FuncCode implementation is available at https://github.com/OSU-STARLAB/FuncCode.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T10:10:47Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kazi Ahmed Asif Fuad</name>
+    </author>
+    <author>
+      <name>Lizhong Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22483v1</id>
+    <title>Manufacturing Differential Sparsity: Planner-Hardware Co-Design for Efficient World Model Planning</title>
+    <updated>2026-11-17T09:40:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.22483v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22483v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>JEPA-style latent world models let embodied agents plan toward new goals with model predictive control, but they are still too slow for real-life embodied control: sampling-based MPC repeats predictor inference tens of thousands of times per plan, and even on high-end GPUs one planning step can take tens of seconds. We observe substantial latent locality in this repeated-inference workload: the predictor maps close actions to close latents, and inside a quantized predictor this closeness takes a form that hardware can exploit, differential bit-level sparsity. Unlike an input stream, whose temporal similarity is given, a planner itself decides which candidates it evaluates together, so the planner can choose its own references and, with reference forest sampling, manufacture more sparsity: it couples the sampled action sequences of each group to a shared root, with competitive planning quality. We build the accelerator on the insights of the rich line of bit-level sparsity accelerators and design it and the planner tightly coupled as a single co-design: the planner increases sparsity and exposes structure for hardware scheduling, and the bit-exact hardware effectively uses the sparsity that the planner creates. On three JEPA world models, our co-design is 1.28-1.80x faster than a dense accelerator and uses 38-52% less energy, and it is 1.22-1.58x faster than prior bit-sparse design and uses 16-36% less energy, with the same area. To our knowledge, our planner is the first planner that manufactures differential bit-level sparsity across its candidates and exposes its structure for hardware scheduling, and our co-design is the first algorithm-hardware co-design for JEPA-style world-model planning.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T09:40:21Z</published>
+    <arxiv:comment>14 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Wenbo Zhu</name>
+    </author>
+    <author>
+      <name>Paul Yi-Chia Chen</name>
+    </author>
+    <author>
+      <name>Yuanhan Li</name>
+    </author>
+    <author>
+      <name>Zishen Wan</name>
+    </author>
+    <author>
+      <name>Christopher Torng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.19522v1</id>
+    <title>Reliable edge machine learning hardware for scientific applications</title>
+    <updated>2024-06-27T20:45:08Z</updated>
+    <link href="https://arxiv.org/abs/2406.19522v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.19522v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Extreme data rate scientific experiments create massive amounts of data that require efficient ML edge processing. This leads to unique validation challenges for VLSI implementations of ML algorithms: enabling bit-accurate functional simulations for performance validation in experimental software frameworks, verifying those ML models are robust under extreme quantization and pruning, and enabling ultra-fine-grained model inspection for efficient fault tolerance. We discuss approaches to developing and validating reliable algorithms at the scientific edge under such strict latency, resource, power, and area requirements in extreme experimental environments. We study metrics for developing robust algorithms, present preliminary results and mitigation strategies, and conclude with an outlook of these and future directions of research towards the longer-term goal of developing autonomous scientific experimentation methods for accelerated scientific discovery.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-27T20:45:08Z</published>
+    <arxiv:comment>IEEE VLSI Test Symposium 2024 (VTS)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Tommaso Baldi</name>
+      <arxiv:affiliation>Fermilab</arxiv:affiliation>
+      <arxiv:affiliation>University of Pisa</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Javier Campos</name>
+      <arxiv:affiliation>Fermilab</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ben Hawks</name>
+      <arxiv:affiliation>Fermilab</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jennifer Ngadiuba</name>
+      <arxiv:affiliation>Fermilab</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nhan Tran</name>
+      <arxiv:affiliation>Fermilab</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daniel Diaz</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Javier Duarte</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ryan Kastner</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Andres Meza</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Melissa Quinnan</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Olivia Weng</name>
+      <arxiv:affiliation>UC San Diego</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Caleb Geniesse</name>
+      <arxiv:affiliation>UC Berkeley/LBNL/ICSI</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Amir Gholami</name>
+      <arxiv:affiliation>UC Berkeley/LBNL/ICSI</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michael W. Mahoney</name>
+      <arxiv:affiliation>UC Berkeley/LBNL/ICSI</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vladimir Loncar</name>
+      <arxiv:affiliation>MIT</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Philip Harris</name>
+      <arxiv:affiliation>MIT</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Joshua Agar</name>
+      <arxiv:affiliation>Drexel University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shuyu Qin</name>
+      <arxiv:affiliation>Drexel University</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.24288v2</id>
+    <title>SimSkip: StrongARM-Comparator Similarity Sensing with SAR-Skipping-Aware Training for Analog Compute-in-Memory</title>
+    <updated>2026-10-24T16:05:39Z</updated>
+    <link href="https://arxiv.org/abs/2609.24288v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.24288v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog-to-digital conversion dominates the energy and area of analog compute-in-memory (CIM) accelerators. This paper presents SimSkip, a successive-approximation-register (SAR) skipping scheme that combines a lightweight StrongARM-comparator similarity detector with SAR-skipping-aware training. When two held voltages are similar, the upper bits of the preceding code are reused to skip SAR comparisons. Detector-induced disturbance extracted from 55-nm CMOS simulations and bit-exact prefix saturation are embedded in the forward pass, and the network learns to tolerate them through quantization-aware training and knowledge distillation. On an ISAAC-based W4A4 WRN-28-10, SimSkip achieves 77.23% CIFAR-100 top-1 accuracy (mean of three seeds) versus 78.4% for the baseline, while reducing SAR comparisons by 48.2% across three hardware-modeled layers. A first-order model estimates a 27.2% net ADC energy reduction after detector overhead.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-21T08:47:01Z</published>
+    <arxiv:comment>5 pages, 6 figures, 3 tables. Submitted to the IEEE International Symposium on Circuits and Systems (ISCAS) 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yufei Liu</name>
+    </author>
+    <author>
+      <name>Junjie Wang</name>
+    </author>
+    <author>
+      <name>Shuang Liu</name>
+    </author>
+    <author>
+      <name>Yang Wang</name>
+    </author>
+    <author>
+      <name>Yang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.06521v1</id>
+    <title>P-Cast Precision in FP8 Attention: Sink-Induced Collapse and the Optimality of S=2^8</title>
+    <updated>2026-06-02T17:29:15Z</updated>
+    <link href="https://arxiv.org/abs/2606.06521v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.06521v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>FP8 (E4M3) acceleration for attention computation offers significant throughput gains, but the 3-bit mantissa introduces precision challenges when the softmax probability matrix~$P$ is cast to FP8 before the $P \cdot V$ matrix multiplication. We analyze two implementation choices that affect output precision under the \emph{Attention Sink} phenomenon: (1)~the KV block iteration order, and (2) the static scaling factor applied to $P$ before casting.
+  We show that forward KV iteration causes \emph{P-collapse} -- to leading order a fraction $Φ(Δ+ δ_k - 6.93 - \ln S)$ of non-sink $P$ values underflow to zero, where the small shift $δ_k \approx 1$ (for $k_{\text{sink}}{=}4$) is the expected within-sink-block score maximum -- and that reverse iteration removes it, with a zero-underflow guarantee when reverse is combined with $S{=}256$. We further give a constructive characterization of $S = 256 = 2^8$ as the static scale that simultaneously satisfies (i)~bit-exact IEEE 754 scaling, (ii) the lower envelope of a sawtooth function $dp(S)$ over the E4M3 number line ($dp = 2^{-4}$, the minimum worst-case quantization step), and (iii)~the maximum normal-range coverage \emph{among bit-exact ($2^k$) scales} (a non-bit-exact scale such as $448$ attains slightly higher coverage; sec.5}). Both optimizations are already deployed in FlashAttention-3/4 on engineering grounds; our contribution is a quantitative account of \emph{why} these choices are good and a closed-form threshold $Δ_c = 6.93 + \ln S - δ_k$ for predicting kernel-level precision loss. Kernel-faithful experiments ($Q, K, V$ in FP32 to isolate the P-cast effect) show $3$-$10\times$ MSE improvement at moderate sink strengths, and paired tests confirm both fixes saturate to the same precision floor when combined -- which motivated updating the hpc-ops kernel from $S{=}1$ to $S{=}256$.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-02T17:29:15Z</published>
+    <arxiv:comment>8 pages, 3 figures, 3 tables, 1 algorithm. Technical note on FP8 E4M3 P-cast precision</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Reed Lau</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19722v1</id>
+    <title>MIAO: Microscaling Intermediate Accumulation Optimization</title>
+    <updated>2026-11-15T02:08:48Z</updated>
+    <link href="https://arxiv.org/abs/2611.19722v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19722v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microscaling (MX) quantization enables lower-precision large language model (LLM) inference with limited accuracy degradation, reducing memory requirement and multiplication cost. However, despite reduced operand precision, accumulation is often retained at high floating-point precisions, leaving a substantial hardware cost that operand quantization alone does not address. In particular, systolic arrays, as used in tensor accelerators such as Google TPU and AWS Trainium, distribute accumulation across distinct processing elements but conventionally use uniform accumulator precision throughout the array. This spatial organization offers an opportunity to reduce hardware cost by tailoring precision to individual accumulation stages.
+  In this work, we present MIAO, a hardware-software co-design framework that jointly selects product precision and stage-dependent accumulator widths to minimize hardware area and energy cost under an end-to-end perplexity constraint. MIAO first calibrates MX block-scale shifts to reduce intermediate magnitudes while preserving operand quantization accuracy, then assigns narrower accumulators to earlier stages and progressively wider accumulators to later stages. To efficiently explore the resulting design space, MIAO combines hardware cost estimates derived from logic synthesis with a calibrated accuracy predictor to identify promising precision configurations, then validates the accuracy of promising candidates through bit-exact end-to-end LLM evaluation. Across MXFP8, MXFP6, and MXFP4, MIAO reduces processing element (PE) array area by up to 38.7% and energy by up to 36.1% relative to the all-BF16 accumulation baseline, with at most 1.60% additional perplexity degradation over operand-only MX quantization across six LLMs.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-15T02:08:48Z</published>
+    <arxiv:comment>18 pages, 7 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Chloe Wong</name>
+    </author>
+    <author>
+      <name>Nicolas Rakela</name>
+    </author>
+    <author>
+      <name>Man Shi</name>
+    </author>
+    <author>
+      <name>Hansung Kim</name>
+    </author>
+    <author>
+      <name>Ruohan Richard Yan</name>
+    </author>
+    <author>
+      <name>Coleman Richard Charles Hooper</name>
+    </author>
+    <author>
+      <name>Yakun Sophia Shao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.11586v1</id>
+    <title>SecONNds: Secure Outsourced Neural Network Inference on ImageNet</title>
+    <updated>2025-06-13T08:49:39Z</updated>
+    <link href="https://arxiv.org/abs/2506.11586v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.11586v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The widespread adoption of outsourced neural network inference presents significant privacy challenges, as sensitive user data is processed on untrusted remote servers. Secure inference offers a privacy-preserving solution, but existing frameworks suffer from high computational overhead and communication costs, rendering them impractical for real-world deployment. We introduce SecONNds, a non-intrusive secure inference framework optimized for large ImageNet-scale Convolutional Neural Networks. SecONNds integrates a novel fully Boolean Goldreich-Micali-Wigderson (GMW) protocol for secure comparison -- addressing Yao's millionaires' problem -- using preprocessed Beaver's bit triples generated from Silent Random Oblivious Transfer. Our novel protocol achieves an online speedup of 17$\times$ in nonlinear operations compared to state-of-the-art solutions while reducing communication overhead. To further enhance performance, SecONNds employs Number Theoretic Transform (NTT) preprocessing and leverages GPU acceleration for homomorphic encryption operations, resulting in speedups of 1.6$\times$ on CPU and 2.2$\times$ on GPU for linear operations. We also present SecONNds-P, a bit-exact variant that ensures verifiable full-precision results in secure computation, matching the results of plaintext computations. Evaluated on a 37-bit quantized SqueezeNet model, SecONNds achieves an end-to-end inference time of 2.8 s on GPU and 3.6 s on CPU, with a total communication of just 420 MiB. SecONNds' efficiency and reduced computational load make it well-suited for deploying privacy-sensitive applications in resource-constrained environments. SecONNds is open source and can be accessed from: https://github.com/shashankballa/SecONNds.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-13T08:49:39Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Shashank Balla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.22293v1</id>
+    <title>HGQ-LUT: Fast LUT-Aware Training and Efficient Architectures for DNN Inference</title>
+    <updated>2026-04-24T07:13:30Z</updated>
+    <link href="https://arxiv.org/abs/2604.22293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.22293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lookup-table (LUT) based neural networks can deliver ultra-low latency and excellent hardware efficiency on FPGAs by mapping arithmetic operations directly onto the logic primitives. However, state-of-the-art LUT-aware training (LAT) approaches remain difficult to use in practice: they are often orders of magnitude slower to train than conventional networks, require non-trivial manual tuning for hardware efficiency, and lack an end-to-end workflow. This work presents HGQ-LUT, integrated in https://github.com/calad0i/HGQ2, a new LAT approach that achieves state-of-the-art hardware efficiency while accelerating training by over 100 times on modern GPUs. HGQ-LUT introduces LUT-Dense and LUT-Conv layers that are implemented with regular, accelerator-efficient tensor operations during training, which are then compiled into logic LUTs for hardware. By combining these layers with fine-grained, element-wise heterogeneous quantization (including zero-bit pruning) and a LUT-aware resource surrogate, HGQ-LUT enables the automatic exploration of accuracy-resource trade-offs without manual bit-width tuning. We further integrate HGQ-LUT into open-source toolchains, enabling unified design, compilation, and bit-exact verification of hybrid architectures that mix LUT-based with conventional arithmetic blocks. These features make LAT-based DNNs practical for real-world deployment, such as at the CERN Large Hadron Collider's experiments.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-24T07:13:30Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Chang Sun</name>
+    </author>
+    <author>
+      <name>Zhiqiang Que</name>
+    </author>
+    <author>
+      <name>Bakhtiar Zadeh</name>
+    </author>
+    <author>
+      <name>Qibin Liu</name>
+    </author>
+    <author>
+      <name>Kevin H. Alvarez</name>
+    </author>
+    <author>
+      <name>Wayne Luk</name>
+    </author>
+    <author>
+      <name>Maria Spiropulu</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,10 @@
+{
+ "query_id": "D8",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"run-time detection of weight bit-flip neural network checksum integrity accelerator\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:12:20+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "D8_s2.json"
+}

@@ -1,0 +1,10 @@
+{
+ "query_id": "D8",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"(all:\\\"bit-flip\\\" AND all:\\\"neural network\\\" AND (all:checksum OR all:detection) AND (all:accelerator OR all:memory)) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:12:30+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D8_arxiv.xml"
+}

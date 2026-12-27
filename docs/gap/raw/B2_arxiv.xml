@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/k9K5oIN9YQC50mpIi2vU47fgP44</id>
+  <title>arXiv Query: search_query=(all:"RISC-V" AND all:"in-memory computing") AND submittedDate:"202401010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-14T16:16:48Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22RISC-V%22+AND+all:%22in-memory+computing%22)+AND+submittedDate:%22202401010000+TO+202612312359%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.01827v1</id>
+    <title>In-Pipeline Integration of Digital In-Memory-Computing into RISC-V Vector Architecture to Accelerate Deep Learning</title>
+    <updated>2026-02-02T09:01:08Z</updated>
+    <link href="https://arxiv.org/abs/2602.01827v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.01827v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Expanding Deep Learning applications toward edge computing demands architectures capable of delivering high computational performance and efficiency while adhering to tight power and memory constraints. Digital In-Memory Computing (DIMC) addresses this need by moving part of the computation directly within memory arrays, significantly reducing data movement and improving energy efficiency. This paper introduces a novel architecture that extends the Vector RISC-V Instruction Set Architecture (ISA) to integrate a tightly coupled DIMC unit directly into the execution stage of the pipeline, to accelerate Deep Learning inference at the edge. Specifically, the proposed approach adds four custom instructions dedicated to data loading, computation, and write-back, enabling flexible and optimal control of the inference execution on the target architecture. Experimental results demonstrate high utilization of the DIMC tile in Vector RISC-V and sustained throughput across the ResNet-50 model, achieving a peak performance of 137 GOP/s. The proposed architecture achieves a speedup of 217x over the baseline core and 50x area-normalized speedup even when operating near the hardware resource limits. The experimental results confirm the high potential of the proposed architecture as a scalable and efficient solution to accelerate Deep Learning inference on the edge.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-02T09:01:08Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Tommaso Spagnolo</name>
+    </author>
+    <author>
+      <name>Cristina Silvano</name>
+    </author>
+    <author>
+      <name>Riccardo Massa</name>
+    </author>
+    <author>
+      <name>Filippo Grillotti</name>
+    </author>
+    <author>
+      <name>Thomas Boesch</name>
+    </author>
+    <author>
+      <name>Giuseppe Desoli</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.14263v2</id>
+    <title>Scalable and RISC-V Programmable Near-Memory Computing Architectures for Edge Nodes</title>
+    <updated>2025-03-27T15:07:43Z</updated>
+    <link href="https://arxiv.org/abs/2406.14263v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.14263v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The widespread adoption of data-centric algorithms, particularly Artificial Intelligence (AI) and Machine Learning (ML), has exposed the limitations of centralized processing infrastructures, driving a shift towards edge computing. This necessitates stringent constraints on energy efficiency, which traditional von Neumann architectures struggle to meet. The Compute-In-Memory (CIM) paradigm has emerged as a superior candidate due to its efficient exploitation of available memory bandwidth. However, existing CIM solutions require high implementation effort and lack flexibility from a software integration standpoint. This work proposes a novel, software-friendly, general-purpose, and low-integration-effort Near-Memory Computing (NMC) approach, paving the way for the adoption of CIM-based systems in the next generation of edge computing nodes. Two architectural variants, NM-Caesar and NM-Carus, are proposed and characterized to target different trade-offs in area efficiency, performance, and flexibility, covering a wide range of embedded microcontrollers. Post-layout simulations show up to $28.0\times$ and $53.9\times$ lower execution time and $25.0\times$ and $35.6\times$ higher energy efficiency at the system level, respectively, compared to executing the same tasks on a state-of-the-art RISC-V CPU (RV32IMC). NM-Carus achieves a peak energy efficiency of $306.7$ GOPS/W in 8-bit matrix multiplications, surpassing recent state-of-the-art in- and near-memory circuits.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-20T12:39:49Z</published>
+    <arxiv:comment>15 pages, 13 figures, accepted in IEEE Transactions on Emerging Topics in Computing</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Michele Caon</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Clément Choné</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pasquale Davide Schiavone</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexandre Levisse</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Guido Masera</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Maurizio Martina</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>David Atienza</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1109/TETC.2025.3555869</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TETC.2025.3555869" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.22451v1</id>
+    <title>Dissecting RISC-V Performance: Practical PMU Profiling and Hardware-Agnostic Roofline Analysis on Emerging Platforms</title>
+    <updated>2025-07-30T08:00:09Z</updated>
+    <link href="https://arxiv.org/abs/2507.22451v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.22451v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As RISC-V architectures proliferate across embedded and high-performance domains, developers face persistent challenges in performance optimization due to fragmented tooling, immature hardware features, and platform-specific defects. This paper delivers a pragmatic methodology for extracting actionable performance insights on RISC-V systems, even under constrained or unreliable hardware conditions. We present a workaround to circumvent hardware bugs in one of the popular RISC-V implementations, enabling robust event sampling. For memory-compute bottleneck analysis, we introduce compiler-driven Roofline tooling that operates without hardware PMU dependencies, leveraging LLVM-based instrumentation to derive operational intensity and throughput metrics directly from application IR. Our open source toolchain automates these workarounds, unifying PMU data correction and compiler-guided Roofline construction into a single workflow.</summary>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-30T08:00:09Z</published>
+    <arxiv:primary_category term="cs.PF"/>
+    <author>
+      <name>Alexander Batashev</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.17367v4</id>
+    <title>Efficient transformer adaptation for analog in-memory computing via low-rank adapters</title>
+    <updated>2026-03-21T17:36:10Z</updated>
+    <link href="https://arxiv.org/abs/2411.17367v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.17367v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog In-Memory Computing (AIMC) offers a promising solution to the von Neumann bottleneck. However, deploying transformer models on AIMC remains challenging due to their inherent need for flexibility and adaptability across diverse tasks. For the benefits of AIMC to be fully realized, weights of static vector-matrix multiplications must be mapped and programmed to analog devices in a weight-stationary manner. This poses two challenges for adapting a base network to hardware and downstream tasks: (i) conventional analog hardware-aware (AHWA) training requires retraining the entire model, and (ii) reprogramming analog devices is both time- and energy-intensive. To address these issues, we propose Analog Hardware-Aware Low-Rank Adaptation (AHWA-LoRA) training, a novel approach for efficiently adapting transformers to AIMC hardware. AHWA-LoRA training keeps the analog weights fixed as meta-weights and introduces lightweight external LoRA modules for both hardware and task adaptation. We validate AHWA-LoRA training on SQuAD v1.1 and the GLUE benchmark, demonstrate its scalability to larger models, and show its effectiveness in instruction tuning and reinforcement learning. We further evaluate a practical deployment scenario that balances AIMC tile latency with digital LoRA processing using optimized pipeline strategies, with RISC-V-based programmable multi-core accelerators. This hybrid architecture achieves efficient transformer inference with only a 4% per-layer overhead compared to a fully AIMC implementation.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-26T12:20:18Z</published>
+    <arxiv:comment>18 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>Neuromorphic Computing and Engineering 6, 014011 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Chen Li</name>
+    </author>
+    <author>
+      <name>Elena Ferro</name>
+    </author>
+    <author>
+      <name>Corey Lammie</name>
+    </author>
+    <author>
+      <name>Manuel Le Gallo</name>
+    </author>
+    <author>
+      <name>Irem Boybat</name>
+    </author>
+    <author>
+      <name>Bipin Rajendran</name>
+    </author>
+    <arxiv:doi>10.1088/2634-4386/ae405e</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/2634-4386/ae405e" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35254v1</id>
+    <title>MEGATRON: a 28nm Analog PCM CiM/Digital System-on-Chip for Edge GenAI at 57.5 TOPS/W and 1.52 Mparam/mm${}^2$</title>
+    <updated>2026-09-28T14:18:35Z</updated>
+    <link href="https://arxiv.org/abs/2609.35254v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35254v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present MEGATRON, a heterogeneous Edge GenAI System-on-Chip in 28nm FD-SOI CMOS technology combining a non-volatile analog in-memory-computing engine based on a 4Mi-cell phase-change memory (PCM) array with a digital RISC-V-based flexible neural processing unit. MEGATRON demonstrates up to 3.5 TOPS/W using the RISC-V processors and 57.5 TOPS/W with PCiM, at a storage density of 1.52 Mparam/mm${}^2$ with 4-bit effective weight precision.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T14:18:35Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Alessandro Nadalini</name>
+    </author>
+    <author>
+      <name>Angelo Garofalo</name>
+    </author>
+    <author>
+      <name>Lorenzo Greco</name>
+    </author>
+    <author>
+      <name>Andrea Belano</name>
+    </author>
+    <author>
+      <name>Alessio Antolini</name>
+    </author>
+    <author>
+      <name>Francesco Zavalloni</name>
+    </author>
+    <author>
+      <name>Andrea Lico</name>
+    </author>
+    <author>
+      <name>Riccardo Zurla</name>
+    </author>
+    <author>
+      <name>Emanuela Calvetti</name>
+    </author>
+    <author>
+      <name>Luigi Croce</name>
+    </author>
+    <author>
+      <name>Marco Pasotti</name>
+    </author>
+    <author>
+      <name>Alessandro Cabrini</name>
+    </author>
+    <author>
+      <name>Eleonora Franchi Scarselli</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.05548v2</id>
+    <title>X-HEEP: An Open-Source, Configurable and Extendible RISC-V Microcontroller for the Exploration of Ultra-Low-Power Edge Accelerators</title>
+    <updated>2024-03-08T11:49:14Z</updated>
+    <link href="https://arxiv.org/abs/2401.05548v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.05548v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The field of edge computing has witnessed remarkable growth owing to the increasing demand for real-time processing of data in applications. However, challenges persist due to limitations in performance and power consumption. To overcome these challenges, heterogeneous architectures have emerged that combine host processors with specialized accelerators tailored to specific applications, leading to improved performance and reduced power consumption. However, most of the existing platforms lack the necessary configurability and extendability options for integrating custom accelerators. To overcome these limitations, we introduce in this paper the eXtendible Heterogeneous Energy-Efficient Platform (X-HEEP). X-HEEP is an open-source platform designed to natively support the integration of ultra-low-power edge accelerators. It provides customization options to match specific application requirements by exploring various core types, bus topologies, addressing modes, memory sizes, and peripherals. Moreover, the platform prioritizes energy efficiency by implementing low-power strategies, such as clock-gating and power-gating. We demonstrate the real-world applicability of X-HEEP by providing an integration example tailored for healthcare applications that includes a coarse-grained reconfigurable array (CGRA) and in-memory computing (IMC) accelerators. The resulting design, called HEEPocrates, has been implemented both in field programmable gate array (FPGA) on the Xilinx Zynq-7020 chip and in silicon with TSMC 65nm low-power CMOS technology. We run a set of healthcare applications and measure their energy consumption to demonstrate the alignment of our chip with other state-of-the-art microcontrollers commonly adopted in this domain. Moreover, we present the energy benefits of 4.9x and 4.8x gained by exploiting the integrated CGRA and IMC accelerators compared to running on the host CPU.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-10T21:20:44Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Simone Machetti</name>
+    </author>
+    <author>
+      <name>Pasquale Davide Schiavone</name>
+    </author>
+    <author>
+      <name>Thomas Christoph Müller</name>
+    </author>
+    <author>
+      <name>Miguel Peón-Quirós</name>
+    </author>
+    <author>
+      <name>David Atienza</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.19067v3</id>
+    <title>MEDEA: A Design-Time Multi-Objective Manager for Energy-Efficient DNN Inference on Heterogeneous Ultra-Low Power Platforms</title>
+    <updated>2026-08-17T09:36:36Z</updated>
+    <link href="https://arxiv.org/abs/2506.19067v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.19067v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The growing demand for on-device AI necessitates energy-efficient execution of DNN based applications on resource-constrained ultra-low power (ULP) platforms. Heterogeneous architectures, combining specialized processing elements (PEs), have emerged as a key solution for achieving the required performance and energy efficiency. However, optimizing energy while executing applications on these platforms requires efficiently managing platform resources like PEs, power features, and memory footprint, all while adhering to critical application deadlines. This paper presents MEDEA, a novel design-time multi-objective manager for energy-efficient DNN inference on Heterogeneous ULP (HULP) platforms. MEDEA uniquely integrates: kernel-level dynamic voltage and frequency scaling (DVFS) for dynamic energy adaptation; kernel-level granularity scheduling, suitable for specialized accelerators; memory-aware adaptive tiling to navigate severe memory constraints; and all within a timing constraint-based optimization strategy, which minimizes energy based on application deadline. To showcase practical viability, we evaluate MEDEA on HEEPtimize, a heterogeneous ULP platform (22 nm, FPGA-prototyped) featuring a RISC-V processor besides Near-Memory Computing (NMC) and Coarse-Grained Reconfigurable Array (CGRA) accelerators. Experimental results, using a biomedical seizure detection case study, demonstrate that MEDEA achieves overall energy reductions of up to 38% compared to representative state-of-the-art methods, while consistently meeting all timing and memory requirements. This effectiveness is attributed to its integrated features, with our analysis showing that kernel-level DVFS alone can be responsible for over 31% of the energy savings in specific scenarios.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-23T19:39:49Z</published>
+    <arxiv:comment>Published in ACM Transactions on Embedded Computing Systems. Accepted on 01 August 2026. https://dl.acm.org/doi/10.1145/3841170</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>ACM Transactions on Embedded Computing Systems, 01 August 2026</arxiv:journal_ref>
+    <author>
+      <name>Hossein Taji</name>
+    </author>
+    <author>
+      <name>José Miranda</name>
+    </author>
+    <author>
+      <name>Miguel Peón-Quirós</name>
+    </author>
+    <author>
+      <name>David Atienza</name>
+    </author>
+    <arxiv:doi>10.1145/3841170</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3841170" title="doi"/>
+  </entry>
+</feed>

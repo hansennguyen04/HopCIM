@@ -1,0 +1,4 @@
+d359cf31155233cd7999be73cdbd68e5f9761670ec35759a8172f6ff053be4a3  /home/hansen0411/APlus_Project/planenest/hw/hopcim_mlperf_nexys_15m36.elf
+971ddb49bbf9e3a05574487a11ebd2f7ecc4511e53c1f0b81b3f5d7dd182d1fb  /home/hansen0411/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128ks.bit
+mlcommons/tiny 4addd0fa08d216e20637637874e084895f289da4
+eembc/energyrunner cf7c2f2634608a7c0ea7458ab7cb3379f2863424

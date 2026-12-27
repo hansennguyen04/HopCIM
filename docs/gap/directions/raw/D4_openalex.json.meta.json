@@ -1,0 +1,10 @@
+{
+ "query_id": "D4",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"bit-exact deployment quantized neural network accelerator numerical mismatch validation\", \"filter\": \"publication_year:2016-2026\", \"per_page\": 25}",
+ "accessed_utc": "2026-12-17T11:10:48+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D4_openalex.json"
+}

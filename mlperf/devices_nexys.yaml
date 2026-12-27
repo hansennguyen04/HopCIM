@@ -1,0 +1,10 @@
+# MLPerf Tiny runner device list for HopCIM: the Nexys A7-100T connected directly (no interface board, no
+# power monitor: performance and accuracy modes only). The board's FT2232 (0403:6010) has two channels;
+# OpenOCD holds the JTAG one, and check_name makes the runner take only the port whose firmware answers
+# "name%" with m-name-dut-[hopcim]. 115200 baud, as the reference DUT uses for these modes.
+- name: nexys_a7_100t_hopcim
+  type: dut
+  baud: 115200
+  check_name: hopcim
+  usb:
+    0x0403: 0x6010

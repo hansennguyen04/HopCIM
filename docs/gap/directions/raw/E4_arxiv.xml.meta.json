@@ -1,0 +1,10 @@
+{
+ "query_id": "E4",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"((all:\\\"duty-cycled\\\" OR all:\\\"duty cycling\\\" OR all:\\\"idle power\\\" OR all:\\\"idle energy\\\") AND all:inference AND (all:accelerator OR all:TinyML)) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:14:52+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E4_arxiv.xml"
+}

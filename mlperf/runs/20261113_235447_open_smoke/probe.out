@@ -1,0 +1,34 @@
+name -> ['m-name-dut-[hopcim]', 'm-ready']
+profile -> ['m-profile-[ULPMark for tinyML Firmware V0.0.1]', 'm-model-[kws01]', 'm-ready']
+tst_000000_Stop_7.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, 127, -128, -128, -128, -128]
+tst_000001_Left_2.bin: exact  board [-128, -128, 127, -128, -128, -128, -128, -128, -128, -128, -128, -127]
+tst_000002_Right_6.bin: exact  board [-128, -128, -128, -128, -128, -128, 127, -128, -128, -128, -128, -128]
+tst_000003_Up_8.bin: exact  board [-128, -128, -128, -128, -127, -128, -128, -128, 127, -128, -128, -128]
+tst_000004_On_5.bin: exact  board [-128, -128, -128, -128, -128, 127, -128, -128, -128, -128, -128, -128]
+tst_000005_Down_0.bin: exact  board [127, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128]
+tst_000006_Up_8.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, -128, 127, -128, -128, -128]
+tst_000007_Yes_9.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, -128, -128, 127, -128, -128]
+tst_000008_Off_4.bin: exact  board [-128, -128, -128, -128, 127, -128, -128, -128, -128, -128, -128, -128]
+tst_000009_No_3.bin: exact  board [-127, -20, -128, 17, -128, -128, -128, -128, -128, -128, -128, -125]
+tst_000010_Unknown_11.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 127]
+tst_000011_Left_2.bin: exact  board [-128, -128, -75, -128, -128, -128, -128, -128, -128, -94, -128, 41]
+tst_000012_Go_1.bin: exact  board [-128, 127, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128]
+tst_000013_Yes_9.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, -128, -128, 127, -128, -128]
+tst_000014_Silence_10.bin: exact  board [-128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 127, -127]
+tst_000015_Yes_9.bin: exact  board [-128, -127, -126, -112, -128, -128, -128, -128, -128, 84, -128, -104]
+tst_000016_Unknown_11.bin: exact  board [-127, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 127]
+tst_000017_On_5.bin: exact  board [-128, -128, -128, -128, -128, 113, -128, -128, -128, -128, -128, -113]
+tst_000018_Right_6.bin: exact  board [-128, -128, -128, -128, -128, -128, -108, -128, -128, -128, -128, 108]
+tst_000019_Right_6.bin: exact  board [-128, -128, -128, -128, -128, -128, 127, -128, -128, -128, -128, -127]
+20 inputs: 20 exact, 0 differ
+200 inferences: 9.3201 s by the board's clock, 46600.7 us per inference
+results after 200 inferences: exact
+m-hopcim-clock-15360000-Hz
+m-hopcim-setup-ok
+m-hopcim-infer-220-seq-errors-0-bad-inputs-0
+m-hopcim-decision-hop-go-to-interrupt-68170-68170-cycles
+m-hopcim-th_infer-wall-627751-717077-cycles
+m-hopcim-th_infer-cpu-active-214108-220185-cycles
+m-hopcim-sample-write-192050-192050-cycles
+m-hopcim-softmax-4075-10152-cycles
+m-ready

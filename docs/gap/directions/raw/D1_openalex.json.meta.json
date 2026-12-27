@@ -1,0 +1,10 @@
+{
+ "query_id": "D1",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"algorithm-based fault tolerance checksum compute-in-memory\", \"filter\": \"publication_year:2016-2026\", \"per_page\": 25}",
+ "accessed_utc": "2026-12-17T11:09:42+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D1_openalex.json"
+}

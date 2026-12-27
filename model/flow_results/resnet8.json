@@ -1,0 +1,691 @@
+{
+ "model": "/home/hansen0411/APlus_Project/mlperf_tiny/tiny/benchmark/training/image_classification/trained_models/pretrainedResnet_quant.tflite",
+ "name": "resnet8",
+ "ops": [
+  "CONV_2D",
+  "CONV_2D",
+  "CONV_2D",
+  "ADD",
+  "CONV_2D",
+  "CONV_2D",
+  "CONV_2D",
+  "ADD",
+  "CONV_2D",
+  "CONV_2D",
+  "CONV_2D",
+  "ADD",
+  "AVERAGE_POOL_2D",
+  "RESHAPE",
+  "FULLY_CONNECTED",
+  "SOFTMAX"
+ ],
+ "exact": {
+  "inputs": 232,
+  "source": "random and extremes, 200 CIFAR-10 test images",
+  "per_op": [
+   {
+    "op": "CONV_2D",
+    "tensor": 22,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 23,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 24,
+    "wrong": 0
+   },
+   {
+    "op": "ADD",
+    "tensor": 25,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 26,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 27,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 28,
+    "wrong": 0
+   },
+   {
+    "op": "ADD",
+    "tensor": 29,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 30,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 31,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 32,
+    "wrong": 0
+   },
+   {
+    "op": "ADD",
+    "tensor": 33,
+    "wrong": 0
+   },
+   {
+    "op": "AVERAGE_POOL_2D",
+    "tensor": 34,
+    "wrong": 0
+   },
+   {
+    "op": "FULLY_CONNECTED",
+    "tensor": 36,
+    "wrong": 0
+   }
+  ],
+  "all_exact": true,
+  "class_diff": 0
+ },
+ "bounds": [
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 411276,
+   "acc_bits": 20,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1101019486,
+   "q_max": 2105523684,
+   "shift_min": -11,
+   "shift_max": -7,
+   "act": "RELU"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 1505417,
+   "acc_bits": 22,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1080680068,
+   "q_max": 2119972472,
+   "shift_min": -9,
+   "shift_max": -7,
+   "act": "RELU"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 1612289,
+   "acc_bits": 22,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1090201673,
+   "q_max": 2064353696,
+   "shift_min": -10,
+   "shift_max": -8,
+   "act": "NONE"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 1565146,
+   "acc_bits": 22,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1164799555,
+   "q_max": 2118754499,
+   "shift_min": -9,
+   "shift_max": -8,
+   "act": "RELU"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 2815032,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1123517849,
+   "q_max": 1959213353,
+   "shift_min": -10,
+   "shift_max": -8,
+   "act": "NONE"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 318635,
+   "acc_bits": 20,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1098714636,
+   "q_max": 2098027133,
+   "shift_min": -9,
+   "shift_max": -7,
+   "act": "NONE"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3184588,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1128884416,
+   "q_max": 2090751654,
+   "shift_min": -9,
+   "shift_max": -8,
+   "act": "RELU"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 5655833,
+   "acc_bits": 24,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1125906191,
+   "q_max": 2125023802,
+   "shift_min": -10,
+   "shift_max": -9,
+   "act": "NONE"
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 531781,
+   "acc_bits": 21,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1076510205,
+   "q_max": 2143168091,
+   "shift_min": -10,
+   "shift_max": -8,
+   "act": "NONE"
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "out": [
+    1,
+    10
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 574772,
+   "acc_bits": 21,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1552512760,
+   "q_max": 1552512760,
+   "shift_min": -5,
+   "shift_max": -5,
+   "act": "NONE"
+  }
+ ],
+ "layers": [
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    32,
+    32,
+    3
+   ],
+   "out_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "engine": "CIM",
+   "rows": 27,
+   "R": 1,
+   "C": 1,
+   "tiles": 1,
+   "passes": 1024,
+   "cycles": 9249,
+   "act_reads": 0,
+   "requant": 16384,
+   "rule": "passes x 9 + 33",
+   "act_byte_writes": 16384,
+   "act_words_out": 3072
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "out_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "engine": "CIM",
+   "rows": 144,
+   "R": 3,
+   "C": 1,
+   "tiles": 3,
+   "passes": 3072,
+   "cycles": 27679,
+   "act_reads": 3072,
+   "requant": 16384,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 16384,
+   "act_words_out": 3072
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "out_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "engine": "CIM",
+   "rows": 144,
+   "R": 3,
+   "C": 1,
+   "tiles": 3,
+   "passes": 3072,
+   "cycles": 27679,
+   "act_reads": 3072,
+   "requant": 16384,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 16384,
+   "act_words_out": 3072
+  },
+  {
+   "op": "ADD",
+   "in_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "out_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "engine": "unsupported by cim_seq (cim_gseq has it)",
+   "tiles": 0,
+   "passes": 0,
+   "cycles": null,
+   "act_reads": null,
+   "requant": 16384,
+   "act_byte_writes": 16384,
+   "act_words_out": 3072
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "out_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "engine": "CIM",
+   "rows": 144,
+   "R": 3,
+   "C": 2,
+   "tiles": 6,
+   "passes": 1536,
+   "cycles": 13855,
+   "act_reads": 768,
+   "requant": 8192,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 8192,
+   "act_words_out": 1280
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "out_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "engine": "CIM",
+   "rows": 288,
+   "R": 5,
+   "C": 2,
+   "tiles": 10,
+   "passes": 2560,
+   "cycles": 23071,
+   "act_reads": 1280,
+   "requant": 8192,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 8192,
+   "act_words_out": 1280
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    32,
+    32,
+    16
+   ],
+   "out_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "engine": "CIM",
+   "rows": 16,
+   "R": 1,
+   "C": 2,
+   "tiles": 2,
+   "passes": 512,
+   "cycles": 4639,
+   "act_reads": 768,
+   "requant": 8192,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 8192,
+   "act_words_out": 1280
+  },
+  {
+   "op": "ADD",
+   "in_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "out_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "engine": "unsupported by cim_seq (cim_gseq has it)",
+   "tiles": 0,
+   "passes": 0,
+   "cycles": null,
+   "act_reads": null,
+   "requant": 8192,
+   "act_byte_writes": 8192,
+   "act_words_out": 1280
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "out_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "engine": "CIM",
+   "rows": 288,
+   "R": 5,
+   "C": 4,
+   "tiles": 20,
+   "passes": 1280,
+   "cycles": 11551,
+   "act_reads": 320,
+   "requant": 4096,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 4096,
+   "act_words_out": 640
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "out_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "engine": "CIM",
+   "rows": 576,
+   "R": 9,
+   "C": 4,
+   "tiles": 36,
+   "passes": 2304,
+   "cycles": 20767,
+   "act_reads": 640,
+   "requant": 4096,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 4096,
+   "act_words_out": 640
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    16,
+    16,
+    32
+   ],
+   "out_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "engine": "CIM",
+   "rows": 32,
+   "R": 1,
+   "C": 4,
+   "tiles": 4,
+   "passes": 256,
+   "cycles": 2335,
+   "act_reads": 320,
+   "requant": 4096,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 4096,
+   "act_words_out": 640
+  },
+  {
+   "op": "ADD",
+   "in_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "out_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "engine": "unsupported by cim_seq (cim_gseq has it)",
+   "tiles": 0,
+   "passes": 0,
+   "cycles": null,
+   "act_reads": null,
+   "requant": 4096,
+   "act_byte_writes": 0,
+   "act_words_out": 640
+  },
+  {
+   "op": "AVERAGE_POOL_2D",
+   "in_shape": [
+    1,
+    8,
+    8,
+    64
+   ],
+   "out_shape": [
+    1,
+    1,
+    1,
+    64
+   ],
+   "engine": "fused into the previous layer's requantisation",
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 0,
+   "act_reads": 0,
+   "requant": 0,
+   "act_byte_writes": 0,
+   "act_words_out": 10
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "in_shape": [
+    1,
+    64
+   ],
+   "out_shape": [
+    1,
+    10
+   ],
+   "engine": "CIM",
+   "rows": 64,
+   "R": 1,
+   "C": 1,
+   "tiles": 1,
+   "passes": 1,
+   "cycles": 92,
+   "act_reads": 0,
+   "requant": 10,
+   "rule": "passes x 9 + 83",
+   "act_byte_writes": 0,
+   "act_words_out": 2
+  }
+ ],
+ "summary": {
+  "name": "resnet8",
+  "tiles_network": 86,
+  "tiles_total": 94,
+  "macros": 6,
+  "act_words_peak_tensor": 3072,
+  "counts": {
+   "passes": 15617,
+   "act_reads": 10240,
+   "act_byte_writes": 110592,
+   "requant": 114698,
+   "macs": 0,
+   "groups": 0
+  },
+  "cycles": null,
+  "worst_hop": null,
+  "fmin_mhz": null,
+  "energy_pj": {
+   "CIM array + tile select": 1173447.030880917,
+   "ACT memory": 216758.82086399995,
+   "requantisation": 592505.1927720339,
+   "sequencer logic": null,
+   "digital unit": 19.428366937499998,
+   "FEAT memory": 368.26426999999995
+  },
+  "energy_nj": null,
+  "leak_uw": {
+   "weight cells": 8.012486434782609,
+   "other SRAM": 7.029409860905001,
+   "CIM macro logic": 26.640960000000003,
+   "digital logic": 4.802700000000001
+  },
+  "power_uw": {},
+  "fits": {
+   "tiles": true,
+   "act": false,
+   "dwu": true,
+   "ops": false
+  },
+  "max_layer_tiles": 36
+ }
+}

@@ -1,0 +1,12 @@
+# MLPerf Tiny runner test script for the CPU-only baseline (tflm_mlperf: TensorFlow Lite Micro on X-HEEP's
+# CV32E20), performance mode: the runner's kws01 entry (loop 5: download, infer N W) with N sized for a timed
+# window of at least 10 s. One inference takes 4.97 s at 15.36 MHz (76.3 M cycles, mlperf/runs/*_tflm_smoke),
+# so 3 inferences take 14.9 s, after 1 warm-up.
+kws01:
+  name: keyword_spotting
+  model: kws01
+  truth_file: y_labels.csv
+  script:
+    - loop 5:
+      - download
+      - infer 3 1

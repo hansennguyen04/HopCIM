@@ -1,0 +1,81 @@
+O11 total 5 read 5
+O12 total 3 read 3
+O13 total 33 read 33
+O14 total 5 read 5
+O15 total 7 read 7
+O16 total 5 read 5
+O17 total 2 read 2
+O18 total 9 read 9
+O19 total 6 read 6
+2014 O11 | Compositional Performance Verification of Network-on-Chip Designs | IEEE Transactions on Compu
+2003 O11 | A formal approach to mpsoc performance verification | Computer
+2012 O11 | Compositional performance verification of NoC designs | ACM/IEEE International Con
+2011 O11 | Abstraction-based performance verification of NoCs | ACM/IEEE Design Automation
+2009 O11 | A multi level functional verification of multistage interconnection network for MPSOC | IEEE International Confere
+2012 O12 | Methods and Tools for End-to-End Latency Analysis and Optimization of a Dual-Processor Control Module | SAE Technical Paper Series
+2010 O12 | Timing properties analysis of real-time embedded systems with AADL model using model checking | IEEE International Confere
+2013 O12 | Formal Verification and Synthesis for Quality-of- Service in On-Chip Networks | eScholarship (California D
+2020 O13 | Rapid, Formal Verification with Automated and Executable, Cycle-accurate simulators, and Generated Testbenches. | Panhellenic Conference on 
+2026 O13 | Cross-party formal verification for hardware trust | K-State Research Exchange 
+2009 O13 | Non-cycle-accurate sequential equivalence checking | ACM/IEEE Design Automation
+2026 O13 | QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification | arXiv
+2024 O13 | μCFI: Formal Verification of Microarchitectural Control-flow Integrity | ACM SIGSAC Conference on C
+2011 O13 | Formal verification guided automatic design error diagnosis and correction of complex processors | Proceedings
+2017 O13 | Formal Verification of Firmware-Based System-on-Chip Modules | Publication Server of Kais
+2013 O13 | Cycle-accurate information assurance by proof-carrying based signal sensitivity tracing | IEEE International Symposi
+2012 O13 | Formal Verification and Debugging of Precise Interrupts on High Performance Microprocessors | ACM Transactions on Design
+2021 O13 | Converging Formal Verification in a High-Level Synthesis Environment | South-East Europe Design A
+2011 O13 | Debugging and optimizing high performance superscalar out-of-order processors using formal verification techniques | International Symposium on
+2017 O13 | Bit-Precise Formal Verification for SystemC Using Satisfiability Modulo Theories Solving | IFIP advances in informati
+2018 O13 | Implications of Formal Verification and Modeling Tools for Performing Operational Profile-based Testing of VR Tourism Sy | IEEE Global Conference on 
+2023 O13 | Secure-by-Construction Design Methodology for CPUs: Implementing Secure Speculation on the RTL | 
+2019 O13 | FPGA-Accelerated Evaluation and Verification of RTL Designs | UC Berkeley
+2025 O13 | Methodologies for Accelerated Open-Source Hardware Verification and Optimization | ResearchWorks at the Unive
+2024 O13 | Specification and Verification of Strong Timing Isolation of Hardware Enclaves | ACM SIGSAC Conference on C
+2018 O13 | Simulation-Based Hardware Verification with a Graph-Based Specification | Mathematical Problems in E
+2024 O13 | Hardcaml: An OCaml Hardware Domain-Specific Language for Efficient and Robust Design | ACM/SIGDA International Sy
+2017 O13 | Software in a Hardware View: New Models for HW-dependent Software in SoC Verification | Springer eBooks
+2004 O13 | NePSim: a network processor simulator with a power evaluation framework | IEEE Micro
+2026 O13 | Atomic Auditability in Financial Execution Pipelines via Hardware-Enforced Ternary States | SSRN Electronic Journal
+2026 O13 | Security-Quality Scorecard: A Comprehensive Framework for Quantitative Evaluation of Hardware-Enforced Boot Chain Securi | International Symposium on
+2014 O13 | Checagem de equivalência de sequências de estados de projetos digitais em RTL com modelos de referência em alto nível e  | Digital Library of Theses 
+2019 O13 | KAIROS: Incremental Verification in High-Level Synthesis through Latency-Insensitive Design | Formal Methods in Computer
+2009 O13 | Embedded System Design: Modeling, Synthesis and Verification | Springer eBooks
+2016 O13 | Virtual Yet Precise Prototyping: An Automotive Case Study | HAL
+2002 O13 | A fault tolerant approach to microprocessor design | International Conference o
+2015 O13 | Template-based synthesis of instruction-level abstractions for SoC verification | Formal Methods in Computer
+2023 O13 | Synthesis-Embedded Verification | South-East Europe Design A
+2010 O13 | Automatic generation of a parameter-domain-based functional input coverage model | IEEE Latin American Test S
+2026 O13 | The Ring as Machine : A Mixed-Radix, LUT-Mediated, Self-Organizing Computational Architecture : Topological Computation  | Zenodo (CERN European Orga
+2006 O13 | Guest Editor's Introduction to the Special Section on Simulation-Based Design Validation | IEEE Transactions on Compu
+2014 O14 | Formal Verification of Loop Bound Estimation for WCET Analysis | Lecture notes in computer 
+2026 O14 | EvolveGen : Algorithmic Level Hardware Model Checking Benchmark Generation through Reinforcement Learning | Lecture notes in computer 
+2002 O14 | Integrating mdg variable ordering in a vhdl-mdg design verification system | 
+2019 O14 | EASY: Efficient Arbiter SYnthesis from Multi-threaded Code | ACM/SIGDA International Sy
+2025 O14 | Securing RISC-y computing with Goldcrest | University Library Linz re
+2018 O15 | Design and Analysis of SIC: A Provably Timing-Predictable Pipelined Processor Core | IEEE Real-Time Systems Sym
+2014 O15 | Time-predictable execution of multithreaded applications on multicore systems | Design, Automation, and Te
+2017 O15 | A Formal Verification Methodology for Real-time Field Programmable Gate Array (FPGA) | NDSU Repository (North Dak
+2025 O15 | Design Verification of Multi-Chiplet AI Accelerators: Challenges and Solutions | International Journal of C
+2021 O15 | Partial order based non-preemptive communication scheduling towards real-time networks-on-chip | ACM Symposium on Applied C
+2013 O15 | Model Based Development of Embedded Systems using Logical Clock Constraints and Timed Automata | DiVA (Mälardalen Universit
+2023 O16 | Certifying Sequential Consistency of Machine Learning Accelerators | Lecture notes in computer 
+2020 O16 | A Method of Verification in Chisel Based Deep Learning Accelerator Design | IEEE International Confere
+2023 O16 | An Equivalence Checking Framework for Agile Hardware Design | Asia and South Pacific Des
+2024 O16 | Automated Verification of Compiler Transformations | PDXScholar  (Portland Stat
+2009 O17 | POWER7: verification challenge of a multi-core processor | 
+2026 O17 | Pure Algebraic Primitives for Autoregressive Transformers | Zenodo (CERN European Orga
+2025 O18 | ElasticMiter: Formally Verified Dataflow Circuit Rewrites | International Conference o
+2013 O18 | A Framework for High Level Synthesis Using Taylor Decomosition System | ScholarWorks@UMassAmherst 
+2014 O18 | Using high-level synthesis and formal analysis to predict and preempt attacks on industrial control systems | ACM/SIGDA International Sy
+2009 O18 | A Formally Verified Peak-Power Reduction Technique for Hardware Synthesis from Concurrent Action-Oriented Specifications | Journal of Low Power Elect
+2008 O18 | Optimization and Verification Techniques for Hardware Synthesis from Concurrent Action-Oriented Specifications | VTechWorks (Virginia Tech)
+2023 O18 | Hardware/Software Co-Assurance for the Rust Programming Language Applied to Zero Trust Architecture Development | ACM SIGAda Ada Letters
+2025 O18 | PREFACE - A Reinforcement Learning Framework for Code Verification via LLM Prompt Repair | ACM Great Lakes Symposium 
+2026 O18 | Efficient Data Steering in Dataflow Circuits | Infoscience (Ecole Polytec
+2019 O19 | Case Study: SoC Performance Verification and Static Verification of RTL Parameters | International Workshop on 
+2002 O19 | Ensuring dependable processor performance: an experience report on pre-silicon performance validation | International Conference o
+2006 O19 | Tutorial T3A Beyond RTL: Advanced Digital System Design | 
+2026 O19 | QED: Scalable Consistency Verification of Memory Instruction Reordering in Hardware | Proceedings - Internationa
+2000 O19 | Testing for Function and Performance: Towards an Integrated Processor Validation Methodology | Journal of Electronic Test
+2026 O19 | SystemVerilog-Driven Design Framework for Performance-Optimized MAC Units in AI CNN Hardware | Algorithms for intelligent

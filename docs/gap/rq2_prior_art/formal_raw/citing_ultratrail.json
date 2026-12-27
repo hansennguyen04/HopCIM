@@ -1,0 +1,485 @@
+{
+ "ultratrailW3092482740": [
+  {
+   "title": "A Review on the emerging technology of TinyML",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1145/3661820"
+  },
+  {
+   "title": "Artificial intelligence for low-carbon energy and information networks",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1038/s44287-026-00271-0"
+  },
+  {
+   "title": "Chameleon: A Multiplier-Free Temporal Convolutional Network Accelerator for End-to-End Few-Shot and Continual Learning from Sequential Data",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/jssc.2025.3645640"
+  },
+  {
+   "title": "TinyVers: A Tiny Versatile System-on-Chip With State-Retentive eMRAM for ML Inference at the Extreme Edge",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1109/jssc.2023.3236566"
+  },
+  {
+   "title": "Deep Learning on RISC-V Platforms at the Edge: A Perspective on the Hardware and Software Support",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3772277"
+  },
+  {
+   "title": "Automated HW/SW co-design for edge AI",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1145/3478684.3479261"
+  },
+  {
+   "title": "An Ultra-Low-Power Keyword-Spotting Processor with Trainable MFCC-CNN Framework and Multiplication-Efficient Acceleration",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1007/s00034-025-03490-2"
+  },
+  {
+   "title": "Edge-Class Silicon for Always on Intelligence: A State Retentive ML SoC in 22 nm FD SOI",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/icaiii69475.2026.11521799"
+  },
+  {
+   "title": "Enhanced Anomaly Detection for Capsule Endoscopy Using Ensemble Learning Strategies*",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/embc58623.2025.11253055"
+  },
+  {
+   "title": "Special Sessions - Hardware-Software Co-Design for Machine Learning Systems Made Open-Source",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3742873.3756928"
+  },
+  {
+   "title": "Hardware Accelerator and Neural Network Co-Optimization for Ultra-Low-Power Audio Processing Devices",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.1109/dsd57027.2022.00056"
+  },
+  {
+   "title": "Efficient Execution of Temporal Convolutional Networks for Embedded Keyword Spotting",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1109/tvlsi.2021.3120189"
+  },
+  {
+   "title": "Hardware Acceleration for Embedded Keyword Spotting: Tutorial and Survey",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1145/3474365"
+  },
+  {
+   "title": "A Configurable Accelerator for Keyword Spotting Based on Small-Footprint Temporal Efficient Neural Network",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.3390/electronics11162571"
+  },
+  {
+   "title": "Automatic Generation of Fast and Accurate Performance Models for Deep Neural Network Accelerators",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3715122"
+  },
+  {
+   "title": "An Area-Efficient Ultra-Low-Power Time-Domain Feature Extractor for Edge Keyword Spotting",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1109/iscas46773.2023.10181602"
+  },
+  {
+   "title": "Energy-Efficient Seizure Detection Suitable for Low-Power Applications",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/ijcnn60899.2024.10650710"
+  },
+  {
+   "title": "Compiler-aware AI Hardware Design for Edge Devices",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3721888.3722095"
+  },
+  {
+   "title": "A Construction Kit for Efficient Low Power Neural Network Accelerator Designs",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.1145/3520127"
+  },
+  {
+   "title": "Facial Expression Recognition via ResNet-18",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1007/978-3-030-82565-2_24"
+  },
+  {
+   "title": "Dilate-Invariant Temporal Convolutional Network for Real-Time Edge Applications",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1109/tcsi.2021.3124219"
+  },
+  {
+   "title": "Smart Video Capsule Endoscopy: Raw Image-Based Localization for Enhanced GI Tract Investigation",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1007/978-981-95-4378-6_3"
+  },
+  {
+   "title": "A Real-time Keyword Spotting Accelerator Using Depthwise Separable Convolutional Neural Network",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/biocas67066.2025.00020"
+  },
+  {
+   "title": "9.1 \u00b5W keyword spotting processor based on optimized MFCC and small\u2010footprint TENet in 28\u2010nm CMOS",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1049/ell2.13219"
+  },
+  {
+   "title": "LOTTA: An FPGA-based Low-Power Temporal Convolutional Network Hardware Accelerator",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/socc62300.2024.10737863"
+  },
+  {
+   "title": "A 55nm 32Mb Digital Flash CIM Using Compressed LUT Multiplier and Low Power WL Voltage Trimming Scheme for AI Edge Inference",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.1109/apccas55924.2022.10090358"
+  },
+  {
+   "title": "The Scale4Edge RISC-V Ecosystem",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.23919/date54114.2022.9774593"
+  },
+  {
+   "title": "Classification of Diabetic Retinopathy Using Optimization Driven Automated Self-Feature Selected Light Gradient Boosting Mechanism",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1007/s11220-025-00555-z"
+  },
+  {
+   "title": "A Configurable and Efficient Memory Hierarchy for Neural Network Hardware Accelerator",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2404.15823"
+  },
+  {
+   "title": "Special Session: Estimation and Optimization of DNNs for Embedded Platforms",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/codes-isss60120.2024.00013"
+  },
+  {
+   "title": "GOURD: Tensorizing Streaming Applications to Generate Multi-Instance Compute Platforms",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/tcad.2024.3445810"
+  },
+  {
+   "title": "A 110nW Always-on Keyword Spotting Chip using Spiking CNN in 40nm CMOS",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1109/iscas46773.2023.10181596"
+  },
+  {
+   "title": "Behavior of Keyword Spotting Networks Under Noisy Conditions",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1007/978-3-030-86362-3_30"
+  },
+  {
+   "title": "It's all about PR -- Smart Benchmarking AI Accelerators using Performance Representatives",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2406.08330"
+  },
+  {
+   "title": "2020 Index IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems Vol. 39",
+   "publication_year": 2020,
+   "doi": "https://doi.org/10.1109/tcad.2021.3054536"
+  },
+  {
+   "title": "Microphone Array Speech Separation Algorithm Based on TC-ResNet",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.32604/cmc.2021.017080"
+  },
+  {
+   "title": "TinyVers: A Tiny Versatile All-Digital Heterogeneous Multi-core System-on-Chip",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-38230-7_6"
+  },
+  {
+   "title": "Dynamic Range and Complexity Optimization of Mixed-Signal Machine Learning Systems",
+   "publication_year": 2021,
+   "doi": "https://doi.org/10.1109/iscas51556.2021.9401331"
+  },
+  {
+   "title": "Setup of an Experimental Framework for Performance Modeling and Prediction of Embedded Multicore AI Architectures",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.5281/zenodo.11208742"
+  },
+  {
+   "title": "Algorithmic Background for Machine Learning",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-38230-7_2"
+  },
+  {
+   "title": "Resonator-Gated RNNs",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1007/978-3-031-72332-2_15"
+  },
+  {
+   "title": "It\u2019s All About PR: Smart Benchmarking AI Accelerators Using Performance Representatives",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1007/978-3-031-78377-7_5"
+  },
+  {
+   "title": "Proceedings of the 8th International Workshop on Edge Systems, Analytics and Networking",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3721888"
+  },
+  {
+   "title": "The development of EdgeML applications using TinyML",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.12681/eadd/58714"
+  },
+  {
+   "title": "FlexiSAGA: A Flexible Systolic Array GEMM Accelerator for Sparse and Dense Processing",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2506.01566"
+  },
+  {
+   "title": "Proceedings of the International Conference on Hardware/Software Codesign and System Synthesis",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3742873"
+  },
+  {
+   "title": "Influence of Parallelism in Vector-Multiplication Units on Correlation Power Analysis",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1145/3795524"
+  },
+  {
+   "title": "Mixed-signal in-memory matrix-vector multiplication for ultra-low power embedded machine learning",
+   "publication_year": 2022,
+   "doi": "https://doi.org/10.70675/18f51d1ez3ec1z4db5z98f9z5ac0c457ab36"
+  },
+  {
+   "title": "EchoChat: An intelligent audio SoC featuring an ultra-low latency, low-power keyword spotting accelerator",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1016/j.vlsi.2026.102836"
+  },
+  {
+   "title": "Signal processing methods to enhance the accuracy of MRAM-based in-memory architectures",
+   "publication_year": 2022,
+   "doi": null
+  },
+  {
+   "title": "A 9.7 \u00b5W End-To-End Keyword Spotting Processor With Streaming MFCC And Compact Convolution Processing in 28-nm CMOS",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.22541/authorea.15010125/v1"
+  },
+  {
+   "title": "An Input-Dependent Entropy Gated Framework for Adaptive-Precision TinyML Audio Classification",
+   "publication_year": 2026,
+   "doi": null
+  },
+  {
+   "title": "A Comprehensive Review of TinyML Audio Classification: Model Compression, Adaptive Inference, Hardware Co-Design, and Open Challenges",
+   "publication_year": 2026,
+   "doi": null
+  },
+  {
+   "title": "Secure AI-Based Medical Image Processing on a Trustworthy Chip Platform",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/norcas71164.2026.11791307"
+  },
+  {
+   "title": "Tartar: A Lightweight Raw-Waveform Keyword Spotting Model",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2611.38733"
+  },
+  {
+   "title": "Meta-learning for few-shot on-chip sequence classification",
+   "publication_year": 2026,
+   "doi": null
+  }
+ ],
+ "luebeckW4406825384": [
+  {
+   "title": "Special Session: Estimation and Optimization of DNNs for Embedded Platforms",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/codes-isss60120.2024.00013"
+  },
+  {
+   "title": "From DNN Perception Accuracy to Physical Safety: ML/Architecture Co-Design for Autonomous CPS: Work-in-Progress Extended Abstract",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/fdl71572.2026.11725316"
+  },
+  {
+   "title": "Modeling Neural Networks in SysML v2: Introducing Performance Constraints in OpenBoardnet",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/fdl71572.2026.11725318"
+  }
+ ],
+ "hannahW4313496578": [
+  {
+   "title": "Advances in Audio-Based Artificial Intelligence for Respiratory Health and Welfare Monitoring in Broiler Chickens",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.3390/ai7020058"
+  },
+  {
+   "title": "Seeing More with Less:Video Capsule Endoscopy with Multi-task Learning",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1007/978-3-032-09569-5_2"
+  },
+  {
+   "title": "Hybrid Convolution and Vision Transformer NAS Search Space for TinyML Image Classification",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1007/978-3-032-25308-8_12"
+  },
+  {
+   "title": "Efficient and interpretable raw audio classification with diagonal state space models",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1007/s10994-025-06807-z"
+  },
+  {
+   "title": "Reliable Mislabel Detection for Video Capsule Endoscopy Data",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.06938"
+  },
+  {
+   "title": "Constrained NAS via Symbolic Expressions in Declarative Hierarchical Search Spaces",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/asp-dac66049.2026.11420479"
+  },
+  {
+   "title": "Enhanced Anomaly Detection for Capsule Endoscopy Using Ensemble Learning Strategies*",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/embc58623.2025.11253055"
+  },
+  {
+   "title": "Enhancing Robustness of LiDAR-Based Perception in Adverse Weather using Point Cloud Augmentations",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1109/iv55152.2023.10186696"
+  },
+  {
+   "title": "Precise Localization Within the GI Tract by Combining Classification of CNNs and Time-Series Analysis of HMMs",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-45676-3_18"
+  },
+  {
+   "title": "Automatic Generation of Fast and Accurate Performance Models for Deep Neural Network Accelerators",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1145/3715122"
+  },
+  {
+   "title": "Collective PV-RCNN: A Novel Fusion Technique using Collective Detections for Enhanced Local LiDAR-Based Perception",
+   "publication_year": 2023,
+   "doi": "https://doi.org/10.1109/itsc57777.2023.10422079"
+  },
+  {
+   "title": "Energy-Efficient Seizure Detection Suitable for Low-Power Applications",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/ijcnn60899.2024.10650710"
+  },
+  {
+   "title": "Smart Video Capsule Endoscopy: Raw Image-Based Localization for Enhanced GI Tract Investigation",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1007/978-981-95-4378-6_3"
+  },
+  {
+   "title": "Using the Abstract Computer Architecture Description Language to Model AI Hardware Accelerators",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2402.00069"
+  },
+  {
+   "title": "Efficient Audio Feature Extraction For Iot Devices Using Low-Power Vlsi Architecture:",
+   "publication_year": 2024,
+   "doi": null
+  },
+  {
+   "title": "It's all about PR -- Smart Benchmarking AI Accelerators using Performance Representatives",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2406.08330"
+  },
+  {
+   "title": "MuNAS: TinyML Network Architecture Search Using Goal Attainment and Reinforcement Learning",
+   "publication_year": 2024,
+   "doi": "https://doi.org/10.1109/meco62516.2024.10577909"
+  },
+  {
+   "title": "A 40-nm 30.69-TOPS/W Weight-Sharing FC-DNN Engine for Audio Processing Using CAM-Based In-Memory Search and DIMC-Based Approximate Computing",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/ojsscs.2026.3696286"
+  },
+  {
+   "title": "elasticAI.explorer: Towards a Unified End-to-End Framework for Hardware-Aware Neural Architecture Search",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/codassca69992.2026.00020"
+  },
+  {
+   "title": "Tools and Frameworks for AI on the Edge",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/cstic68613.2026.11537648"
+  },
+  {
+   "title": "How Efficient Are Neural Networks and AI Applications? A Review of Advanced Applications and Emerging Trends",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.33899/rjcsm.v20i1.60658"
+  },
+  {
+   "title": "Efficient and Interpretable Deep State Space Models for Sequence Processing",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.34726/hss.2026.145826"
+  }
+ ],
+ "hannahW7114800620": [
+  {
+   "title": "Spiking Neural Network Architecture Search: A Survey",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/mci.2026.3662240"
+  },
+  {
+   "title": "Brain-inspired AI for Edge Intelligence: a systematic review",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.26722"
+  },
+  {
+   "title": "Introducing sustainable neuromorphic computing in Engineering Mechanics",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1038/s44387-026-00118-x"
+  },
+  {
+   "title": "Matterhorn: Masked Time-to-First-Spike Encoding by Reassigning the Silent State for Sparse and Energy-Efficient Spiking Transformers",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.22876"
+  },
+  {
+   "title": "ReSCom: A reconfigurable spiking neural network accelerator using stochastic computing",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1016/j.vlsi.2026.102906"
+  },
+  {
+   "title": "Trimming Down Large Spiking Vision Transformers Via Heterogeneous Quantization Search",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/asap65064.2025.00016"
+  },
+  {
+   "title": "A Taxonomy-Driven Survey of AI for Seizure Detection: Thalamic Signals, Phase Dynamics, and Translational Gaps",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/access.2025.3614148"
+  },
+  {
+   "title": "Efficient spiking convolutional neural networks accelerator with multi-structure compatibility",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.3389/fnins.2025.1662886"
+  },
+  {
+   "title": "3D Acceleration for Mixture-of-Experts and Multi-Head Attention Spiking Transformers with Dynamic Head Pruning",
+   "publication_year": 2025,
+   "doi": "https://doi.org/10.1109/iccad66269.2025.11240876"
+  },
+  {
+   "title": "A Structured-Sparsity-Based Design Approach for Energy-Efficient Spiking Transformer Processing",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/tvlsi.2026.3675299"
+  },
+  {
+   "title": "CHiP-NoC: A Congestion-Adaptive Dual-Mode Neuromorphic NoC with Hybrid Spike Compression",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/iscas66217.2026.11561986"
+  },
+  {
+   "title": "NeuroCompile: A hardware-aware optimization framework with a Lava code-generation prototype for spiking neural networks on the Neuromorphic Intermediate Representation",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1016/j.micpro.2026.105327"
+  },
+  {
+   "title": "Architecting for Hardware Diversity: Meta's End-to-End Co-Design for High-Performance AI Training on AMD GPUs",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.22230"
+  },
+  {
+   "title": "PSA: A Pruning-Friendly Sparse-Aware Accelerator for Efficient Sparse Convolution in SNNs",
+   "publication_year": 2026,
+   "doi": "https://doi.org/10.1109/aicas69579.2026.11762141"
+  }
+ ]
+}

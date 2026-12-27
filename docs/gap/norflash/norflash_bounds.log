@@ -1,0 +1,20 @@
+weight bits 237,568 (+ DWU store 28,672); model leakage 10.4 pW/bit
+Q1 weight-cell leakage share at U: 2.47 of 13.58 uW domains-only = 18.2%; of D4 27.96 uW = 8.8%
+   with the DWU weight store too: 2.77 uW = 20.4%
+   if SRAM weights leak at silicon 28nm FD-SOI, 7.4 pW/bit: 1.76 uW = 12.9% of domains-only
+   if SRAM weights leak at SRAM retention mode, 10x lower (assumed): 0.25 uW = 1.8% of domains-only
+   if SRAM weights leak at SRAM retention mode, 3x lower (assumed): 0.82 uW = 6.1% of domains-only
+Q2 CIM array + tile select at U: 0.58 uW = 4.3% of domains-only (18% of one inference)
+Q3 reload 7,424 OBI words at 3 cycles/word (assumed): 22,272 cycles = 5.4 ms = 0.27 hop
+Q3 reload 7,424 OBI words at 6 cycles/word (assumed): 44,544 cycles = 10.9 ms = 0.54 hop
+   reload energy at 0.5 pJ/bit: 119 nJ; break-even idle time vs keeping 2.47 uW: 48 ms; per decision at U: 0.37 uW
+   reload energy at 2.0 pJ/bit: 475 nJ; break-even idle time vs keeping 2.47 uW: 192 ms; per decision at U: 1.48 uW
+   reload energy at 5.0 pJ/bit: 1188 nJ; break-even idle time vs keeping 2.47 uW: 481 ms; per decision at U: 3.71 uW
+Q4 k=8 rows: 23.0 M column reads per inference (2.3e+15/year at U); sigma 1%: P/read 6.2e-70, wrong reads/inference 1.4e-62; sigma 2%: P/read 9.7e-19, wrong reads/inference 2.2e-11; sigma 5%: P/read 4.1e-04, wrong reads/inference 9.4e+03
+   sigma needed for < 1 wrong read per year: 2.16%
+Q4 k=64 rows: 2.9 M column reads per inference (2.8e+14/year at U); sigma 1%: P/read 4.1e-10, wrong reads/inference 1.2e-03; sigma 2%: P/read 1.8e-03, wrong reads/inference 5.1e+03; sigma 5%: P/read 2.1e-01, wrong reads/inference 6.1e+05
+   sigma needed for < 1 wrong read per year: 0.76%
+Q5 k=8, 4-bit ADC, FoM 0.5 fJ/step: 184 nJ per inference = 1.0x HopCIM's array + tile select, 0.18x a whole inference
+Q5 k=8, 4-bit ADC, FoM 2.0 fJ/step: 738 nJ per inference = 4.0x HopCIM's array + tile select, 0.73x a whole inference
+Q5 k=64, 7-bit ADC, FoM 0.5 fJ/step: 184 nJ per inference = 1.0x HopCIM's array + tile select, 0.18x a whole inference
+Q5 k=64, 7-bit ADC, FoM 2.0 fJ/step: 738 nJ per inference = 4.0x HopCIM's array + tile select, 0.73x a whole inference

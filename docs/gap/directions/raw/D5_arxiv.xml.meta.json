@@ -1,0 +1,10 @@
+{
+ "query_id": "D5",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"((all:\\\"translation validation\\\" OR all:\\\"equivalence checking\\\" OR all:\\\"formal verification\\\") AND all:accelerator AND (all:\\\"deep learning\\\" OR all:\\\"machine learning\\\" OR all:\\\"neural network\\\")) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:11:23+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D5_arxiv.xml"
+}

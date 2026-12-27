@@ -723,6 +723,8 @@ table and paper figure traced to its command and output in `freeze/RESULTS_FREEZ
 | False alarms (2026-11-07) | ✅ Ambient room run and GSC streams, over rates and rules. ⏳ Rule to choose on spoken runs (`SAME_AUDIO.md` §5, §6) |
 | Verification (2026-11-07, extended 2026-11-08) | ✅ 46 of 46 benches pass in the main tree and from a clean clone (R6b, S, B1); 57 assertions, all exercised, none failing over 45 benches; 33 of 33 mutants caught (16 of R6b, 11 of S, 6 of B1), 3 more shown equivalent; extreme input exact; no RTL defect found (`VERIFICATION.md`) |
 | Paper figures (2026-11-13) | ✅ Four figures drawn from the frozen evidence (`figures/`): CPU-active cycles per hop A–E, network cycles per inference, energy by component [E], B1 against S. The freeze check fails if a plotted number no longer equals its evidence |
+| MLPerf® Tiny's own runner (2026-11-14) | ✅ MLCommons' public harness, unchanged, on the board with its own 1,000 KWS inputs and scoring (`MLPERF_TINY.md`, `EVALUATION.md` §14). Closed division: top-1 90.1 % (unverified), every output equal to TFLite Micro's; 197.902 inferences/s (unverified), 67,908 sequencer cycles each. Open division (raw audio, HopCIM's integer MFCC): top-1 90.5 % (unverified), every output equal to the golden model's; 21.798 inferences/s (unverified). Not submitted: only MLCommons members can, so every score carries "unverified" and *Result not verified by MLCommons Association.* |
+| Public comparisons (2026-11-14) | ✅ MLPerf Tiny's 75 published KWS results set beside HopCIM's, cycles per inference at each stated clock (`MLPERF_TINY.md` §8): 77.6 k for HopCIM against 134 k for Syntiant's accelerator, 32–602 k for fpgaConvNet's FPGA designs, 0.86–30.4 M for CPUs and DSPs; never an energy comparison. ✅ A public CPU-only baseline under the same runner, board, clock and bitstream (`MLPERF_TINY.md` §9): TensorFlow Lite Micro on the CV32E20 (patch 0005 gives the S bitstream 256 KiB of RAM), top-1 90.1 %, 1,000 of 1,000 outputs equal to TFLite Micro's, 0.204 inferences/s (unverified): HopCIM takes 970 times fewer cycles per timed inference; TFLite Micro's reference kernels are 1.57 times slower than the plain-C baseline used so far. ✅ The literature table (`NOVELTY_SYSTEM.md` §3a): the six closest works and CIMR-V by platform, front-end, model kept or not, and accuracy. ✗ NM-Caesar/NM-Carus on X-HEEP as an equal-platform accelerator: no public RTL |
 
 ### 15.2 Next steps, in order
 
@@ -749,7 +751,10 @@ the default next step. Order set on 2026-11-13:
 6. **Energy validation.** ✅ ZigZag-IMC itself run (`ENERGY_ESTIMATE.md` §11). ⏳ A scoped open ASIC flow can replace
    the coarse digital logic; its download needs the student's approval. Everything keeps its estimate label.
 7. **Verification.** ✅ Assertions, coverage, mutation and extreme-input tests, a post-synthesis smoke test of the
-   endpoint, and the regression from a clean clone (`VERIFICATION.md`).
+   endpoint, and the regression from a clean clone (`VERIFICATION.md`). ✅ An independent harness: MLPerf® Tiny's own
+   runner, both divisions, every reported output equal to its reference (`MLPERF_TINY.md`; unverified results).
+   ✅ Public comparisons: MLPerf Tiny's published results, TensorFlow Lite Micro as the CPU-only baseline under the
+   same runner, and the literature table (`EVALUATION.md` §15).
 8. **Architecture extension.** ✅ The baseline S, built from the StreamFuse study's main finding. ✅ The digital depthwise
    unit on S (`DWU_RESULTS.md`), the default design since 2026-11-25, with S kept as the baseline. ✅ B1, one block
    of StreamFuse-B, equal to its model. ⏳ All four blocks of StreamFuse-B only if the advisor decides so. StreamFuse

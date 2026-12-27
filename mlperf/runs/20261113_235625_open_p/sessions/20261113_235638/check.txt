@@ -1,0 +1,9 @@
+session runs/20261113_235625_open_p/sessions/20261113_235638: mode p, 5 result vectors
+board output = HopCIM golden (integer MFCC) + TFLite Micro output (int8, exact): 5 of 5
+window 1: tst_000000_Stop_7.bin, 300 inferences (10 warm-up) in 13.715452 s = 21.873 inf./s, 45718.2 us each
+window 2: tst_000001_Left_2.bin, 300 inferences (10 warm-up) in 13.953694 s = 21.500 inf./s, 46512.3 us each
+window 3: tst_000002_Right_6.bin, 300 inferences (10 warm-up) in 13.762561 s = 21.798 inf./s, 45875.2 us each
+window 4: tst_000003_Up_8.bin, 300 inferences (10 warm-up) in 13.452681 s = 22.300 inf./s, 44842.3 us each
+window 5: tst_000004_On_5.bin, 300 inferences (10 warm-up) in 13.873674 s = 21.624 inf./s, 46245.6 us each
+median throughput 21.798 inf./s (45.875 ms per inference); runner's results.txt: 21.798; every window >= 10 s: True
+CHECK PASS

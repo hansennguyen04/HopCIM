@@ -1,0 +1,10 @@
+{
+ "query_id": "A1",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"digital SRAM compute-in-memory keyword spotting\", \"filter\": \"publication_year:2024-2026\", \"per_page\": 50}",
+ "accessed_utc": "2026-12-14T16:13:50+00:00",
+ "error": "",
+ "raw_file": "A1_openalex.json",
+ "http_status": 200
+}

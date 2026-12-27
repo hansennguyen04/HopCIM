@@ -1,0 +1,10 @@
+{
+ "query_id": "D5",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"formal verification equivalence checking machine learning accelerator compiler translation validation\", \"filter\": \"publication_year:2016-2026\", \"per_page\": 25}",
+ "accessed_utc": "2026-12-17T11:11:10+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D5_openalex.json"
+}

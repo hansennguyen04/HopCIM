@@ -1,0 +1,34 @@
+time	database	endpoint	query	result	file
+2026-12-25T14:24:02Z	OpenAlex	works?search=	floating gate analog compute-in-memory deep neural network	count=6587	saved=raw/openalex_q5.json
+2026-12-25T14:24:06Z	OpenAlex	works?search=	multi-level NOR flash weight storage reliability deep neural network	count=3042	saved=raw/openalex_q8.json
+2026-12-25T14:24:37Z	OpenAlex	works?search=	NOR flash in-memory computing vector matrix multiplication	count=3797	saved=raw/openalex_q2.json
+2026-12-25T14:25:03Z	OpenAlex	works?search=	flash memory keyword spotting in-memory computing	count=4140	saved=raw/openalex_q4.json
+2026-12-25T14:25:20Z	OpenAlex	works?search=	nonvolatile compute-in-memory power gating always-on	count=3992	saved=raw/openalex_q6.json
+2026-12-25T14:25:35Z	OpenAlex	works?search=	embedded flash memory scaling 28nm technology	count=1030	saved=raw/openalex_q7.json
+2026-12-25T14:26:01Z	OpenAlex	works?search=	NOR flash compute-in-memory neural network	count=18113	saved=raw/openalex_q1.json
+2026-12-25T14:26:21Z	OpenAlex	works?search=	embedded flash analog neural network inference chip	count=	saved=raw/openalex_q3.json
+2026-12-25T14:30:22Z	SemanticScholar	paper/search	(7 queries: NOR flash computing-in-memory; flash IMC keyword spotting; eFlash CIM RISC-V; NV CIM KWS always-on; nvSRAM CIM; split-gate VMM; SONOS IMC)	FAILED: HTTP 429 shared pool, 3 tries each; no key	-
+2026-12-25T14:30:35Z	Crossref	works?query.bibliographic=	NOR flash computing-in-memory keyword spotting voice	total=2070929	saved=raw/crossref_c1.json
+2026-12-25T14:30:43Z	Crossref	works?query.bibliographic=	flash-based in-memory computing SoC voice recognition	total=10667499	saved=raw/crossref_c2.json
+2026-12-25T14:30:50Z	Crossref	works?query.bibliographic=	eFlash compute-in-memory RISC-V vector processing	total=2176048	saved=raw/crossref_c3.json
+2026-12-25T14:30:56Z	Crossref	works?query.bibliographic=	embedded NOR flash mixed-signal neuromorphic classifier	total=1453839	saved=raw/crossref_c4.json
+2026-12-25T14:31:03Z	Crossref	works?query.bibliographic=	nonvolatile SRAM compute-in-memory power-off	total=2649834	saved=raw/crossref_c5.json
+2026-12-25T14:31:09Z	Crossref	works?query.bibliographic=	nonvolatile compute-in-memory macro keyword spotting	total=638831	saved=raw/crossref_c6.json
+2026-12-25T14:31:18Z	Crossref	works?query.bibliographic=	analog compute-in-memory always-on keyword spotting	total=675197	saved=raw/crossref_c7.json
+2026-12-25T14:34:12Z	arXiv	api/query	all:"NOR flash" AND (all:"in-memory" OR all:"compute-in-memory")	see raw/arxiv_a1.json	saved=raw/arxiv_a1.xml
+2026-12-26T14:01:55Z	OpenAlex	works?search=	digital computing-in-memory NOR flash	count=24990	saved=raw/openalex_d1.json
+2026-12-26T14:02:12Z	OpenAlex	works?search=	fully digital compute-in-memory non-volatile memory	count=44511	saved=raw/openalex_d2.json
+2026-12-26T14:02:35Z	OpenAlex	works?search=	NOR flash digital in-memory computing sense amplifier multiply accumulate	count=690	saved=raw/openalex_d3.json
+2026-12-26T14:02:51Z	OpenAlex	works?search=	near-memory computing embedded flash neural network accelerator	count=4022	saved=raw/openalex_d4.json
+2026-12-26T14:03:08Z	OpenAlex	works?search=	STT-MRAM near-memory computing macro edge AI	count=348	saved=raw/openalex_d5.json
+2026-12-26T14:03:30Z	OpenAlex	works?search=	in-flash bulk bitwise operations NAND flash	count=271	saved=raw/openalex_d6.json
+2026-12-26T14:03:46Z	OpenAlex	works?search=	SONOS computing-in-memory macro	count=1277	saved=raw/openalex_d7.json
+2026-12-26T14:04:03Z	OpenAlex	works?search=	hybrid SRAM non-volatile memory computing-in-memory weight loading	count=1584	saved=raw/openalex_d8.json
+2026-12-26T14:05:06Z	OpenAlex	works?filter=cites:	W4379053555|W4387303191 (Hu 2023 Micromachines, Hu 2023 TVLSI)	count=20	saved=raw/openalex_d9_citing.json
+2026-12-26T14:05:40Z	Crossref	works?query.bibliographic=	digital computing-in-memory NOR flash lookup table multiplier	total=3926100	saved=raw/crossref_c8.json
+2026-12-26T14:05:50Z	Crossref	works?query.bibliographic=	nonvolatile near-memory computing macro edge AI wakeup	total=3058923	saved=raw/crossref_c9.json
+2026-12-26T14:06:02Z	Crossref	works?query.bibliographic=	digital compute-in-memory flash keyword spotting	total=1975589	saved=raw/crossref_c10.json
+2026-12-26T14:12:45Z	WebSearch	standard	w1	embedded flash macro area overhead charge pump small capacity 40nm eFlash cell size	no cell area found
+2026-12-26T14:12:45Z	WebSearch	standard	w2	digital compute-in-memory embedded NOR flash silicon measured bit-serial sense amplifier 2024 2025	no digital flash CIM silicon found
+2026-12-26T14:12:45Z	WebSearch	standard	w3	40nm SONOS embedded flash 2T cell size Infineon Cypress eCT	2T SONOS, 1.5T eCT, five extra masks; no area
+2026-12-26T14:12:45Z	WebSearch	standard	w4	SkyWater SKY130 SONOS flash cell model availability open PDK	SONOS cells with SPICE models listed

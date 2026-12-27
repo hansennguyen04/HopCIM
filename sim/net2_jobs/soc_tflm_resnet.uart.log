@@ -1,0 +1,2 @@
+TFLM ResNet8: setup 689326 cycles, arena 54364 of 57344 bytes used
+image 0: class 3 (label 3, HopCIM's class 3), outputs exact, Invoke 227382204 cycles, input copy 30789

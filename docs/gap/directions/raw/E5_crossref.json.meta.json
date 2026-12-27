@@ -1,0 +1,10 @@
+{
+ "query_id": "E5",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"integer-only requantization hardware cost accuracy approximate requantization accelerator\", \"filter\": \"from-pub-date:2016,until-pub-date:2026\", \"rows\": 25, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-17T11:15:19+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E5_crossref.json"
+}

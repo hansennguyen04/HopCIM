@@ -1,0 +1,1894 @@
+{
+ "source": "github.com/mlcommons/tiny_results_v*",
+ "commits": {
+  "v0.5": "d75aef63526dcbb30632f0529411f0219ed1003e",
+  "v0.7": "64623f41b6721bdff6d0133a524c63a003123b3b",
+  "v1.0": "c7761cf84076d601c4a0ed2ecc51e77d40696ed2",
+  "v1.1": "c32ef94d19429ef1d318e9c7a60002a4bd70e11b",
+  "v1.2": "cadb362343f559d459e7cdb8748685ba76b9eb23",
+  "v1.3": "cd605ea0981306693c9e19765a15801c776988dc"
+ },
+ "rows": [
+  {
+   "round": "v0.5",
+   "division": "closed",
+   "submitter": "reference",
+   "system": "Nucleo-L4R5ZI",
+   "board": "Nucleo-L4R5ZI",
+   "processor": "ARM\u00ae32-bit Cortex\u00ae-M4 CPU with FPU",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "TensorFlow Lite for Microcontrollers v2.3.1",
+   "median_throughput_inf_s": 5.497,
+   "latency_ms": 181.9174,
+   "top1_percent": 90.1,
+   "median_energy": "7373.704 uJ",
+   "kcycles_at_processor_clock": [
+    21830.1,
+    21830.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.5/closed/reference/results/Nucleo-L4R5ZI/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "Andes",
+   "system": "AndesCore_d25_tflite_micro_framework",
+   "board": "ADP-XC7K160/410",
+   "processor": "AndesCore\u2122 D25F, 5-stage, single-issue, RV32 IMACP",
+   "processor_mhz": [
+    60.0,
+    60.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "tflite-micro, https://github.com/tensorflow/tflite-micro.git, commit_id:a30942eb03efc379e9e80279a44e39078344e5fa",
+   "median_throughput_inf_s": 12.523,
+   "latency_ms": 79.8531,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4791.2,
+    4791.2
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/Andes/results/AndesCore_d25_tflite_micro_framework/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "Andes",
+   "system": "AndesCore_d45_tflite_micro_framework",
+   "board": "ADP-XC7K160/410",
+   "processor": "AndesCore\u2122 D45, 8-stage, dual-issue, RV32 IMACP",
+   "processor_mhz": [
+    60.0,
+    60.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "tflite-micro, https://github.com/tensorflow/tflite-micro.git, commit_id:a30942eb03efc379e9e80279a44e39078344e5fa",
+   "median_throughput_inf_s": 14.639,
+   "latency_ms": 68.3107,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4098.6,
+    4098.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/Andes/results/AndesCore_d45_tflite_micro_framework/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO-H7A3ZI-Q",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 44.863,
+   "latency_ms": 22.2901,
+   "top1_percent": 90.2,
+   "median_energy": "3713.191 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/STMicroelectronics/results/NUCLEO-H7A3ZI-Q/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO-U575ZI-Q",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 18.244,
+   "latency_ms": 54.8125,
+   "top1_percent": 90.2,
+   "median_energy": "1482.396 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/STMicroelectronics/results/NUCLEO-U575ZI-Q/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 10.241,
+   "latency_ms": 97.6467,
+   "top1_percent": 90.2,
+   "median_energy": "4635.681 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/STMicroelectronics/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "renesas",
+   "system": "EK-RA6M4",
+   "board": "EK-RA6M4",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M33 (DSP + FPU)",
+   "processor_mhz": [
+    200.0,
+    200.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 19.774,
+   "latency_ms": 50.5715,
+   "top1_percent": 90.1,
+   "median_energy": "3796.957 uJ",
+   "kcycles_at_processor_clock": [
+    10114.3,
+    10114.3
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/renesas/results/EK-RA6M4/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "renesas",
+   "system": "RX65N-Cloud-Kit",
+   "board": "RX65N-Cloud-Kit",
+   "processor": "Renesas RXv2",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 12.218,
+   "latency_ms": 81.8465,
+   "top1_percent": 90.1,
+   "median_energy": "4422.680 uJ",
+   "kcycles_at_processor_clock": [
+    9821.6,
+    9821.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/renesas/results/RX65N-Cloud-Kit/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_0v9_30mhz",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 231.788,
+   "latency_ms": 4.3143,
+   "top1_percent": 91.1,
+   "median_energy": "35.286 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/syntiant/results/syntiant_9120_0v9_30mhz/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_1v1_98mhz",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 558.359,
+   "latency_ms": 1.791,
+   "top1_percent": 91.1,
+   "median_energy": "49.587 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/closed/syntiant/results/syntiant_9120_1v1_98mhz/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "open",
+   "submitter": "Alibaba",
+   "system": "Alibaba Cloud Sinian Platform (Xuantie RISC-V)",
+   "board": "Nezha",
+   "processor": "XuanTie C906 RISC-V",
+   "processor_mhz": [
+    1000.0,
+    1000.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Sinian/CSI-NN2",
+   "median_throughput_inf_s": 832.112,
+   "latency_ms": 1.2018,
+   "top1_percent": 90.7,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    1201.8,
+    1201.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v0.7/open/Alibaba/results/Alibaba Cloud Sinian Platform (Xuantie RISC-V)/kws"
+  },
+  {
+   "round": "v0.7",
+   "division": "open",
+   "submitter": "hls4ml-finn",
+   "system": "arty-a7-100t",
+   "board": "Arty A7-100T",
+   "processor": "Microblaze",
+   "processor_mhz": [
+    86.0,
+    86.0
+   ],
+   "accelerator": "Artix-7 C7A100TCSG324-1",
+   "accelerator_mhz": [
+    100.0,
+    100.0
+   ],
+   "framework": "FINN",
+   "median_throughput_inf_s": 30151.77,
+   "latency_ms": 0.0332,
+   "top1_percent": 82.5,
+   "median_energy": "53.715 uJ",
+   "kcycles_at_processor_clock": [
+    2.9,
+    2.9
+   ],
+   "kcycles_at_accelerator_clock": [
+    3.3,
+    3.3
+   ],
+   "files": "tiny_results_v0.7/open/hls4ml-finn/results/arty-a7-100t/kws/KWS-W3A3"
+  },
+  {
+   "round": "v0.7",
+   "division": "open",
+   "submitter": "hls4ml-finn",
+   "system": "pynq-z2",
+   "board": "Xilinx Pynq Z2",
+   "processor": "ARM Cortex A9 Based",
+   "processor_mhz": [
+    650.0,
+    650.0
+   ],
+   "accelerator": "Xilinx Z-7020, XC7Z020",
+   "accelerator_mhz": [
+    100.0,
+    100.0
+   ],
+   "framework": "FINN",
+   "median_throughput_inf_s": 57268.135,
+   "latency_ms": 0.0175,
+   "top1_percent": 82.5,
+   "median_energy": "30.667 uJ",
+   "kcycles_at_processor_clock": [
+    11.4,
+    11.4
+   ],
+   "kcycles_at_accelerator_clock": [
+    1.7,
+    1.7
+   ],
+   "files": "tiny_results_v0.7/open/hls4ml-finn/results/pynq-z2/kws/KWS-W3A3"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO-H7A3ZI-Q",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 59.667,
+   "latency_ms": 16.7597,
+   "top1_percent": 90.2,
+   "median_energy": "2721.781 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/STMicroelectronics/results/NUCLEO-H7A3ZI-Q/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO-U575ZI-Q",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 22.608,
+   "latency_ms": 44.2321,
+   "top1_percent": 90.2,
+   "median_energy": "1138.534 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/STMicroelectronics/results/NUCLEO-U575ZI-Q/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 13.323,
+   "latency_ms": 75.0582,
+   "top1_percent": 90.2,
+   "median_energy": "3371.738 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/STMicroelectronics/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "B_U585I_IOT02A",
+   "board": "B_U585I_IOT02A",
+   "processor": "ARM Cortex-M33 with FPU",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine",
+   "median_throughput_inf_s": 28.219,
+   "latency_ms": 35.4371,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    5669.9,
+    5669.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/plumerai/results/B_U585I_IOT02A/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "DISCO_F746NG",
+   "board": "DISCO-F746NG",
+   "processor": "ARM Cortex-M7 with FPU",
+   "processor_mhz": [
+    216.0,
+    216.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine",
+   "median_throughput_inf_s": 52.288,
+   "latency_ms": 19.1248,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4131.0,
+    4131.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/plumerai/results/DISCO_F746NG/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "Nucleo-L4R5ZI",
+   "processor": "ARM Cortex-M4 with FPU",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine",
+   "median_throughput_inf_s": 13.955,
+   "latency_ms": 71.6589,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    8599.1,
+    8599.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/plumerai/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "cy8cproto_062_4343w",
+   "board": "CY8CPROTO-062-4343W",
+   "processor": "ARM Cortex-M4 with FPU",
+   "processor_mhz": [
+    150.0,
+    150.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine",
+   "median_throughput_inf_s": 16.287,
+   "latency_ms": 61.3987,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    9209.8,
+    9209.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/plumerai/results/cy8cproto_062_4343w/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_0v9_30mhz",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 228.982,
+   "latency_ms": 4.3672,
+   "top1_percent": 91.1,
+   "median_energy": "31.537 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/syntiant/results/syntiant_9120_0v9_30mhz/kws"
+  },
+  {
+   "round": "v1.0",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_1v1_98mhz",
+   "board": "",
+   "processor": "",
+   "processor_mhz": null,
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 675.024,
+   "latency_ms": 1.4814,
+   "top1_percent": 91.1,
+   "median_energy": "43.802 uJ",
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.0/closed/syntiant/results/syntiant_9120_1v1_98mhz/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NRF5340-DK_MICROTVM-CMSIS-NN",
+   "board": "nRF5340 DK",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M33 (DSP + FPU)",
+   "processor_mhz": [
+    128.0,
+    128.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "microTVM",
+   "median_throughput_inf_s": 13.074,
+   "latency_ms": 76.4877,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    9790.4,
+    9790.4
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NRF5340-DK_MICROTVM-CMSIS-NN/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-H7A3ZI-Q_X-CUBE-AI-7.3",
+   "board": "NUCLEO-H7A3ZI-Q",
+   "processor": "32-Bit ARM\u00ae Cortex\u00ae-M7",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 59.788,
+   "latency_ms": 16.7258,
+   "top1_percent": 90.2,
+   "median_energy": "2367.474 uJ",
+   "kcycles_at_processor_clock": [
+    4683.2,
+    4683.2
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-H7A3ZI-Q_X-CUBE-AI-7.3/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-H7A3ZI-Q_X-CUBE-AI-8.0",
+   "board": "NUCLEO-H7A3ZI-Q",
+   "processor": "32-Bit ARM\u00ae Cortex\u00ae-M7",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 60.988,
+   "latency_ms": 16.3967,
+   "top1_percent": 90.2,
+   "median_energy": "2362.103 uJ",
+   "kcycles_at_processor_clock": [
+    4591.1,
+    4591.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-H7A3ZI-Q_X-CUBE-AI-8.0/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-L4R5ZI_MICROTVM-CMSIS-NN",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "microTVM",
+   "median_throughput_inf_s": 10.019,
+   "latency_ms": 99.8104,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    11977.2,
+    11977.2
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-L4R5ZI_MICROTVM-CMSIS-NN/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-L4R5ZI_MICROTVM-NATIVE",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "microTVM",
+   "median_throughput_inf_s": 6.943,
+   "latency_ms": 144.03,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    17283.6,
+    17283.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-L4R5ZI_MICROTVM-NATIVE/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-L4R5ZI_X-CUBE-AI-7.3",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 13.381,
+   "latency_ms": 74.7328,
+   "top1_percent": 90.2,
+   "median_energy": "5627.485 uJ",
+   "kcycles_at_processor_clock": [
+    8967.9,
+    8967.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-L4R5ZI_X-CUBE-AI-7.3/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Krai",
+   "system": "NUCLEO-L4R5ZI_X-CUBE-AI-8.0",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 13.759,
+   "latency_ms": 72.6797,
+   "top1_percent": 90.2,
+   "median_energy": "5481.633 uJ",
+   "kcycles_at_processor_clock": [
+    8721.6,
+    8721.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Krai/results/NUCLEO-L4R5ZI_X-CUBE-AI-8.0/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Nuvoton",
+   "system": "NUMAKER_M467HJ-zephyr",
+   "board": "NUMAKER_M467HJ",
+   "processor": "Arm\u00ae Cortex\u00ae-M4F",
+   "processor_mhz": [
+    200.0,
+    200.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "ONNC",
+   "median_throughput_inf_s": 21.652,
+   "latency_ms": 46.1851,
+   "top1_percent": 91.4,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    9237.0,
+    9237.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Nuvoton/results/NUMAKER_M467HJ-zephyr/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_H7A3ZI_Q",
+   "board": "NUCLEO-H7A3ZI-Q",
+   "processor": "32-Bit ARM Cortex-M7",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v8.1.0",
+   "median_throughput_inf_s": 65.133,
+   "latency_ms": 15.3532,
+   "top1_percent": 90.2,
+   "median_energy": "1869.384 uJ",
+   "kcycles_at_processor_clock": [
+    4298.9,
+    4298.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/STMicroelectronics/results/NUCLEO_H7A3ZI_Q/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm Cortex-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v8.1.0",
+   "median_throughput_inf_s": 15.905,
+   "latency_ms": 62.8733,
+   "top1_percent": 90.2,
+   "median_energy": "2833.138 uJ",
+   "kcycles_at_processor_clock": [
+    7544.8,
+    7544.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/STMicroelectronics/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_U575ZI_Q",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "Arm Cortex-M33 32-bit RISC core",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v8.1.0",
+   "median_throughput_inf_s": 25.92,
+   "latency_ms": 38.5802,
+   "top1_percent": 90.2,
+   "median_energy": "1004.221 uJ",
+   "kcycles_at_processor_clock": [
+    6172.8,
+    6172.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/STMicroelectronics/results/NUCLEO_U575ZI_Q/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Skymizer",
+   "system": "NUCLEO_L4R5ZI-mbed_os",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "ONNC",
+   "median_throughput_inf_s": 12.195,
+   "latency_ms": 82.0008,
+   "top1_percent": 91.4,
+   "median_energy": "3454.848 uJ",
+   "kcycles_at_processor_clock": [
+    9840.1,
+    9840.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Skymizer/results/NUCLEO_L4R5ZI-mbed_os/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "Skymizer",
+   "system": "NUCLEO_L4R5ZI-zephyr",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "ONNC",
+   "median_throughput_inf_s": 10.679,
+   "latency_ms": 93.6417,
+   "top1_percent": 91.4,
+   "median_energy": "4747.946 uJ",
+   "kcycles_at_processor_clock": [
+    11237.0,
+    11237.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/Skymizer/results/NUCLEO_L4R5ZI-zephyr/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "DISCO_F746NG",
+   "board": "DISCO-F746NG",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    216.0,
+    216.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0",
+   "median_throughput_inf_s": 54.293,
+   "latency_ms": 18.4186,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    3978.4,
+    3978.4
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/bosch/results/DISCO_F746NG/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_G0B1RE",
+   "board": "NUCLEO-G0B1RE",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M0+",
+   "processor_mhz": [
+    64.0,
+    64.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0",
+   "median_throughput_inf_s": 1.472,
+   "latency_ms": 679.3478,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    43478.3,
+    43478.3
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/bosch/results/NUCLEO_G0B1RE/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_H7A3ZI",
+   "board": "NUCLEO-H7A3ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0",
+   "median_throughput_inf_s": 67.956,
+   "latency_ms": 14.7154,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4120.3,
+    4120.3
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/bosch/results/NUCLEO_H7A3ZI/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0",
+   "median_throughput_inf_s": 15.954,
+   "latency_ms": 62.6802,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    7521.6,
+    7521.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/bosch/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_U575ZI",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M33 (DSP + FPU)",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0",
+   "median_throughput_inf_s": 25.166,
+   "latency_ms": 39.7362,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    6357.8,
+    6357.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/bosch/results/NUCLEO_U575ZI/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "cTuning",
+   "system": "NUCLEO-L4R5ZI_MicroTVM_CMSIS_NN",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "microTVM",
+   "median_throughput_inf_s": 10.016,
+   "latency_ms": 99.8403,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    11980.8,
+    11980.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/cTuning/results/NUCLEO-L4R5ZI_MicroTVM_CMSIS_NN/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "cTuning",
+   "system": "NUCLEO-L4R5ZI_MicroTVM_Native",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "microTVM",
+   "median_throughput_inf_s": 6.943,
+   "latency_ms": 144.03,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    17283.6,
+    17283.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/cTuning/results/NUCLEO-L4R5ZI_MicroTVM_Native/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "fpgaconvnet",
+   "system": "cora-z7",
+   "board": "Cora-Z7",
+   "processor": "ARM Cortex A9 Based",
+   "processor_mhz": [
+    667.0,
+    667.0
+   ],
+   "accelerator": "XC7Z007S",
+   "accelerator_mhz": [
+    143.0,
+    143.0
+   ],
+   "framework": "fpgaConvNet (Model + Optimiser)",
+   "median_throughput_inf_s": 237.461,
+   "latency_ms": 4.2112,
+   "top1_percent": 91.0,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    2808.9,
+    2808.9
+   ],
+   "kcycles_at_accelerator_clock": [
+    602.2,
+    602.2
+   ],
+   "files": "tiny_results_v1.1/closed/fpgaconvnet/results/cora-z7/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "fpgaconvnet",
+   "system": "zedboard",
+   "board": "ZedBoard",
+   "processor": "ARM Cortex A9 Based",
+   "processor_mhz": [
+    650.0,
+    650.0
+   ],
+   "accelerator": "XC7Z020",
+   "accelerator_mhz": [
+    100.0,
+    143.0
+   ],
+   "framework": "fpgaConvNet (Model + Optimiser)",
+   "median_throughput_inf_s": 3087.887,
+   "latency_ms": 0.3238,
+   "top1_percent": 91.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    210.5,
+    210.5
+   ],
+   "kcycles_at_accelerator_clock": [
+    32.4,
+    46.3
+   ],
+   "files": "tiny_results_v1.1/closed/fpgaconvnet/results/zedboard/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "fpgaconvnet",
+   "system": "zybo",
+   "board": "ZyBo",
+   "processor": "ARM Cortex A9 Based",
+   "processor_mhz": [
+    650.0,
+    650.0
+   ],
+   "accelerator": "XC7Z010",
+   "accelerator_mhz": [
+    125.0,
+    125.0
+   ],
+   "framework": "fpgaConvNet (Model + Optimiser)",
+   "median_throughput_inf_s": 464.89,
+   "latency_ms": 2.151,
+   "top1_percent": 91.0,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    1398.2,
+    1398.2
+   ],
+   "kcycles_at_accelerator_clock": [
+    268.9,
+    268.9
+   ],
+   "files": "tiny_results_v1.1/closed/fpgaconvnet/results/zybo/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "CY8CPROTO-062-4343W",
+   "board": "CY8CPROTO-062-4343W",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    150.0,
+    150.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine 2023.05",
+   "median_throughput_inf_s": 18.497,
+   "latency_ms": 54.0628,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    8109.4,
+    8109.4
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/plumerai/results/CY8CPROTO-062-4343W/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "DISCO-F746NG",
+   "board": "DISCO-F746NG",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    216.0,
+    216.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine 2023.05",
+   "median_throughput_inf_s": 56.341,
+   "latency_ms": 17.7491,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    3833.8,
+    3833.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/plumerai/results/DISCO-F746NG/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "NUCLEO-H7A3ZI-Q",
+   "board": "NUCLEO-H7A3ZI-Q",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine 2023.05",
+   "median_throughput_inf_s": 72.141,
+   "latency_ms": 13.8617,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    3881.3,
+    3881.3
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/plumerai/results/NUCLEO-H7A3ZI-Q/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "NUCLEO-L4R5ZI",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine 2023.05",
+   "median_throughput_inf_s": 20.929,
+   "latency_ms": 47.7806,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    5733.7,
+    5733.7
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/plumerai/results/NUCLEO-L4R5ZI/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "plumerai",
+   "system": "NUCLEO-U575ZI-Q",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M33 (DSP + FPU)",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Plumerai Inference Engine 2023.05",
+   "median_throughput_inf_s": 33.286,
+   "latency_ms": 30.0427,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4806.8,
+    4806.8
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.1/closed/plumerai/results/NUCLEO-U575ZI-Q/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_0v9_30mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    30.7,
+    30.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    30.7,
+    30.7
+   ],
+   "framework": "",
+   "median_throughput_inf_s": 228.982,
+   "latency_ms": 4.3672,
+   "top1_percent": 91.1,
+   "median_energy": "31.537 uJ",
+   "kcycles_at_processor_clock": [
+    134.1,
+    134.1
+   ],
+   "kcycles_at_accelerator_clock": [
+    134.1,
+    134.1
+   ],
+   "files": "tiny_results_v1.1/closed/syntiant/results/syntiant_9120_0v9_30mhz/kws"
+  },
+  {
+   "round": "v1.1",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_1v1_98mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    98.7,
+    98.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    98.7,
+    98.7
+   ],
+   "framework": "",
+   "median_throughput_inf_s": 675.024,
+   "latency_ms": 1.4814,
+   "top1_percent": 91.1,
+   "median_energy": "43.802 uJ",
+   "kcycles_at_processor_clock": [
+    146.2,
+    146.2
+   ],
+   "kcycles_at_accelerator_clock": [
+    146.2,
+    146.2
+   ],
+   "files": "tiny_results_v1.1/closed/syntiant/results/syntiant_9120_1v1_98mhz/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "Qualcomm",
+   "system": "Snapdragon_8_Gen_3_Mobile_Platform_MTP",
+   "board": "Snapdragon 8 Gen 3 Mobile HDK",
+   "processor": "Qualcomm Kryo CPU",
+   "processor_mhz": [
+    3400.0,
+    3400.0
+   ],
+   "accelerator": "Qualcomm Sensing Hub",
+   "accelerator_mhz": null,
+   "framework": "Qualcomm AI Stack",
+   "median_throughput_inf_s": 11705.22,
+   "latency_ms": 0.0854,
+   "top1_percent": 92.6,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    290.5,
+    290.5
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/Qualcomm/results/Snapdragon_8_Gen_3_Mobile_Platform_MTP/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "Renesas",
+   "system": "EK-RA8D1",
+   "board": "EK-RA8D1",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M85",
+   "processor_mhz": [
+    480.0,
+    480.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 288.611,
+   "latency_ms": 3.4649,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    1663.1,
+    1663.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/Renesas/results/EK-RA8D1/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_H7A3ZI_Q",
+   "board": "NUCLEO-H7A3ZI-Q",
+   "processor": "32-Bit ARM Cortex-M7",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v9.0.0",
+   "median_throughput_inf_s": 88.356,
+   "latency_ms": 11.3179,
+   "top1_percent": 90.2,
+   "median_energy": "1375.599 uJ",
+   "kcycles_at_processor_clock": [
+    3169.0,
+    3169.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/STMicroelectronics/results/NUCLEO_H7A3ZI_Q/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_L4R5ZI",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm Cortex-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v9.0",
+   "median_throughput_inf_s": 23.155,
+   "latency_ms": 43.1872,
+   "top1_percent": 90.2,
+   "median_energy": "1820.454 uJ",
+   "kcycles_at_processor_clock": [
+    5182.5,
+    5182.5
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/STMicroelectronics/results/NUCLEO_L4R5ZI/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_U575ZI_Q",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "Arm Cortex-M33 32-bit RISC core",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v9.0",
+   "median_throughput_inf_s": 34.416,
+   "latency_ms": 29.0563,
+   "top1_percent": 90.2,
+   "median_energy": "656.163 uJ",
+   "kcycles_at_processor_clock": [
+    4649.0,
+    4649.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/STMicroelectronics/results/NUCLEO_U575ZI_Q/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "CY8CPROTO_062_4343W_int8",
+   "board": "CY8CPROTO-062-4343W",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    150.0,
+    150.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 18.466,
+   "latency_ms": 54.1536,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    8123.0,
+    8123.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/CY8CPROTO_062_4343W_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "DISCO_F746NG_int8",
+   "board": "DISCO-F746NG",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    216.0,
+    216.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 52.746,
+   "latency_ms": 18.9588,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4095.1,
+    4095.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/DISCO_F746NG_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_G0B1RE_int8",
+   "board": "NUCLEO-G0B1RE",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M0+",
+   "processor_mhz": [
+    64.0,
+    64.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 2.107,
+   "latency_ms": 474.6084,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    30374.9,
+    30374.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/NUCLEO_G0B1RE_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_H7A3ZI_int8",
+   "board": "NUCLEO-H7A3ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M7 (DSP + FPU)",
+   "processor_mhz": [
+    280.0,
+    280.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 68.083,
+   "latency_ms": 14.688,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    4112.6,
+    4112.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/NUCLEO_H7A3ZI_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_L4R5ZI_int8",
+   "board": "NUCLEO-L4R5ZI",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 16.623,
+   "latency_ms": 60.1576,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    7218.9,
+    7218.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/NUCLEO_L4R5ZI_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "NUCLEO_U575ZI_int8",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "32-bit Arm\u00ae Cortex\u00ae-M33 (DSP + FPU)",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 25.918,
+   "latency_ms": 38.5832,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    6173.3,
+    6173.3
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/NUCLEO_U575ZI_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "bosch",
+   "system": "RENESAS_RH850_F1KMS4_int8",
+   "board": "Renesas RH850/F1KM-S4 R7F701649",
+   "processor": "32-bit RH850G3KH2.0 ",
+   "processor_mhz": [
+    240.0,
+    240.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "Bosch Hardware-Aware Lowering Engine (HALE) version 1.0.175",
+   "median_throughput_inf_s": 15.71,
+   "latency_ms": 63.6537,
+   "top1_percent": 90.1,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    15276.9,
+    15276.9
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.2/closed/bosch/results/RENESAS_RH850_F1KMS4_int8/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_0v9_30mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    30.7,
+    30.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    30.7,
+    30.7
+   ],
+   "framework": "N/A",
+   "median_throughput_inf_s": 228.982,
+   "latency_ms": 4.3672,
+   "top1_percent": 91.1,
+   "median_energy": "31.537 uJ",
+   "kcycles_at_processor_clock": [
+    134.1,
+    134.1
+   ],
+   "kcycles_at_accelerator_clock": [
+    134.1,
+    134.1
+   ],
+   "files": "tiny_results_v1.2/closed/syntiant/results/syntiant_9120_0v9_30mhz/kws"
+  },
+  {
+   "round": "v1.2",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_1v1_98mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    98.7,
+    98.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    98.7,
+    98.7
+   ],
+   "framework": "N/A",
+   "median_throughput_inf_s": 675.024,
+   "latency_ms": 1.4814,
+   "top1_percent": 91.1,
+   "median_energy": "43.802 uJ",
+   "kcycles_at_processor_clock": [
+    146.2,
+    146.2
+   ],
+   "kcycles_at_accelerator_clock": [
+    146.2,
+    146.2
+   ],
+   "files": "tiny_results_v1.2/closed/syntiant/results/syntiant_9120_1v1_98mhz/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "Qualcomm",
+   "system": "Next_Generation_Snapdragon_Mobile_Platform_MTP",
+   "board": "Next Generation Snapdragon Mobile Platform MTP",
+   "processor": "Qualcomm Oryon CPU",
+   "processor_mhz": null,
+   "accelerator": "Qualcomm Sensing Hub",
+   "accelerator_mhz": null,
+   "framework": "Qualcomm AI Stack",
+   "median_throughput_inf_s": 15396.099,
+   "latency_ms": 0.065,
+   "top1_percent": 91.3,
+   "median_energy": null,
+   "kcycles_at_processor_clock": null,
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/Qualcomm/results/Next_Generation_Snapdragon_Mobile_Platform_MTP/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_L4R5ZI-P",
+   "board": "NUCLEO-L4R5ZI-P",
+   "processor": "32-bit Arm Cortex-M4 (DSP + FPU)",
+   "processor_mhz": [
+    120.0,
+    120.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v10.2",
+   "median_throughput_inf_s": 23.032,
+   "latency_ms": 43.4179,
+   "top1_percent": 90.2,
+   "median_energy": "1430.6681 uJ",
+   "kcycles_at_processor_clock": [
+    5210.1,
+    5210.1
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/STMicroelectronics/results/NUCLEO_L4R5ZI-P/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_U385RG_Q",
+   "board": "NUCLEO-U385RG-Q",
+   "processor": "Arm Cortex-M33 32-bit RISC core",
+   "processor_mhz": [
+    96.0,
+    96.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v10.2",
+   "median_throughput_inf_s": 20.703,
+   "latency_ms": 48.3022,
+   "top1_percent": 90.2,
+   "median_energy": "245.3412 uJ",
+   "kcycles_at_processor_clock": [
+    4637.0,
+    4637.0
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/STMicroelectronics/results/NUCLEO_U385RG_Q/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_U3C5ZIT6_Q",
+   "board": "NUCLEO-U3C5ZIT6-Q",
+   "processor": "Arm Cortex-M33 32-bit RISC core",
+   "processor_mhz": [
+    96.0,
+    96.0
+   ],
+   "accelerator": "DSP Co-processor",
+   "accelerator_mhz": [
+    96.0,
+    96.0
+   ],
+   "framework": "STEDGE-AI Internal version",
+   "median_throughput_inf_s": 60.492,
+   "latency_ms": 16.5311,
+   "top1_percent": 90.2,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    1587.0,
+    1587.0
+   ],
+   "kcycles_at_accelerator_clock": [
+    1587.0,
+    1587.0
+   ],
+   "files": "tiny_results_v1.3/closed/STMicroelectronics/results/NUCLEO_U3C5ZIT6_Q/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "STMicroelectronics",
+   "system": "NUCLEO_U575ZI_Q",
+   "board": "NUCLEO-U575ZI-Q",
+   "processor": "32-bit Arm Cortex-M33 (DSP + FPU)",
+   "processor_mhz": [
+    160.0,
+    160.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "X-CUBE-AI v10.2",
+   "median_throughput_inf_s": 34.489,
+   "latency_ms": 28.9948,
+   "top1_percent": 90.2,
+   "median_energy": "664.4239 uJ",
+   "kcycles_at_processor_clock": [
+    4639.2,
+    4639.2
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/STMicroelectronics/results/NUCLEO_U575ZI_Q/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "kai_jiang",
+   "system": "K1_BOARD_V1.0",
+   "board": "K1_BOARD_V1.0",
+   "processor": "RISC-V 64GCVB Core",
+   "processor_mhz": [
+    614.4,
+    614.4
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 717.296,
+   "latency_ms": 1.3941,
+   "top1_percent": 90.7,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    856.6,
+    856.6
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/kai_jiang/results/K1_BOARD_V1.0/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "kai_jiang",
+   "system": "K1_BOARD_V1.0_HIGH_FREQ",
+   "board": "K1_BOARD_V1.0_HIGH_FREQ",
+   "processor": "RISC-V 64GCVB Core",
+   "processor_mhz": [
+    1600.0,
+    1600.0
+   ],
+   "accelerator": "",
+   "accelerator_mhz": null,
+   "framework": "",
+   "median_throughput_inf_s": 1734.669,
+   "latency_ms": 0.5765,
+   "top1_percent": 90.7,
+   "median_energy": null,
+   "kcycles_at_processor_clock": [
+    922.4,
+    922.4
+   ],
+   "kcycles_at_accelerator_clock": null,
+   "files": "tiny_results_v1.3/closed/kai_jiang/results/K1_BOARD_V1.0_HIGH_FREQ/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_0v9_30mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    30.7,
+    30.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    30.7,
+    30.7
+   ],
+   "framework": "N/A",
+   "median_throughput_inf_s": 228.982,
+   "latency_ms": 4.3672,
+   "top1_percent": 91.1,
+   "median_energy": "31.537 uJ",
+   "kcycles_at_processor_clock": [
+    134.1,
+    134.1
+   ],
+   "kcycles_at_accelerator_clock": [
+    134.1,
+    134.1
+   ],
+   "files": "tiny_results_v1.3/closed/syntiant/results/syntiant_9120_0v9_30mhz/kws"
+  },
+  {
+   "round": "v1.3",
+   "division": "closed",
+   "submitter": "syntiant",
+   "system": "syntiant_9120_1v1_98mhz",
+   "board": "NDP9120",
+   "processor": "HiFi3 + M0",
+   "processor_mhz": [
+    98.7,
+    98.7
+   ],
+   "accelerator": "Syntiant Core 2",
+   "accelerator_mhz": [
+    98.7,
+    98.7
+   ],
+   "framework": "N/A",
+   "median_throughput_inf_s": 675.024,
+   "latency_ms": 1.4814,
+   "top1_percent": 91.1,
+   "median_energy": "43.802 uJ",
+   "kcycles_at_processor_clock": [
+    146.2,
+    146.2
+   ],
+   "kcycles_at_accelerator_clock": [
+    146.2,
+    146.2
+   ],
+   "files": "tiny_results_v1.3/closed/syntiant/results/syntiant_9120_1v1_98mhz/kws"
+  }
+ ]
+}

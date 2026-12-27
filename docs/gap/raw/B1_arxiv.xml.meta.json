@@ -1,0 +1,10 @@
+{
+ "query_id": "B1",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"(all:\\\"RISC-V\\\" AND all:\\\"compute-in-memory\\\") AND submittedDate:[202401010000 TO 202612312359]\", \"start\": 0, \"max_results\": 50, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-14T16:16:30+00:00",
+ "error": "",
+ "raw_file": "B1_arxiv.xml",
+ "http_status": 200
+}

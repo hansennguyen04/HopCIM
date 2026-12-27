@@ -1,0 +1,10 @@
+{
+ "query_id": "D4",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"bit-exact deployment quantized neural network accelerator numerical mismatch validation\", \"filter\": \"from-pub-date:2016,until-pub-date:2026\", \"rows\": 25, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-17T11:11:05+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D4_crossref.json"
+}

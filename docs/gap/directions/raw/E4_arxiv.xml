@@ -1,0 +1,802 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/bRqKEOI9G3f4pCtzm4T3J1vlPls</id>
+  <title>arXiv Query: search_query=( (all:"duty-cycled" OR all:"duty cycling" OR all:"idle power" OR all:"idle energy") AND all:inference AND (all:accelerator OR all:TinyML) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:14:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22duty-cycled%22+OR+(all:%22duty+cycling%22+OR+(all:%22idle+power%22+OR+all:%22idle+energy%22)))+AND+(all:inference+AND+(all:accelerator+OR+all:TinyML)))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1904.08986v2</id>
+    <title>FPGA-accelerated machine learning inference as a service for particle physics computing</title>
+    <updated>2019-10-16T17:50:52Z</updated>
+    <link href="https://arxiv.org/abs/1904.08986v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.08986v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>New heterogeneous computing paradigms on dedicated hardware with increased parallelization, such as Field Programmable Gate Arrays (FPGAs), offer exciting solutions with large potential gains. The growing applications of machine learning algorithms in particle physics for simulation, reconstruction, and analysis are naturally deployed on such platforms. We demonstrate that the acceleration of machine learning inference as a web service represents a heterogeneous computing solution for particle physics experiments that potentially requires minimal modification to the current computing model. As examples, we retrain the ResNet-50 convolutional neural network to demonstrate state-of-the-art performance for top quark jet tagging at the LHC and apply a ResNet-50 model with transfer learning for neutrino event classification. Using Project Brainwave by Microsoft to accelerate the ResNet-50 image classification model, we achieve average inference times of 60 (10) milliseconds with our experimental physics software framework using Brainwave as a cloud (edge or on-premises) service, representing an improvement by a factor of approximately 30 (175) in model inference latency over traditional CPU inference in current experimental hardware. A single FPGA service accessed by many CPUs achieves a throughput of 600--700 inferences per second using an image batch of one, comparable to large batch-size GPU throughput and significantly better than small batch-size GPU throughput. Deployed as an edge or cloud service for the particle physics computing model, coprocessor accelerators can have a higher duty cycle and are potentially much more cost-effective.</summary>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-18T19:47:12Z</published>
+    <arxiv:comment>16 pages, 14 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.data-an"/>
+    <arxiv:journal_ref>Comput Softw Big Sci (2019) 3: 13</arxiv:journal_ref>
+    <author>
+      <name>Javier Duarte</name>
+    </author>
+    <author>
+      <name>Philip Harris</name>
+    </author>
+    <author>
+      <name>Scott Hauck</name>
+    </author>
+    <author>
+      <name>Burt Holzman</name>
+    </author>
+    <author>
+      <name>Shih-Chieh Hsu</name>
+    </author>
+    <author>
+      <name>Sergo Jindariani</name>
+    </author>
+    <author>
+      <name>Suffian Khan</name>
+    </author>
+    <author>
+      <name>Benjamin Kreis</name>
+    </author>
+    <author>
+      <name>Brian Lee</name>
+    </author>
+    <author>
+      <name>Mia Liu</name>
+    </author>
+    <author>
+      <name>Vladimir Lončar</name>
+    </author>
+    <author>
+      <name>Jennifer Ngadiuba</name>
+    </author>
+    <author>
+      <name>Kevin Pedro</name>
+    </author>
+    <author>
+      <name>Brandon Perez</name>
+    </author>
+    <author>
+      <name>Maurizio Pierini</name>
+    </author>
+    <author>
+      <name>Dylan Rankin</name>
+    </author>
+    <author>
+      <name>Nhan Tran</name>
+    </author>
+    <author>
+      <name>Matthew Trahms</name>
+    </author>
+    <author>
+      <name>Aristeidis Tsaris</name>
+    </author>
+    <author>
+      <name>Colin Versteeg</name>
+    </author>
+    <author>
+      <name>Ted W. Way</name>
+    </author>
+    <author>
+      <name>Dustin Werran</name>
+    </author>
+    <author>
+      <name>Zhenbin Wu</name>
+    </author>
+    <arxiv:doi>10.1007/s41781-019-0027-2</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s41781-019-0027-2" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.10852v1</id>
+    <title>The xPU-athalon: Quantifying the Competition of AI Acceleration</title>
+    <updated>2026-04-12T23:10:14Z</updated>
+    <link href="https://arxiv.org/abs/2604.10852v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.10852v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The push for greater efficiency in AI computation has given rise to an array of accelerator architectures that increasingly challenge the GPU's long-standing dominance. In this work, we provide a quantitative view of this evolving landscape of AI accelerators, including the Cerebras CS-3, SambaNova SN-40, Groq, Gaudi, and TPUv5e platforms, and compare against both NVIDIA (A100, H100) and AMD (MI-300X) GPUs. We evaluate key trade-offs in latency, throughput, power consumption, and energy-efficiency across both (i) end-to-end workloads and (ii) benchmarks of individual computational primitives. Notably, we find the optimal hardware platform varies across batch size, sequence length, and model size, revealing a large underlying optimization space. Our analysis includes detailed power measurements across the prefill and decode phases of LLM inference, as well as quantification of the energy cost of communication. We additionally find that Cerebras, SambaNova, and Gaudi have 10-60% higher idle power than NVIDIA and AMD GPUs, emphasizing the importance of high utilization in order to realize promised efficiency gains. Finally, we assess programmability across platforms based on our experiments with real profiled workloads, comparing the compilation times and software stack maturity required to achieve promised performance.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-12T23:10:14Z</published>
+    <arxiv:comment>Accepted to ISPASS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Alicia Golden</name>
+    </author>
+    <author>
+      <name>Carole-Jean Wu</name>
+    </author>
+    <author>
+      <name>Gu-Yeon Wei</name>
+    </author>
+    <author>
+      <name>David Brooks</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.12027v2</id>
+    <title>Idle is the New Sleep: Configuration-Aware Alternative to Powering Off FPGA-Based DL Accelerators During Inactivity</title>
+    <updated>2026-04-21T10:09:30Z</updated>
+    <link href="https://arxiv.org/abs/2407.12027v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.12027v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the rapidly evolving Internet of Things (IoT) domain, we concentrate on enhancing energy efficiency in Deep Learning accelerators on FPGA-based heterogeneous platforms, aligning with the principles of sustainable computing. Instead of focusing on the inference phase, we introduce innovative optimizations to minimize the overhead of the FPGA configuration phase. By fine-tuning configuration parameters correctly, we achieved a 40.13-fold reduction in configuration energy. Moreover, augmented with power-saving methods, our Idle-Waiting strategy outperformed the traditional On-Off strategy in duty-cycle mode for request periods up to 499.06 ms. Specifically, at a 40 ms request period within a 4147 J energy budget, this strategy extends the system lifetime to approximately 12.39x that of the On-Off strategy. Empirically validated through hardware measurements and simulations, these optimizations provide valuable insights and practical methods for achieving energy-efficient and sustainable deployments in IoT.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-28T11:22:12Z</published>
+    <arxiv:comment>15 pages, 11 figures, 3 tables, accepted by 2024 International Conference on Architecture of Computing Systems (ARCS 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Chao Qian</name>
+    </author>
+    <author>
+      <name>Christopher Cichiwskyj</name>
+    </author>
+    <author>
+      <name>Tianheng Ling</name>
+    </author>
+    <author>
+      <name>Gregor Schiele</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-031-66146-4_11</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-031-66146-4_11" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.03537v1</id>
+    <title>TinyVers: A Tiny Versatile System-on-chip with State-Retentive eMRAM for ML Inference at the Extreme Edge</title>
+    <updated>2023-01-09T17:38:41Z</updated>
+    <link href="https://arxiv.org/abs/2301.03537v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.03537v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Extreme edge devices or Internet-of-thing nodes require both ultra-low power always-on processing as well as the ability to do on-demand sampling and processing. Moreover, support for IoT applications like voice recognition, machine monitoring, etc., requires the ability to execute a wide range of ML workloads. This brings challenges in hardware design to build flexible processors operating in ultra-low power regime. This paper presents TinyVers, a tiny versatile ultra-low power ML system-on-chip to enable enhanced intelligence at the Extreme Edge. TinyVers exploits dataflow reconfiguration to enable multi-modal support and aggressive on-chip power management for duty-cycling to enable smart sensing applications. The SoC combines a RISC-V host processor, a 17 TOPS/W dataflow reconfigurable ML accelerator, a 1.7 $μ$W deep sleep wake-up controller, and an eMRAM for boot code and ML parameter retention. The SoC can perform up to 17.6 GOPS while achieving a power consumption range from 1.7 $μ$W-20 mW. Multiple ML workloads aimed for diverse applications are mapped on the SoC to showcase its flexibility and efficiency. All the models achieve 1-2 TOPS/W of energy efficiency with power consumption below 230 $μ$W in continuous operation. In a duty-cycling use case for machine monitoring, this power is reduced to below 10 $μ$W.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-09T17:38:41Z</published>
+    <arxiv:comment>Accepted in IEEE Journal of Solid-State Circuits</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Vikram Jain</name>
+    </author>
+    <author>
+      <name>Sebastian Giraldo</name>
+    </author>
+    <author>
+      <name>Jaro De Roose</name>
+    </author>
+    <author>
+      <name>Linyan Mei</name>
+    </author>
+    <author>
+      <name>Bert Boons</name>
+    </author>
+    <author>
+      <name>Marian Verhelst</name>
+    </author>
+    <arxiv:doi>10.1109/JSSC.2023.3236566</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/JSSC.2023.3236566" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.23192v1</id>
+    <title>An Energy-Proportional Multimodal and Context-Aware Vision IoT Node</title>
+    <updated>2026-08-24T12:42:33Z</updated>
+    <link href="https://arxiv.org/abs/2608.23192v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.23192v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While recent advancements in TinyML have significantly reduced the computational complexity of on-device vision pipelines, image acquisition remains a dominant contributor to system-level energy consumption and memory footprint. In vision-enabled IoT platforms, the image sensor consumes energy comparable to the inference engine, thereby offsetting algorithmic efficiency gains. Consequently, current designs face a fundamental trade-off: continuous and always-on sensing incurs prohibitive energy consumption, whereas aggressive duty cycling increases latency and risks missing transient events. This work presents an energy-proportional, context-aware vision IoT node that addresses this challenge through a heterogeneous multimodal dual-camera architecture. Detection and recognition are decoupled by combining an event-based imager operating asynchronously in an energy-efficient always-on wake-on-motion mode together with an RGB imager. Deployed on a low-power microcontroller, a novel TinyissimoYOLOv12 is introduced for efficient and accurate object detection. By activating the high-power image acquisition and processing stages only upon sparse visual triggers, the proposed architecture improves efficiency and latency, eliminating redundant sensing while maintaining continuous monitoring coverage. Experimental results demonstrate an energy consumption of only 222$μ$Wh. Upon a motion trigger, the system completes a full sense-to-report cycle-RGB acquisition, object detection across 80 classes, and LoRa telemetry-with a total energy consumption of 28.7mJ. The network achieves up to 32.3% mAP with a model size of 1 million parameters. At a 1% daily activity ratio, the platform achieves a three-month operational lifetime with a 1.85Wh battery, enabling always-on visual monitoring in a place-and-forget scenario through autonomous edge intelligence.</summary>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-24T12:42:33Z</published>
+    <arxiv:primary_category term="eess.IV"/>
+    <author>
+      <name>Julian Moosmann</name>
+    </author>
+    <author>
+      <name>Philipp Mayer</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+    <author>
+      <name>Michele Magno</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1603.01594v2</id>
+    <title>A large light-mass component of cosmic rays at 10^{17} - 10^{17.5} eV from radio observations</title>
+    <updated>2016-05-01T18:18:32Z</updated>
+    <link href="https://arxiv.org/abs/1603.01594v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1603.01594v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cosmic rays are the highest energy particles found in nature. Measurements of the mass composition of cosmic rays between 10^{17} eV and 10^{18} eV are essential to understand whether this energy range is dominated by Galactic or extragalactic sources. It has also been proposed that the astrophysical neutrino signal comes from accelerators capable of producing cosmic rays of these energies. Cosmic rays initiate cascades of secondary particles (air showers) in the atmosphere and their masses are inferred from measurements of the atmospheric depth of the shower maximum, Xmax, or the composition of shower particles reaching the ground. Current measurements suffer from either low precision, or a low duty cycle and a high energy threshold. Radio detection of cosmic rays is a rapidly developing technique, suitable for determination of Xmax with a duty cycle of in principle nearly 100%. The radiation is generated by the separation of relativistic charged particles in the geomagnetic field and a negative charge excess in the shower front. Here we report radio measurements of Xmax with a mean precision of 16 g/cm^2 between 10^{17}-10^{17.5} eV. Because of the high resolution in $Xmax we can determine the mass spectrum and find a mixed composition, containing a light mass fraction of ~80%. Unless the extragalactic component becomes significant already below 10^{17.5} eV, our measurements indicate an additional Galactic component dominating at this energy range.</summary>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-03-04T20:03:43Z</published>
+    <arxiv:comment>35 pages, 11 figures, updated version: Pierre Auger Observatory data ICRC 2015 added to Fig 2</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.HE"/>
+    <arxiv:journal_ref>Nature 531, 70 (2016)</arxiv:journal_ref>
+    <author>
+      <name>S. Buitink</name>
+      <arxiv:affiliation>Astrophysical Institute, Vrije Universiteit Brussel</arxiv:affiliation>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Corstanje</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Falcke</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Nikhef, Science Park Amsterdam</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. R. Hörandel</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+      <arxiv:affiliation>Nikhef, Science Park Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Huege</name>
+      <arxiv:affiliation>IKP, Karlsruhe Institute of Technology</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Nelles</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of California Irvine</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. P. Rachen</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Rossetto</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P . Schellart</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>O. Scholten</name>
+      <arxiv:affiliation>KVI CART, University of Groningen</arxiv:affiliation>
+      <arxiv:affiliation>Vrije Universiteit Brussel, D</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. ter Veen</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Thoudam</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. N. G. Trinh</name>
+      <arxiv:affiliation>KVI CART, University of Groningen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Anderson</name>
+      <arxiv:affiliation>Helmholtz-Zentrum Potsdam, DeutschesGeoForschungsZentrum GFZ</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Asgekar</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Shell Technology Center</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. M. Avruch</name>
+      <arxiv:affiliation>SRON Netherlands Insitute for Space Research</arxiv:affiliation>
+      <arxiv:affiliation>Kapteyn Astronomical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. E. Bell</name>
+      <arxiv:affiliation>CSIRO Australia Telescope National Facility</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. J. Bentum</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>University of Twente</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. Bernardi</name>
+      <arxiv:affiliation>Harvard-Smithsonian Center for Astrophysics</arxiv:affiliation>
+      <arxiv:affiliation>SKA South Africa</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Best</name>
+      <arxiv:affiliation>Institute for Astronomy, University of Edinburgh</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Bonafede</name>
+      <arxiv:affiliation>University of Hamburg</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. Breitling</name>
+      <arxiv:affiliation>Leibniz-Institut</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. W. Broderick</name>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Southampton</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. N. Brouw</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Kapteyn Astronomical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Brüggen</name>
+      <arxiv:affiliation>University of Hamburg</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. R. Butcher</name>
+      <arxiv:affiliation>Research School of Astronomy and Astrophysics, Australian National University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Carbone</name>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Ciardi</name>
+      <arxiv:affiliation>Max Planck Institute for Astrophysics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. E. Conway</name>
+      <arxiv:affiliation>Onsala Space Observatory, Dept. of Earth and Space Sciences, Chalmers University of Technology</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. de Gasperin</name>
+      <arxiv:affiliation>University of Hamburg</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. de Geus</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>SmarterVision BV</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Deller</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. -J. Dettmar</name>
+      <arxiv:affiliation>Astronomisches Institut der Ruhr-Universität Bochum</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. van Diepen</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Duscha</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Eislöffel</name>
+      <arxiv:affiliation>Thüringer Landessternwarte</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Engels</name>
+      <arxiv:affiliation>Hamburger Sternwarte</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. E. Enriquez</name>
+      <arxiv:affiliation>Department of Astrophysics/IMAPP, Radboud University Nijmegen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. A. Fallows</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. Fender</name>
+      <arxiv:affiliation>Astrophysics, University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Ferrari</name>
+      <arxiv:affiliation>Laboratoire Lagrange, Université Côte d'Azur</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. Frieswijk</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. A. Garrett</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Leiden Observatory, Leiden University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. M. Griessmeier</name>
+      <arxiv:affiliation>LPC2E - Universite d'Orleans/CNRS</arxiv:affiliation>
+      <arxiv:affiliation>Station de Radioastronomie de Nancay, Observatoire de Paris - CNRS/INSU</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. W. Gunst</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. P. van Haarlem</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. E. Hassall</name>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Southampton</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. Heald</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Kapteyn Astronomical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. W. T. Hessels</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Hoeft</name>
+      <arxiv:affiliation>Thüringer Landessternwarte</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Horneffer</name>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Iacobelli</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Intema</name>
+      <arxiv:affiliation>Leiden Observatory, Leiden University</arxiv:affiliation>
+      <arxiv:affiliation>National Radio Astronomy Observatory</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. Juette</name>
+      <arxiv:affiliation>Astronomisches Institut der Ruhr-Universität Bochum</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Karastergiou</name>
+      <arxiv:affiliation>Astrophysics, University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. I. Kondratiev</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Astro Space Center of the Lebedev Physical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Kramer</name>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+      <arxiv:affiliation>Jodrell Bank Center for Astrophysics, School of Physics and Astronomy, The University of Manchester</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Kuniyoshi</name>
+      <arxiv:affiliation>National Astronomical Observatory of Japan, Japan</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. Kuper</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. van Leeuwen</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. M. Loose</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Maat</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. Mann</name>
+      <arxiv:affiliation>Leibniz-Institut</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Markoff</name>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. McFadden</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. McKay-Bukowski</name>
+      <arxiv:affiliation>Sodankylä Geophysical Observatory, University of Oulu</arxiv:affiliation>
+      <arxiv:affiliation>STFC Rutherford Appleton Laboratory, Harwell Science and Innovation Campus</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. P. McKean</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Kapteyn Astronomical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mevius</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Kapteyn Astronomical Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. D. Mulcahy</name>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Southampton</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Munk</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. J. Norden</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. Orru</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Paas</name>
+      <arxiv:affiliation>Center for Information Technology</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Pandey-Pommier</name>
+      <arxiv:affiliation>Centre de Recherche Astrophysique de Lyon, Observatoire de Lyon</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. N. Pandey</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Pietka</name>
+      <arxiv:affiliation>Astrophysics, University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. Pizzo</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. G. Polatidis</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. Reich</name>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. J. A. Röttgering</name>
+      <arxiv:affiliation>Leiden Observatory, Leiden University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. M. M. Scaife</name>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Southampton</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. J. Schwarz</name>
+      <arxiv:affiliation>Fakultät für Physik, Universität Bielefeld</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Serylak</name>
+      <arxiv:affiliation>Astrophysics, University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Sluman</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>O. Smirnov</name>
+      <arxiv:affiliation>Department of Physics and Electronics, Rhodes University</arxiv:affiliation>
+      <arxiv:affiliation>SKA South Africa</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. W. Stappers</name>
+      <arxiv:affiliation>Jodrell Bank Center for Astrophysics, School of Physics and Astronomy, The University of Manchester</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Steinmetz</name>
+      <arxiv:affiliation>Leibniz-Institut</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Stewart</name>
+      <arxiv:affiliation>Astrophysics, University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Swinbank</name>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+      <arxiv:affiliation>Department of Astrophysical Sciences, Princeton University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Tagger</name>
+      <arxiv:affiliation>LPC2E - Universite d'Orleans/CNRS</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. Tang</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Tasse</name>
+      <arxiv:affiliation>Department of Physics and Electronics, Rhodes University</arxiv:affiliation>
+      <arxiv:affiliation>GEPI, Observatoire de Paris, CNRS, Université Paris Diderot</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. C. Toribio</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Leiden Observatory, Leiden University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. Vermeulen</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Vocks</name>
+      <arxiv:affiliation>Leibniz-Institut</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Vogt</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. J. van Weeren</name>
+      <arxiv:affiliation>Harvard-Smithsonian Center for Astrophysics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. A. M. J. Wijers</name>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. J. Wijnholds</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. W. Wise</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+      <arxiv:affiliation>Anton Pannekoek Institute for Astronomy, University of Amsterdam</arxiv:affiliation>
+    </author>
+    <author>
+      <name>O. Wucknitz</name>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Yatawatta</name>
+      <arxiv:affiliation>ASTRON, Netherlands Institute for Radio Astronomy</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Zarka</name>
+      <arxiv:affiliation>LESIA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. A. Zensus</name>
+      <arxiv:affiliation>Max-Planck-Institut für Radioastronomie</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1038/nature16976</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/nature16976" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.12351v1</id>
+    <title>DNN-Life: An Energy-Efficient Aging Mitigation Framework for Improving the Lifetime of On-Chip Weight Memories in Deep Neural Network Hardware Architectures</title>
+    <updated>2021-01-29T01:43:40Z</updated>
+    <link href="https://arxiv.org/abs/2101.12351v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.12351v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Negative Biased Temperature Instability (NBTI)-induced aging is one of the critical reliability threats in nano-scale devices. This paper makes the first attempt to study the NBTI aging in the on-chip weight memories of deep neural network (DNN) hardware accelerators, subjected to complex DNN workloads. We propose DNN-Life, a specialized aging analysis and mitigation framework for DNNs, which jointly exploits hardware- and software-level knowledge to improve the lifetime of a DNN weight memory with reduced energy overhead. At the software-level, we analyze the effects of different DNN quantization methods on the distribution of the bits of weight values. Based on the insights gained from this analysis, we propose a micro-architecture that employs low-cost memory-write (and read) transducers to achieve an optimal duty-cycle at run time in the weight memory cells, thereby balancing their aging. As a result, our DNN-Life framework enables efficient aging mitigation of weight memory of the given DNN hardware at minimal energy overhead during the inference process.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-29T01:43:40Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Muhammad Abdullah Hanif</name>
+    </author>
+    <author>
+      <name>Muhammad Shafique</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.04533v3</id>
+    <title>Geometric masking in AGN jets and its implications for unification and blazar physics</title>
+    <updated>2026-07-23T11:05:54Z</updated>
+    <link href="https://arxiv.org/abs/2603.04533v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.04533v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>I explore the theoretical implications of the Geometric Masking scenario for AGN Unification and the blazar sequence. In PKS 2155$-$304, GeV spectral hardening appears locked to its $\sim 1.7$ yr quasi-periodic oscillation trough, suggesting high-flux states are dominated by a soft, geometrically amplified envelope that masks an underlying hard core. While this foundational mechanism builds on observations of coexisting emission regions (Madero &amp; Domínguez 2026) and phase-locked spectral hardening (Domínguez et al. 2026), here I propose hypothetical extensions that fall outside the scope of those works. I propose that Doppler boosting preferentially enhances this soft component in closely aligned jets. This visibility bias could extend AGN Unification and introduce a geometric modulation layer to the blazar sequence. Under this speculative framework, low-flux states represent windows of geometric transparency, and misaligned systems act as naturally unmasked laboratories. Consequently, the intrinsic duty cycle of extreme acceleration in AGN jets may be higher than inferred from flux-selected observations.</summary>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-04T19:18:31Z</published>
+    <arxiv:comment>Published in Research Notes of the American Astronomical Society</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.HE"/>
+    <author>
+      <name>Alberto Domínguez</name>
+      <arxiv:affiliation>UC Madrid &amp; IPARCOS, Spain</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2001.04503v3</id>
+    <title>Detection of VHE gamma-ray transients with monitoring facilities</title>
+    <updated>2021-09-07T11:40:00Z</updated>
+    <link href="https://arxiv.org/abs/2001.04503v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.04503v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The observation of Very High Energy gamma rays (VHE, E &gt; 100 GeV) led us to the identification of extremely energetic processes and particle acceleration sites both within our Galaxy and beyond. We expect that VHE facilities, like CTA, will explore these sources with an unprecedented level of detail. However, the transient and unpredictable nature of many important processes requires the development of proper monitoring strategies, to observe them. With this study, we estimate the properties of VHE transients that can be effectively detected by monitoring facilities. We use data collected by the Fermi-LAT instrument, during its monitoring campaign, to select events that are likely associated with VHE emission. We use this sample to estimate the frequency, the luminosity and the time-scales of different transients, focusing on blazar flares and Gamma Ray Bursts (GRBs). We discuss how the balance between Field of View, sensitivity and duty cycle of an observatory affects the likelihood to detect transients that occur at the inferred rates and we conclude describing the contribution that current and near-future monitoring facilities can bring to the identification and study of VHE transient emission.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-01-13T19:18:40Z</published>
+    <arxiv:comment>8 pages, 4 figures. Published on MNRAS at https://academic.oup.com/mnras/article/497/3/3142/5891992</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <arxiv:journal_ref>MNRAS 497 (2020) 3142-3148</arxiv:journal_ref>
+    <author>
+      <name>G. La Mura</name>
+    </author>
+    <author>
+      <name>G. Chiaro</name>
+    </author>
+    <author>
+      <name>R. Conceiçao</name>
+    </author>
+    <author>
+      <name>A. De Angelis</name>
+    </author>
+    <author>
+      <name>M. Pimenta</name>
+    </author>
+    <author>
+      <name>B. Tomé</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/staa2141</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/staa2141" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.17249v1</id>
+    <title>From Compression to Deployment: Real-Time and Energy-Efficient FastGRNN on Ultra-Constrained Microcontrollers</title>
+    <updated>2026-06-15T19:49:38Z</updated>
+    <link href="https://arxiv.org/abs/2606.17249v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.17249v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The dominant trajectory of modern machine learning has been to scale up: larger models, larger accelerators, larger memory budgets. Yet a multi-year global semiconductor supply constraint and the growing energy and carbon cost of always-online inference expose the fragility of this trajectory and motivate the opposite direction: refactoring AI and ML algorithms to fit the small, ubiquitous microcontrollers already in mass production in wearables, sensors, and edge appliances. We present an end-to-end open-source reproduction of FastGRNN, a compact gated recurrent cell, deployed on two bare-metal targets: the 8-bit Arduino (ATmega328P) and the 16-bit MSP430 (no hardware multiplier; 16 KB Flash; 512 B SRAM). Our compression pipeline combines low-rank weight factorization, iterative hard-thresholding sparsity, and per-tensor Q15 post-training quantization with explicit activation calibration. The deployed model occupies 566 bytes of weights and achieves macro F1 = 0.918 (seed 0; five-seed Q15 mean 0.853+-0.107) on the HAPT test set. It matches a PyTorch reference at 100% prediction agreement across 3,399 test windows (MCU seed 0; 99.91-100% C-equivalent across five seeds). Both platforms sustain real-time 50 Hz streaming inference (9.21 ms per sample on Arduino; 13 ms on MSP430), where a 256-entry sigmoid/tanh look-up table delivers a 30.5x speedup on the multiplier-less MSP430. Four contributions extend the original FastGRNN paper: (i) cross-platform bit-equivalent deterministic inference; (ii) characterization of recurrent warm-up latency (median 74 samples, 1.48 s; worst-case 125 samples, 2.50 s over 100 test windows); (iii) a deployable look-up-table recipe for multiplier-less embedded targets; and (iv) hardware energy characterization showing 17.7 mW active inference power, &lt;0.09 mW idle power, and 96.7% energy reduction with the LUT.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-15T19:49:38Z</published>
+    <arxiv:comment>14 pages, 8 figures. Code: https://github.com/emre1998/fastgrnn-har</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Emre Can Kizilates</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.20065v2</id>
+    <title>Optical constraints on intranight variability in TeV HBLs from a two-year Asiago Schmidt monitoring campaign</title>
+    <updated>2026-10-19T18:03:56Z</updated>
+    <link href="https://arxiv.org/abs/2610.20065v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.20065v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a two-year homogeneous optical monitoring campaign of three TeV-emitting high-synchrotron-peaked BL Lac objects, 1ES 1959+650, H 1426+428, and PG 1553+113, carried out with the Asiago Schmidt 67/92 cm telescope. TeV blazars are key targets in high-energy astrophysics, relevant for relativistic jet physics, particle acceleration, multiwavelength variability studies, and, in selected cases, multimessenger programmes. In this context, dense optical monitoring provides a low-energy synchrotron tracer of jet activity over temporal baselines that are difficult to cover continuously with high-energy facilities. The dataset consists of more than 17,000 R- and I-band photometric measurements obtained over 957 source-filter observing sessions between 2024 February 1 and 2026 January 31, for a total monitoring time of about 420 h. We applied a uniform differential-photometry and classical F-test framework based on two independent comparison-star pairs. Robust IDV is detected only in H 1426+428, with 15 out of 43 analysed sessions classified as variable in the R band and 5 out of 40 in the I band. No significant IDV is detected in 1ES 1959+650 or PG 1553+113 within the adopted statistical framework. For H 1426+428, the corresponding duration-weighted duty cycles, computed using only variable sessions with a measured local characteristic timescale, are 28.0% in the R band and 7.0% in the I band. The inferred local extrapolated doubling/halving timescales are of the order of 5-15 min in the observer frame. These results indicate that rapid optical synchrotron variability in TeV HBLs is intermittent and state-dependent. They also show that robotic small- and medium-aperture optical facilities can provide valuable long-term support for high-energy monitoring programmes by supplying dense, uniform, and repeatable optical coverage.</summary>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-14T12:06:17Z</published>
+    <arxiv:comment>18 pages, 3 figures, 4 tables. Submitted for publication; currently under peer review. Metadata update only; manuscript unchanged</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.HE"/>
+    <author>
+      <name>Domenico Impiombato</name>
+    </author>
+    <author>
+      <name>Giacomo Bonnoli</name>
+    </author>
+    <author>
+      <name>Elisa Prandini</name>
+    </author>
+    <author>
+      <name>Luca Zampieri</name>
+    </author>
+    <author>
+      <name>Irene Albanese</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.04169v1</id>
+    <title>On Design Principles for Efficient Heterogeneous DRAM-PIM-GPU Systems</title>
+    <updated>2026-08-04T19:26:54Z</updated>
+    <link href="https://arxiv.org/abs/2608.04169v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.04169v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Heterogeneous DRAM-based processing-in-memory (PIM)-GPU systems promise significant efficiency gains for decode-phase large language model (LLM) inference, particularly in long-output generation, yet current design practices overlook critical factors that determine real-world performance. Through systematic evaluation of diverse architectures and workloads (OPT-7B/70B, Mamba2-2.7B/70B), we reveal three fundamental design principles: (i) static power consumption (DRAM leakage, refresh, and GPU idle power) can dominate the efficiency calculus, causing dynamic-only models to overestimate tokens/s/W by up to 3.85X for realistic deployments (Mamba2-2.7B, batch size 1, 128 input tokens, and 2,048 output tokens); (ii) decoding performance is monotonically non-decreasing with channel count across all evaluated models and workloads, generally plateauing at high channel counts for low-batch workloads; under a fixed-capacity sweep, all models instead share a common near-optimal hierarchy configuration, with substantially larger misconfiguration penalties for attention-based models; (iii) workload mapping strategies provide bounded improvements (up to 14.0%/17.4% kernel-level latency/energy reduction, up to 5.6% end-to-end gain) and are not primary bottlenecks. Significant efficiency gains require system-wide co-optimization. These principles provide design-space guidance for architects designing the next generation of memory-accelerated LLM systems.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T19:26:54Z</published>
+    <arxiv:comment>Accepted at 2026 IEEE International System-on-Chip Conference (SOCC)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Corey Lammie</name>
+    </author>
+    <author>
+      <name>Hadjer Benmeziane</name>
+    </author>
+    <author>
+      <name>William Andrew Simon</name>
+    </author>
+    <author>
+      <name>Irem Boybat</name>
+    </author>
+  </entry>
+</feed>

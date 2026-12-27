@@ -1,0 +1,5009 @@
+{
+"inputs": 1000,
+"exact": 920,
+"worst_l1": 54,
+"identical_recordings": 49,
+"td_sha256": "e9651c3df91a9bb42ef6f12381fb5aa37c535b20de99f263d18568e4fab66b78",
+"clips": {
+"tst_000000_Stop_7.bin": {
+"clip": "data/test/stop/563aa4e6_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000001_Left_2.bin": {
+"clip": "data/test/left/fb7eb481_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000002_Right_6.bin": {
+"clip": "data/test/right/18f8afd5_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000003_Up_8.bin": {
+"clip": "data/test/up/e0c782d5_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000004_On_5.bin": {
+"clip": "data/test/on/189cbabe_nohash_1.wav",
+"match": "nearest (L1 1; next 1059)",
+"samples": 16000
+},
+"tst_000005_Down_0.bin": {
+"clip": "data/test/down/b49caed3_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000006_Up_8.bin": {
+"clip": "data/test/up/c9b5ff26_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000007_Yes_9.bin": {
+"clip": "data/test/yes/beb458a4_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000008_Off_4.bin": {
+"clip": "data/test/off/ea356919_nohash_1.wav",
+"match": "nearest (L1 8; next 932)",
+"samples": 16000
+},
+"tst_000009_No_3.bin": {
+"clip": "data/test/no/0cb74144_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000010_Unknown_11.bin": {
+"clip": "data/test/_unknown_/cat_83957201_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000011_Left_2.bin": {
+"clip": "data/test/left/3d86b69a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000012_Go_1.bin": {
+"clip": "data/test/go/ca4d5368_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000013_Yes_9.bin": {
+"clip": "data/test/yes/fb7eb481_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000014_Silence_10.bin": {
+"clip": "data/test/_silence_/73.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000015_Yes_9.bin": {
+"clip": "data/test/yes/e49428d9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000016_Unknown_11.bin": {
+"clip": "data/test/_unknown_/zero_9d171fee_nohash_1.wav.wav",
+"match": "nearest (L1 20; next 1044)",
+"samples": 16000
+},
+"tst_000017_On_5.bin": {
+"clip": "data/test/on/692a88e6_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000018_Right_6.bin": {
+"clip": "data/test/right/97f4c236_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000019_Right_6.bin": {
+"clip": "data/test/right/b49caed3_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000020_On_5.bin": {
+"clip": "data/test/on/9d4bab4f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000021_Silence_10.bin": {
+"clip": "data/test/_silence_/4683.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000022_Up_8.bin": {
+"clip": "data/test/up/1fe4c891_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000023_On_5.bin": {
+"clip": "data/test/on/893705bb_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000024_Stop_7.bin": {
+"clip": "data/test/stop/85834399_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000025_Off_4.bin": {
+"clip": "data/test/off/97f4c236_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000026_On_5.bin": {
+"clip": "data/test/on/97f4c236_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000027_Left_2.bin": {
+"clip": "data/test/left/422d3197_nohash_0.wav",
+"match": "nearest (L1 8; next 685)",
+"samples": 16000
+},
+"tst_000028_Right_6.bin": {
+"clip": "data/test/right/fb7eb481_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000029_On_5.bin": {
+"clip": "data/test/on/d9e9f554_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000030_Yes_9.bin": {
+"clip": "data/test/yes/cfbedff9_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000031_Up_8.bin": {
+"clip": "data/test/up/8056e897_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000032_Right_6.bin": {
+"clip": "data/test/right/7192fddc_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000033_Stop_7.bin": {
+"clip": "data/test/stop/cd85758f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000034_On_5.bin": {
+"clip": "data/test/on/b49caed3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000035_On_5.bin": {
+"clip": "data/test/on/3b4f8f24_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000036_Yes_9.bin": {
+"clip": "data/test/yes/e1469561_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000037_Go_1.bin": {
+"clip": "data/test/go/dfdabe19_nohash_0.wav",
+"match": "nearest (L1 20; next 1258)",
+"samples": 16000
+},
+"tst_000038_Up_8.bin": {
+"clip": "data/test/up/8769c34c_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000039_Unknown_11.bin": {
+"clip": "data/test/_unknown_/forward_893705bb_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000040_Left_2.bin": {
+"clip": "data/test/left/3efef882_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000041_Unknown_11.bin": {
+"clip": "data/test/_unknown_/happy_d1a4fb3f_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000042_Left_2.bin": {
+"clip": "data/test/left/cc592808_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000043_No_3.bin": {
+"clip": "data/test/no/1b4c9b89_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000044_No_3.bin": {
+"clip": "data/test/no/cd85758f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000045_Stop_7.bin": {
+"clip": "data/test/stop/5170b77f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000046_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_893705bb_nohash_9.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000047_Down_0.bin": {
+"clip": "data/test/down/af130f12_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000048_No_3.bin": {
+"clip": "data/test/no/e0c782d5_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000049_Left_2.bin": {
+"clip": "data/test/left/c9b5ff26_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000050_Up_8.bin": {
+"clip": "data/test/up/0cb74144_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000051_Silence_10.bin": {
+"clip": "data/test/_silence_/3551.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000052_Down_0.bin": {
+"clip": "data/test/down/18f8afd5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000053_Stop_7.bin": {
+"clip": "data/test/stop/c7124b73_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000054_Left_2.bin": {
+"clip": "data/test/left/2796ac50_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000055_Left_2.bin": {
+"clip": "data/test/left/3b4f8f24_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000056_No_3.bin": {
+"clip": "data/test/no/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000057_Off_4.bin": {
+"clip": "data/test/off/91b03183_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000058_Stop_7.bin": {
+"clip": "data/test/stop/3df9a3d4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000059_Right_6.bin": {
+"clip": "data/test/right/d5b963aa_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000060_Right_6.bin": {
+"clip": "data/test/right/6f689791_nohash_0.wav",
+"match": "nearest (L1 18; next 2530)",
+"samples": 16000
+},
+"tst_000061_Right_6.bin": {
+"clip": "data/test/right/6e916de8_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000062_Up_8.bin": {
+"clip": "data/test/up/cd85758f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000063_Go_1.bin": {
+"clip": "data/test/go/c0e0f834_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000064_Yes_9.bin": {
+"clip": "data/test/yes/5ff3f9a1_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000065_No_3.bin": {
+"clip": "data/test/no/9a69672b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000066_Go_1.bin": {
+"clip": "data/test/go/db24628d_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000067_Stop_7.bin": {
+"clip": "data/test/stop/bfd26d6b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000068_On_5.bin": {
+"clip": "data/test/on/a8e25ebb_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000069_Up_8.bin": {
+"clip": "data/test/up/f2e59fea_nohash_2.wav",
+"match": "nearest (L1 6; next 1504)",
+"samples": 16000
+},
+"tst_000070_On_5.bin": {
+"clip": "data/test/on/5ff3f9a1_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000071_Yes_9.bin": {
+"clip": "data/test/yes/3f170018_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000072_On_5.bin": {
+"clip": "data/test/on/189cbabe_nohash_3.wav",
+"match": "nearest (L1 1; next 1057)",
+"samples": 16000
+},
+"tst_000073_Go_1.bin": {
+"clip": "data/test/go/1b4c9b89_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000074_Go_1.bin": {
+"clip": "data/test/go/ca48dc76_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000075_Down_0.bin": {
+"clip": "data/test/down/bb05582b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000076_Silence_10.bin": {
+"clip": "data/test/_silence_/2924.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000077_Down_0.bin": {
+"clip": "data/test/down/bfd26d6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000078_Up_8.bin": {
+"clip": "data/test/up/50033893_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000079_Down_0.bin": {
+"clip": "data/test/down/cd85758f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000080_Up_8.bin": {
+"clip": "data/test/up/9e2ce5e3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000081_Silence_10.bin": {
+"clip": "data/test/_silence_/2523.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000082_On_5.bin": {
+"clip": "data/test/on/d9e9f554_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000083_Off_4.bin": {
+"clip": "data/test/off/b83c1acf_nohash_2.wav",
+"match": "nearest (L1 8; next 1725)",
+"samples": 16000
+},
+"tst_000084_No_3.bin": {
+"clip": "data/test/no/24ad3ebe_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000085_Silence_10.bin": {
+"clip": "data/test/_silence_/58.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000086_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_2aa787cf_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000087_On_5.bin": {
+"clip": "data/test/on/7257420c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000088_Down_0.bin": {
+"clip": "data/test/down/b97c9f77_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000089_Stop_7.bin": {
+"clip": "data/test/stop/ffb86d3c_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000090_No_3.bin": {
+"clip": "data/test/no/3b4f8f24_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000091_Yes_9.bin": {
+"clip": "data/test/yes/e5e54cee_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000092_Left_2.bin": {
+"clip": "data/test/left/87070229_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000093_Go_1.bin": {
+"clip": "data/test/go/1b4c9b89_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000094_Off_4.bin": {
+"clip": "data/test/off/f2e59fea_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000095_Unknown_11.bin": {
+"clip": "data/test/_unknown_/seven_e49428d9_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000096_Left_2.bin": {
+"clip": "data/test/left/cfde27ba_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000097_Stop_7.bin": {
+"clip": "data/test/stop/b2e2773a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000098_Yes_9.bin": {
+"clip": "data/test/yes/1acc97de_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000099_Left_2.bin": {
+"clip": "data/test/left/5828dfa2_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000100_Silence_10.bin": {
+"clip": "data/test/_silence_/4352.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000101_Silence_10.bin": {
+"clip": "data/test/_silence_/2843.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000102_Off_4.bin": {
+"clip": "data/test/off/dc75148d_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000103_On_5.bin": {
+"clip": "data/test/on/e1469561_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000104_Off_4.bin": {
+"clip": "data/test/off/8fe67225_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000105_Stop_7.bin": {
+"clip": "data/test/stop/9dc1889e_nohash_0.wav",
+"match": "nearest (L1 12; next 1828)",
+"samples": 16000
+},
+"tst_000106_Stop_7.bin": {
+"clip": "data/test/stop/b97c9f77_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000107_Right_6.bin": {
+"clip": "data/test/right/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000108_No_3.bin": {
+"clip": "data/test/no/5b1db3ee_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000109_No_3.bin": {
+"clip": "data/test/no/9a69672b_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000110_Stop_7.bin": {
+"clip": "data/test/stop/e5e54cee_nohash_0.wav",
+"match": "nearest (L1 4; next 2338)",
+"samples": 16000
+},
+"tst_000111_Silence_10.bin": {
+"clip": "data/test/_silence_/4466.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000112_Go_1.bin": {
+"clip": "data/test/go/8fe67225_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000113_Silence_10.bin": {
+"clip": "data/test/_silence_/4767.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000114_No_3.bin": {
+"clip": "data/test/no/3df9a3d4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000115_Yes_9.bin": {
+"clip": "data/test/yes/6f2f57c1_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000116_Left_2.bin": {
+"clip": "data/test/left/9d4bab4f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000117_Down_0.bin": {
+"clip": "data/test/down/ca4d5368_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000118_Go_1.bin": {
+"clip": "data/test/go/a7216980_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000119_No_3.bin": {
+"clip": "data/test/no/8fe67225_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000120_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_27c30960_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000121_Go_1.bin": {
+"clip": "data/test/go/97f4c236_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000122_Right_6.bin": {
+"clip": "data/test/right/f9643d42_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000123_Right_6.bin": {
+"clip": "data/test/right/95ba4996_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000124_Stop_7.bin": {
+"clip": "data/test/stop/fdb5155e_nohash_1.wav",
+"match": "nearest (L1 22; next 787)",
+"samples": 16000
+},
+"tst_000125_No_3.bin": {
+"clip": "data/test/no/9a69672b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000126_Off_4.bin": {
+"clip": "data/test/off/4620dc14_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000127_Right_6.bin": {
+"clip": "data/test/right/c9b5ff26_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000128_On_5.bin": {
+"clip": "data/test/on/91b03183_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000129_Yes_9.bin": {
+"clip": "data/test/yes/964e8cfd_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000130_Down_0.bin": {
+"clip": "data/test/down/d0faf7e4_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000131_Off_4.bin": {
+"clip": "data/test/off/f17d21b5_nohash_1.wav",
+"match": "nearest (L1 8; next 1186)",
+"samples": 16000
+},
+"tst_000132_Yes_9.bin": {
+"clip": "data/test/yes/97f4c236_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000133_Up_8.bin": {
+"clip": "data/test/up/964e8cfd_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000134_Yes_9.bin": {
+"clip": "data/test/yes/d962e5ac_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000135_Off_4.bin": {
+"clip": "data/test/off/8625475c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000136_Yes_9.bin": {
+"clip": "data/test/yes/692a88e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000137_Unknown_11.bin": {
+"clip": "data/test/_unknown_/wow_90b94017_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000138_Left_2.bin": {
+"clip": "data/test/left/563aa4e6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000139_No_3.bin": {
+"clip": "data/test/no/18f8afd5_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000140_Go_1.bin": {
+"clip": "data/test/go/37dca74f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000141_Silence_10.bin": {
+"clip": "data/test/_silence_/1181.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000142_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_18f8afd5_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000143_Left_2.bin": {
+"clip": "data/test/left/9a69672b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000144_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_e41a903b_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000145_Up_8.bin": {
+"clip": "data/test/up/5f01c798_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000146_Yes_9.bin": {
+"clip": "data/test/yes/d5ca80c6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000147_Up_8.bin": {
+"clip": "data/test/up/f0ae7203_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000148_Off_4.bin": {
+"clip": "data/test/off/26b28ea7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000149_Left_2.bin": {
+"clip": "data/test/left/a60a09cf_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000150_Silence_10.bin": {
+"clip": "data/test/_silence_/3826.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000151_No_3.bin": {
+"clip": "data/test/no/dcb57584_nohash_0.wav",
+"match": "nearest (L1 24; next 1949)",
+"samples": 16000
+},
+"tst_000152_Unknown_11.bin": {
+"clip": "data/test/_unknown_/happy_d91a159e_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000153_Right_6.bin": {
+"clip": "data/test/right/1b4c9b89_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000154_Down_0.bin": {
+"clip": "data/test/down/5f01c798_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000155_Unknown_11.bin": {
+"clip": "data/test/_unknown_/follow_aa80f517_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000156_No_3.bin": {
+"clip": "data/test/no/ca4d5368_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000157_No_3.bin": {
+"clip": "data/test/no/189cbabe_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000158_Yes_9.bin": {
+"clip": "data/test/yes/105a0eea_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000159_Stop_7.bin": {
+"clip": "data/test/stop/d5b963aa_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000160_On_5.bin": {
+"clip": "data/test/on/bb31b82b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000161_Left_2.bin": {
+"clip": "data/test/left/8fe67225_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000162_Up_8.bin": {
+"clip": "data/test/up/9a7c1f83_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000163_On_5.bin": {
+"clip": "data/test/on/8769c34c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000164_Right_6.bin": {
+"clip": "data/test/right/d0faf7e4_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000165_Go_1.bin": {
+"clip": "data/test/go/a8e25ebb_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000166_Left_2.bin": {
+"clip": "data/test/left/bb31b82b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000167_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_f428ca69_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000168_Off_4.bin": {
+"clip": "data/test/off/37dca74f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000169_Stop_7.bin": {
+"clip": "data/test/stop/27c30960_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000170_Down_0.bin": {
+"clip": "data/test/down/370844f7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000171_Right_6.bin": {
+"clip": "data/test/right/0cb74144_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000172_Yes_9.bin": {
+"clip": "data/test/yes/ca4d5368_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000173_Stop_7.bin": {
+"clip": "data/test/stop/2fa39636_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000174_Silence_10.bin": {
+"clip": "data/test/_silence_/4431.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000175_Up_8.bin": {
+"clip": "data/test/up/84d1e469_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000176_Silence_10.bin": {
+"clip": "data/test/_silence_/1695.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000177_Off_4.bin": {
+"clip": "data/test/off/0c40e715_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000178_Yes_9.bin": {
+"clip": "data/test/yes/e41a903b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000179_Stop_7.bin": {
+"clip": "data/test/stop/97f4c236_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000180_No_3.bin": {
+"clip": "data/test/no/94de6a6a_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000181_No_3.bin": {
+"clip": "data/test/no/8ec6dab6_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000182_Yes_9.bin": {
+"clip": "data/test/yes/6f689791_nohash_0.wav",
+"match": "nearest (L1 6; next 1792)",
+"samples": 16000
+},
+"tst_000183_On_5.bin": {
+"clip": "data/test/on/f9643d42_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000184_Right_6.bin": {
+"clip": "data/test/right/e0c782d5_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000185_Unknown_11.bin": {
+"clip": "data/test/_unknown_/bird_c7124b73_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000186_Stop_7.bin": {
+"clip": "data/test/stop/f297e878_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000187_On_5.bin": {
+"clip": "data/test/on/8ec6dab6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000188_Stop_7.bin": {
+"clip": "data/test/stop/f2e59fea_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000189_Left_2.bin": {
+"clip": "data/test/left/4c6167ca_nohash_3.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000190_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_b1f8326d_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000191_Left_2.bin": {
+"clip": "data/test/left/370844f7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000192_Left_2.bin": {
+"clip": "data/test/left/d0faf7e4_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000193_No_3.bin": {
+"clip": "data/test/no/1cb788bc_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000194_On_5.bin": {
+"clip": "data/test/on/8056e897_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000195_No_3.bin": {
+"clip": "data/test/no/f9643d42_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000196_Left_2.bin": {
+"clip": "data/test/left/893705bb_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000197_Down_0.bin": {
+"clip": "data/test/down/4fd1443e_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000198_Silence_10.bin": {
+"clip": "data/test/_silence_/1953.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000199_On_5.bin": {
+"clip": "data/test/on/d9e9f554_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000200_On_5.bin": {
+"clip": "data/test/on/fce96bac_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000201_Right_6.bin": {
+"clip": "data/test/right/85d2ac4b_nohash_0.wav",
+"match": "nearest (L1 38; next 897)",
+"samples": 16000
+},
+"tst_000202_Stop_7.bin": {
+"clip": "data/test/stop/1b4c9b89_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000203_Yes_9.bin": {
+"clip": "data/test/yes/c9b5ff26_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000204_Up_8.bin": {
+"clip": "data/test/up/daf230ac_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000205_No_3.bin": {
+"clip": "data/test/no/422d3197_nohash_0.wav",
+"match": "nearest (L1 8; next 691)",
+"samples": 16000
+},
+"tst_000206_Unknown_11.bin": {
+"clip": "data/test/_unknown_/happy_1f653d27_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000207_Left_2.bin": {
+"clip": "data/test/left/8fe67225_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000208_Up_8.bin": {
+"clip": "data/test/up/f6af2457_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000209_Down_0.bin": {
+"clip": "data/test/down/5c8af87a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000210_Left_2.bin": {
+"clip": "data/test/left/c7dc7278_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000211_Down_0.bin": {
+"clip": "data/test/down/5c8af87a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000212_No_3.bin": {
+"clip": "data/test/no/bfd26d6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000213_Left_2.bin": {
+"clip": "data/test/left/26b28ea7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000214_Silence_10.bin": {
+"clip": "data/test/_silence_/973.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000215_Unknown_11.bin": {
+"clip": "data/test/_unknown_/house_cd85758f_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000216_Silence_10.bin": {
+"clip": "data/test/_silence_/2506.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000217_Off_4.bin": {
+"clip": "data/test/off/8fe52b97_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000218_Unknown_11.bin": {
+"clip": "data/test/_unknown_/marvin_4f8ef132_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000219_Unknown_11.bin": {
+"clip": "data/test/_unknown_/seven_8a325749_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000220_Silence_10.bin": {
+"clip": "data/test/_silence_/3176.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000221_Up_8.bin": {
+"clip": "data/test/up/a6f2fd71_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000222_On_5.bin": {
+"clip": "data/test/on/5c8af87a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000223_Up_8.bin": {
+"clip": "data/test/up/1b4c9b89_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000224_On_5.bin": {
+"clip": "data/test/on/893705bb_nohash_6.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000225_Go_1.bin": {
+"clip": "data/test/go/ca4d5368_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000226_Unknown_11.bin": {
+"clip": "data/test/_unknown_/one_a6f2fd71_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000227_On_5.bin": {
+"clip": "data/test/on/e0c782d5_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000228_Off_4.bin": {
+"clip": "data/test/off/ca4d5368_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000229_Right_6.bin": {
+"clip": "data/test/right/e1469561_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000230_Yes_9.bin": {
+"clip": "data/test/yes/283d7a53_nohash_0.wav",
+"match": "nearest (L1 16; next 1080)",
+"samples": 16000
+},
+"tst_000231_Off_4.bin": {
+"clip": "data/test/off/3b4f8f24_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000232_No_3.bin": {
+"clip": "data/test/no/84d1e469_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000233_Right_6.bin": {
+"clip": "data/test/right/44715c1c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000234_Yes_9.bin": {
+"clip": "data/test/yes/5f814c23_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000235_Right_6.bin": {
+"clip": "data/test/right/daf230ac_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000236_Right_6.bin": {
+"clip": "data/test/right/5744b6a7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000237_Down_0.bin": {
+"clip": "data/test/down/68dd409e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000238_Go_1.bin": {
+"clip": "data/test/go/db24628d_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000239_No_3.bin": {
+"clip": "data/test/no/d962e5ac_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000240_Left_2.bin": {
+"clip": "data/test/left/964e8cfd_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000241_Off_4.bin": {
+"clip": "data/test/off/c7dc7278_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000242_Go_1.bin": {
+"clip": "data/test/go/0f250098_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000243_Yes_9.bin": {
+"clip": "data/test/yes/8c7f81df_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000244_Down_0.bin": {
+"clip": "data/test/down/692a88e6_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000245_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_15.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000246_Go_1.bin": {
+"clip": "data/test/go/26b28ea7_nohash_1.wav",
+"match": "nearest (L1 4; next 2010)",
+"samples": 16000
+},
+"tst_000247_Left_2.bin": {
+"clip": "data/test/left/3b4f8f24_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000248_On_5.bin": {
+"clip": "data/test/on/b83c1acf_nohash_5.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000249_Right_6.bin": {
+"clip": "data/test/right/9a7c1f83_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000250_No_3.bin": {
+"clip": "data/test/no/2d82a556_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000251_On_5.bin": {
+"clip": "data/test/on/f292725f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000252_No_3.bin": {
+"clip": "data/test/no/4c6167ca_nohash_3.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000253_Left_2.bin": {
+"clip": "data/test/left/e5e54cee_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000254_Left_2.bin": {
+"clip": "data/test/left/837a0f64_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000255_Up_8.bin": {
+"clip": "data/test/up/5c8af87a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000256_Unknown_11.bin": {
+"clip": "data/test/_unknown_/nine_6b889021_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000257_Off_4.bin": {
+"clip": "data/test/off/837a0f64_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000258_Off_4.bin": {
+"clip": "data/test/off/3659fc1c_nohash_1.wav",
+"match": "nearest (L1 18; next 1156)",
+"samples": 16000
+},
+"tst_000259_Down_0.bin": {
+"clip": "data/test/down/0cb74144_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000260_Up_8.bin": {
+"clip": "data/test/up/ca4d5368_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000261_Stop_7.bin": {
+"clip": "data/test/stop/e0c782d5_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000262_Yes_9.bin": {
+"clip": "data/test/yes/964e8cfd_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000263_Up_8.bin": {
+"clip": "data/test/up/d0faf7e4_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000264_On_5.bin": {
+"clip": "data/test/on/5ff3f9a1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000265_Go_1.bin": {
+"clip": "data/test/go/8769c34c_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000266_Yes_9.bin": {
+"clip": "data/test/yes/c22d3f18_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000267_On_5.bin": {
+"clip": "data/test/on/8fe52b97_nohash_0.wav",
+"match": "nearest (L1 24; next 1016)",
+"samples": 16000
+},
+"tst_000268_Off_4.bin": {
+"clip": "data/test/off/893705bb_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000269_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_c9b5ff26_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000270_Off_4.bin": {
+"clip": "data/test/off/c7dc7278_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000271_Off_4.bin": {
+"clip": "data/test/off/bb31b82b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000272_Silence_10.bin": {
+"clip": "data/test/_silence_/3314.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000273_Yes_9.bin": {
+"clip": "data/test/yes/e41a903b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000274_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_7192fddc_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000275_Yes_9.bin": {
+"clip": "data/test/yes/fa446c16_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000276_Silence_10.bin": {
+"clip": "data/test/_silence_/3595.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000277_Right_6.bin": {
+"clip": "data/test/right/3b4f8f24_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000278_No_3.bin": {
+"clip": "data/test/no/692a88e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000279_Go_1.bin": {
+"clip": "data/test/go/1acc97de_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000280_Silence_10.bin": {
+"clip": "data/test/_silence_/4424.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000281_Right_6.bin": {
+"clip": "data/test/right/7e1054e7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000282_Right_6.bin": {
+"clip": "data/test/right/ca4d5368_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000283_Down_0.bin": {
+"clip": "data/test/down/d5ca80c6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000284_Go_1.bin": {
+"clip": "data/test/go/c7124b73_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000285_Unknown_11.bin": {
+"clip": "data/test/_unknown_/learn_220ee1ef_nohash_0.wav.wav",
+"match": "nearest (L1 54; next 705)",
+"samples": 16000
+},
+"tst_000286_Off_4.bin": {
+"clip": "data/test/off/97f4c236_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000287_Stop_7.bin": {
+"clip": "data/test/stop/18f8afd5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000288_Right_6.bin": {
+"clip": "data/test/right/3df9a3d4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000289_Up_8.bin": {
+"clip": "data/test/up/bfd26d6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000290_On_5.bin": {
+"clip": "data/test/on/1f3bece8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000291_Left_2.bin": {
+"clip": "data/test/left/c9b5ff26_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000292_Down_0.bin": {
+"clip": "data/test/down/ad6a46f1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000293_On_5.bin": {
+"clip": "data/test/on/6e916de8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000294_Silence_10.bin": {
+"clip": "data/test/_silence_/335.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000295_Right_6.bin": {
+"clip": "data/test/right/b49caed3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000296_Up_8.bin": {
+"clip": "data/test/up/63f7a489_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000297_No_3.bin": {
+"clip": "data/test/no/863880b7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000298_On_5.bin": {
+"clip": "data/test/on/fb7eb481_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000299_Go_1.bin": {
+"clip": "data/test/go/e1469561_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000300_Down_0.bin": {
+"clip": "data/test/down/af130f12_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000301_Left_2.bin": {
+"clip": "data/test/left/d962e5ac_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000302_On_5.bin": {
+"clip": "data/test/on/a6f2fd71_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000303_Down_0.bin": {
+"clip": "data/test/down/37dca74f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000304_No_3.bin": {
+"clip": "data/test/no/82b99576_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000305_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_f2e59fea_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000306_On_5.bin": {
+"clip": "data/test/on/67961766_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000307_Up_8.bin": {
+"clip": "data/test/up/d962e5ac_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000308_Right_6.bin": {
+"clip": "data/test/right/837a0f64_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000309_Yes_9.bin": {
+"clip": "data/test/yes/2d82a556_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000310_Stop_7.bin": {
+"clip": "data/test/stop/37dca74f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000311_Down_0.bin": {
+"clip": "data/test/down/beb458a4_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000312_Stop_7.bin": {
+"clip": "data/test/stop/bb05582b_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000313_Off_4.bin": {
+"clip": "data/test/off/1acc97de_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000314_On_5.bin": {
+"clip": "data/test/on/18f8afd5_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000315_Down_0.bin": {
+"clip": "data/test/down/cfbedff9_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000316_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_12.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000317_Left_2.bin": {
+"clip": "data/test/left/e0c782d5_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000318_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_893705bb_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000319_Silence_10.bin": {
+"clip": "data/test/_silence_/3941.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000320_No_3.bin": {
+"clip": "data/test/no/0c40e715_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000321_Down_0.bin": {
+"clip": "data/test/down/37dca74f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000322_Right_6.bin": {
+"clip": "data/test/right/a7216980_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000323_On_5.bin": {
+"clip": "data/test/on/422d3197_nohash_0.wav",
+"match": "nearest (L1 20; next 668)",
+"samples": 16000
+},
+"tst_000324_Go_1.bin": {
+"clip": "data/test/go/a4383927_nohash_0.wav",
+"match": "nearest (L1 46; next 1109)",
+"samples": 16000
+},
+"tst_000325_Up_8.bin": {
+"clip": "data/test/up/beb458a4_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000326_Right_6.bin": {
+"clip": "data/test/right/563aa4e6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000327_Yes_9.bin": {
+"clip": "data/test/yes/4f8ef132_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000328_On_5.bin": {
+"clip": "data/test/on/9a7c1f83_nohash_3.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000329_Down_0.bin": {
+"clip": "data/test/down/692a88e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000330_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_0ea0e2f4_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000331_Go_1.bin": {
+"clip": "data/test/go/68dd409e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000332_On_5.bin": {
+"clip": "data/test/on/863880b7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000333_Up_8.bin": {
+"clip": "data/test/up/bfd26d6b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000334_Up_8.bin": {
+"clip": "data/test/up/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000335_Unknown_11.bin": {
+"clip": "data/test/_unknown_/nine_fb7eb481_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000336_Off_4.bin": {
+"clip": "data/test/off/0d53e045_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000337_Yes_9.bin": {
+"clip": "data/test/yes/8769c34c_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000338_Unknown_11.bin": {
+"clip": "data/test/_unknown_/backward_8fe67225_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000339_Silence_10.bin": {
+"clip": "data/test/_silence_/1477.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000340_Down_0.bin": {
+"clip": "data/test/down/c7dc7278_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000341_No_3.bin": {
+"clip": "data/test/no/893705bb_nohash_4.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000342_Left_2.bin": {
+"clip": "data/test/left/beb458a4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000343_Silence_10.bin": {
+"clip": "data/test/_silence_/835.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000344_On_5.bin": {
+"clip": "data/test/on/63f7a489_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000345_Down_0.bin": {
+"clip": "data/test/down/a4e8a997_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000346_Go_1.bin": {
+"clip": "data/test/go/44260689_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000347_Left_2.bin": {
+"clip": "data/test/left/9a7c1f83_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000348_No_3.bin": {
+"clip": "data/test/no/8fe67225_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000349_Off_4.bin": {
+"clip": "data/test/off/beb458a4_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000350_Off_4.bin": {
+"clip": "data/test/off/d5b963aa_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000351_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_b49caed3_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000352_Off_4.bin": {
+"clip": "data/test/off/a7216980_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000353_Down_0.bin": {
+"clip": "data/test/down/94de6a6a_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000354_Go_1.bin": {
+"clip": "data/test/go/fb7eb481_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000355_Left_2.bin": {
+"clip": "data/test/left/4c6167ca_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000356_Up_8.bin": {
+"clip": "data/test/up/cfbedff9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000357_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_fb7eb481_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000358_Off_4.bin": {
+"clip": "data/test/off/283d7a53_nohash_0.wav",
+"match": "nearest (L1 8; next 1025)",
+"samples": 16000
+},
+"tst_000359_Go_1.bin": {
+"clip": "data/test/go/b49caed3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000360_No_3.bin": {
+"clip": "data/test/no/9a7c1f83_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000361_Go_1.bin": {
+"clip": "data/test/go/a591c2ea_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000362_Off_4.bin": {
+"clip": "data/test/off/e5e54cee_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000363_Down_0.bin": {
+"clip": "data/test/down/563aa4e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000364_Off_4.bin": {
+"clip": "data/test/off/63f7a489_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000365_Right_6.bin": {
+"clip": "data/test/right/ea37ca08_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000366_Up_8.bin": {
+"clip": "data/test/up/fdb5155e_nohash_0.wav",
+"match": "nearest (L1 22; next 639)",
+"samples": 16000
+},
+"tst_000367_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_fce96bac_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000368_Right_6.bin": {
+"clip": "data/test/right/7257420c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000369_No_3.bin": {
+"clip": "data/test/no/62ff07ef_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000370_Yes_9.bin": {
+"clip": "data/test/yes/27c30960_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000371_Yes_9.bin": {
+"clip": "data/test/yes/2796ac50_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000372_No_3.bin": {
+"clip": "data/test/no/a2473d62_nohash_1.wav",
+"match": "nearest (L1 4; next 1282)",
+"samples": 16000
+},
+"tst_000373_Go_1.bin": {
+"clip": "data/test/go/5ff3f9a1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000374_Right_6.bin": {
+"clip": "data/test/right/94de6a6a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000375_Yes_9.bin": {
+"clip": "data/test/yes/c7124b73_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000376_Silence_10.bin": {
+"clip": "data/test/_silence_/4427.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000377_Go_1.bin": {
+"clip": "data/test/go/43fc47a7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000378_Go_1.bin": {
+"clip": "data/test/go/a80f9f53_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000379_Go_1.bin": {
+"clip": "data/test/go/cd85758f_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000380_Left_2.bin": {
+"clip": "data/test/left/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000381_Up_8.bin": {
+"clip": "data/test/up/8769c34c_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000382_Stop_7.bin": {
+"clip": "data/test/stop/8056e897_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000383_Left_2.bin": {
+"clip": "data/test/left/68dd409e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000384_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_e49428d9_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000385_Down_0.bin": {
+"clip": "data/test/down/cd85758f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000386_Off_4.bin": {
+"clip": "data/test/off/37dca74f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000387_Right_6.bin": {
+"clip": "data/test/right/9a7c1f83_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000388_Silence_10.bin": {
+"clip": "data/test/_silence_/1951.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000389_Silence_10.bin": {
+"clip": "data/test/_silence_/1024.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000390_No_3.bin": {
+"clip": "data/test/no/f292725f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000391_Left_2.bin": {
+"clip": "data/test/left/0cb74144_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000392_Right_6.bin": {
+"clip": "data/test/right/bb05582b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000393_On_5.bin": {
+"clip": "data/test/on/aa233654_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000394_Left_2.bin": {
+"clip": "data/test/left/837a0f64_nohash_2.wav",
+"match": "nearest (L1 2; next 1873)",
+"samples": 16000
+},
+"tst_000395_Left_2.bin": {
+"clip": "data/test/left/c7dc7278_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000396_Off_4.bin": {
+"clip": "data/test/off/964e8cfd_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000397_Up_8.bin": {
+"clip": "data/test/up/189cbabe_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000398_Go_1.bin": {
+"clip": "data/test/go/3df9a3d4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000399_Up_8.bin": {
+"clip": "data/test/up/893705bb_nohash_4.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000400_Yes_9.bin": {
+"clip": "data/test/yes/1b4c9b89_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000401_Stop_7.bin": {
+"clip": "data/test/stop/ffb86d3c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000402_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_c22d3f18_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000403_Stop_7.bin": {
+"clip": "data/test/stop/43fc47a7_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000404_Yes_9.bin": {
+"clip": "data/test/yes/e0c782d5_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000405_Stop_7.bin": {
+"clip": "data/test/stop/4f8ef132_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000406_Go_1.bin": {
+"clip": "data/test/go/85d2ac4b_nohash_0.wav",
+"match": "nearest (L1 28; next 864)",
+"samples": 16000
+},
+"tst_000407_Go_1.bin": {
+"clip": "data/test/go/91b03183_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000408_Silence_10.bin": {
+"clip": "data/test/_silence_/4102.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000409_Stop_7.bin": {
+"clip": "data/test/stop/ffa76c4a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000410_Off_4.bin": {
+"clip": "data/test/off/d056d4d8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000411_Go_1.bin": {
+"clip": "data/test/go/893705bb_nohash_4.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000412_Yes_9.bin": {
+"clip": "data/test/yes/e41a903b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000413_On_5.bin": {
+"clip": "data/test/on/6e916de8_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000414_Down_0.bin": {
+"clip": "data/test/down/f2e59fea_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000415_Off_4.bin": {
+"clip": "data/test/off/1acc97de_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000416_Down_0.bin": {
+"clip": "data/test/down/3b4f8f24_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000417_Silence_10.bin": {
+"clip": "data/test/_silence_/924.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000418_Up_8.bin": {
+"clip": "data/test/up/653a48f5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000419_Right_6.bin": {
+"clip": "data/test/right/3d86b69a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000420_Left_2.bin": {
+"clip": "data/test/left/9a7c1f83_nohash_0.wav",
+"match": "exact, one of 3 identical recordings",
+"samples": 16000
+},
+"tst_000421_Silence_10.bin": {
+"clip": "data/test/_silence_/2655.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000422_Left_2.bin": {
+"clip": "data/test/left/95ba4996_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000423_Stop_7.bin": {
+"clip": "data/test/stop/cfbedff9_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000424_Down_0.bin": {
+"clip": "data/test/down/e41a903b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000425_Right_6.bin": {
+"clip": "data/test/right/8494fba8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000426_Yes_9.bin": {
+"clip": "data/test/yes/0cb74144_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000427_Unknown_11.bin": {
+"clip": "data/test/_unknown_/visual_91b03183_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000428_Stop_7.bin": {
+"clip": "data/test/stop/9a7c1f83_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000429_Stop_7.bin": {
+"clip": "data/test/stop/ffb86d3c_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000430_Stop_7.bin": {
+"clip": "data/test/stop/63f7a489_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000431_Off_4.bin": {
+"clip": "data/test/off/ea356919_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000432_Up_8.bin": {
+"clip": "data/test/up/dfdabe19_nohash_0.wav",
+"match": "nearest (L1 4; next 1399)",
+"samples": 16000
+},
+"tst_000433_Unknown_11.bin": {
+"clip": "data/test/_unknown_/zero_c7dc7278_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000434_Go_1.bin": {
+"clip": "data/test/go/8fe67225_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000435_Right_6.bin": {
+"clip": "data/test/right/94de6a6a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000436_Yes_9.bin": {
+"clip": "data/test/yes/5828dfa2_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000437_Go_1.bin": {
+"clip": "data/test/go/fb7eb481_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000438_No_3.bin": {
+"clip": "data/test/no/9e2ce5e3_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000439_No_3.bin": {
+"clip": "data/test/no/d5b963aa_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000440_Stop_7.bin": {
+"clip": "data/test/stop/837a0f64_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000441_Right_6.bin": {
+"clip": "data/test/right/87070229_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000442_On_5.bin": {
+"clip": "data/test/on/563aa4e6_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000443_Stop_7.bin": {
+"clip": "data/test/stop/c7dc7278_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000444_Down_0.bin": {
+"clip": "data/test/down/4845bb10_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000445_On_5.bin": {
+"clip": "data/test/on/ffa76c4a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000446_Yes_9.bin": {
+"clip": "data/test/yes/f9643d42_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000447_Go_1.bin": {
+"clip": "data/test/go/5828dfa2_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000448_Unknown_11.bin": {
+"clip": "data/test/_unknown_/happy_a7216980_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000449_Right_6.bin": {
+"clip": "data/test/right/af405b69_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000450_On_5.bin": {
+"clip": "data/test/on/bfd26d6b_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000451_Stop_7.bin": {
+"clip": "data/test/stop/3df9a3d4_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000452_Up_8.bin": {
+"clip": "data/test/up/e1469561_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000453_Left_2.bin": {
+"clip": "data/test/left/2fa39636_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000454_Off_4.bin": {
+"clip": "data/test/off/5170b77f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000455_Up_8.bin": {
+"clip": "data/test/up/4c841771_nohash_5.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000456_Yes_9.bin": {
+"clip": "data/test/yes/db24628d_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000457_On_5.bin": {
+"clip": "data/test/on/692a88e6_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000458_Go_1.bin": {
+"clip": "data/test/go/893705bb_nohash_10.wav",
+"match": "nearest (L1 1; next 1587)",
+"samples": 16000
+},
+"tst_000459_Off_4.bin": {
+"clip": "data/test/off/8056e897_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000460_Stop_7.bin": {
+"clip": "data/test/stop/26b28ea7_nohash_0.wav",
+"match": "nearest (L1 4; next 2033)",
+"samples": 16000
+},
+"tst_000461_No_3.bin": {
+"clip": "data/test/no/d962e5ac_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000462_Yes_9.bin": {
+"clip": "data/test/yes/9b3ea809_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000463_On_5.bin": {
+"clip": "data/test/on/97f4c236_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000464_Stop_7.bin": {
+"clip": "data/test/stop/370844f7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000465_Up_8.bin": {
+"clip": "data/test/up/50033893_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000466_Right_6.bin": {
+"clip": "data/test/right/283d7a53_nohash_1.wav",
+"match": "nearest (L1 20; next 983)",
+"samples": 16000
+},
+"tst_000467_Silence_10.bin": {
+"clip": "data/test/_silence_/2262.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000468_Left_2.bin": {
+"clip": "data/test/left/022cd682_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000469_Down_0.bin": {
+"clip": "data/test/down/1b4c9b89_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000470_Yes_9.bin": {
+"clip": "data/test/yes/a6f2fd71_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000471_Down_0.bin": {
+"clip": "data/test/down/beb458a4_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000472_On_5.bin": {
+"clip": "data/test/on/210f3aa9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000473_Down_0.bin": {
+"clip": "data/test/down/9a7c1f83_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000474_Silence_10.bin": {
+"clip": "data/test/_silence_/3853.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000475_Right_6.bin": {
+"clip": "data/test/right/03401e93_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000476_Down_0.bin": {
+"clip": "data/test/down/6f2f57c1_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000477_Up_8.bin": {
+"clip": "data/test/up/bb05582b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000478_Down_0.bin": {
+"clip": "data/test/down/bb31b82b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000479_Left_2.bin": {
+"clip": "data/test/left/e41a903b_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000480_Stop_7.bin": {
+"clip": "data/test/stop/68dd409e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000481_Go_1.bin": {
+"clip": "data/test/go/3b4f8f24_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000482_On_5.bin": {
+"clip": "data/test/on/c0e0f834_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000483_Off_4.bin": {
+"clip": "data/test/off/f6af2457_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000484_Yes_9.bin": {
+"clip": "data/test/yes/6736bc64_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000485_Unknown_11.bin": {
+"clip": "data/test/_unknown_/follow_63f7a489_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000486_Up_8.bin": {
+"clip": "data/test/up/2aa787cf_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000487_Yes_9.bin": {
+"clip": "data/test/yes/893705bb_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000488_On_5.bin": {
+"clip": "data/test/on/8c0e5970_nohash_0.wav",
+"match": "nearest (L1 8; next 1611)",
+"samples": 16000
+},
+"tst_000489_Up_8.bin": {
+"clip": "data/test/up/bb05582b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000490_Down_0.bin": {
+"clip": "data/test/down/80c45ed6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000491_Stop_7.bin": {
+"clip": "data/test/stop/9b3ea809_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000492_Stop_7.bin": {
+"clip": "data/test/stop/f9643d42_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000493_Yes_9.bin": {
+"clip": "data/test/yes/8769c34c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000494_Silence_10.bin": {
+"clip": "data/test/_silence_/1680.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000495_Stop_7.bin": {
+"clip": "data/test/stop/9a7c1f83_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000496_Down_0.bin": {
+"clip": "data/test/down/b83c1acf_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000497_Silence_10.bin": {
+"clip": "data/test/_silence_/3661.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000498_Left_2.bin": {
+"clip": "data/test/left/2005ca25_nohash_0.wav",
+"match": "nearest (L1 42; next 1211)",
+"samples": 16000
+},
+"tst_000499_Silence_10.bin": {
+"clip": "data/test/_silence_/2872.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000500_Yes_9.bin": {
+"clip": "data/test/yes/b97c9f77_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000501_Up_8.bin": {
+"clip": "data/test/up/fb7eb481_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000502_Left_2.bin": {
+"clip": "data/test/left/8056e897_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000503_Unknown_11.bin": {
+"clip": "data/test/_unknown_/seven_cd85758f_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000504_Go_1.bin": {
+"clip": "data/test/go/94de6a6a_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000505_Left_2.bin": {
+"clip": "data/test/left/964e8cfd_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000506_Left_2.bin": {
+"clip": "data/test/left/5e3dde6b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000507_Off_4.bin": {
+"clip": "data/test/off/c22d3f18_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000508_Go_1.bin": {
+"clip": "data/test/go/26b28ea7_nohash_2.wav",
+"match": "nearest (L1 4; next 1938)",
+"samples": 16000
+},
+"tst_000509_No_3.bin": {
+"clip": "data/test/no/9a356ab9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000510_Down_0.bin": {
+"clip": "data/test/down/837a0f64_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000511_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_dfdabe19_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000512_Silence_10.bin": {
+"clip": "data/test/_silence_/1746.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000513_On_5.bin": {
+"clip": "data/test/on/563aa4e6_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000514_Go_1.bin": {
+"clip": "data/test/go/8056e897_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000515_On_5.bin": {
+"clip": "data/test/on/5f01c798_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000516_Right_6.bin": {
+"clip": "data/test/right/4fd1443e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000517_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_837a0f64_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000518_Stop_7.bin": {
+"clip": "data/test/stop/6f2f57c1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000519_On_5.bin": {
+"clip": "data/test/on/63f7a489_nohash_0.wav",
+"match": "nearest (L1 1; next 1406)",
+"samples": 16000
+},
+"tst_000520_Down_0.bin": {
+"clip": "data/test/down/a1533da4_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000521_Go_1.bin": {
+"clip": "data/test/go/5e3dde6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000522_Down_0.bin": {
+"clip": "data/test/down/d1a4fb3f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000523_Left_2.bin": {
+"clip": "data/test/left/8769c34c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000524_Yes_9.bin": {
+"clip": "data/test/yes/1acc97de_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000525_Go_1.bin": {
+"clip": "data/test/go/4fd1443e_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000526_Down_0.bin": {
+"clip": "data/test/down/3d86b69a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000527_Up_8.bin": {
+"clip": "data/test/up/a8e25ebb_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000528_Yes_9.bin": {
+"clip": "data/test/yes/587f3271_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000529_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_a7216980_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000530_Up_8.bin": {
+"clip": "data/test/up/4c841771_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000531_Down_0.bin": {
+"clip": "data/test/down/a4e8a997_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000532_Silence_10.bin": {
+"clip": "data/test/_silence_/579.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000533_Silence_10.bin": {
+"clip": "data/test/_silence_/1929.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000534_Stop_7.bin": {
+"clip": "data/test/stop/aa80f517_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000535_Down_0.bin": {
+"clip": "data/test/down/c0e0f834_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000536_Yes_9.bin": {
+"clip": "data/test/yes/b83c1acf_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000537_Stop_7.bin": {
+"clip": "data/test/stop/37dca74f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000538_On_5.bin": {
+"clip": "data/test/on/7192fddc_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000539_Right_6.bin": {
+"clip": "data/test/right/fdb5155e_nohash_2.wav",
+"match": "nearest (L1 22; next 626)",
+"samples": 16000
+},
+"tst_000540_Stop_7.bin": {
+"clip": "data/test/stop/94de6a6a_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000541_Unknown_11.bin": {
+"clip": "data/test/_unknown_/tree_0fa1e7a9_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000542_Stop_7.bin": {
+"clip": "data/test/stop/8fe67225_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000543_Go_1.bin": {
+"clip": "data/test/go/4620dc14_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000544_Left_2.bin": {
+"clip": "data/test/left/8ea6dec6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000545_Silence_10.bin": {
+"clip": "data/test/_silence_/1845.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000546_Unknown_11.bin": {
+"clip": "data/test/_unknown_/sheila_881583a6_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000547_Go_1.bin": {
+"clip": "data/test/go/d1a4fb3f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000548_Left_2.bin": {
+"clip": "data/test/left/f9643d42_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000549_Unknown_11.bin": {
+"clip": "data/test/_unknown_/tree_4a0e2c16_nohash_0.wav.wav",
+"match": "nearest (L1 52; next 1660)",
+"samples": 16000
+},
+"tst_000550_Go_1.bin": {
+"clip": "data/test/go/37dca74f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000551_Yes_9.bin": {
+"clip": "data/test/yes/9a7c1f83_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000552_On_5.bin": {
+"clip": "data/test/on/ad6a46f1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000553_Yes_9.bin": {
+"clip": "data/test/yes/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000554_Down_0.bin": {
+"clip": "data/test/down/e9901cf0_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000555_Right_6.bin": {
+"clip": "data/test/right/d9e9f554_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000556_Silence_10.bin": {
+"clip": "data/test/_silence_/1254.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000557_Right_6.bin": {
+"clip": "data/test/right/b49caed3_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000558_Down_0.bin": {
+"clip": "data/test/down/87070229_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000559_Up_8.bin": {
+"clip": "data/test/up/db24628d_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000560_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_0d53e045_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000561_Up_8.bin": {
+"clip": "data/test/up/1acc97de_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000562_Off_4.bin": {
+"clip": "data/test/off/4fd1443e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000563_Go_1.bin": {
+"clip": "data/test/go/0487ba9b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000564_Up_8.bin": {
+"clip": "data/test/up/67961766_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000565_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000566_No_3.bin": {
+"clip": "data/test/no/cd85758f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000567_Right_6.bin": {
+"clip": "data/test/right/837a0f64_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000568_Down_0.bin": {
+"clip": "data/test/down/022cd682_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000569_Yes_9.bin": {
+"clip": "data/test/yes/aa80f517_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000570_Left_2.bin": {
+"clip": "data/test/left/893705bb_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000571_No_3.bin": {
+"clip": "data/test/no/d5b963aa_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000572_Stop_7.bin": {
+"clip": "data/test/stop/1acc97de_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000573_Down_0.bin": {
+"clip": "data/test/down/5e3dde6b_nohash_3.wav",
+"match": "nearest (L1 1; next 1319)",
+"samples": 16000
+},
+"tst_000574_Go_1.bin": {
+"clip": "data/test/go/0c40e715_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000575_Yes_9.bin": {
+"clip": "data/test/yes/37dca74f_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000576_Stop_7.bin": {
+"clip": "data/test/stop/a6f2fd71_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000577_Stop_7.bin": {
+"clip": "data/test/stop/db24628d_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000578_Down_0.bin": {
+"clip": "data/test/down/f5496439_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000579_Off_4.bin": {
+"clip": "data/test/off/893705bb_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000580_On_5.bin": {
+"clip": "data/test/on/5e3dde6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000581_Go_1.bin": {
+"clip": "data/test/go/c781f251_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000582_Yes_9.bin": {
+"clip": "data/test/yes/f6af2457_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000583_Stop_7.bin": {
+"clip": "data/test/stop/a6f2fd71_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000584_On_5.bin": {
+"clip": "data/test/on/5e3dde6b_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000585_Down_0.bin": {
+"clip": "data/test/down/8494fba8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000586_Left_2.bin": {
+"clip": "data/test/left/893705bb_nohash_7.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000587_On_5.bin": {
+"clip": "data/test/on/b83c1acf_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000588_Off_4.bin": {
+"clip": "data/test/off/f297e878_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000589_Up_8.bin": {
+"clip": "data/test/up/43fc47a7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000590_Right_6.bin": {
+"clip": "data/test/right/3cbd76a3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000591_Down_0.bin": {
+"clip": "data/test/down/37dca74f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000592_Left_2.bin": {
+"clip": "data/test/left/b97c9f77_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000593_Go_1.bin": {
+"clip": "data/test/go/e0c782d5_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000594_Left_2.bin": {
+"clip": "data/test/left/9a7c1f83_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000595_On_5.bin": {
+"clip": "data/test/on/d7467392_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000596_No_3.bin": {
+"clip": "data/test/no/91b03183_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000597_Off_4.bin": {
+"clip": "data/test/off/2fa39636_nohash_0.wav",
+"match": "nearest (L1 8; next 1058)",
+"samples": 16000
+},
+"tst_000598_Go_1.bin": {
+"clip": "data/test/go/5828dfa2_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000599_Yes_9.bin": {
+"clip": "data/test/yes/26b28ea7_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000600_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_97f4c236_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000601_Go_1.bin": {
+"clip": "data/test/go/422d3197_nohash_0.wav",
+"match": "nearest (L1 24; next 742)",
+"samples": 16000
+},
+"tst_000602_Silence_10.bin": {
+"clip": "data/test/_silence_/3441.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000603_Unknown_11.bin": {
+"clip": "data/test/_unknown_/marvin_7add4c5f_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000604_Up_8.bin": {
+"clip": "data/test/up/8769c34c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000605_Silence_10.bin": {
+"clip": "data/test/_silence_/1941.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000606_Silence_10.bin": {
+"clip": "data/test/_silence_/1156.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000607_On_5.bin": {
+"clip": "data/test/on/8625475c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000608_Stop_7.bin": {
+"clip": "data/test/stop/692a88e6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000609_Go_1.bin": {
+"clip": "data/test/go/b737ee80_nohash_1.wav",
+"match": "nearest (L1 34; next 824)",
+"samples": 16000
+},
+"tst_000610_Left_2.bin": {
+"clip": "data/test/left/95ba4996_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000611_Silence_10.bin": {
+"clip": "data/test/_silence_/4881.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000612_No_3.bin": {
+"clip": "data/test/no/03401e93_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000613_Yes_9.bin": {
+"clip": "data/test/yes/553f1a79_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000614_Right_6.bin": {
+"clip": "data/test/right/189cbabe_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000615_Unknown_11.bin": {
+"clip": "data/test/_unknown_/forward_f9643d42_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000616_Silence_10.bin": {
+"clip": "data/test/_silence_/3040.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000617_Up_8.bin": {
+"clip": "data/test/up/9d4bab4f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000618_No_3.bin": {
+"clip": "data/test/no/798f702a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000619_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_893705bb_nohash_0.wav.wav",
+"match": "nearest (L1 1; next 1428)",
+"samples": 16000
+},
+"tst_000620_Silence_10.bin": {
+"clip": "data/test/_silence_/4698.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000621_Go_1.bin": {
+"clip": "data/test/go/f9643d42_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000622_Down_0.bin": {
+"clip": "data/test/down/aa233654_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000623_No_3.bin": {
+"clip": "data/test/no/4fd1443e_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000624_Yes_9.bin": {
+"clip": "data/test/yes/5170b77f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000625_Stop_7.bin": {
+"clip": "data/test/stop/d7467392_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000626_No_3.bin": {
+"clip": "data/test/no/837a0f64_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000627_Go_1.bin": {
+"clip": "data/test/go/837a0f64_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000628_On_5.bin": {
+"clip": "data/test/on/fa446c16_nohash_0.wav",
+"match": "nearest (L1 12; next 2102)",
+"samples": 16000
+},
+"tst_000629_On_5.bin": {
+"clip": "data/test/on/94de6a6a_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000630_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_87070229_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000631_No_3.bin": {
+"clip": "data/test/no/563aa4e6_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000632_No_3.bin": {
+"clip": "data/test/no/e0c782d5_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000633_Down_0.bin": {
+"clip": "data/test/down/c518d1b1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000634_No_3.bin": {
+"clip": "data/test/no/d0faf7e4_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000635_Down_0.bin": {
+"clip": "data/test/down/8ec6dab6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000636_Up_8.bin": {
+"clip": "data/test/up/c518d1b1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000637_Go_1.bin": {
+"clip": "data/test/go/553f1a79_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000638_Right_6.bin": {
+"clip": "data/test/right/cfbedff9_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000639_On_5.bin": {
+"clip": "data/test/on/b49caed3_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000640_Right_6.bin": {
+"clip": "data/test/right/aa80f517_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000641_On_5.bin": {
+"clip": "data/test/on/5f01c798_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000642_Stop_7.bin": {
+"clip": "data/test/stop/563aa4e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000643_No_3.bin": {
+"clip": "data/test/no/bb05582b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000644_Go_1.bin": {
+"clip": "data/test/go/ea356919_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000645_On_5.bin": {
+"clip": "data/test/on/5eb5fc74_nohash_1.wav",
+"match": "nearest (L1 42; next 486)",
+"samples": 16000
+},
+"tst_000646_Off_4.bin": {
+"clip": "data/test/off/0c40e715_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000647_Yes_9.bin": {
+"clip": "data/test/yes/beb458a4_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000648_Unknown_11.bin": {
+"clip": "data/test/_unknown_/nine_4f8ef132_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000649_Unknown_11.bin": {
+"clip": "data/test/_unknown_/forward_4c6167ca_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000650_Off_4.bin": {
+"clip": "data/test/off/f2e59fea_nohash_2.wav",
+"match": "nearest (L1 4; next 2270)",
+"samples": 16000
+},
+"tst_000651_Down_0.bin": {
+"clip": "data/test/down/37dca74f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000652_No_3.bin": {
+"clip": "data/test/no/aa80f517_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000653_Up_8.bin": {
+"clip": "data/test/up/9a69672b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000654_Left_2.bin": {
+"clip": "data/test/left/d5b963aa_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000655_Right_6.bin": {
+"clip": "data/test/right/83957201_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000656_Stop_7.bin": {
+"clip": "data/test/stop/189cbabe_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000657_No_3.bin": {
+"clip": "data/test/no/6e916de8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000658_On_5.bin": {
+"clip": "data/test/on/a4383927_nohash_1.wav",
+"match": "nearest (L1 46; next 1080)",
+"samples": 16000
+},
+"tst_000659_Left_2.bin": {
+"clip": "data/test/left/412c675c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000660_Left_2.bin": {
+"clip": "data/test/left/b83c1acf_nohash_4.wav",
+"match": "nearest (L1 2; next 1773)",
+"samples": 16000
+},
+"tst_000661_Stop_7.bin": {
+"clip": "data/test/stop/8c0e5970_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000662_Off_4.bin": {
+"clip": "data/test/off/ca4d5368_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000663_Yes_9.bin": {
+"clip": "data/test/yes/e0c782d5_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000664_Down_0.bin": {
+"clip": "data/test/down/f2e59fea_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000665_Yes_9.bin": {
+"clip": "data/test/yes/03401e93_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000666_Yes_9.bin": {
+"clip": "data/test/yes/42beb5eb_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000667_No_3.bin": {
+"clip": "data/test/no/e0c782d5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000668_Silence_10.bin": {
+"clip": "data/test/_silence_/4023.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000669_Off_4.bin": {
+"clip": "data/test/off/8fe67225_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000670_No_3.bin": {
+"clip": "data/test/no/cfbedff9_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000671_Yes_9.bin": {
+"clip": "data/test/yes/9a69672b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000672_Yes_9.bin": {
+"clip": "data/test/yes/e0c782d5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000673_On_5.bin": {
+"clip": "data/test/on/bfd26d6b_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000674_Off_4.bin": {
+"clip": "data/test/off/653a48f5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000675_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_1acc97de_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000676_Silence_10.bin": {
+"clip": "data/test/_silence_/319.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000677_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_14.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000678_Up_8.bin": {
+"clip": "data/test/up/ca4d5368_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000679_Yes_9.bin": {
+"clip": "data/test/yes/a7216980_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000680_Up_8.bin": {
+"clip": "data/test/up/893705bb_nohash_10.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000681_Go_1.bin": {
+"clip": "data/test/go/d962e5ac_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000682_Yes_9.bin": {
+"clip": "data/test/yes/563aa4e6_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000683_Up_8.bin": {
+"clip": "data/test/up/d5ca80c6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000684_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000685_Down_0.bin": {
+"clip": "data/test/down/9a356ab9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000686_Yes_9.bin": {
+"clip": "data/test/yes/8769c34c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000687_Unknown_11.bin": {
+"clip": "data/test/_unknown_/wow_5744b6a7_nohash_1.wav.wav",
+"match": "nearest (L1 4; next 1112)",
+"samples": 16000
+},
+"tst_000688_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_4fd1443e_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000689_Left_2.bin": {
+"clip": "data/test/left/4fd1443e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000690_Down_0.bin": {
+"clip": "data/test/down/8ea6dec6_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000691_Up_8.bin": {
+"clip": "data/test/up/c22d3f18_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000692_Unknown_11.bin": {
+"clip": "data/test/_unknown_/sheila_cfde27ba_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000693_On_5.bin": {
+"clip": "data/test/on/d0faf7e4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000694_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_a6f2fd71_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000695_Down_0.bin": {
+"clip": "data/test/down/8fe67225_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000696_Right_6.bin": {
+"clip": "data/test/right/d962e5ac_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000697_Silence_10.bin": {
+"clip": "data/test/_silence_/1292.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000698_Go_1.bin": {
+"clip": "data/test/go/c7dc7278_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000699_Stop_7.bin": {
+"clip": "data/test/stop/d0faf7e4_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000700_Unknown_11.bin": {
+"clip": "data/test/_unknown_/zero_d0faf7e4_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000701_Right_6.bin": {
+"clip": "data/test/right/b83c1acf_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000702_Unknown_11.bin": {
+"clip": "data/test/_unknown_/five_7dc95912_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000703_Down_0.bin": {
+"clip": "data/test/down/d5ca80c6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000704_Yes_9.bin": {
+"clip": "data/test/yes/5c8af87a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000705_Silence_10.bin": {
+"clip": "data/test/_silence_/2321.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000706_Stop_7.bin": {
+"clip": "data/test/stop/7257420c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000707_Right_6.bin": {
+"clip": "data/test/right/f0ae7203_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000708_Down_0.bin": {
+"clip": "data/test/down/f17d21b5_nohash_0.wav",
+"match": "nearest (L1 34; next 1293)",
+"samples": 16000
+},
+"tst_000709_Left_2.bin": {
+"clip": "data/test/left/2796ac50_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000710_Up_8.bin": {
+"clip": "data/test/up/f292725f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000711_No_3.bin": {
+"clip": "data/test/no/189cbabe_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000712_Up_8.bin": {
+"clip": "data/test/up/8625475c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000713_Down_0.bin": {
+"clip": "data/test/down/a9f54d8d_nohash_0.wav",
+"match": "nearest (L1 34; next 923)",
+"samples": 16000
+},
+"tst_000714_Up_8.bin": {
+"clip": "data/test/up/fdb5155e_nohash_3.wav",
+"match": "nearest (L1 22; next 864), one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000715_No_3.bin": {
+"clip": "data/test/no/2fa39636_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000716_Off_4.bin": {
+"clip": "data/test/off/bfd26d6b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000717_Down_0.bin": {
+"clip": "data/test/down/f428ca69_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000718_Up_8.bin": {
+"clip": "data/test/up/5c8af87a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000719_Up_8.bin": {
+"clip": "data/test/up/8ea6dec6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000720_On_5.bin": {
+"clip": "data/test/on/8fe67225_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000721_On_5.bin": {
+"clip": "data/test/on/6f689791_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000722_Left_2.bin": {
+"clip": "data/test/left/b1f8326d_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000723_No_3.bin": {
+"clip": "data/test/no/653a48f5_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000724_Left_2.bin": {
+"clip": "data/test/left/f292725f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000725_Right_6.bin": {
+"clip": "data/test/right/94de6a6a_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000726_Left_2.bin": {
+"clip": "data/test/left/d5b963aa_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000727_Up_8.bin": {
+"clip": "data/test/up/893705bb_nohash_14.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000728_Left_2.bin": {
+"clip": "data/test/left/b49caed3_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000729_Silence_10.bin": {
+"clip": "data/test/_silence_/267.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000730_Off_4.bin": {
+"clip": "data/test/off/5e3dde6b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000731_Down_0.bin": {
+"clip": "data/test/down/2005ca25_nohash_0.wav",
+"match": "nearest (L1 42; next 1320)",
+"samples": 16000
+},
+"tst_000732_Silence_10.bin": {
+"clip": "data/test/_silence_/2724.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000733_Silence_10.bin": {
+"clip": "data/test/_silence_/3867.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000734_Go_1.bin": {
+"clip": "data/test/go/2d82a556_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000735_Yes_9.bin": {
+"clip": "data/test/yes/b7e9f841_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000736_Go_1.bin": {
+"clip": "data/test/go/0d53e045_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000737_Up_8.bin": {
+"clip": "data/test/up/f2e59fea_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000738_Go_1.bin": {
+"clip": "data/test/go/5eb5fc74_nohash_0.wav",
+"match": "nearest (L1 46; next 558)",
+"samples": 16000
+},
+"tst_000739_Stop_7.bin": {
+"clip": "data/test/stop/e1469561_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000740_Go_1.bin": {
+"clip": "data/test/go/4c6167ca_nohash_2.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000741_Silence_10.bin": {
+"clip": "data/test/_silence_/704.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000742_Unknown_11.bin": {
+"clip": "data/test/_unknown_/one_3b4f8f24_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000743_Silence_10.bin": {
+"clip": "data/test/_silence_/2254.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000744_Down_0.bin": {
+"clip": "data/test/down/5e3dde6b_nohash_1.wav",
+"match": "nearest (L1 1; next 1329)",
+"samples": 16000
+},
+"tst_000745_Up_8.bin": {
+"clip": "data/test/up/dc75148d_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000746_Off_4.bin": {
+"clip": "data/test/off/4fd1443e_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000747_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_653a48f5_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000748_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_8fe67225_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000749_Left_2.bin": {
+"clip": "data/test/left/a2473d62_nohash_2.wav",
+"match": "nearest (L1 22; next 1064)",
+"samples": 16000
+},
+"tst_000750_No_3.bin": {
+"clip": "data/test/no/d5b963aa_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000751_Right_6.bin": {
+"clip": "data/test/right/4c6167ca_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000752_Stop_7.bin": {
+"clip": "data/test/stop/563aa4e6_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000753_No_3.bin": {
+"clip": "data/test/no/a4383927_nohash_0.wav",
+"match": "nearest (L1 50; next 1251)",
+"samples": 16000
+},
+"tst_000754_Stop_7.bin": {
+"clip": "data/test/stop/9d4bab4f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000755_Yes_9.bin": {
+"clip": "data/test/yes/bfd26d6b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000756_Silence_10.bin": {
+"clip": "data/test/_silence_/466.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000757_Go_1.bin": {
+"clip": "data/test/go/f9643d42_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000758_No_3.bin": {
+"clip": "data/test/no/83957201_nohash_0.wav",
+"match": "nearest (L1 4; next 1387)",
+"samples": 16000
+},
+"tst_000759_Left_2.bin": {
+"clip": "data/test/left/6379c6a2_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000760_Up_8.bin": {
+"clip": "data/test/up/af7a8296_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000761_Down_0.bin": {
+"clip": "data/test/down/4290ca61_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000762_Stop_7.bin": {
+"clip": "data/test/stop/837a0f64_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000763_Go_1.bin": {
+"clip": "data/test/go/fa446c16_nohash_0.wav",
+"match": "nearest (L1 16; next 2205)",
+"samples": 16000
+},
+"tst_000764_Left_2.bin": {
+"clip": "data/test/left/f428ca69_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000765_Yes_9.bin": {
+"clip": "data/test/yes/2c6d3924_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000766_Right_6.bin": {
+"clip": "data/test/right/5c8af87a_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000767_Go_1.bin": {
+"clip": "data/test/go/fb7eb481_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000768_Left_2.bin": {
+"clip": "data/test/left/48a8a69d_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000769_On_5.bin": {
+"clip": "data/test/on/9a69672b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000770_Down_0.bin": {
+"clip": "data/test/down/97f4c236_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000771_Silence_10.bin": {
+"clip": "data/test/_silence_/2968.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000772_Right_6.bin": {
+"clip": "data/test/right/37dca74f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000773_Left_2.bin": {
+"clip": "data/test/left/4fd1443e_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000774_Silence_10.bin": {
+"clip": "data/test/_silence_/1136.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000775_On_5.bin": {
+"clip": "data/test/on/68dd409e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000776_Off_4.bin": {
+"clip": "data/test/off/893705bb_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000777_Off_4.bin": {
+"clip": "data/test/off/4c6167ca_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000778_Stop_7.bin": {
+"clip": "data/test/stop/d0faf7e4_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000779_Down_0.bin": {
+"clip": "data/test/down/94de6a6a_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000780_Right_6.bin": {
+"clip": "data/test/right/d0faf7e4_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000781_Up_8.bin": {
+"clip": "data/test/up/aa48c94a_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000782_Down_0.bin": {
+"clip": "data/test/down/5ff3f9a1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000783_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_1acc97de_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000784_On_5.bin": {
+"clip": "data/test/on/44260689_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000785_No_3.bin": {
+"clip": "data/test/no/837a0f64_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000786_Unknown_11.bin": {
+"clip": "data/test/_unknown_/wow_dc75148d_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000787_Silence_10.bin": {
+"clip": "data/test/_silence_/3861.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000788_No_3.bin": {
+"clip": "data/test/no/aa80f517_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000789_Go_1.bin": {
+"clip": "data/test/go/0cb74144_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000790_Up_8.bin": {
+"clip": "data/test/up/d962e5ac_nohash_0.wav",
+"match": "nearest (L1 1; next 1148)",
+"samples": 16000
+},
+"tst_000791_Stop_7.bin": {
+"clip": "data/test/stop/e41a903b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000792_Down_0.bin": {
+"clip": "data/test/down/af405b69_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000793_Right_6.bin": {
+"clip": "data/test/right/f2e59fea_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000794_Yes_9.bin": {
+"clip": "data/test/yes/63f7a489_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000795_Off_4.bin": {
+"clip": "data/test/off/af7a8296_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000796_Silence_10.bin": {
+"clip": "data/test/_silence_/1818.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000797_Silence_10.bin": {
+"clip": "data/test/_silence_/266.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000798_Down_0.bin": {
+"clip": "data/test/down/f9643d42_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000799_On_5.bin": {
+"clip": "data/test/on/af405b69_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000800_Yes_9.bin": {
+"clip": "data/test/yes/4c6167ca_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000801_Up_8.bin": {
+"clip": "data/test/up/c7dc7278_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000802_Unknown_11.bin": {
+"clip": "data/test/_unknown_/seven_b83c1acf_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000803_Yes_9.bin": {
+"clip": "data/test/yes/fdb5155e_nohash_1.wav",
+"match": "nearest (L1 22; next 681)",
+"samples": 16000
+},
+"tst_000804_Go_1.bin": {
+"clip": "data/test/go/cd85758f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000805_Left_2.bin": {
+"clip": "data/test/left/b83c1acf_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000806_No_3.bin": {
+"clip": "data/test/no/8056e897_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000807_Down_0.bin": {
+"clip": "data/test/down/b83c1acf_nohash_0.wav",
+"match": "nearest (L1 12; next 1741)",
+"samples": 16000
+},
+"tst_000808_Right_6.bin": {
+"clip": "data/test/right/f2e59fea_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000809_No_3.bin": {
+"clip": "data/test/no/c22d3f18_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000810_Silence_10.bin": {
+"clip": "data/test/_silence_/2941.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000811_Right_6.bin": {
+"clip": "data/test/right/9a7c1f83_nohash_3.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000812_Yes_9.bin": {
+"clip": "data/test/yes/b97c9f77_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000813_Off_4.bin": {
+"clip": "data/test/off/0d53e045_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000814_On_5.bin": {
+"clip": "data/test/on/8ea6dec6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000815_Left_2.bin": {
+"clip": "data/test/left/5f814c23_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000816_Up_8.bin": {
+"clip": "data/test/up/27c30960_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000817_Yes_9.bin": {
+"clip": "data/test/yes/43fc47a7_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000818_Go_1.bin": {
+"clip": "data/test/go/0c40e715_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000819_No_3.bin": {
+"clip": "data/test/no/3d86b69a_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000820_Unknown_11.bin": {
+"clip": "data/test/_unknown_/cat_6f2f57c1_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000821_Stop_7.bin": {
+"clip": "data/test/stop/63f7a489_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000822_Silence_10.bin": {
+"clip": "data/test/_silence_/2291.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000823_Silence_10.bin": {
+"clip": "data/test/_silence_/4691.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000824_Down_0.bin": {
+"clip": "data/test/down/d962e5ac_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000825_Left_2.bin": {
+"clip": "data/test/left/4845bb10_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000826_No_3.bin": {
+"clip": "data/test/no/91b03183_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000827_Silence_10.bin": {
+"clip": "data/test/_silence_/2368.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000828_Unknown_11.bin": {
+"clip": "data/test/_unknown_/four_63f7a489_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000829_Yes_9.bin": {
+"clip": "data/test/yes/6205088b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000830_Yes_9.bin": {
+"clip": "data/test/yes/c7dc7278_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000831_Go_1.bin": {
+"clip": "data/test/go/553f1a79_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000832_Go_1.bin": {
+"clip": "data/test/go/1f3bece8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000833_Go_1.bin": {
+"clip": "data/test/go/aa80f517_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000834_Silence_10.bin": {
+"clip": "data/test/_silence_/3513.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000835_Up_8.bin": {
+"clip": "data/test/up/692a88e6_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000836_No_3.bin": {
+"clip": "data/test/no/a4e8a997_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000837_Yes_9.bin": {
+"clip": "data/test/yes/4290ca61_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000838_Go_1.bin": {
+"clip": "data/test/go/f297e878_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000839_Right_6.bin": {
+"clip": "data/test/right/4fd1443e_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000840_On_5.bin": {
+"clip": "data/test/on/91b03183_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000841_Yes_9.bin": {
+"clip": "data/test/yes/37dca74f_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000842_Silence_10.bin": {
+"clip": "data/test/_silence_/352.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000843_Down_0.bin": {
+"clip": "data/test/down/0fa1e7a9_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000844_Go_1.bin": {
+"clip": "data/test/go/4845bb10_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000845_Yes_9.bin": {
+"clip": "data/test/yes/97f4c236_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000846_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_16.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000847_Up_8.bin": {
+"clip": "data/test/up/f0ae7203_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000848_Silence_10.bin": {
+"clip": "data/test/_silence_/2711.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000849_Yes_9.bin": {
+"clip": "data/test/yes/6f2f57c1_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000850_Right_6.bin": {
+"clip": "data/test/right/f2e59fea_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000851_Left_2.bin": {
+"clip": "data/test/left/d962e5ac_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000852_Yes_9.bin": {
+"clip": "data/test/yes/3b4f8f24_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000853_Left_2.bin": {
+"clip": "data/test/left/cfbedff9_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000854_Yes_9.bin": {
+"clip": "data/test/yes/8769c34c_nohash_3.wav",
+"match": "nearest (L1 2; next 1765)",
+"samples": 16000
+},
+"tst_000855_Off_4.bin": {
+"clip": "data/test/off/2aa787cf_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000856_Go_1.bin": {
+"clip": "data/test/go/4fd1443e_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000857_Up_8.bin": {
+"clip": "data/test/up/fdb5155e_nohash_4.wav",
+"match": "nearest (L1 22; next 864), one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000858_No_3.bin": {
+"clip": "data/test/no/1cb788bc_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000859_Off_4.bin": {
+"clip": "data/test/off/ffa76c4a_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000860_No_3.bin": {
+"clip": "data/test/no/8fe52b97_nohash_1.wav",
+"match": "nearest (L1 24; next 1016)",
+"samples": 16000
+},
+"tst_000861_Silence_10.bin": {
+"clip": "data/test/_silence_/1357.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000862_Left_2.bin": {
+"clip": "data/test/left/ea356919_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000863_Down_0.bin": {
+"clip": "data/test/down/e1469561_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000864_Silence_10.bin": {
+"clip": "data/test/_silence_/2340.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000865_Unknown_11.bin": {
+"clip": "data/test/_unknown_/four_bfd26d6b_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000866_Unknown_11.bin": {
+"clip": "data/test/_unknown_/zero_81dc4a94_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000867_Yes_9.bin": {
+"clip": "data/test/yes/4290ca61_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000868_Off_4.bin": {
+"clip": "data/test/off/8c7f81df_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000869_Unknown_11.bin": {
+"clip": "data/test/_unknown_/nine_b97c9f77_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000870_Silence_10.bin": {
+"clip": "data/test/_silence_/2865.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000871_Right_6.bin": {
+"clip": "data/test/right/5170b77f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000872_Off_4.bin": {
+"clip": "data/test/off/8494fba8_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000873_On_5.bin": {
+"clip": "data/test/on/283d7a53_nohash_1.wav",
+"match": "nearest (L1 16; next 1080)",
+"samples": 16000
+},
+"tst_000874_No_3.bin": {
+"clip": "data/test/no/0cb74144_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000875_No_3.bin": {
+"clip": "data/test/no/18f8afd5_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000876_Right_6.bin": {
+"clip": "data/test/right/8ea6dec6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000877_On_5.bin": {
+"clip": "data/test/on/f5496439_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000878_Go_1.bin": {
+"clip": "data/test/go/e0c782d5_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000879_Down_0.bin": {
+"clip": "data/test/down/5828dfa2_nohash_0.wav",
+"match": "nearest (L1 18; next 1213)",
+"samples": 16000
+},
+"tst_000880_No_3.bin": {
+"clip": "data/test/no/db24628d_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000881_No_3.bin": {
+"clip": "data/test/no/b83c1acf_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000882_Unknown_11.bin": {
+"clip": "data/test/_unknown_/backward_a6f2fd71_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000883_On_5.bin": {
+"clip": "data/test/on/e1469561_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000884_Right_6.bin": {
+"clip": "data/test/right/220ee1ef_nohash_0.wav",
+"match": "nearest (L1 38; next 1158)",
+"samples": 16000
+},
+"tst_000885_Stop_7.bin": {
+"clip": "data/test/stop/87070229_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000886_No_3.bin": {
+"clip": "data/test/no/c9b5ff26_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000887_On_5.bin": {
+"clip": "data/test/on/f428ca69_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000888_Silence_10.bin": {
+"clip": "data/test/_silence_/960.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000889_Unknown_11.bin": {
+"clip": "data/test/_unknown_/happy_7bae88ed_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000890_Down_0.bin": {
+"clip": "data/test/down/9a69672b_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000891_Unknown_11.bin": {
+"clip": "data/test/_unknown_/wow_3b4f8f24_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000892_Right_6.bin": {
+"clip": "data/test/right/c7dc7278_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000893_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_f428ca69_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000894_Down_0.bin": {
+"clip": "data/test/down/553f1a79_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000895_On_5.bin": {
+"clip": "data/test/on/893705bb_nohash_5.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000896_Silence_10.bin": {
+"clip": "data/test/_silence_/2894.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000897_Go_1.bin": {
+"clip": "data/test/go/563aa4e6_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000898_Up_8.bin": {
+"clip": "data/test/up/91b03183_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000899_No_3.bin": {
+"clip": "data/test/no/4c6167ca_nohash_5.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000900_No_3.bin": {
+"clip": "data/test/no/283d7a53_nohash_2.wav",
+"match": "nearest (L1 12; next 1187)",
+"samples": 16000
+},
+"tst_000901_Go_1.bin": {
+"clip": "data/test/go/a7216980_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000902_Go_1.bin": {
+"clip": "data/test/go/d7467392_nohash_0.wav",
+"match": "nearest (L1 20; next 1222)",
+"samples": 16000
+},
+"tst_000903_Up_8.bin": {
+"clip": "data/test/up/d7467392_nohash_0.wav",
+"match": "nearest (L1 20; next 1176)",
+"samples": 16000
+},
+"tst_000904_Go_1.bin": {
+"clip": "data/test/go/f292725f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000905_Down_0.bin": {
+"clip": "data/test/down/4fd1443e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000906_Up_8.bin": {
+"clip": "data/test/up/c7dc7278_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000907_Down_0.bin": {
+"clip": "data/test/down/9b3ea809_nohash_0.wav",
+"match": "nearest (L1 1; next 1075)",
+"samples": 16000
+},
+"tst_000908_Go_1.bin": {
+"clip": "data/test/go/5170b77f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000909_Go_1.bin": {
+"clip": "data/test/go/63f7a489_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000910_Go_1.bin": {
+"clip": "data/test/go/a7216980_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000911_No_3.bin": {
+"clip": "data/test/no/44715c1c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000912_Unknown_11.bin": {
+"clip": "data/test/_unknown_/sheila_370844f7_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000913_Silence_10.bin": {
+"clip": "data/test/_silence_/3659.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000914_Stop_7.bin": {
+"clip": "data/test/stop/c22d3f18_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000915_No_3.bin": {
+"clip": "data/test/no/ffa76c4a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000916_Go_1.bin": {
+"clip": "data/test/go/91b03183_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000917_Right_6.bin": {
+"clip": "data/test/right/5eb5fc74_nohash_0.wav",
+"match": "nearest (L1 42; next 806)",
+"samples": 16000
+},
+"tst_000918_Up_8.bin": {
+"clip": "data/test/up/91b03183_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000919_Left_2.bin": {
+"clip": "data/test/left/85834399_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000920_Unknown_11.bin": {
+"clip": "data/test/_unknown_/six_964e8cfd_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000921_No_3.bin": {
+"clip": "data/test/no/3f170018_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000922_Up_8.bin": {
+"clip": "data/test/up/b49caed3_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000923_Unknown_11.bin": {
+"clip": "data/test/_unknown_/four_4c6167ca_nohash_4.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000924_Stop_7.bin": {
+"clip": "data/test/stop/44715c1c_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000925_No_3.bin": {
+"clip": "data/test/no/5170b77f_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000926_Yes_9.bin": {
+"clip": "data/test/yes/cd85758f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000927_Yes_9.bin": {
+"clip": "data/test/yes/d1a4fb3f_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000928_Left_2.bin": {
+"clip": "data/test/left/e0c782d5_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000929_Off_4.bin": {
+"clip": "data/test/off/135c6841_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000930_Go_1.bin": {
+"clip": "data/test/go/d962e5ac_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000931_Go_1.bin": {
+"clip": "data/test/go/5c8af87a_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000932_No_3.bin": {
+"clip": "data/test/no/03401e93_nohash_3.wav",
+"match": "nearest (L1 4; next 2251)",
+"samples": 16000
+},
+"tst_000933_No_3.bin": {
+"clip": "data/test/no/c22d3f18_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000934_Off_4.bin": {
+"clip": "data/test/off/f428ca69_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000935_Down_0.bin": {
+"clip": "data/test/down/97f4c236_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000936_Silence_10.bin": {
+"clip": "data/test/_silence_/4529.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000937_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_8c0e5970_nohash_0.wav.wav",
+"match": "nearest (L1 12; next 1738)",
+"samples": 16000
+},
+"tst_000938_No_3.bin": {
+"clip": "data/test/no/b97c9f77_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000939_Left_2.bin": {
+"clip": "data/test/left/5b1db3ee_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000940_Right_6.bin": {
+"clip": "data/test/right/a60a09cf_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000941_Off_4.bin": {
+"clip": "data/test/off/62ff07ef_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000942_Off_4.bin": {
+"clip": "data/test/off/c9b5ff26_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000943_Unknown_11.bin": {
+"clip": "data/test/_unknown_/two_e0c782d5_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000944_No_3.bin": {
+"clip": "data/test/no/0cb74144_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000945_Yes_9.bin": {
+"clip": "data/test/yes/82b99576_nohash_0.wav",
+"match": "nearest (L1 4; next 1126)",
+"samples": 16000
+},
+"tst_000946_Off_4.bin": {
+"clip": "data/test/off/84d1e469_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000947_Silence_10.bin": {
+"clip": "data/test/_silence_/4123.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000948_On_5.bin": {
+"clip": "data/test/on/c518d1b1_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000949_Down_0.bin": {
+"clip": "data/test/down/8a325749_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000950_Left_2.bin": {
+"clip": "data/test/left/bb05582b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000951_Up_8.bin": {
+"clip": "data/test/up/4c6167ca_nohash_0.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000952_Right_6.bin": {
+"clip": "data/test/right/881583a6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000953_Off_4.bin": {
+"clip": "data/test/off/87070229_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000954_Off_4.bin": {
+"clip": "data/test/off/67961766_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000955_No_3.bin": {
+"clip": "data/test/no/3efef882_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000956_Down_0.bin": {
+"clip": "data/test/down/db24628d_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000957_Down_0.bin": {
+"clip": "data/test/down/f2e59fea_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000958_On_5.bin": {
+"clip": "data/test/on/7dc95912_nohash_0.wav",
+"match": "nearest (L1 4; next 1329)",
+"samples": 16000
+},
+"tst_000959_Right_6.bin": {
+"clip": "data/test/right/5e3dde6b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000960_Down_0.bin": {
+"clip": "data/test/down/0f250098_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000961_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_1.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000962_Off_4.bin": {
+"clip": "data/test/off/563aa4e6_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000963_Go_1.bin": {
+"clip": "data/test/go/fe1916ba_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000964_Down_0.bin": {
+"clip": "data/test/down/8fe67225_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000965_Silence_10.bin": {
+"clip": "data/test/_silence_/1037.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000966_Up_8.bin": {
+"clip": "data/test/up/18f8afd5_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000967_Yes_9.bin": {
+"clip": "data/test/yes/b97c9f77_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000968_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_8a325749_nohash_1.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000969_Go_1.bin": {
+"clip": "data/test/go/cfbedff9_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000970_Left_2.bin": {
+"clip": "data/test/left/9a69672b_nohash_4.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000971_Down_0.bin": {
+"clip": "data/test/down/af8b2f2c_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000972_Right_6.bin": {
+"clip": "data/test/right/87070229_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000973_No_3.bin": {
+"clip": "data/test/no/8c7f81df_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000974_Unknown_11.bin": {
+"clip": "data/test/_unknown_/eight_c7dc7278_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000975_Up_8.bin": {
+"clip": "data/test/up/692a88e6_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000976_Up_8.bin": {
+"clip": "data/test/up/3b4f8f24_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000977_Stop_7.bin": {
+"clip": "data/test/stop/cc592808_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000978_Down_0.bin": {
+"clip": "data/test/down/1fe4c891_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000979_Up_8.bin": {
+"clip": "data/test/up/0d53e045_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000980_Silence_10.bin": {
+"clip": "data/test/_silence_/3697.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000981_On_5.bin": {
+"clip": "data/test/on/f17d21b5_nohash_0.wav",
+"match": "nearest (L1 24; next 1162)",
+"samples": 16000
+},
+"tst_000982_Unknown_11.bin": {
+"clip": "data/test/_unknown_/three_ca4d5368_nohash_2.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000983_Right_6.bin": {
+"clip": "data/test/right/f292725f_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000984_Off_4.bin": {
+"clip": "data/test/off/4845bb10_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000985_On_5.bin": {
+"clip": "data/test/on/f0ae7203_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000986_Unknown_11.bin": {
+"clip": "data/test/_unknown_/four_c9b5ff26_nohash_3.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000987_Up_8.bin": {
+"clip": "data/test/up/d103dd6e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000988_Go_1.bin": {
+"clip": "data/test/go/bb05582b_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000989_No_3.bin": {
+"clip": "data/test/no/b49caed3_nohash_3.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000990_Go_1.bin": {
+"clip": "data/test/go/692a88e6_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000991_Silence_10.bin": {
+"clip": "data/test/_silence_/1105.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000992_Unknown_11.bin": {
+"clip": "data/test/_unknown_/seven_9d4bab4f_nohash_0.wav.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000993_Yes_9.bin": {
+"clip": "data/test/yes/422d3197_nohash_0.wav",
+"match": "nearest (L1 4; next 1052)",
+"samples": 16000
+},
+"tst_000994_Stop_7.bin": {
+"clip": "data/test/stop/d91a159e_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000995_Down_0.bin": {
+"clip": "data/test/down/1fe4c891_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000996_Go_1.bin": {
+"clip": "data/test/go/18f8afd5_nohash_1.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000997_Stop_7.bin": {
+"clip": "data/test/stop/893705bb_nohash_18.wav",
+"match": "exact, one of 2 identical recordings",
+"samples": 16000
+},
+"tst_000998_Off_4.bin": {
+"clip": "data/test/off/b49caed3_nohash_0.wav",
+"match": "exact",
+"samples": 16000
+},
+"tst_000999_Up_8.bin": {
+"clip": "data/test/up/c22d3f18_nohash_2.wav",
+"match": "exact",
+"samples": 16000
+}
+}
+}

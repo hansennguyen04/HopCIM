@@ -1,0 +1,2 @@
+1113.235403 ulp-mlperf: Top 1% = 90.1
+1113.235403 ulp-mlperf: AUC = 0.995

@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/skSO7omcHrsqAauDmc2UEsKSexw</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"computing-in-memory" OR all:"in-memory computing") AND all:SRAM AND (all:leakage OR all:"static power" OR all:"power gating" OR all:"idle power") ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:14:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+(all:%22computing-in-memory%22+OR+all:%22in-memory+computing%22))+AND+(all:SRAM+AND+(all:leakage+OR+(all:%22static+power%22+OR+(all:%22power+gating%22+OR+all:%22idle+power%22)))))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>10</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.37601v1</id>
+    <title>SLICE-CiM: Selective Layer-wise Inference Control Engine with Confidence-Based Early Exit for SRAM based Digital Compute-in-Memory</title>
+    <updated>2026-10-27T17:32:32Z</updated>
+    <link href="https://arxiv.org/abs/2610.37601v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.37601v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Digital SRAM compute-in-memory (CIM) macros enable energy-efficient CNN inference by eliminating off-chip weight transfers; however, peripheral control logic introduces three inefficiencies: bit- slice over-activation at reduced precision (L1), unnecessary accumula- tion depth (L2), and idle precision-transition stalls (L3). To address these, we present four synthesizable peripheral blocks: a Flush-Merge Enable (FME) controller, a Confidence-Based Early-Exit (EE) module, a Precision Register with Decoder (PR/PD), and a Bit-Serial Cycle Controller (CC), co-designed to minimize switching activity, wordline overhead, and leakage. Implemented in TSMC 65-nm CMOS at 335 MHz, the peripheral framework occupies 1769.760 μm2 post-synthesis and 1982.131 μm2 post-PnR. Gate-level VCD analysis reports 6.0706 μW leakage and 288.2902 μW (post-synthesis) / 322.8850 μW (post-PnR) dynamic power, totaling 328.9556 μW (0.2402% of system power). The EE module dominates dynamic power (58.2%), while WLG dominates area (58.1%). System evaluation on MobileNetV2 (CIFAR-100) shows efficiency scaling from 31.35 TOPS/W (8b/8b, 1.2 V) to 454.91 TOPS/W (2b/8b, 0.8 V), achieving 13.33x improvement without bitcell modification or retraining. The framework targets CNN workloads exploiting sparsity, with Transformer extension as future work.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T17:32:32Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Pratham Sharma</name>
+    </author>
+    <author>
+      <name>Mohd Faisal Khan</name>
+    </author>
+    <author>
+      <name>Santosh Kumar Vishvakarma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.12829v1</id>
+    <title>PICO-RAM: A PVT-Insensitive Analog Compute-In-Memory SRAM Macro with In-Situ Multi-Bit Charge Computing and 6T Thin-Cell-Compatible Layout</title>
+    <updated>2024-07-03T03:46:59Z</updated>
+    <link href="https://arxiv.org/abs/2407.12829v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.12829v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog compute-in-memory (CIM) in static random-access memory (SRAM) is promising for accelerating deep learning inference by circumventing the memory wall and exploiting ultra-efficient analog low-precision arithmetic. Latest analog CIM designs attempt bit-parallel schemes for multi-bit analog Matrix-Vector Multiplication (MVM), aiming at higher energy efficiency, throughput, and training simplicity and robustness over conventional bit-serial methods that digitally shift-and-add multiple partial analog computing results. However, bit-parallel operations require more complex analog computations and become more sensitive to well-known analog CIM challenges, including large cell areas, inefficient and inaccurate multi-bit analog operations, and vulnerability to PVT variations. This paper presents PICO-RAM, a PVT-insensitive and compact CIM SRAM macro with charge-domain bit-parallel computation. It adopts a multi-bit thin-cell Multiply-Accumulate (MAC) unit that shares the same transistor layout as the most compact 6T SRAM cell. All analog computing modules, including digital-to-analog converters (DACs), MAC units, analog shift-and-add, and analog-to-digital converters (ADCs) reuse one set of local capacitors inside the array, performing in-situ computation to save area and enhance accuracy. A compact 8.5-bit dual-threshold time-domain ADC power gates the main path most of the time, leading to a significant energy reduction. Our 65-nm prototype achieves the highest weight storage density of 559 Kb/mm${^2}$ and exceptional robustness to temperature and voltage variations (-40 to 105 $^{\circ}$C and 0.65 to 1.2 V) among SRAM-based analog CIM designs.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-03T03:46:59Z</published>
+    <arxiv:comment>This manuscript has been accepted to IEEE Journal of Solid-State Circuits (JSSC)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Zhiyu Chen</name>
+    </author>
+    <author>
+      <name>Ziyuan Wen</name>
+    </author>
+    <author>
+      <name>Weier Wan</name>
+    </author>
+    <author>
+      <name>Akhil Reddy Pakala</name>
+    </author>
+    <author>
+      <name>Yiwei Zou</name>
+    </author>
+    <author>
+      <name>Wei-Chen Wei</name>
+    </author>
+    <author>
+      <name>Zengyi Li</name>
+    </author>
+    <author>
+      <name>Yubei Chen</name>
+    </author>
+    <author>
+      <name>Kaiyuan Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.19637v1</id>
+    <title>STT-RAM-based Hierarchical In-Memory Computing</title>
+    <updated>2024-07-29T01:43:26Z</updated>
+    <link href="https://arxiv.org/abs/2407.19637v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.19637v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In-memory computing promises to overcome the von Neumann bottleneck in computer systems by performing computations directly within the memory. Previous research has suggested using Spin-Transfer Torque RAM (STT-RAM) for in-memory computing due to its non-volatility, low leakage power, high density, endurance, and commercial viability. This paper explores hierarchical in-memory computing, where different levels of the memory hierarchy are augmented with processing elements to optimize workload execution. The paper investigates processing in memory (PiM) using non-volatile STT-RAM and processing in cache (PiC) using volatile STT-RAM with relaxed retention, which helps mitigate STT-RAM's write latency and energy overheads. We analyze tradeoffs and overheads associated with data movement for PiC versus write overheads for PiM using STT-RAMs for various workloads. We examine workload characteristics, such as computational intensity and CPU-dependent workloads with limited instruction-level parallelism, and their impact on PiC/PiM tradeoffs. Using these workloads, we evaluate computing in STT-RAM versus SRAM at different cache hierarchy levels and explore the potential of heterogeneous STT-RAM cache architectures with various retention times for PiC and CPU-based computing. Our experiments reveal significant advantages of STT-RAM-based PiC over PiM for specific workloads. Finally, we describe open research problems in hierarchical in-memory computing architectures to further enhance this paradigm.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-29T01:43:26Z</published>
+    <arxiv:comment>Published in: IEEE Transactions on Parallel and Distributed Systems ( Volume: 35, Issue: 9, September 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.CY"/>
+    <arxiv:journal_ref>IEEE Transactions on Parallel and Distributed Systems, vol. 35, no. 9, pp. 1615-1629, Sept. 2024</arxiv:journal_ref>
+    <author>
+      <name>Dhruv Gajaria</name>
+    </author>
+    <author>
+      <name>Kevin Antony Gomez</name>
+    </author>
+    <author>
+      <name>Tosiron Adegbija</name>
+    </author>
+    <arxiv:doi>10.1109/TPDS.2024.3430853</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TPDS.2024.3430853" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.07514v1</id>
+    <title>High-Throughput In-Memory Computing for Binary Deep Neural Networks with Monolithically Integrated RRAM and 90nm CMOS</title>
+    <updated>2019-09-16T22:55:00Z</updated>
+    <link href="https://arxiv.org/abs/1909.07514v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.07514v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning hardware designs have been bottlenecked by conventional memories such as SRAM due to density, leakage and parallel computing challenges. Resistive devices can address the density and volatility issues, but have been limited by peripheral circuit integration. In this work, we demonstrate a scalable RRAM based in-memory computing design, termed XNOR-RRAM, which is fabricated in a 90nm CMOS technology with monolithic integration of RRAM devices between metal 1 and 2. We integrated a 128x64 RRAM array with CMOS peripheral circuits including row/column decoders and flash analog-to-digital converters (ADCs), which collectively become a core component for scalable RRAM-based in-memory computing towards large deep neural networks (DNNs). To maximize the parallelism of in-memory computing, we assert all 128 wordlines of the RRAM array simultaneously, perform analog computing along the bitlines, and digitize the bitline voltages using ADCs. The resistance distribution of low resistance states is tightened by write-verify scheme, and the ADC offset is calibrated. Prototype chip measurements show that the proposed design achieves high binary DNN accuracy of 98.5% for MNIST and 83.5% for CIFAR-10 datasets, respectively, with energy efficiency of 24 TOPS/W and 158 GOPS throughput. This represents 5.6X, 3.2X, 14.1X improvements in throughput, energy-delay product (EDP), and energy-delay-squared product (ED2P), respectively, compared to the state-of-the-art literature. The proposed XNOR-RRAM can enable intelligent functionalities for area-/energy-constrained edge computing devices.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-16T22:55:00Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Shihui Yin</name>
+    </author>
+    <author>
+      <name>Xiaoyu Sun</name>
+    </author>
+    <author>
+      <name>Shimeng Yu</name>
+    </author>
+    <author>
+      <name>Jae-sun Seo</name>
+    </author>
+    <arxiv:doi>10.1109/TED.2020.3015178</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TED.2020.3015178" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.01442v1</id>
+    <title>Enabling Lower-Power Charge-Domain Nonvolatile In-Memory Computing with Ferroelectric FETs</title>
+    <updated>2021-02-02T11:32:21Z</updated>
+    <link href="https://arxiv.org/abs/2102.01442v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.01442v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-in-memory (CiM) is a promising approach to alleviating the memory wall problem for domain-specific applications. Compared to current-domain CiM solutions, charge-domain CiM shows the opportunity for higher energy efficiency and resistance to device variations. However, the area occupation and standby leakage power of existing SRAMbased charge-domain CiM (CD-CiM) are high. This paper proposes the first concept and analysis of CD-CiM using nonvolatile memory (NVM) devices. The design implementation and performance evaluation are based on a proposed 2-transistor-1-capacitor (2T1C) CiM macro using ferroelectric field-effect-transistors (FeFETs), which is free from leakage power and much denser than the SRAM solution. With the supply voltage between 0.45V and 0.90V, operating frequency between 100MHz to 1.0GHz, binary neural network application simulations show over 47%, 60%, and 64% energy consumption reduction from existing SRAM-based CD-CiM, SRAM-based current-domain CiM, and RRAM-based current-domain CiM, respectively. For classifications in MNIST and CIFAR-10 data sets, the proposed FeFETbased CD-CiM achieves an accuracy over 95% and 80%, respectively.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-02T11:32:21Z</published>
+    <arxiv:comment>Accepted by IEEE Transactions on Circuits and Systems II in 2021</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Guodong Yin</name>
+    </author>
+    <author>
+      <name>Yi Cai</name>
+    </author>
+    <author>
+      <name>Juejian Wu</name>
+    </author>
+    <author>
+      <name>Zhengyang Duan</name>
+    </author>
+    <author>
+      <name>Zhenhua Zhu</name>
+    </author>
+    <author>
+      <name>Yongpan Liu</name>
+    </author>
+    <author>
+      <name>Yu Wang</name>
+    </author>
+    <author>
+      <name>Huazhong Yang</name>
+    </author>
+    <author>
+      <name>Xueqing Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.30509v1</id>
+    <title>CHIPSMORE: Compute-in-Interconnect and -Memory Chiplets for Multi-Mode Multi-Request LLM Inference Acceleration</title>
+    <updated>2026-08-31T09:43:07Z</updated>
+    <link href="https://arxiv.org/abs/2608.30509v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.30509v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) inference exhibits substantial variability across adaptation modes, context lengths, and request concurrency, creating challenges for maintaining high utilization, memory efficiency, and scalable performance on compute-in-memory (CIM) accelerators. This paper presents CHIPSMORE, a multi-mode and multi-request LLM inference accelerator that integrates compute-in-interconnect and CIM to support both base-mode and low-rank adaptation (LoRA) inference under diverse workloads. CHIPSMORE employs heterogeneous processing elements consisting of resistive RAM analog compute-in-memory (RRAM-ACIM) and static RAM digital compute-in-memory (SRAM-DCIM) interconnected through a programmable Inter-PE computational network (IPCN). A composable hierarchical key-value (KV) memory scheme dynamically allocates router scratchpad, SRAM-DCIM, and embedded DRAM (eDRAM) resources according to workload requirements, enabling scalable support for long-context and batched inference. Furthermore, a non-replicated multi-request execution pipeline exploits request-level parallelism without duplicating pretrained weights, while a state-aware resource reconfiguration mechanism selectively retains runtime states and power-gates inactive resources to improve energy efficiency. Evaluation using cycle-accurate hardware-software co-simulation demonstrates that CHIPSMORE effectively sustains high throughput across varying model sizes, context lengths, and batch sizes while maintaining favorable power scaling. Compared with Nvidia H100, CHIPSMORE achieves up to $2.38\times$ higher throughput and $27\times$ higher energy efficiency on Mistral-7B inference while eliminating weight replication for multi-request serving.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T09:43:07Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yue Jiet Chong</name>
+    </author>
+    <author>
+      <name>Yimin Wang</name>
+    </author>
+    <author>
+      <name>Zhen Wu</name>
+    </author>
+    <author>
+      <name>Zixuan Wang</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+    <author>
+      <name>Xuanyao Fong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.40538v1</id>
+    <title>Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory</title>
+    <updated>2026-11-30T06:18:44Z</updated>
+    <link href="https://arxiv.org/abs/2611.40538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.40538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As computation and memory demands for AI workloads grow, 2.5D accelerators offer a scalable alternative to low-yield monolithic dies. While prior work has focused on reducing data communication, on-chip SRAM dominates energy and area costs during LLM inference. 2T GainCell (GC) memories are a promising alternative due to higher density and lower-leakage than SRAM. However, their limited retention and read bandwidth have prevented their use as general-purpose cache. No prior work has explored LLM inference mapping on 2.5D accelerators while replacing the SRAM cache hierarchy with such energy-efficient but short-retention, slower memories. We present Let2Gain, an end-to-end framework evaluating 2T GainCells as on-chip cache in 2.5D LLM accelerators. Using a GainCell-aware scheduler/mapper along with data-lifetime and thermal simulation-guided refresh energy evaluation, Let2Gain shows that SRAM can be fully replaced by GainCells if occasional throughput loss is acceptable. Across diverse LLMs and serving workloads, we find that for moderately sized caches, nearly all data tiles fit within retention limits, yielding &lt;1% refresh energy overhead. A pure GainCell cache hierarchy reduces inference energy by up to 2.15x, improves efficiency (tokens/s/(W-mm2)) by up to 2.83x-though at the cost of up to 1.21x slower inference than SRAM-based designs. Design space exploration (DSE) further finds that throughput-prioritized designs favor a hybrid GC-SRAM split, achieving up to 2.2x efficiency at iso-runtime with SRAM, while energy-optimal designs converge on a pure GainCell stack with &gt;2x inference energy reduction.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T06:18:44Z</published>
+    <arxiv:comment>14 pages, 18 figures, 9 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Arkapravo Ghosh</name>
+    </author>
+    <author>
+      <name>XinXin Wang</name>
+    </author>
+    <author>
+      <name>Shuhan Liu</name>
+    </author>
+    <author>
+      <name>Varun Manjunath</name>
+    </author>
+    <author>
+      <name>H. -S. Philip Wong</name>
+    </author>
+    <author>
+      <name>Priyadarshini Panda</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.08116v2</id>
+    <title>Scaling Limits of Memristor-Based Routers for Asynchronous Neuromorphic Systems</title>
+    <updated>2023-12-21T01:21:24Z</updated>
+    <link href="https://arxiv.org/abs/2307.08116v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.08116v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-core neuromorphic systems typically use on-chip routers to transmit spikes among cores. These routers require significant memory resources and consume a large part of the overall system's energy budget. A promising alternative approach to using standard CMOS and SRAM-based routers is to exploit the features of memristive crossbar arrays and use them as programmable switch-matrices that route spikes. However, the scaling of these crossbar arrays presents physical challenges, such as "IR drop" on the metal lines due to the parasitic resistance, and leakage current accumulation on multiple active memristors in their "off" state. While reliability challenges of this type have been extensively studied in synchronous systems for compute-in-memory matrix-vector multiplication (MVM) accelerators and storage class memory, little effort has been devoted so far to characterizing the scaling limits of memristor-based crossbar routers. Here, we study the challenges of memristive crossbar arrays, when used as routing channels to transmit spikes in asynchronous Spiking Neural Network (SNN) hardware. We validate our analytical findings with experimental results obtained from a 4K-ReRAM chip which demonstrates its functionality as a routing crossbar. We determine the functionality bounds on the routing due to the IR drop and leak problem, based on theoretical modeling, circuit simulations for a 22nm FDSOI technology, and experimental measurements. This work highlights the limitations of this approach and provides useful guidelines for engineering the memristor device properties in memristive crossbar routers for multi-core asynchronous neuromorphic systems.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-16T17:50:24Z</published>
+    <arxiv:comment>5 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Junren Chen</name>
+    </author>
+    <author>
+      <name>Siyao Yang</name>
+    </author>
+    <author>
+      <name>Huaqiang Wu</name>
+    </author>
+    <author>
+      <name>Giacomo Indiveri</name>
+    </author>
+    <author>
+      <name>Melika Payvand</name>
+    </author>
+    <arxiv:doi>10.1109/TCSII.2023.3343292</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCSII.2023.3343292" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.23405v1</id>
+    <title>CMOS+X: Stacking Persistent Embedded Memories based on Oxide Transistors upon GPGPU Platforms</title>
+    <updated>2025-06-29T21:55:58Z</updated>
+    <link href="https://arxiv.org/abs/2506.23405v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.23405v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In contemporary general-purpose graphics processing units (GPGPUs), the continued increase in raw arithmetic throughput is constrained by the capabilities of the register file (single-cycle) and last-level cache (high bandwidth), which require the delivery of operands at a cadence demanded by wide single-instruction multiple-data (SIMD) lanes. Enhancing the capacity, density, or bandwidth of these memories can unlock substantial performance gains; however, the recent stagnation of SRAM bit-cell scaling leads to inequivalent losses in compute density.
+  To address the challenges posed by SRAM's scaling and leakage power consumption, this paper explores the potential CMOS+X integration of amorphous oxide semiconductor (AOS) transistors in capacitive, persistent memory topologies (e.g., 1T1C eDRAM, 2T0C/3T0C Gain Cell) as alternative cells in multi-ported and high-bandwidth banked GPGPU memories. A detailed study of the density and energy tradeoffs of back-end-of-line (BEOL) integrated memories utilizing monolithic 3D (M3D)-integrated multiplexed arrays is conducted, while accounting for the macro-level limitations of integrating AOS candidate structures proposed by the device community (an aspect often overlooked in prior work). By exploiting the short lifetime of register operands, we propose a multi-ported AOS gain-cell capable of delivering 3x the read ports in ~76% of the footprint of SRAM with over 70% lower standby power, enabling enhancements to compute capacity, such as larger warp sizes or processor counts. Benchmarks run on a validated NVIDIA Ampere-class GPU model, using a modified version of Accel-Sim, demonstrate improvements of up to 5.2x the performance per watt and an average 8% higher geometric mean instruction per cycle (IPC) on various compute- and memory-bound tasks.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-29T21:55:58Z</published>
+    <arxiv:comment>14 pages, 18 figures, 4 tables, 4 equations</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Faaiq Waqar</name>
+    </author>
+    <author>
+      <name>Ming-Yen Lee</name>
+    </author>
+    <author>
+      <name>Seongwon Yoon</name>
+    </author>
+    <author>
+      <name>Seongkwang Lim</name>
+    </author>
+    <author>
+      <name>Shimeng Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.28208v3</id>
+    <title>FCDC: Nonvolatile Charge-Domain Attention with HZO Ferroelectric Capacitors</title>
+    <updated>2026-07-02T13:06:07Z</updated>
+    <link href="https://arxiv.org/abs/2605.28208v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.28208v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformer decoding is increasingly constrained by the key-value (KV) cache it must keep resident and re-read across a long session. We present the Ferroelectric Charge-Domain Compute Cell (FCDC), a hafnium-zirconium-oxide (HZO) memcapacitor that stores analog weights as nonvolatile remanent polarization and performs charge-domain vector-matrix multiplication for attention. A full-substrate mode (all q,k,v,o projections and both attention matmuls on FCDC) provides the harder noise test and upper-bounds a narrower KV-coprocessor serving mode. The evaluation is simulation-based (no FCDC device is fabricated), cross-checked across four simulators, and anchored to wafer-scale 10nm-HZO measurements. Across 12 pretrained LLMs (dense to Qwen3-32B fully substituted, plus a 141B Mixtral-8x22B stress test), all-layer noise substitution adds +2.6% WikiText-2 perplexity on Qwen3-32B and +2.9% (five-seed mean) on Mistral-7B-v0.3; five downstream tasks stay within 5% of digital, the deltas hold to 128k context, and the serving mode costs under 0.5% at 7-8B. Analog-input fragility localizes to the value projection, and periphery-side input dithering recovers the worst-case PWM-nonlinearity collapse to near-baseline without retraining. The advantage is not raw multiply-accumulate energy, where the FCDC tile merely matches switched-capacitor SRAM compute-in-memory. It is nonvolatility, no refresh, and KV-cache residency. On measured INT4 decode energy, a workload simulator projects 18-35x lower per-served-token energy on retrieval-augmented generation and agent loops than a single-user GPU, narrowing to 1.4-4.7x against optimized serving baselines (batched vLLM, offload, power-gating) but exceeding 40x on multi-hour parked sessions. Long-residency, persistent-KV serving is the regime where a nonvolatile charge-domain substrate holds a durable advantage over an optimized GPU.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-27T09:28:40Z</published>
+    <arxiv:comment>28 pages, 7 figures. Code: https://github.com/faris-agour/FCDC</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Fares Abouagor</name>
+    </author>
+  </entry>
+</feed>

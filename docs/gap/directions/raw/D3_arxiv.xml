@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/tKG/jocsU3wWQrje4vIGLbXc7AI</id>
+  <title>arXiv Query: search_query=(all:accelerator AND (all:undervolting OR all:"voltage scaling" OR all:"voltage underscaling") AND (all:checksum OR all:ABFT OR all:"algorithm-based fault tolerance" OR all:resilience) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:10:40Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:accelerator+AND+((all:undervolting+OR+(all:%22voltage+scaling%22+OR+all:%22voltage+underscaling%22))+AND+(all:checksum+OR+(all:ABFT+OR+(all:%22algorithm-based+fault+tolerance%22+OR+all:resilience)))))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>8</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1802.03806v2</id>
+    <title>ThUnderVolt: Enabling Aggressive Voltage Underscaling and Timing Error Resilience for Energy Efficient Deep Neural Network Accelerators</title>
+    <updated>2018-03-13T04:10:47Z</updated>
+    <link href="https://arxiv.org/abs/1802.03806v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1802.03806v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hardware accelerators are being increasingly deployed to boost the performance and energy efficiency of deep neural network (DNN) inference. In this paper we propose Thundervolt, a new framework that enables aggressive voltage underscaling of high-performance DNN accelerators without compromising classification accuracy even in the presence of high timing error rates. Using post-synthesis timing simulations of a DNN accelerator modeled on the Google TPU, we show that Thundervolt enables between 34%-57% energy savings on state-of-the-art speech and image recognition benchmarks with less than 1% loss in classification accuracy and no performance loss. Further, we show that Thundervolt is synergistic with and can further increase the energy efficiency of commonly used run-time DNN pruning techniques like Zero-Skip.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-02-11T19:51:59Z</published>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Jeff Zhang</name>
+    </author>
+    <author>
+      <name>Kartheek Rangineni</name>
+    </author>
+    <author>
+      <name>Zahra Ghodsi</name>
+    </author>
+    <author>
+      <name>Siddharth Garg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.09994v1</id>
+    <title>Aging Aware Adaptive Voltage Scaling for Reliable and Efficient AI Accelerators</title>
+    <updated>2026-04-11T02:49:38Z</updated>
+    <link href="https://arxiv.org/abs/2604.09994v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.09994v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep neural networks (DNNs) have showcased remarkable performance across various tasks and are widely deployed on AI accelerators fabricated in advanced technology nodes for efficiency. As aging effects become more pronounced, timing and voltage guardbands are increasingly applied. Aging-aware adaptive voltage scaling (AVS), which adjusts supply voltage based on on-chip aging scenarios, has emerged as a promising solution to avoid excessive guardbanding. However, conventional AVS techniques overlook the inherent resilience of DNNs and frequently raise the supply voltage unnecessarily, thereby exacerbating aging and increasing power consumption. To enable reliable and efficient AI inference with AVS, in this paper, we develop an accurate aging prediction framework that incorporates historical effects and iterative extrapolation for full-lifetime modeling. Building on this framework, we propose a fault-tolerant voltage scaling policy that exploits DNN resilience and defers voltage increases accordingly. Experiments show that our framework mitigates the pessimism of maximum-voltage baselines, reducing predicted threshold voltage shift (ΔVth) by 19.4% for PMOS and 19.1% for NMOS, respectively. Furthermore, evaluation on representative DNN workloads demonstrates that our optimization reduces aging degradation by up to 45.8% (NMOS) and 30.6% (PMOS) while achieving 14.0% average lifetime power savings compared to resilience-agnostic methods.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-11T02:49:38Z</published>
+    <arxiv:comment>6 pages, 5 figures. Accepted by ISEDA 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Tong Xie</name>
+    </author>
+    <author>
+      <name>Zuodong Zhang</name>
+    </author>
+    <author>
+      <name>Chao Yang</name>
+    </author>
+    <author>
+      <name>Yuan Wang</name>
+    </author>
+    <author>
+      <name>Runsheng Wang</name>
+    </author>
+    <author>
+      <name>Meng Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2001.00053v1</id>
+    <title>On the Resilience of Deep Learning for Reduced-voltage FPGAs</title>
+    <updated>2019-12-26T15:08:22Z</updated>
+    <link href="https://arxiv.org/abs/2001.00053v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.00053v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep Neural Networks (DNNs) are inherently computation-intensive and also power-hungry. Hardware accelerators such as Field Programmable Gate Arrays (FPGAs) are a promising solution that can satisfy these requirements for both embedded and High-Performance Computing (HPC) systems. In FPGAs, as well as CPUs and GPUs, aggressive voltage scaling below the nominal level is an effective technique for power dissipation minimization. Unfortunately, bit-flip faults start to appear as the voltage is scaled down closer to the transistor threshold due to timing issues, thus creating a resilience issue.
+  This paper experimentally evaluates the resilience of the training phase of DNNs in the presence of voltage underscaling related faults of FPGAs, especially in on-chip memories. Toward this goal, we have experimentally evaluated the resilience of LeNet-5 and also a specially designed network for CIFAR-10 dataset with different activation functions of Rectified Linear Unit (Relu) and Hyperbolic Tangent (Tanh). We have found that modern FPGAs are robust enough in extremely low-voltage levels and that low-voltage related faults can be automatically masked within the training iterations, so there is no need for costly software- or hardware-oriented fault mitigation techniques like ECC. Approximately 10% more training iterations are needed to fill the gap in the accuracy. This observation is the result of the relatively low rate of undervolting faults, i.e., &lt;0.1\%, measured on real FPGA fabrics. We have also increased the fault rate significantly for the LeNet-5 network by randomly generated fault injection campaigns and observed that the training accuracy starts to degrade. When the fault rate increases, the network with Tanh activation function outperforms the one with Relu in terms of accuracy, e.g., when the fault rate is 30% the accuracy difference is 4.92%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-26T15:08:22Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kamyar Givaki</name>
+    </author>
+    <author>
+      <name>Behzad Salami</name>
+    </author>
+    <author>
+      <name>Reza Hojabr</name>
+    </author>
+    <author>
+      <name>S. M. Reza Tayaranian</name>
+    </author>
+    <author>
+      <name>Ahmad Khonsari</name>
+    </author>
+    <author>
+      <name>Dara Rahmati</name>
+    </author>
+    <author>
+      <name>Saeid Gorgin</name>
+    </author>
+    <author>
+      <name>Adrian Cristal</name>
+    </author>
+    <author>
+      <name>Osman S. Unsal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.09073v1</id>
+    <title>DRIFT: Harnessing Inherent Fault Tolerance for Efficient and Reliable Diffusion Model Inference</title>
+    <updated>2026-04-10T07:56:38Z</updated>
+    <link href="https://arxiv.org/abs/2604.09073v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.09073v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Diffusion model deployment has been suffering from high energy consumption and inference latency despite its superior performance in visual generation tasks. Dynamic voltage and frequency scaling (DVFS) offers a promising solution to exploit the potential of the underlying accelerators. However, existing approaches often lead to either limited efficiency gains or degraded output quality because they overlook the inherent fault tolerance of the diffusion model. Therefore, in this paper, we propose DRIFT, a novel algorithmarchitecture co-optimization framework that harnesses the fault tolerance for efficient and reliable diffusion model inference. We first perform a comprehensive resilience analysis on representative diffusion models. Building on these observations, we introduce a fine-grained, resilience-aware DVFS strategy that selectively protects error-sensitive network blocks and timesteps, and a rollback algorithm-based fault tolerance (ABFT) mechanism that adaptively corrects only critical errors by reverting to previous timesteps. We further optimize offloading intervals and reorganize data layouts to reduce memory overhead. Experiments across diverse models and datasets show that DRIFT can achieve on average 36% energy savings through voltage underscaling or 1.7x speedup via overclocking while maintaining generation quality.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-10T07:56:38Z</published>
+    <arxiv:comment>7 pages, 14 figures. Accepted by DAC 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Jinqi Wen</name>
+    </author>
+    <author>
+      <name>Tong Xie</name>
+    </author>
+    <author>
+      <name>Runsheng Wang</name>
+    </author>
+    <author>
+      <name>Meng Li</name>
+    </author>
+    <arxiv:doi>10.1145/3770743.3804042</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3770743.3804042" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.04737v1</id>
+    <title>Power and Accuracy of Multi-Layer Perceptrons (MLPs) under Reduced-voltage FPGA BRAMs Operation</title>
+    <updated>2020-05-10T18:09:56Z</updated>
+    <link href="https://arxiv.org/abs/2005.04737v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.04737v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we exploit the aggressive supply voltage underscaling technique in Block RAMs (BRAMs) of Field Programmable Gate Arrays (FPGAs) to improve the energy efficiency of Multi-Layer Perceptrons (MLPs). Additionally, we evaluate and improve the resilience of this accelerator. Through experiments on several representative FPGA fabrics, we observe that until a minimum safe voltage level, i.e., Vmin the MLP accuracy is not affected. This safe region involves a large voltage guardband. Also, it involves a narrower voltage region where faults start to appear in memories due to the increased circuit delay, but these faults are masked by MLP, and thus, its accuracy is not affected. However, further undervolting causes significant accuracy loss as a result of the fast-increasing high fault rates. Based on the characterization of these undervolting faults, we propose fault mitigation techniques that can effectively improve the resilience behavior of such accelerator. Our evaluation is based on four FPGA platforms. On average, we achieve &gt;90% energy saving with a negligible accuracy loss of up to 0.1%.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-10T18:09:56Z</published>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Behzad Salami</name>
+    </author>
+    <author>
+      <name>Osman Unsal</name>
+    </author>
+    <author>
+      <name>Adrian Cristal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.08952v1</id>
+    <title>Always-On 674uW @ 4GOP/s Error Resilient Binary Neural Networks with Aggressive SRAM Voltage Scaling on a 22nm IoT End-Node</title>
+    <updated>2020-07-17T12:56:58Z</updated>
+    <link href="https://arxiv.org/abs/2007.08952v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.08952v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Binary Neural Networks (BNNs) have been shown to be robust to random bit-level noise, making aggressive voltage scaling attractive as a power-saving technique for both logic and SRAMs. In this work, we introduce the first fully programmable IoT end-node system-on-chip (SoC) capable of executing software-defined, hardware-accelerated BNNs at ultra-low voltage. Our SoC exploits a hybrid memory scheme where error-vulnerable SRAMs are complemented by reliable standard-cell memories to safely store critical data under aggressive voltage scaling. On a prototype in 22nm FDX technology, we demonstrate that both the logic and SRAM voltage can be dropped to 0.5Vwithout any accuracy penalty on a BNN trained for the CIFAR-10 dataset, improving energy efficiency by 2.2X w.r.t. nominal conditions. Furthermore, we show that the supply voltage can be dropped to 0.42V (50% of nominal) while keeping more than99% of the nominal accuracy (with a bit error rate ~1/1000). In this operating point, our prototype performs 4Gop/s (15.4Inference/s on the CIFAR-10 dataset) by computing up to 13binary ops per pJ, achieving 22.8 Inference/s/mW while keeping within a peak power envelope of 674uW - low enough to enable always-on operation in ultra-low power smart cameras, long-lifetime environmental sensors, and insect-sized pico-drones.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-17T12:56:58Z</published>
+    <arxiv:comment>Submitted to ISICAS2020 journal special issue</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Alfio Di Mauro</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+    <author>
+      <name>Pasquale Davide Schiavone</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.05855v2</id>
+    <title>MoRS: An Approximate Fault Modelling Framework for Reduced-Voltage SRAMs</title>
+    <updated>2022-07-19T10:34:01Z</updated>
+    <link href="https://arxiv.org/abs/2110.05855v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.05855v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On-chip memory (usually based on Static RAMs-SRAMs) are crucial components for various computing devices including heterogeneous devices, e.g., GPUs, FPGAs, ASICs to achieve high performance. Modern workloads such as Deep Neural Networks (DNNs) running on these heterogeneous fabrics are highly dependent on the on-chip memory architecture for efficient acceleration. Hence, improving the energy-efficiency of such memories directly leads to an efficient system. One of the common methods to save energy is undervolting i.e., supply voltage underscaling below the nominal level. Such systems can be safely undervolted without incurring faults down to a certain voltage limit. This safe range is also called voltage guardband. However, reducing voltage below the guardband level without decreasing frequency causes timing-based faults.
+  In this paper, we propose MoRS, a framework that generates the first approximate undervolting fault model using real faults extracted from experimental undervolting studies on SRAMs to build the model. We inject the faults generated by MoRS into the on-chip memory of the DNN accelerator to evaluate the resilience of the system under the test. MoRS has the advantage of simplicity without any need for high-time overhead experiments while being accurate enough in comparison to a fully randomly-generated fault injection approach. We evaluate our experiment in popular DNN workloads by mapping weights to SRAMs and measure the accuracy difference between the output of the MoRS and the real data. Our results show that the maximum difference between real fault data and the output fault model of MoRS is 6.21%, whereas the maximum difference between real data and random fault injection model is 23.2%. In terms of average proximity to the real data, the output of MoRS outperforms the random fault injection approach by 3.21x.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-12T09:42:44Z</published>
+    <arxiv:comment>13 pages, 10 figures. This work appears at the Transactions on Computer-Aided Design of Integrated Circuits and Systems: SI on Compiler Frameworks and Co-design Methodologies</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>İsmail Emir Yüksel</name>
+    </author>
+    <author>
+      <name>Behzad Salami</name>
+    </author>
+    <author>
+      <name>Oğuz Ergin</name>
+    </author>
+    <author>
+      <name>Osman Sabri Ünsal</name>
+    </author>
+    <author>
+      <name>Adrian Cristal Kestelman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.04332v3</id>
+    <title>MATIC: Learning Around Errors for Efficient Low-Voltage Neural Network Accelerators</title>
+    <updated>2018-03-23T11:24:35Z</updated>
+    <link href="https://arxiv.org/abs/1706.04332v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.04332v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a result of the increasing demand for deep neural network (DNN)-based services, efforts to develop dedicated hardware accelerators for DNNs are growing rapidly. However,while accelerators with high performance and efficiency on convolutional deep neural networks (Conv-DNNs) have been developed, less progress has been made with regards to fully-connected DNNs (FC-DNNs). In this paper, we propose MATIC (Memory Adaptive Training with In-situ Canaries), a methodology that enables aggressive voltage scaling of accelerator weight memories to improve the energy-efficiency of DNN accelerators. To enable accurate operation with voltage overscaling, MATIC combines the characteristics of destructive SRAM reads with the error resilience of neural networks in a memory-adaptive training process. Furthermore, PVT-related voltage margins are eliminated using bit-cells from synaptic weights as in-situ canaries to track runtime environmental variation. Demonstrated on a low-power DNN accelerator that we fabricate in 65 nm CMOS, MATIC enables up to 60-80 mV of voltage overscaling (3.3x total energy reduction versus the nominal voltage), or 18.6x application error reduction.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-14T06:36:02Z</published>
+    <arxiv:comment>6 pages, 12 figures, 3 tables. Published at Design, Automation and Test in Europe Conference and Exhibition (DATE) 2018</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Sung Kim</name>
+    </author>
+    <author>
+      <name>Patrick Howe</name>
+    </author>
+    <author>
+      <name>Thierry Moreau</name>
+    </author>
+    <author>
+      <name>Armin Alaghi</name>
+    </author>
+    <author>
+      <name>Luis Ceze</name>
+    </author>
+    <author>
+      <name>Visvesh Sathe</name>
+    </author>
+  </entry>
+</feed>

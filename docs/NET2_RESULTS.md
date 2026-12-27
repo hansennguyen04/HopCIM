@@ -120,7 +120,9 @@ The full-system simulation of image 0 (about 18,000 cycles/s, so about 4 hours) 
 | At 15.36 MHz | 14.80 s | 10.15 ms | |
 
 - Both images: outputs equal to TFLite Micro's on the host, class = label = HopCIM's class; 0 failed invokes; setup 689,326 cycles and arena
-  54,364 bytes, both as in simulation. The two images differ by 10,240 cycles (0.0045 %).
+  54,364 bytes, both as in simulation.
+- **Cross-check in full-system simulation** (Verilator, `sim/net2_jobs/soc_tflm_resnet.uart.log`, 12,276 s for image 0): `Invoke`
+  227,382,204 cycles and input copy 30,789, **equal to the board's image 0 to the cycle**. The two images differ by 10,240 cycles (0.0045 %).
 - For comparison, the KWS network's ratio is 1,108 × (75.24 M against 67,908, `MLPERF_TINY.md` §9). ResNet8's is larger: it is mostly 3 × 3
   convolutions, which HopCIM maps onto the CIM while TFLite Micro's reference kernel runs them multiply by multiply on the CPU.
 

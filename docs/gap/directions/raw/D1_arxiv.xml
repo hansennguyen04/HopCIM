@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/MjHyxGNnjBseb8iBXoQY0ktGYtQ</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"in-memory computing" OR all:"computing-in-memory") AND (all:checksum OR all:"algorithm-based fault tolerance" OR all:ABFT) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:09:55Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+(all:%22in-memory+computing%22+OR+all:%22computing-in-memory%22))+AND+(all:checksum+OR+(all:%22algorithm-based+fault+tolerance%22+OR+all:ABFT)))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2104.09455v2</id>
+    <title>Arithmetic-Intensity-Guided Fault Tolerance for Neural Network Inference on GPUs</title>
+    <updated>2021-12-07T14:25:00Z</updated>
+    <link href="https://arxiv.org/abs/2104.09455v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.09455v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural networks (NNs) are increasingly employed in safety-critical domains and in environments prone to unreliability (e.g., soft errors), such as on spacecraft. Therefore, it is critical to impart fault tolerance to NN inference. Algorithm-based fault tolerance (ABFT) is emerging as an efficient approach for fault tolerance in NNs.
+  We propose an adaptive approach to ABFT for NN inference that exploits untapped opportunities in emerging deployment scenarios. GPUs have high compute-to-memory-bandwidth ratios, while NN layers have a wide range of arithmetic intensities. This leaves some layers compute bound and others memory-bandwidth bound, but current approaches to ABFT do not consider these differences. We first investigate ABFT schemes best suited for each of these scenarios. We then propose intensity-guided ABFT, an adaptive, arithmetic-intensity-guided approach that selects the most efficient ABFT scheme for each NN layer. Intensity-guided ABFT reduces execution-time overhead by 1.09--5.3$\times$ across many NNs compared to traditional approaches to ABFT.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-19T17:13:04Z</published>
+    <arxiv:comment>Appeared in The International Conference for High Performance Computing, Networking, Storage and Analysis (SC '21), November 14--19, 2021, St. Louis, MO, USA</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jack Kosaian</name>
+    </author>
+    <author>
+      <name>K. V. Rashmi</name>
+    </author>
+    <arxiv:doi>10.1145/3458817.3476184</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3458817.3476184" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.09818v1</id>
+    <title>Error Detection and Correction Codes for Safe In-Memory Computations</title>
+    <updated>2024-04-15T14:20:07Z</updated>
+    <link href="https://arxiv.org/abs/2404.09818v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.09818v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In-Memory Computing (IMC) introduces a new paradigm of computation that offers high efficiency in terms of latency and power consumption for AI accelerators. However, the non-idealities and defects of emerging technologies used in advanced IMC can severely degrade the accuracy of inferred Neural Networks (NN) and lead to malfunctions in safety-critical applications. In this paper, we investigate an architectural-level mitigation technique based on the coordinated action of multiple checksum codes, to detect and correct errors at run-time. This implementation demonstrates higher efficiency in recovering accuracy across different AI algorithms and technologies compared to more traditional methods such as Triple Modular Redundancy (TMR). The results show that several configurations of our implementation recover more than 91% of the original accuracy with less than half of the area required by TMR and less than 40% of latency overhead.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-15T14:20:07Z</published>
+    <arxiv:comment>This paper will be presented at 29th IEEE European Test Symposium 2024 (ETS) 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Luca Parrini</name>
+    </author>
+    <author>
+      <name>Taha Soliman</name>
+    </author>
+    <author>
+      <name>Benjamin Hettwer</name>
+    </author>
+    <author>
+      <name>Jan Micha Borrmann</name>
+    </author>
+    <author>
+      <name>Simranjeet Singh</name>
+    </author>
+    <author>
+      <name>Ankit Bende</name>
+    </author>
+    <author>
+      <name>Vikas Rana</name>
+    </author>
+    <author>
+      <name>Farhad Merchant</name>
+    </author>
+    <author>
+      <name>Norbert Wehn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.02211v2</id>
+    <title>FT-Transformer: Resilient and Reliable Transformer with End-to-End Fault Tolerant Attention</title>
+    <updated>2025-08-13T02:23:25Z</updated>
+    <link href="https://arxiv.org/abs/2504.02211v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.02211v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformer models rely on High-Performance Computing (HPC) resources for inference, where soft errors are inevitable in large-scale systems, making the reliability of the model particularly critical. Existing fault tolerance frameworks for Transformers are designed at the operation level without architectural optimization, leading to significant computational and memory overhead, which in turn reduces protection efficiency and limits scalability to larger models. In this paper, we implement module-level protection for Transformers by treating the operations within the attention module as a single kernel and applying end-to-end fault tolerance. This method provides unified protection across multi-step computations, while achieving comprehensive coverage of potential errors in the nonlinear computations. For linear modules, we design a strided algorithm-based fault tolerance (ABFT) that avoids inter-thread communication. Experimental results show that our end-to-end fault tolerance achieves up to 7.56x speedup over traditional methods with an average fault tolerance overhead of 13.9%.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-03T02:05:08Z</published>
+    <arxiv:comment>This version removes one co-author due to updated project authorship requirements. The change has been made with the consent of the individual concerned</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Huangliang Dai</name>
+    </author>
+    <author>
+      <name>Shixun Wu</name>
+    </author>
+    <author>
+      <name>Jiajun Huang</name>
+    </author>
+    <author>
+      <name>Zizhe Jian</name>
+    </author>
+    <author>
+      <name>Yue Zhu</name>
+    </author>
+    <author>
+      <name>Haiyang Hu</name>
+    </author>
+    <author>
+      <name>Zizhong Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.03841v2</id>
+    <title>ALBERTA: ALgorithm-Based Error Resilience in Transformer Architectures</title>
+    <updated>2024-02-05T20:57:06Z</updated>
+    <link href="https://arxiv.org/abs/2310.03841v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.03841v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision Transformers are being increasingly deployed in safety-critical applications that demand high reliability. It is crucial to ensure the correctness of their execution in spite of potential errors such as transient hardware errors. We propose a novel algorithm-based resilience framework called ALBERTA that allows us to perform end-to-end resilience analysis and protection of transformer-based architectures. First, our work develops an efficient process of computing and ranking the resilience of transformers layers. We find that due to the large size of transformer models, applying traditional network redundancy to a subset of the most vulnerable layers provides high error coverage albeit with impractically high overhead. We address this shortcoming by providing a software-directed, checksum-based error detection technique aimed at protecting the most vulnerable general matrix multiply (GEMM) layers in the transformer models that use either floating-point or integer arithmetic. Results show that our approach achieves over 99% coverage for errors that result in a mismatch with less than 0.2% and 0.01% computation and memory overheads, respectively. Lastly, we present the applicability of our framework in various modern GPU architectures under different numerical precisions. We introduce an efficient self-correction mechanism for resolving erroneous detection with an average of less than 2% overhead per error.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-05T18:55:30Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Haoxuan Liu</name>
+    </author>
+    <author>
+      <name>Vasu Singh</name>
+    </author>
+    <author>
+      <name>Michał Filipiuk</name>
+    </author>
+    <author>
+      <name>Siva Kumar Sastry Hari</name>
+    </author>
+  </entry>
+</feed>

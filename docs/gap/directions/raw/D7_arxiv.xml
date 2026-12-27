@@ -1,0 +1,729 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2zu0H6vdfN06jh3J1eIxn4LKA2A</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"in-memory computing") AND (all:"system-level" OR all:"full-stack") AND (all:modeling OR all:benchmarking) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:12:09Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+all:%22in-memory+computing%22)+AND+((all:%22system-level%22+OR+all:%22full-stack%22)+AND+(all:modeling+OR+all:benchmarking)))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>55</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.00892v1</id>
+    <title>System-Level Performance Modeling of Photonic In-Memory Computing</title>
+    <updated>2026-01-31T20:39:50Z</updated>
+    <link href="https://arxiv.org/abs/2602.00892v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.00892v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Photonic in-memory computing is a high-speed, low-energy alternative to traditional transistor-based digital computing that utilizes high photonic operating frequencies and bandwidths. In this work, we develop a comprehensive system-level performance model for photonic in-memory computing, capturing the effects of key latency sources such as external memory access and opto-electronic conversion. We perform algorithm-to-hardware mapping across a range of workloads, including the Sod shock tube problem, Matricized Tensor Times Khatri-Rao Product (MTTKRP), and the Vlasov-Maxwell equation, to evaluate how the latencies impact real-world high-performance computing workloads. Our performance model shows that, while accounting for system overheads, a compact 1x256 bit single-wavelength photonic SRAM array, fabricated using the standard silicon photonics process by GlobalFoundries, sustains up to 1.5 TOPS, 0.9 TOPS, and 1.3 TOPS on the Sod shock tube problem, MTTKRP, and the Vlasov-Maxwell equation with an average energy efficiency of 2.5 TOPS/W.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-31T20:39:50Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jebacyril Arockiaraj</name>
+    </author>
+    <author>
+      <name>Sasindu Wijeratne</name>
+    </author>
+    <author>
+      <name>Sugeet Sunder</name>
+    </author>
+    <author>
+      <name>Md Abdullah-Al Kaiser</name>
+    </author>
+    <author>
+      <name>Akhilesh Jaiswal</name>
+    </author>
+    <author>
+      <name>Ajey P. Jacob</name>
+    </author>
+    <author>
+      <name>Viktor Prasanna</name>
+    </author>
+    <arxiv:doi>10.1109/HPEC67600.2025.11196308</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/HPEC67600.2025.11196308" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.14978v1</id>
+    <title>Analog or Digital In-memory Computing? Benchmarking through Quantitative Modeling</title>
+    <updated>2024-05-23T18:27:19Z</updated>
+    <link href="https://arxiv.org/abs/2405.14978v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.14978v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In-Memory Computing (IMC) has emerged as a promising paradigm for energy-efficient, throughput-efficient and area-efficient machine learning at the edge. However, the differences in hardware architectures, array dimensions, and fabrication technologies among published IMC realizations have made it difficult to grasp their relative strengths. Moreover, previous studies have primarily focused on exploring and benchmarking the peak performance of a single IMC macro rather than full system performance on real workloads. This paper aims to address the lack of a quantitative comparison of Analog In-Memory Computing (AIMC) and Digital In-Memory Computing (DIMC) processor architectures. We propose an analytical IMC performance model that is validated against published implementations and integrated into a system-level exploration framework for comprehensive performance assessments on different workloads with varying IMC configurations. Our experiments show that while DIMC generally has higher computational density than AIMC, AIMC with large macro sizes may have better energy efficiency than DIMC on convolutional-layers and pointwise-layers, which can exploit high spatial unrolling. On the other hand, DIMC with small macro size outperforms AIMC on depthwise-layers, which feature limited spatial unrolling opportunities inside a macro.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-23T18:27:19Z</published>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Jiacong Sun</name>
+    </author>
+    <author>
+      <name>Pouya Houshmand</name>
+    </author>
+    <author>
+      <name>Marian Verhelst</name>
+    </author>
+    <arxiv:doi>10.1109/ICCAD57390.2023.10323763</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ICCAD57390.2023.10323763" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.13298v2</id>
+    <title>Harnessing the Full Potential of RRAMs through Scalable and Distributed In-Memory Computing with Integrated Error Correction</title>
+    <updated>2025-08-26T18:07:24Z</updated>
+    <link href="https://arxiv.org/abs/2508.13298v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.13298v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Exponential growth in global computing demand is exacerbated due to the higher-energy requirements of conventional architectures, primarily due to energy-intensive data movement. In-memory computing with Resistive Random Access Memory (RRAM) addresses this by co-integrating memory and processing, but faces significant hurdles related to device-level non-idealities and poor scalability for large computing tasks. Here, we introduce MELISO+ (In-Memory Linear Solver), a full-stack, distributed framework for energy-efficient in-memory computing. MELISO+ proposes a novel two-tier error correction mechanism to mitigate device non-idealities and develops a distributed RRAM computing framework to enable matrix computations exceeding dimensions of $65,000\times65,000$. This approach reduces first- and second-order arithmetic errors due to device non-idealities by over $90\%$, enhances energy efficiency by three to five orders of magnitude, and decreases latency 100-fold. Hence, MELISO+ allows lower-precision RRAM devices to outperform high-precision device alternatives in accuracy, energy and latency metrics. By unifying algorithm-hardware co-design with scalable architecture, MELISO+ significantly advances sustainable, high-dimensional computing suitable for applications like large language models and generative AI.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-18T18:29:05Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Huynh Q. N. Vo</name>
+    </author>
+    <author>
+      <name>Md Tawsif Rahman Chowdhury</name>
+    </author>
+    <author>
+      <name>Paritosh Ramanan</name>
+    </author>
+    <author>
+      <name>Murat Yildirim</name>
+    </author>
+    <author>
+      <name>Gozde Tutuncuoglu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.07259v2</id>
+    <title>CiMLoop: A Flexible, Accurate, and Fast Compute-In-Memory Modeling Tool</title>
+    <updated>2024-05-29T22:15:16Z</updated>
+    <link href="https://arxiv.org/abs/2405.07259v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.07259v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-In-Memory (CiM) is a promising solution to accelerate Deep Neural Networks (DNNs) as it can avoid energy-intensive DNN weight movement and use memory arrays to perform low-energy, high-density computations. These benefits have inspired research across the CiM stack, but CiM research often focuses on only one level of the stack (i.e., devices, circuits, architecture, workload, or mapping) or only one design point (e.g., one fabricated chip). There is a need for a full-stack modeling tool to evaluate design decisions in the context of full systems (e.g., see how a circuit impacts system energy) and to perform rapid early-stage exploration of the CiM co-design space. To address this need, we propose CiMLoop: an open-source tool to model diverse CiM systems and explore decisions across the CiM stack. CiMLoop introduces (1) a flexible specification that lets users describe, model, and map workloads to both circuits and architecture, (2) an accurate energy model that captures the interaction between DNN operand values, hardware data representations, and analog/digital values propagated by circuits, and (3) a fast statistical model that can explore the design space orders-of-magnitude more quickly than other high-accuracy models. Using CiMLoop, researchers can evaluate design choices at different levels of the CiM stack, co-design across all levels, fairly compare different implementations, and rapidly explore the design space.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-12T11:50:39Z</published>
+    <arxiv:comment>Available at https://github.com/mit-emze/cimloop. Published in ISPASS 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>ISPASS 2024 pp. 10-23</arxiv:journal_ref>
+    <author>
+      <name>Tanner Andrulis</name>
+    </author>
+    <author>
+      <name>Joel S. Emer</name>
+    </author>
+    <author>
+      <name>Vivienne Sze</name>
+    </author>
+    <arxiv:doi>10.1109/ISPASS61541.2024.00012</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ISPASS61541.2024.00012" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1703.02118v4</id>
+    <title>Computing in Memory with Spin-Transfer Torque Magnetic RAM</title>
+    <updated>2017-11-21T00:37:37Z</updated>
+    <link href="https://arxiv.org/abs/1703.02118v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1703.02118v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In-memory computing is a promising approach to addressing the processor-memory data transfer bottleneck in computing systems. We propose Spin-Transfer Torque Compute-in-Memory (STT-CiM), a design for in-memory computing with Spin-Transfer Torque Magnetic RAM (STT-MRAM). The unique properties of spintronic memory allow multiple wordlines within an array to be simultaneously enabled, opening up the possibility of directly sensing functions of the values stored in multiple rows using a single access. We propose modifications to STT-MRAM peripheral circuits that leverage this principle to perform logic, arithmetic, and complex vector operations. We address the challenge of reliable in-memory computing under process variations by extending ECC schemes to detect and correct errors that occur during CiM operations. We also address the question of how STT-CiM should be integrated within a general-purpose computing system. To this end, we propose architectural enhancements to processor instruction sets and on-chip buses that enable STT-CiM to be utilized as a scratchpad memory. Finally, we present data mapping techniques to increase the effectiveness of STT-CiM. We evaluate STT-CiM using a device-to-architecture modeling framework, and integrate cycle-accurate models of STT-CiM with a commercial processor and on-chip bus (Nios II and Avalon from Intel). Our system-level evaluation shows that STT-CiM provides system-level performance improvements of 3.93x on average (upto 10.4x), and concurrently reduces memory system energy by 3.83x on average (upto 12.4x).</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-03-06T21:32:30Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Shubham Jain</name>
+    </author>
+    <author>
+      <name>Ashish Ranjan</name>
+    </author>
+    <author>
+      <name>Kaushik Roy</name>
+    </author>
+    <author>
+      <name>Anand Raghunathan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2201.01089v1</id>
+    <title>A Heterogeneous In-Memory Computing Cluster For Flexible End-to-End Inference of Real-World Deep Neural Networks</title>
+    <updated>2022-01-04T11:12:01Z</updated>
+    <link href="https://arxiv.org/abs/2201.01089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.01089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deployment of modern TinyML tasks on small battery-constrained IoT devices requires high computational energy efficiency. Analog In-Memory Computing (IMC) using non-volatile memory (NVM) promises major efficiency improvements in deep neural network (DNN) inference and serves as on-chip memory storage for DNN weights. However, IMC's functional flexibility limitations and their impact on performance, energy, and area efficiency are not yet fully understood at the system level. To target practical end-to-end IoT applications, IMC arrays must be enclosed in heterogeneous programmable systems, introducing new system-level challenges which we aim at addressing in this work. We present a heterogeneous tightly-coupled clustered architecture integrating 8 RISC-V cores, an in-memory computing accelerator (IMA), and digital accelerators. We benchmark the system on a highly heterogeneous workload such as the Bottleneck layer from a MobileNetV2, showing 11.5x performance and 9.5x energy efficiency improvements, compared to highly optimized parallel execution on the cores. Furthermore, we explore the requirements for end-to-end inference of a full mobile-grade DNN (MobileNetV2) in terms of IMC array resources, by scaling up our heterogeneous architecture to a multi-array accelerator. Our results show that our solution, on the end-to-end inference of the MobileNetV2, is one order of magnitude better in terms of execution latency than existing programmable architectures and two orders of magnitude better than state-of-the-art heterogeneous solutions integrating in-memory computing analog cores.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-04T11:12:01Z</published>
+    <arxiv:comment>14 pages (not including final biography page), 13 figures (excluded authors pictures)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Angelo Garofalo</name>
+    </author>
+    <author>
+      <name>Gianmarco Ottavi</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+    <author>
+      <name>Geethan Karunaratne</name>
+    </author>
+    <author>
+      <name>Irem Boybat</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.25058v1</id>
+    <title>Mitigating the Impact of Retention Loss on Inference Accuracy in 65 nm Single-Poly Floating-Gate Analog In-Memory Computing</title>
+    <updated>2026-07-27T20:41:46Z</updated>
+    <link href="https://arxiv.org/abs/2607.25058v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.25058v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show with experiments and system-level simulations that it is possible to successfully mitigate the impact of retention loss on inference accuracy degradation by using both circuit-level compensation techniques and batch normalization recalibration at the algorithmic level. Experiments are performed on a single-poly floating-gate (FG) analog non-volatile memory array for analog in-memory computing fabricated in a standard 65 nm CMOS. We use a model of retention-loss statistics calibrated with experiments to evaluate the system-level impact on neural network models such as VGG-10/CIFAR-10 and WideResNet-28-10/CIFAR-100. We show that, after 60 days since programming, combined mitigation techniques enable to recover the baseline inference accuracy within 2-4%</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T20:41:46Z</published>
+    <arxiv:comment>4 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Mirko Brazzini</name>
+    </author>
+    <author>
+      <name>Giulio Filippeschi</name>
+    </author>
+    <author>
+      <name>Alessandro Catania</name>
+    </author>
+    <author>
+      <name>Sebastiano Strangio</name>
+    </author>
+    <author>
+      <name>Giuseppe Iannaccone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01707v1</id>
+    <title>SMART-AIMC: Sensitivity-Aware Mixed ADC Resolution with Fine-Grained Tunability for Analog In-Memory Computing</title>
+    <updated>2026-11-01T08:49:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.01707v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.01707v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog In-Memory Computing (IMC) is a promising paradigm for accelerating GEMM-based AI workloads by executing computations directly within the memory array in the analog domain. While IMC delivers substantial energy and throughput improvements, it can suffer from significant task accuracy degradation due to analog-to-digital converter (ADC) quantization noise, which occurs at the GEMM output and is thus different from weight/activation quantization, which occurs at the GEMM input. Mixed ADC resolution allows IMC modules to choose between high- and low-resolution ADC modes with different energy costs, offering a compelling accuracy-energy trade-off. However, selecting ADC resolutions across IMC units while respecting hardware granularity constraints remains challenging. In this paper, we propose SMART-AIMC, a Sensitivity-aware Mixed ADC Resolution framework with fine-grained Tunability for Analog In-Memory Computing. SMART-AIMC correlates the algorithmic task loss to hardware ADC quantization noise in the form of an ADC Channel Sensitivity (ACS) metric. Using this metric, SMART-AIMC systematically, and in a disciplined manner, allocates ADC resources to critical computations. Furthermore, we introduce a sensitivity-based channel reordering scheme that overcomes the hardware granularity constraints with no runtime overhead and approaches the optimal ADC quantization possible for the model. Evaluated across diverse workloads, SMART-AIMC unlocks a superior accuracy-energy Pareto frontier, providing (1) higher task accuracy at matched energy budgets and (2) fine-grained tuning across efficiency targets, from aggressive energy savings to near-digital inference accuracy. At the latter operating point, SMART-AIMC achieves $6.99\times$ higher modeled system-level energy efficiency for linear projections than the INT8 digital baseline with negligible accuracy degradation.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-01T08:49:38Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yung-Chin Chen</name>
+    </author>
+    <author>
+      <name>Ourania Stouraiti</name>
+    </author>
+    <author>
+      <name>Naveen Verma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.16246v1</id>
+    <title>PACiM: A Sparsity-Centric Hybrid Compute-in-Memory Architecture via Probabilistic Approximation</title>
+    <updated>2024-08-29T03:58:19Z</updated>
+    <link href="https://arxiv.org/abs/2408.16246v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.16246v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Approximate computing emerges as a promising approach to enhance the efficiency of compute-in-memory (CiM) systems in deep neural network processing. However, traditional approximate techniques often significantly trade off accuracy for power efficiency, and fail to reduce data transfer between main memory and CiM banks, which dominates power consumption. This paper introduces a novel probabilistic approximate computation (PAC) method that leverages statistical techniques to approximate multiply-and-accumulation (MAC) operations, reducing approximation error by 4X compared to existing approaches. PAC enables efficient sparsity-based computation in CiM systems by simplifying complex MAC vector computations into scalar calculations. Moreover, PAC enables sparsity encoding and eliminates the LSB activations transmission, significantly reducing data reads and writes. This sets PAC apart from traditional approximate computing techniques, minimizing not only computation power but also memory accesses by 50%, thereby boosting system-level efficiency. We developed PACiM, a sparsity-centric architecture that fully exploits sparsity to reduce bit-serial cycles by 81% and achieves a peak 8b/8b efficiency of 14.63 TOPS/W in 65 nm CMOS while maintaining high accuracy of 93.85/72.36/66.02% on CIFAR-10/CIFAR-100/ImageNet benchmarks using a ResNet-18 model, demonstrating the effectiveness of our PAC methodology.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-29T03:58:19Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>IEEE/ACM International Conference on Computer-Aided Design (ICCAD 2024)</arxiv:journal_ref>
+    <author>
+      <name>Wenlun Zhang</name>
+    </author>
+    <author>
+      <name>Shimpei Ando</name>
+    </author>
+    <author>
+      <name>Yung-Chin Chen</name>
+    </author>
+    <author>
+      <name>Satomi Miyagi</name>
+    </author>
+    <author>
+      <name>Shinya Takamaeda-Yamazaki</name>
+    </author>
+    <author>
+      <name>Kentaro Yoshioka</name>
+    </author>
+    <arxiv:doi>10.1145/3676536.3676704</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3676536.3676704" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.15397v3</id>
+    <title>Hemlet: A Heterogeneous Compute-in-Memory Chiplet Architecture for Vision Transformers with Group-Level Parallelism</title>
+    <updated>2026-02-09T06:15:28Z</updated>
+    <link href="https://arxiv.org/abs/2511.15397v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.15397v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision Transformers (ViTs) have established new performance benchmarks in vision tasks such as image recognition and object detection. However, these advancements come with significant demands for memory and computational resources, presenting challenges for hardware deployment. Heterogeneous compute-in-memory (CIM) accelerators have emerged as a promising solution for enabling energy-efficient deployment of ViTs. Despite this potential, monolithic CIM-based designs face scalability issues due to the size limitations of a single chip. To address this challenge, emerging chiplet-based techniques offer a more scalable alternative. However, chiplet designs come with their own costs, as they introduce expensive communication, which can hinder improvements in throughput.
+  This work introduces Hemlet, a heterogeneous CIM chiplet system designed to accelerate ViT workloads. Hemlet enables flexible resource scaling through the integration of heterogeneous analog CIM (ACIM), digital CIM (DCIM), and Intermediate Data Process (IDP) chiplets. To improve throughput while reducing communication overhead, it employs a group-level parallelism (GLP) mapping strategy and system-level dataflow optimization, achieving speedups ranging from 2.41x to 5.74x across various hardware configurations within the chiplet system. Our evaluation results show that Hemlet can reach a throughput of 9.56 TOPS with an energy efficiency of 4.98 TOPS/W.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-19T12:49:02Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Cong Wang</name>
+    </author>
+    <author>
+      <name>Zexin Fu</name>
+    </author>
+    <author>
+      <name>Jiayi Huang</name>
+    </author>
+    <author>
+      <name>Shanshi Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.11451v1</id>
+    <title>CoMoNM: A Cost Modeling Framework for Compute-Near-Memory Systems</title>
+    <updated>2025-08-15T12:59:10Z</updated>
+    <link href="https://arxiv.org/abs/2508.11451v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.11451v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-Near-Memory (CNM) systems offer a promising approach to mitigate the von Neumann bottleneck by bringing computational units closer to data. However, optimizing for these architectures remains challenging due to their unique hardware and programming models. Existing CNM compilers often rely on manual programmer annotations for offloading and optimizations. Automating these decisions by exploring the optimization space, common in CPU/GPU systems, is difficult for CNMs as constructing and navigating the transformation space is tedious and time consuming. This is particularly the case during system-level design, where evaluation requires time-consuming simulations. To address this, we present CoMoNM, a generic cost modeling framework for CNM systems for execution time estimation in milliseconds. It takes a high-level, hardware-agnostic application representation, target system specifications, and a mapping specification as input and estimates the execution time for the given application on the target CNM system. We show how CoMoNM can be seamlessly integrated into state-of-the-art CNM compilers, providing improved offloading decisions. Evaluation on established benchmarks for CNM shows estimation errors within 7.80% and 2.99%, when compared to the real UPMEM CNM system and Samsung's HBM-PIM simulator. Notably, CoMoNM delivers estimates seven orders of magnitude faster compared to the UPMEM and HBM-PIM simulators.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-15T12:59:10Z</published>
+    <arxiv:comment>12 pages, 16 Figures</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Hamid Farzaneh</name>
+    </author>
+    <author>
+      <name>Asif Ali Khan</name>
+    </author>
+    <author>
+      <name>Jeronimo Castrillon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.13301v2</id>
+    <title>LIMCA: LLM for Automating Analog In-Memory Computing Architecture Design Exploration</title>
+    <updated>2026-05-28T20:37:52Z</updated>
+    <link href="https://arxiv.org/abs/2503.13301v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.13301v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Resistive crossbars enabling analog In-Memory Computing (IMC) have emerged as a promising architecture for Deep Neural Network (DNN) acceleration, offering high memory bandwidth and in-situ computation. However, the manual, knowledge-intensive design process and the lack of high-quality circuit netlists have significantly constrained design space exploration and optimization to behavioral system-level tools. In this work, we introduce LIMCA, a novel fine-tune-free Large Language Model (LLM)-driven framework for automating the design and evaluation of IMC crossbar architectures. Unlike traditional approaches, LIMCA employs a No-Human-In-Loop (NHIL) automated pipeline to generate and validate circuit netlists for SPICE simulations, eliminating manual intervention. LIMCA systematically explores the IMC design space by leveraging a structured dataset and LLM-based performance evaluation. Our experimental results on MNIST classification demonstrate that LIMCA successfully generates crossbar designs achieving $\geq$96% accuracy while maintaining a power consumption $\leq$3W, making this the first work in LLM-assisted IMC design space exploration. Compared to existing frameworks, LIMCA provides an automated, scalable, and hardware-aware solution, reducing design exploration time while ensuring user-constrained performance trade-offs.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-17T15:45:17Z</published>
+    <arxiv:comment>4 Figures, 6 Tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Deepak Vungarala</name>
+    </author>
+    <author>
+      <name>Md Hasibul Amin</name>
+    </author>
+    <author>
+      <name>Pietro Mercati</name>
+    </author>
+    <author>
+      <name>Arnob Ghosh</name>
+    </author>
+    <author>
+      <name>Arman Roohi</name>
+    </author>
+    <author>
+      <name>David Z. Pan</name>
+    </author>
+    <author>
+      <name>Ramtin Zand</name>
+    </author>
+    <author>
+      <name>Shaahin Angizi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.01052v1</id>
+    <title>TReCiM: Lower Power and Temperature-Resilient Multibit 2FeFET-1T Compute-in-Memory Design</title>
+    <updated>2025-01-02T04:29:25Z</updated>
+    <link href="https://arxiv.org/abs/2501.01052v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.01052v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-in-memory (CiM) emerges as a promising solution to solve hardware challenges in artificial intelligence (AI) and the Internet of Things (IoT), particularly addressing the "memory wall" issue. By utilizing nonvolatile memory (NVM) devices in a crossbar structure, CiM efficiently accelerates multiply-accumulate (MAC) computations, the crucial operations in neural networks and other AI models. Among various NVM devices, Ferroelectric FET (FeFET) is particularly appealing for ultra-low-power CiM arrays due to its CMOS compatibility, voltage-driven write/read mechanisms and high ION/IOFF ratio. Moreover, subthreshold-operated FeFETs, which operate at scaling voltages in the subthreshold region, can further minimize the power consumption of CiM array. However, subthreshold-FeFETs are susceptible to temperature drift, resulting in computation accuracy degradation. Existing solutions exhibit weak temperature resilience at larger array size and only support 1-bit. In this paper, we propose TReCiM, an ultra-low-power temperature-resilient multibit 2FeFET-1T CiM design that reliably performs MAC operations in the subthreshold-FeFET region with temperature ranging from 0 to 85 degrees Celcius at scale. We benchmark our design using NeuroSim framework in the context of VGG-8 neural network architecture running the CIFAR-10 dataset. Benchmarking results suggest that when considering temperature drift impact, our proposed TReCiM array achieves 91.31% accuracy, with 1.86% accuracy improvement compared to existing 1-bit 2T-1FeFET CiM array. Furthermore, our proposed design achieves 48.03 TOPS/W energy efficiency at system level, comparable to existing designs with smaller technology feature sizes.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-02T04:29:25Z</published>
+    <arxiv:comment>9 pages, 9 figures, to be published in the 43st ICCAD (ACM/IEEE International Conference on Computer-Aided Design) proceedings</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Yifei Zhou</name>
+    </author>
+    <author>
+      <name>Thomas Kämpfe</name>
+    </author>
+    <author>
+      <name>Kai Ni</name>
+    </author>
+    <author>
+      <name>Hussam Amrouch</name>
+    </author>
+    <author>
+      <name>Cheng Zhuo</name>
+    </author>
+    <author>
+      <name>Xunzhao Yin</name>
+    </author>
+    <arxiv:doi>10.1145/3676536.3676792</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3676536.3676792" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.08745v1</id>
+    <title>ChatNeuroSim: An LLM Agent Framework for Automated Compute-in-Memory Accelerator Deployment and Optimization</title>
+    <updated>2026-03-04T03:34:12Z</updated>
+    <link href="https://arxiv.org/abs/2603.08745v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.08745v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-in-Memory (CIM) architectures have been widely studied for deep neural network (DNN) acceleration by reducing data transfer overhead between the memory and computing units. In conventional CIM design flows, system-level CIM simulators (such as NeuroSim) are leveraged for design space exploration (DSE) across different hardware configurations and DNN workloads. However, CIM designers need to invest substantial effort in interpreting simulator manuals and understanding complex parameter dependencies. Moreover, extensive design-simulation iterations are often required to identify optimal CIM configurations under hardware constraints. These challenges severely prolong the DSE cycle and hinder rapid CIM deployment. To address these challenges, this work proposes ChatNeuroSim, a large language model (LLM)-based agent framework for automated CIM accelerator deployment and optimization. ChatNeuroSim automates the entire CIM workflow, including task scheduling, request parsing and adjustment, parameter dependency checking, script generation, and simulation execution. It also integrates the proposed CIM optimizer using design space pruning, enabling rapid identification of optimal configurations for different DNN workloads. ChatNeuroSim is evaluated on extensive request-level testbenches and demonstrates correct simulation and optimization behavior, validating its effectiveness in automatic request parsing and task execution. Furthermore, the proposed design space pruning technique accelerates CIM optimization process compared to no-pruning baseline. In the case study optimizing Swin Transformer Tiny under 22 nm technology, the proposed CIM optimizer achieves a 0.42$\times$-0.79$\times$ average runtime reduction compared to the same optimization algorithm without design space pruning.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-04T03:34:12Z</published>
+    <arxiv:comment>30 pages, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Ming-Yen Lee</name>
+    </author>
+    <author>
+      <name>Shimeng Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.07821v1</id>
+    <title>Valley-Coupled-Spintronic Non-Volatile Memories with Compute-In-Memory Support</title>
+    <updated>2019-12-17T05:10:28Z</updated>
+    <link href="https://arxiv.org/abs/1912.07821v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.07821v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we propose valley-coupled spin-hall memories (VSH-MRAMs) based on monolayer WSe2. The key features of the proposed memories are (a) the ability to switch magnets with perpendicular magnetic anisotropy (PMA) via VSH effect and (b) an integrated gate that can modulate the charge/spin current (IC/IS) flow. The former attribute results in high energy efficiency (compared to the Giant-Spin Hall (GSH) effect-based devices with in-plane magnetic anisotropy (IMA) magnets). The latter feature leads to a compact access transistor-less memory array design. We experimentally measure the gate controllability of the current as well as the nonlocal resistance associated with VSH effect. Based on the measured data, we develop a simulation framework (using physical equations) to propose and analyze single-ended and differential VSH effect based magnetic memories (VSH-MRAM and DVSH-MRAM, respectively). At the array level, the proposed VSH/DVSH-MRAMs achieve 50%/ 11% lower write time, 59%/ 67% lower write energy and 35%/ 41% lower read energy at iso-sense margin, compared to single ended/differential (GSH/DGSH)-MRAMs. System level evaluation in the context of general purpose processor and intermittently-powered system shows up to 3.14X and 1.98X better energy efficiency for the proposed (D)VSH-MRAMs over (D)GSH-MRAMs respectively. Further, the differential sensing of the proposed DVSH-MRAM leads to natural and simultaneous in-memory computation of bit-wise AND and NOR logic functions. Using this feature, we design a computation-in-memory (CiM) architecture that performs Boolean logic and addition (ADD) with a single array access. System analysis performed by integrating our DVSH-MRAM: CiM in the Nios II processor across various application benchmarks shows up to 2.66X total energy savings, compared to DGSH-MRAM: CiM.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-17T05:10:28Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Sandeep Thirumala</name>
+    </author>
+    <author>
+      <name>Yi-Tse Hung</name>
+    </author>
+    <author>
+      <name>Shubham Jain</name>
+    </author>
+    <author>
+      <name>Arnab Raha</name>
+    </author>
+    <author>
+      <name>Niharika Thakuria</name>
+    </author>
+    <author>
+      <name>Vijay Raghunathan</name>
+    </author>
+    <author>
+      <name>Anand Raghunathan</name>
+    </author>
+    <author>
+      <name>Zhihong Chen</name>
+    </author>
+    <author>
+      <name>Sumeet Gupta</name>
+    </author>
+    <arxiv:doi>10.1109/TNANO.2020.3012550</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TNANO.2020.3012550" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.25317v1</id>
+    <title>FusionCIM: Accelerating LLM Inference with Fusion-Driven Computing-in-Memory Architecture</title>
+    <updated>2026-04-28T07:27:58Z</updated>
+    <link href="https://arxiv.org/abs/2604.25317v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.25317v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we propose FusionCIM, an operator-fusion-driven compute-in-memory (CIM) accelerator architecture for efficient and scalable LLM inference, with three key innovations: (1) a hybrid CIM pipeline architecture that maps QKT computation on inner-product-based CIM (IP-CIM) and PV aggregation on outer-product-based CIM (OP-CIM) for efficient matrix multiplications fusion; (2) a QO-stationary dataflow that eliminates repeated KV loading in CIM and K-matrix access in buffer under transpose fusion, significantly improving data reuse on chip; and (3) a pattern-aware online-softmax mechanism that exploits distribution regularities of attention scores to reduce exponential rescaling overhead for non-linear fusion. Experimental results on LLaMA-3 model show that FusionCIM achieves up to 3.86x energy saving, and 1.98x speedup compared with prior SOTA CIM-based designs with 29.4 TOPS/W energy efficiency at the system level.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-28T07:27:58Z</published>
+    <arxiv:comment>7 Pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Zihao Xuan</name>
+    </author>
+    <author>
+      <name>Jia Chen</name>
+    </author>
+    <author>
+      <name>Yewen Li</name>
+    </author>
+    <author>
+      <name>Wei Xuan</name>
+    </author>
+    <author>
+      <name>Hegan Chen</name>
+    </author>
+    <author>
+      <name>Xiao Huo</name>
+    </author>
+    <author>
+      <name>Fengbin Tu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1901.09348v2</id>
+    <title>Eva-CiM: A System-Level Performance and Energy Evaluation Framework for Computing-in-Memory Architectures</title>
+    <updated>2020-01-15T11:49:17Z</updated>
+    <link href="https://arxiv.org/abs/1901.09348v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1901.09348v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing-in-Memory (CiM) architectures aim to reduce costly data transfers by performing arithmetic and logic operations in memory and hence relieve the pressure due to the memory wall. However, determining whether a given workload can really benefit from CiM, which memory hierarchy and what device technology should be adopted by a CiM architecture requires in-depth study that is not only time consuming but also demands significant expertise in architectures and compilers. This paper presents an energy evaluation framework, Eva-CiM, for systems based on CiM architectures. Eva-CiM encompasses a multi-level (from device to architecture) comprehensive tool chain by leveraging existing modeling and simulation tools such as GEM5, McPAT [2] and DESTINY [3]. To support high-confidence prediction, rapid design space exploration and ease of use, Eva-CiM introduces several novel modeling/analysis approaches including models for capturing memory access and dependency-aware ISA traces, and for quantifying interactions between the host CPU and CiM modules. Eva-CiM can readily produce energy estimates of the entire system for a given program, a processor architecture, and the CiM array and technology specifications. Eva-CiM is validated by comparing with DESTINY [3] and [4], and enables findings including practical contributions from CiM-supported accesses, CiM-sensitive benchmarking as well as the pros and cons of increased memory size for CiM. Eva-CiM also enables exploration over different configurations and device technologies, showing 1.3-6.0X energy improvement for SRAM and 2.0-7.9X for FeFET-RAM, respectively.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-01-27T10:43:54Z</published>
+    <arxiv:comment>13 pages, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Di Gao</name>
+    </author>
+    <author>
+      <name>Dayane Reis</name>
+    </author>
+    <author>
+      <name>Xiaobo Sharon Hu</name>
+    </author>
+    <author>
+      <name>Cheng Zhuo</name>
+    </author>
+    <arxiv:doi>10.1109/TCAD.2020.2966484</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCAD.2020.2966484" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.17623v1</id>
+    <title>SAfEPaTh: A System-Level Approach for Efficient Power and Thermal Estimation of Convolutional Neural Network Accelerator</title>
+    <updated>2024-07-24T20:29:52Z</updated>
+    <link href="https://arxiv.org/abs/2407.17623v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.17623v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The design of energy-efficient, high-performance, and reliable Convolutional Neural Network (CNN) accelerators involves significant challenges due to complex power and thermal management issues. This paper introduces SAfEPaTh, a novel system-level approach for accurately estimating power and temperature in tile-based CNN accelerators. By addressing both steady-state and transient-state scenarios, SAfEPaTh effectively captures the dynamic effects of pipeline bubbles in interlayer pipelines, utilizing real CNN workloads for comprehensive evaluation. Unlike traditional methods, it eliminates the need for circuit-level simulations or on-chip measurements. Our methodology leverages TANIA, a cutting-edge hybrid digital-analog tile-based accelerator featuring analog-in-memory computing cores alongside digital cores. Through rigorous simulation results using the ResNet18 model, we demonstrate SAfEPaTh's capability to accurately estimate power and temperature within 500 seconds, encompassing CNN model accelerator mapping exploration and detailed power and thermal estimations. This efficiency and accuracy make SAfEPaTh an invaluable tool for designers, enabling them to optimize performance while adhering to stringent power and thermal constraints. Furthermore, SAfEPaTh's adaptability extends its utility across various CNN models and accelerator architectures, underscoring its broad applicability in the field. This study contributes significantly to the advancement of energy-efficient and reliable CNN accelerator designs, addressing critical challenges in dynamic power and thermal management.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-24T20:29:52Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yukai Chen</name>
+    </author>
+    <author>
+      <name>Simei Yang</name>
+    </author>
+    <author>
+      <name>Debjyoti Bhattacharjee</name>
+    </author>
+    <author>
+      <name>Francky Catthoor</name>
+    </author>
+    <author>
+      <name>Arindam Mallik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.26463v1</id>
+    <title>MIREDO: MIP-Driven Resource-Efficient Dataflow Optimization for Computing-in-Memory Accelerator</title>
+    <updated>2025-10-30T13:09:00Z</updated>
+    <link href="https://arxiv.org/abs/2510.26463v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.26463v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing-in-Memory (CIM) architectures have emerged as a promising solution for accelerating Deep Neural Networks (DNNs) by mitigating data movement bottlenecks. However, realizing the potential of CIM requires specialized dataflow optimizations, which are challenged by an expansive design space and strict architectural constraints. Existing optimization approaches often fail to fully exploit CIM accelerators, leading to noticeable gaps between theoretical and actual system-level efficiency. To address these limitations, we propose the MIREDO framework, which formulates dataflow optimization as a Mixed-Integer Programming (MIP) problem. MIREDO introduces a hierarchical hardware abstraction coupled with an analytical latency model designed to accurately reflect the complex data transfer behaviors within CIM systems. By jointly modeling workload characteristics, dataflow strategies, and CIM-specific constraints, MIREDO systematically navigates the vast design space to determine the optimal dataflow configurations. Evaluation results demonstrate that MIREDO significantly enhances performance, achieving up to $3.2\times$ improvement across various DNN models and hardware setups.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-30T13:09:00Z</published>
+    <arxiv:comment>7 pages, accepted by ASP-DAC 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Xiaolin He</name>
+    </author>
+    <author>
+      <name>Cenlin Duan</name>
+    </author>
+    <author>
+      <name>Yingjie Qi</name>
+    </author>
+    <author>
+      <name>Xiao Ma</name>
+    </author>
+    <author>
+      <name>Jianlei Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.05009v2</id>
+    <title>QuTiBench: Benchmarking Neural Networks on Heterogeneous Hardware</title>
+    <updated>2019-11-17T16:34:05Z</updated>
+    <link href="https://arxiv.org/abs/1909.05009v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.05009v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural Networks have become one of the most successful universal machine learning algorithms. They play a key role in enabling machine vision and speech recognition for example. Their computational complexity is enormous and comes along with equally challenging memory requirements, which limits deployment in particular within energy constrained, embedded environments. In order to address these implementation challenges, a broad spectrum of new customized and heterogeneous hardware architectures have emerged, often accompanied with co-designed algorithms to extract maximum benefit out of the hardware. Furthermore, numerous optimization techniques are being explored for neural networks to reduce compute and memory requirements while maintaining accuracy. This results in an abundance of algorithmic and architectural choices, some of which fit specific use cases better than others.
+  For system level designers, there is currently no good way to compare the variety of hardware, algorithm and optimization options. While there are many benchmarking efforts in this field, they cover only subsections of the embedded design space. None of the existing benchmarks support essential algorithmic optimizations such as quantization, an important technique to stay on chip, or specialized heterogeneous hardware architectures. We propose a novel benchmark suite, QuTiBench, that addresses this need. QuTiBench is a novel multi-tiered benchmarking methodology that supports algorithmic optimizations such as quantization and helps system developers understand the benefits and limitations of these novel compute architectures in regard to specific neural networks and will help drive future innovation. We invite the community to contribute to QuTiBench in order to support the full spectrum of choices in implementing machine learning systems.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-11T12:37:29Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <arxiv:journal_ref>ACM JETC 2019</arxiv:journal_ref>
+    <author>
+      <name>Michaela Blott</name>
+    </author>
+    <author>
+      <name>Lisa Halder</name>
+    </author>
+    <author>
+      <name>Miriam Leeser</name>
+    </author>
+    <author>
+      <name>Linda Doyle</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.22022v1</id>
+    <title>HEMERA: A Heterogeneous Memory-Centric Accelerator with Recursive Dataflow for Edge-Constrained State-Space-Duality Models Inference</title>
+    <updated>2026-07-24T06:40:36Z</updated>
+    <link href="https://arxiv.org/abs/2607.22022v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.22022v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Structured State Space Models (SSMs), such as Mamba, enable efficient long-sequence modeling with linear time complexity. Recent implementations realize this capability through Structured State Space Duality (SSD), which transforms recursive state evolution into matrix-form computations. However, SSD introduces substantial system-level overheads, including quadratic intermediate materialization, irregular data movement, and prefix-dependent execution, leading to excessive memory traffic and bandwidth demand on conventional architectures. Although prior accelerators mitigate these overheads through optimized dataflows or compute-in-memory techniques, they largely retain matrix-oriented SSD execution and cannot simultaneously avoid quadratic intermediate storage and efficiently map dependency-bound state propagation.
+  This paper presents HEMERA, a heterogeneous memory-centric accelerator for efficient Mamba-2 inference. Rather than directly executing the matrix-form SSD computation, HEMERA reformulates it into an algebraically equivalent streaming-recursive dataflow that avoids quadratic intermediate storage while preserving the original computation. The resulting heterogeneous execution paradigm maps dense linear operations onto in-memory computing units and recursive state updates onto a dedicated streaming engine. Across Mamba-2 models ranging from 130M to 2.8B, HEMERA achieves average latency speedups of 1.4x-3.6x and energy-efficiency improvements of 12.2x-27.0x over the official optimized fused Mamba-2 kernel on NVIDIA A100. It further reduces the average SSD-related execution-time ratio across model scales to 14.12% during long-sequence inference, demonstrating its potential for efficient deployment under edge constraints.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-24T06:40:36Z</published>
+    <arxiv:comment>Accepted for presentation at ICCAD 2026. 9 pages, 12 figures, and 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Hao Ding</name>
+    </author>
+    <author>
+      <name>Ling Liang</name>
+    </author>
+    <author>
+      <name>Ruitong Qiao</name>
+    </author>
+    <author>
+      <name>Dongxue Zhao</name>
+    </author>
+    <author>
+      <name>Xiantong Qiu</name>
+    </author>
+    <author>
+      <name>Jinshan Li</name>
+    </author>
+    <author>
+      <name>Meng Li</name>
+    </author>
+    <author>
+      <name>Lei Jin</name>
+    </author>
+    <author>
+      <name>Zhiliang Xia</name>
+    </author>
+    <author>
+      <name>Zongliang Huo</name>
+    </author>
+    <author>
+      <name>Zongwei Wang</name>
+    </author>
+    <author>
+      <name>Yimao Cai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.07926v1</id>
+    <title>CNN-Based Automated Parameter Extraction Framework for Modeling Memristive Devices</title>
+    <updated>2025-11-11T07:24:39Z</updated>
+    <link href="https://arxiv.org/abs/2511.07926v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.07926v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Resistive random access memory (RRAM) is a promising candidate for next-generation nonvolatile memory (NVM) and in-memory computing applications. Compact models are essential for analyzing the circuit and system-level performance of experimental RRAM devices. However, most existing RRAM compact models rely on multiple fitting parameters to reproduce the device I-V characteristics, and in most cases, as the parameters are not directly related to measurable quantities, their extraction requires extensive manual tuning, making the process time-consuming and limiting adaptability across different devices. This work presents an automated framework for extracting the fitting parameters of the widely used Stanford RRAM model directly from the device I-V characteristics. The framework employs a convolutional neural network (CNN) trained on a synthetic dataset to generate initial parameter estimates, which are then refined through three heuristic optimization blocks that minimize errors via adaptive binary search in the parameter space. We evaluated the framework using four key NVM metrics: set voltage, reset voltage, hysteresis loop area, and low resistance state (LRS) slope. Benchmarking against RRAM device characteristics derived from previously reported Stanford model fits, other analytical models, and experimental data shows that the framework achieves low error across diverse device characteristics, offering a fast, reliable, and robust solution for RRAM modeling.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T07:24:39Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Akif Hamid</name>
+    </author>
+    <author>
+      <name>Orchi Hassan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.25377v1</id>
+    <title>TetrisG-SDK: Efficient Convolutional Layer Mapping with Adaptive Windows and Grouped Convolutions for Fast In-Memory Computing</title>
+    <updated>2026-04-28T08:40:53Z</updated>
+    <link href="https://arxiv.org/abs/2604.25377v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.25377v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Shifted-and-Duplicated-Kernel (SDK) mapping has emerged as an effective strategy to accelerate convolutional layers on compute-in-memory (CIM) hardware. However, existing SDK variants (e.g., VWC-SDK) merely optimize mapping for a single CIM macro, leaving inter-macro parallelism unexplored. Moreover, their mapping methodologies are still suboptimal. To address these limitations, we present TetrisG-SDK, a novel framework that employs adaptive windows to boost mapping performance. The proposed windows accommodate more input channels, increase array utilization at marginal space, and adapt to different channel depths. More importantly, TetrisG-SDK reduces compute latency by searching for optimal window configurations across multiple CIM macros with a fixed hardware budget. Besides, it incorporates grouped convolution to further decrease computing cycles while maintaining near-lossless model accuracy. In addition, TetrisG-SDK integrates a validated CIM hardware simulator to provide accurate system-/application-level estimations of latency, area and energy.
+  Compared to the single-macro VWC-SDK, the proposed framework achieves a speed-up by 1.2x, 1.3x, and 1.3x for CNN8, GoogLeNet Inception, and DenseNet40 models, respectively. When deployed on the simulator, it reduces system-level latency and energy by 2.4x and 1.7x for CNN8, 1.3x and 1.2x for Inception, and 1.3x and 1.6x for DenseNet40, respectively. When leveraging macro-level parallelism, TetrisG-SDK reduces the Energy-Delay-Area-Product (EDAP) by 70% for CNN8, 68% for Inception, and 36% for DenseNet40 compared to its non-grouped counterpart. These results manifest that TetrisG-SDK is a promising solution to efficiently mapping convolutional layers on CIM hardware.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-28T08:40:53Z</published>
+    <arxiv:comment>14 pages, 20 figures, accepted by JETCAS</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Ke Dong</name>
+    </author>
+    <author>
+      <name>Kejie Huang</name>
+    </author>
+    <author>
+      <name>Tao Luo</name>
+    </author>
+    <author>
+      <name>Bo Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.07266v2</id>
+    <title>Architecture-Level Modeling of Photonic Deep Neural Network Accelerators</title>
+    <updated>2024-05-14T13:08:48Z</updated>
+    <link href="https://arxiv.org/abs/2405.07266v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.07266v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Photonics is a promising technology to accelerate Deep Neural Networks as it can use optical interconnects to reduce data movement energy and it enables low-energy, high-throughput optical-analog computations. To realize these benefits in a full system (accelerator + DRAM), designers must ensure that the benefits of using the electrical, optical, analog, and digital domains exceed the costs of converting data between domains. Designers must also consider system-level energy costs such as data fetch from DRAM. Converting data and accessing DRAM can consume significant energy, so to evaluate and explore the photonic system space, there is a need for a tool that can model these full-system considerations. In this work, we show that similarities between Compute-in-Memory (CiM) and photonics let us use CiM system modeling tools to accurately model photonics systems. Bringing modeling tools to photonics enables evaluation of photonic research in a full-system context, rapid design space exploration, co-design, and comparison between systems. Using our open-source model, we show that cross-domain conversion and DRAM can consume a significant portion of photonic system energy. We then demonstrate optimizations that reduce conversions and DRAM accesses to improve photonic system energy efficiency by up to 3x.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-12T12:20:26Z</published>
+    <arxiv:comment>Published at ISPASS 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.ET"/>
+    <arxiv:journal_ref>ISPASS 2024 pp. 307-309</arxiv:journal_ref>
+    <author>
+      <name>Tanner Andrulis</name>
+    </author>
+    <author>
+      <name>Gohar Irfan Chaudhry</name>
+    </author>
+    <author>
+      <name>Vinith M. Suriyakumar</name>
+    </author>
+    <author>
+      <name>Joel S. Emer</name>
+    </author>
+    <author>
+      <name>Vivienne Sze</name>
+    </author>
+    <arxiv:doi>10.1109/ISPASS61541.2024.00040</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ISPASS61541.2024.00040" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.12630v1</id>
+    <title>Full-Stack Optimization for CAM-Only DNN Inference</title>
+    <updated>2024-01-23T10:27:38Z</updated>
+    <link href="https://arxiv.org/abs/2401.12630v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.12630v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The accuracy of neural networks has greatly improved across various domains over the past years. Their ever-increasing complexity, however, leads to prohibitively high energy demands and latency in von Neumann systems. Several computing-in-memory (CIM) systems have recently been proposed to overcome this, but trade-offs involving accuracy, hardware reliability, and scalability for large models remain a challenge. Additionally, for some CIM designs, the activation movement still requires considerable time and energy. This paper explores the combination of algorithmic optimizations for ternary weight neural networks and associative processors (APs) implemented using racetrack memory (RTM). We propose a novel compilation flow to optimize convolutions on APs by reducing their arithmetic intensity. By leveraging the benefits of RTM-based APs, this approach substantially reduces data transfers within the memory while addressing accuracy, energy efficiency, and reliability concerns. Concretely, our solution improves the energy efficiency of ResNet-18 inference on ImageNet by 7.5x compared to crossbar in-memory accelerators while retaining software accuracy.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-23T10:27:38Z</published>
+    <arxiv:comment>To be presented at DATE24</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>João Paulo C. de Lima</name>
+    </author>
+    <author>
+      <name>Asif Ali Khan</name>
+    </author>
+    <author>
+      <name>Luigi Carro</name>
+    </author>
+    <author>
+      <name>Jeronimo Castrillon</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,12 @@
+# MLPerf Tiny runner test script for HopCIM's open-division firmware (raw clips in), performance mode: the
+# runner's kws01 entry (loop 5: download, infer N W) with the iteration count N sized for a timed window of at
+# least 10 s. One inference streams the 16,000-sample clip through the front-end and the window path and runs
+# the network: 40.9 - 46.7 ms at 15.36 MHz (mlperf/runs/*_open_smoke), so 300 inferences take 12 - 14 s.
+kws01:
+  name: keyword_spotting
+  model: kws01
+  truth_file: y_labels.csv
+  script:
+    - loop 5:
+      - download
+      - infer 300 10

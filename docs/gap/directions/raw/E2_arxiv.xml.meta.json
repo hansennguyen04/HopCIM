@@ -1,0 +1,10 @@
+{
+ "query_id": "E2",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"((all:\\\"compute-in-memory\\\" OR all:\\\"compute in memory\\\" OR all:\\\"in-memory computing\\\") AND (all:\\\"systolic array\\\" OR all:\\\"digital accelerator\\\") AND (all:when OR all:compare) AND all:energy) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:14:07+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E2_arxiv.xml"
+}

@@ -1,0 +1,487 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/h26Q/FCzPAN6lis85qE+C/nfeFU</id>
+  <title>arXiv Query: search_query=(all:"RISC-V" AND all:"compute-in-memory") AND submittedDate:"202401010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-14T16:16:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22RISC-V%22+AND+all:%22compute-in-memory%22)+AND+submittedDate:%22202401010000+TO+202612312359%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>15</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.01996v1</id>
+    <title>Optimizing Tensor Train Decomposition in DNNs for RISC-V Architectures Using Design Space Exploration and Compiler Optimizations</title>
+    <updated>2026-02-02T11:56:36Z</updated>
+    <link href="https://arxiv.org/abs/2602.01996v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.01996v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep neural networks (DNNs) have become indispensable in many real-life applications like natural language processing, and autonomous systems. However, deploying DNNs on resource-constrained devices, e.g., in RISC-V platforms, remains challenging due to the high computational and memory demands of fully connected (FC) layers, which dominate resource consumption. Low-rank factorization (LRF) offers an effective approach to compressing FC layers, but the vast design space of LRF solutions involves complex trade-offs among FLOPs, memory size, inference time, and accuracy, making the LRF process complex and time-consuming. This paper introduces an end-to-end LRF design space exploration methodology and a specialized design tool for optimizing FC layers on RISC-V processors. Using Tensor Train Decomposition (TTD) offered by TensorFlow T3F library, the proposed work prunes the LRF design space by excluding first, inefficient decomposition shapes and second, solutions with poor inference performance on RISC-V architectures. Compiler optimizations are then applied to enhance custom T3F layer performance, minimizing inference time and boosting computational efficiency. On average, our TT-decomposed layers run 3x faster than IREE and 8x faster than Pluto on the same compressed model. This work provides an efficient solution for deploying DNNs on edge and embedded devices powered by RISC-V architectures.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-02T11:56:36Z</published>
+    <arxiv:comment>36 pages, 16 figures, this is the author-accepted version of the article published in ACM Transactions on Embedded Computing Systems (TECS), Vol. 24, No. 6</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>ACM Transactions on Embedded Computing Systems 24, 6, Article 171 (October 2025), 34 pages</arxiv:journal_ref>
+    <author>
+      <name>Theologos Anthimopoulos</name>
+    </author>
+    <author>
+      <name>Milad Kokhazadeh</name>
+    </author>
+    <author>
+      <name>Vasilios Kelefouras</name>
+    </author>
+    <author>
+      <name>Benjamin Himpel</name>
+    </author>
+    <author>
+      <name>Georgios Keramidas</name>
+    </author>
+    <arxiv:doi>10.1145/3768624</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3768624" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.18612v1</id>
+    <title>DRsam: Detection of Fault-Based Microarchitectural Side-Channel Attacks in RISC-V Using Statistical Preprocessing and Association Rule Mining</title>
+    <updated>2025-10-21T13:09:56Z</updated>
+    <link href="https://arxiv.org/abs/2510.18612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.18612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>RISC-V processors are becoming ubiquitous in critical applications, but their susceptibility to microarchitectural side-channel attacks is a serious concern. Detection of microarchitectural attacks in RISC-V is an emerging research topic that is relatively underexplored, compared to x86 and ARM. The first line of work to detect flush+fault-based microarchitectural attacks in RISC-V leverages Machine Learning (ML) models, yet it leaves several practical aspects that need further investigation. To address overlooked issues, we leveraged gem5 and propose a new detection method combining statistical preprocessing and association rule mining having reconfiguration capabilities to generalize the detection method for any microarchitectural attack. The performance comparison with state-of-the-art reveals that the proposed detection method achieves up to 5.15% increase in accuracy, 7% rise in precision, and 3.91% improvement in recall under the cryptographic, computational, and memory-intensive workloads alongside its flexibility to detect new variant of flush+fault attack. Moreover, as the attack detection relies on association rules, their human-interpretable nature provides deep insight to understand microarchitectural behavior during the execution of attack and benign applications.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-21T13:09:56Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Muhammad Hassan</name>
+      <arxiv:affiliation>Tallinn University of Technology</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Maria Mushtaq</name>
+      <arxiv:affiliation>Telecom Paris</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jaan Raik</name>
+      <arxiv:affiliation>Tallinn University of Technology</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tara Ghasempouri</name>
+      <arxiv:affiliation>Tallinn University of Technology</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.22072v1</id>
+    <title>CIMR-V: An End-to-End SRAM-based CIM Accelerator with RISC-V for AI Edge Device</title>
+    <updated>2025-03-28T01:28:40Z</updated>
+    <link href="https://arxiv.org/abs/2503.22072v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.22072v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing-in-memory (CIM) is renowned in deep learning due to its high energy efficiency resulting from highly parallel computing with minimal data movement. However, current SRAM-based CIM designs suffer from long latency for loading weight or feature maps from DRAM for large AI models. Moreover, previous SRAM-based CIM architectures lack end-to-end model inference. To address these issues, this paper proposes CIMR-V, an end-to-end CIM accelerator with RISC-V that incorporates CIM layer fusion, convolution/max pooling pipeline, and weight fusion, resulting in an 85.14\% reduction in latency for the keyword spotting model. Furthermore, the proposed CIM-type instructions facilitate end-to-end AI model inference and full stack flow, effectively synergizing the high energy efficiency of CIM and the high programmability of RISC-V. Implemented using TSMC 28nm technology, the proposed design achieves an energy efficiency of 3707.84 TOPS/W and 26.21 TOPS at 50 MHz.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-28T01:28:40Z</published>
+    <arxiv:comment>published in IEEE International Symposium on Circuits and Systems (IEEE ISCAS 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yan-Cheng Guo and</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Chih-Sheng Lin</name>
+    </author>
+    <author>
+      <name>Bo-Cheng Chiou</name>
+    </author>
+    <author>
+      <name>Chih-Ming Lai</name>
+    </author>
+    <author>
+      <name>Shyh-Shyuan Sheu</name>
+    </author>
+    <author>
+      <name>Wei-Chung Lo</name>
+    </author>
+    <author>
+      <name>Shih-Chieh Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.02533v3</id>
+    <title>ARCANE: Adaptive RISC-V Cache Architecture for Near-memory Extensions</title>
+    <updated>2025-04-07T22:48:33Z</updated>
+    <link href="https://arxiv.org/abs/2504.02533v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.02533v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern data-driven applications expose limitations of von Neumann architectures - extensive data movement, low throughput, and poor energy efficiency. Accelerators improve performance but lack flexibility and require data transfers. Existing compute in- and near-memory solutions mitigate these issues but face usability challenges due to data placement constraints. We propose a novel cache architecture that doubles as a tightly-coupled compute-near-memory coprocessor. Our RISC-V cache controller executes custom instructions from the host CPU using vector operations dispatched to near-memory vector processing units within the cache memory subsystem. This architecture abstracts memory synchronization and data mapping from application software while offering software-based Instruction Set Architecture extensibility. Our implementation shows $30\times$ to $84\times$ performance improvement when operating on 8-bit data over the same system with a traditional cache when executing a worst-case 32-bit CNN workload, with only $41.3\%$ area overhead.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-03T12:36:01Z</published>
+    <arxiv:comment>6 pages, 4 figures, accepted at the Design Automation Conference (DAC) 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Vincenzo Petrolo</name>
+    </author>
+    <author>
+      <name>Flavia Guella</name>
+    </author>
+    <author>
+      <name>Michele Caon</name>
+    </author>
+    <author>
+      <name>Pasquale Davide Schiavone</name>
+    </author>
+    <author>
+      <name>Guido Masera</name>
+    </author>
+    <author>
+      <name>Maurizio Martina</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.14263v2</id>
+    <title>Scalable and RISC-V Programmable Near-Memory Computing Architectures for Edge Nodes</title>
+    <updated>2025-03-27T15:07:43Z</updated>
+    <link href="https://arxiv.org/abs/2406.14263v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.14263v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The widespread adoption of data-centric algorithms, particularly Artificial Intelligence (AI) and Machine Learning (ML), has exposed the limitations of centralized processing infrastructures, driving a shift towards edge computing. This necessitates stringent constraints on energy efficiency, which traditional von Neumann architectures struggle to meet. The Compute-In-Memory (CIM) paradigm has emerged as a superior candidate due to its efficient exploitation of available memory bandwidth. However, existing CIM solutions require high implementation effort and lack flexibility from a software integration standpoint. This work proposes a novel, software-friendly, general-purpose, and low-integration-effort Near-Memory Computing (NMC) approach, paving the way for the adoption of CIM-based systems in the next generation of edge computing nodes. Two architectural variants, NM-Caesar and NM-Carus, are proposed and characterized to target different trade-offs in area efficiency, performance, and flexibility, covering a wide range of embedded microcontrollers. Post-layout simulations show up to $28.0\times$ and $53.9\times$ lower execution time and $25.0\times$ and $35.6\times$ higher energy efficiency at the system level, respectively, compared to executing the same tasks on a state-of-the-art RISC-V CPU (RV32IMC). NM-Carus achieves a peak energy efficiency of $306.7$ GOPS/W in 8-bit matrix multiplications, surpassing recent state-of-the-art in- and near-memory circuits.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-20T12:39:49Z</published>
+    <arxiv:comment>15 pages, 13 figures, accepted in IEEE Transactions on Emerging Topics in Computing</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Michele Caon</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Clément Choné</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pasquale Davide Schiavone</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexandre Levisse</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Guido Masera</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Maurizio Martina</name>
+      <arxiv:affiliation>Politecnico di Torino</arxiv:affiliation>
+    </author>
+    <author>
+      <name>David Atienza</name>
+      <arxiv:affiliation>École Polytechnique Fédérale de Lausanne</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1109/TETC.2025.3555869</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TETC.2025.3555869" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.18054v1</id>
+    <title>An FPGA-Based SoC Architecture with a RISC-V Controller for Energy-Efficient Temporal-Coding Spiking Neural Networks</title>
+    <updated>2026-03-17T23:39:13Z</updated>
+    <link href="https://arxiv.org/abs/2603.18054v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.18054v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spiking Neural Networks (SNNs) offer high energy efficiency and event-driven computation, ideal for low-power edge AI. Their hardware implementation on FPGAs, however, faces challenges due to heavy computation, large memory use, and limited flexibility. This paper proposes a compact System-on-Chip (SoC) architecture for temporal-coding SNNs, integrating a RISC-V controller with an event-driven SNN core. It replaces multipliers with bitwise operations using binarized weights, includes a spike-time sorter for active spikes, and skips noninformative events to reduce computation. The architecture runs fully on a Xilinx Artix-7 FPGA, achieving up to 16x memory reduction for weights and lowering computational overhead and latency, with 97.0% accuracy on MNIST and 88.3% on FashionMNIST. This self-contained design provides an efficient, scalable platform for real-time neuromorphic inference at the edge.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-17T23:39:13Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Mohammad Javad Sekonji</name>
+    </author>
+    <author>
+      <name>Ali Mahani</name>
+    </author>
+    <author>
+      <name>Maryam Mirsadeghi</name>
+    </author>
+    <author>
+      <name>Mahdi Taheri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.15440v1</id>
+    <title>Acore-CIM: build accurate and reliable mixed-signal CIM cores with RISC-V controlled self-calibration</title>
+    <updated>2025-06-18T13:14:04Z</updated>
+    <link href="https://arxiv.org/abs/2506.15440v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.15440v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developing accurate and reliable Compute-In-Memory (CIM) architectures is becoming a key research focus to accelerate Artificial Intelligence (AI) tasks on hardware, particularly Deep Neural Networks (DNNs). In that regard, there has been significant interest in analog and mixed-signal CIM architectures aimed at increasing the efficiency of data storage and computation to handle the massive amount of data needed by DNNs. Specifically, resistive mixed-signal CIM cores are pushed by recent progresses in emerging Non-Volatile Memory (eNVM) solutions. Yet, mixed-signal CIM computing cores still face several integration and reliability challenges that hinder their large-scale adoption into end-to-end AI computing systems. In terms of integration, resistive and eNVM-based CIM cores need to be integrated with a control processor to realize end-to-end AI acceleration. Moreover, SRAM-based CIM architectures are still more efficient and easier to program than their eNVM counterparts. In terms of reliability, analog circuits are more susceptible to variations, leading to computation errors and degraded accuracy. This work addresses these two challenges by proposing a self-calibrated mixed-signal CIM accelerator SoC, fabricated in 22-nm FDSOI technology. The integration is facilitated by (1) the CIM architecture, combining the density and ease of SRAM-based weight storage with multi-bit computation using linear resistors, and (2) an open-source programming and testing strategy for CIM systems. The accuracy and reliability are enabled through an automated RISC-V controlled on-chip calibration, allowing us to improve the compute SNR by 25 to 45% across multiple columns to reach 18-24 dB. To showcase further integration possibilities, we show how our proof-of-concept SoC can be extended to recent high-density linear resistor technologies for enhanced computing performance.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-18T13:14:04Z</published>
+    <arxiv:comment>This work has been submitted to the IEEE for possible publication. 12 pages, 10 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Omar Numan</name>
+    </author>
+    <author>
+      <name>Gaurav Singh</name>
+    </author>
+    <author>
+      <name>Kazybek Adam</name>
+    </author>
+    <author>
+      <name>Jelin Leslin</name>
+    </author>
+    <author>
+      <name>Aleksi Korsman</name>
+    </author>
+    <author>
+      <name>Otto Simola</name>
+    </author>
+    <author>
+      <name>Marko Kosunen</name>
+    </author>
+    <author>
+      <name>Jussi Ryynänen</name>
+    </author>
+    <author>
+      <name>Martin Andraud</name>
+    </author>
+    <arxiv:doi>10.1109/TCAD.2026.3682622</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCAD.2026.3682622" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.25947v1</id>
+    <title>Matching Architecture to Workload: Comparing RISC-V Parallel Accelerators for Energy-Efficient Embedded Computing</title>
+    <updated>2026-11-19T11:34:18Z</updated>
+    <link href="https://arxiv.org/abs/2611.25947v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.25947v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Embedded computing demands high performance and energy efficiency across workloads with widely different computational characteristics. Choosing the most suitable execution model therefore requires a quantitative understanding of how each model maps to different workload classes. In this paper, we compare three execution models for energy-efficient embedded computing: scalar multicore, stream ing multicore, and vector processing. We use three open-source RISC-V accelerators as representative implementations: the PULP Cluster, the Snitch Cluster, and Spatz, respectively. Their open-source hardware and software stacks enable a controlled comparison based on implementations in the same 12 nm technology and a common benchmark suite. Our results reveal that no single execution model performs best across all workload classes. Spatz delivers the greatest benefits for regular and highly vectorizable compute-intensive applications, achieving up to 4.29x higher performance and 5.17x greater energy efficiency than the other architectures. However, its effectiveness strongly depends on the availability of data-level parallelism and regular computation and memory-access patterns, making it the most sensitive to workload characteristics. The Snitch Cluster performs particularly well on applications with limited parallelism and streamable memory-access patterns, providing up to 5.53x higher performance and 1.45x greater energy efficiency. Conversely, the PULP Cluster is most effective on irregular and control-dominated applications, achieving improvements of up to 5.66x in performance and 2.80x in energy efficiency. Compared with Spatz, however, the greater flexibility offered by PULP and Snitch comes at a non-negligible cost in terms of both area and power.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T11:34:18Z</published>
+    <arxiv:comment>Preprint submitted to the Journal of Parallel and Distributed Computing</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Luca Colombo</name>
+    </author>
+    <author>
+      <name>Luigi Ghionda</name>
+    </author>
+    <author>
+      <name>Amirhossein Kiamarzi</name>
+    </author>
+    <author>
+      <name>Yvan Tortorella</name>
+    </author>
+    <author>
+      <name>Riccardo Giunti</name>
+    </author>
+    <author>
+      <name>Niccolò Giuliani</name>
+    </author>
+    <author>
+      <name>Samuele Colmi</name>
+    </author>
+    <author>
+      <name>Angelo Garofalo</name>
+    </author>
+    <author>
+      <name>Giuseppe Tagliavini</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.17771v1</id>
+    <title>Flexible Vector Integration in Embedded RISC-V SoCs for End to End CNN Inference Acceleration</title>
+    <updated>2025-07-19T00:57:54Z</updated>
+    <link href="https://arxiv.org/abs/2507.17771v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.17771v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The emergence of heterogeneity and domain-specific architectures targeting deep learning inference show great potential for enabling the deployment of modern CNNs on resource-constrained embedded platforms. A significant development is the diversification of custom hardware solely targeting the most expensive parts of CNNs. DLAs (deep learning accelerators) and NPUs (neural processing units), among others, can overcome the approaching limits of traditional silicon scaling and provide a solution to the power/performance tradeoff within embedded SoCs. Efficient DSA utilization requires proper system integration and a compilation/execution model for balanced execution in these heterogeneous architectures. There is a critical need for proper system integration and an efficient compilation/execution model for balanced execution in these heterogeneous architectures. This work highlights the hardware integration challenges for efficiently placing these units within the memory hierarchy and correct proximity to other execution blocks. We experimentally verify performance bottlenecks in CNN execution and pre/post-processing at runtime, where previous attention has generally been given to accelerator speedup alone. This work takes advantage of the ratification of the RISC-V Vector 1.0 extension and demonstrates its potential as a flexible target within a well-suited cache hierarchy scheme to reduce pre-processing bottlenecks and CPU fallback processes. Our results show up to a 9x speedup of image pre-processing and YOLOv3 fallback layer execution by up to 3x compared to CPU. We demonstrate RVV-1.0 in exposing a flexible programming model that can enable a balanced computation and memory footprint on accelerator-rich embedded SoCs supporting modern deep-learning dataflows while consuming less power than traditional parallel execution platforms.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-19T00:57:54Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Dmitri Lyalikov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.09163v1</id>
+    <title>Co-designing a Programmable RISC-V Accelerator for MPC-based Energy and Thermal Management of Many-Core HPC Processors</title>
+    <updated>2025-10-10T09:06:38Z</updated>
+    <link href="https://arxiv.org/abs/2510.09163v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.09163v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Managing energy and thermal profiles is critical for many-core HPC processors with hundreds of application-class processing elements (PEs). Advanced model predictive control (MPC) delivers state-of-the-art performance but requires solving an online optimization problem over a thousand times per second (1 kHz control bandwidth), with computational and memory demands scaling with PE count. Traditional MPC approaches execute the controller on the PEs, but operating system overheads create jitter and limit control bandwidth. Running MPC on dedicated on-chip controllers enables fast, deterministic control but raises concerns about area and power overhead. In this work, we tackle these challenges by proposing a hardware-software codesign of a lightweight MPC controller, based on an operator-splitting quadratic programming solver and an embedded multi-core RISC-V controller. Key innovations include pruning weak thermal couplings to reduce model memory and ahead-of-time scheduling for efficient parallel execution of sparse triangular systems arising from the optimization problem. The proposed controller achieves sub-millisecond latency when controlling 144 PEs at 500 MHz, delivering 33x lower latency and 7.9x higher energy efficiency than a single-core baseline. Operating within a compact less than 1 MiB memory footprint, it consumes as little as 325 mW while occupying less than 1.5% of a typical HPC processor's die area.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-10T09:06:38Z</published>
+    <arxiv:comment>18 pages, 16 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Alessandro Ottaviano</name>
+    </author>
+    <author>
+      <name>Andrino Meli</name>
+    </author>
+    <author>
+      <name>Paul Scheffler</name>
+    </author>
+    <author>
+      <name>Giovanni Bambini</name>
+    </author>
+    <author>
+      <name>Robert Balas</name>
+    </author>
+    <author>
+      <name>Davide Rossi</name>
+    </author>
+    <author>
+      <name>Andrea Bartolini</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.07453v1</id>
+    <title>HTVM: Efficient Neural Network Deployment On Heterogeneous TinyML Platforms</title>
+    <updated>2024-06-11T16:58:00Z</updated>
+    <link href="https://arxiv.org/abs/2406.07453v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.07453v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Optimal deployment of deep neural networks (DNNs) on state-of-the-art Systems-on-Chips (SoCs) is crucial for tiny machine learning (TinyML) at the edge. The complexity of these SoCs makes deployment non-trivial, as they typically contain multiple heterogeneous compute cores with limited, programmer-managed memory to optimize latency and energy efficiency. We propose HTVM - a compiler that merges TVM with DORY to maximize the utilization of heterogeneous accelerators and minimize data movements. HTVM allows deploying the MLPerf(TM) Tiny suite on DIANA, an SoC with a RISC-V CPU, and digital and analog compute-in-memory AI accelerators, at 120x improved performance over plain TVM deployment.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-11T16:58:00Z</published>
+    <arxiv:comment>Presented at DAC2023. Open-source code is available at https://github.com/KULeuven-MICAS/htvm</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <arxiv:journal_ref>2023 60th ACM/IEEE Design Automation Conference (DAC), San Francisco, CA, USA, 2023, pp. 1-6</arxiv:journal_ref>
+    <author>
+      <name>Josse Van Delm</name>
+    </author>
+    <author>
+      <name>Maarten Vandersteegen</name>
+    </author>
+    <author>
+      <name>Alessio Burrello</name>
+    </author>
+    <author>
+      <name>Giuseppe Maria Sarda</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+    <author>
+      <name>Daniele Jahier Pagliari</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+    <author>
+      <name>Marian Verhelst</name>
+    </author>
+    <arxiv:doi>10.1109/DAC56929.2023.10247664</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/DAC56929.2023.10247664" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.09339v1</id>
+    <title>Sequencing on Silicon: AI SoC Design for Mobile Genomics at the Edge</title>
+    <updated>2025-10-10T12:45:02Z</updated>
+    <link href="https://arxiv.org/abs/2510.09339v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.09339v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Miniature DNA sequencing hardware has begun to succeed in mobile contexts, driving demand for efficient machine learning at the edge. This domain leverages deep learning techniques familiar from speech and time-series analysis for both low-level signal processing and high-level genomic interpretation. Unlike audio, however, nanopore sequencing presents raw data rates over 100X higher, requiring more aggressive compute and memory handling. In this paper, we present a CMOS system-on-chip (SoC) designed for mobile genetic analysis. Our approach combines a multi-core RISC-V processor with tightly coupled accelerators for deep learning and bioinformatics. A hardware/software co-design strategy enables energy-efficient operation across a heterogeneous compute fabric, targeting real-time, on-device genome analysis. This work exemplifies the integration of deep learning, edge computing, and domain-specific hardware to advance next-generation mobile genomics.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-10T12:45:02Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Sebastian Magierowski</name>
+    </author>
+    <author>
+      <name>Zhongpan Wu</name>
+    </author>
+    <author>
+      <name>Abel Beyene</name>
+    </author>
+    <author>
+      <name>Karim Hammad</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31556v1</id>
+    <title>Real-Time AI Acceleration on a 2D Spatial Dataflow Architecture</title>
+    <updated>2026-11-23T21:04:49Z</updated>
+    <link href="https://arxiv.org/abs/2611.31556v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31556v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Machine Learning (ML) is increasingly being integrated into real-time systems, which makes the timing analysis of ML accelerators necessary. However, the most popular commercial accelerator, the Graphics Processing Unit (GPU), remains difficult to analyze as several aspects of its behavior, including scheduling of threads involved in single-instruction multiple-thread computations and memory access latency, are not fully documented.
+  Spatial dataflow accelerators present an interesting alternative to GPUs, as they inherently support compute and memory partitioning. Data movement and computation locality are explicitly controlled by the programmer. In this work, we consider the Tenstorrent Blackhole, which is based on a commodity RISC-V architecture. It consists of a 2D grid of cores connected by Networks-on-Chip (NoCs), supporting a fully open software runtime. We profile the Blackhole platform and develop a worst-case execution time task model as a Homogeneous Synchronous Dataflow Graph. We extend this model to a preliminary analysis of multi-core workloads by considering NoC-related delays. Finally, we evaluate our model across 12,567 task configurations and workloads. Results show that the estimate derived from our model lies above the observed worst case in every configuration. For single-core workloads, the overhead is less than 100% in most cases, with a maximum of less than 200%, and for multi-core workloads, it is less than 500% using a pessimistic NoC contention analysis. This paper lays the foundations for real-time computing on a promising open accelerator design.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T21:04:49Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Shriram Raja</name>
+    </author>
+    <author>
+      <name>Anton Njavro</name>
+    </author>
+    <author>
+      <name>Richard West</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.15413v3</id>
+    <title>Bridging Generalization and Personalization in Human Activity Recognition via On-Device Few-Shot Learning</title>
+    <updated>2025-09-07T18:27:22Z</updated>
+    <link href="https://arxiv.org/abs/2508.15413v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.15413v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Human Activity Recognition (HAR) with different sensing modalities requires both strong generalization across diverse users and efficient personalization for individuals. However, conventional HAR models often fail to generalize when faced with user-specific variations, leading to degraded performance. To address this challenge, we propose a novel on-device few-shot learning framework that bridges generalization and personalization in HAR. Our method first trains a generalizable representation across users and then rapidly adapts to new users with only a few labeled samples, updating lightweight classifier layers directly on resource-constrained devices. This approach achieves robust on-device learning with minimal computation and memory cost, making it practical for real-world deployment. We implement our framework on the energy-efficient RISC-V GAP9 microcontroller and evaluate it on three benchmark datasets (RecGym, QVAR-Gesture, Ultrasound-Gesture). Across these scenarios, post-deployment adaptation improves accuracy by 3.73\%, 17.38\%, and 3.70\%, respectively. These results demonstrate that few-shot on-device learning enables scalable, user-aware, and energy-efficient wearable human activity recognition by seamlessly uniting generalization and personalization. The related framework is open sourced for further research\footnote{https://github.com/kangpx/onlineTiny2023}.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-21T10:08:20Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Pixi Kang</name>
+    </author>
+    <author>
+      <name>Julian Moosmann</name>
+    </author>
+    <author>
+      <name>Mengxi Liu</name>
+    </author>
+    <author>
+      <name>Bo Zhou</name>
+    </author>
+    <author>
+      <name>Michele Magno</name>
+    </author>
+    <author>
+      <name>Paul Lukowicz</name>
+    </author>
+    <author>
+      <name>Sizhen Bian</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.09511v1</id>
+    <title>TrainDeeploy: Hardware-Accelerated Parameter-Efficient Fine-Tuning of Small Transformer Models at the Extreme Edge</title>
+    <updated>2026-03-10T11:10:50Z</updated>
+    <link href="https://arxiv.org/abs/2603.09511v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.09511v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On-device tuning of deep neural networks enables long-term adaptation at the edge while preserving data privacy. However, the high computational and memory demands of backpropagation pose significant challenges for ultra-low-power, memory-constrained extreme-edge devices. These challenges are further amplified for attention-based models due to their architectural complexity and computational scale. We present TrainDeeploy, a framework that unifies efficient inference and on-device training on heterogeneous ultra-low-power System-on-Chips (SoCs). TrainDeeploy provides the first complete on-device training pipeline for extreme-edge SoCs supporting both Convolutional Neural Networks (CNNs) and Transformer models, together with multiple training strategies such as selective layer-wise fine-tuning and Low-Rank Adaptation (LoRA). On a RISC-V-based heterogeneous SoC, we demonstrate the first end-to-end on-device fine-tuning of a Compact Convolutional Transformer (CCT), achieving up to 11 trained images per second. We show that LoRA reduces dynamic memory usage by 23%, decreases the number of trainable parameters and gradients by 15x, and reduces memory transfer volume by 1.6x compared to full backpropagation. TrainDeeploy achieves up to 4.6 FLOP/cycle on CCT (0.28M parameters, 71-126M FLOPs) and up to 13.4 FLOP/cycle on Deep-AE (0.27M parameters, 0.8M FLOPs), while expanding the scope of prior frameworks to support both CNN and Transformer models with parameter-efficient tuning on extreme-edge platforms.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-10T11:10:50Z</published>
+    <arxiv:comment>Accepted at DATE 2026 (Design, Automation and Test in Europe). 7 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Run Wang</name>
+    </author>
+    <author>
+      <name>Victor J. B. Jung</name>
+    </author>
+    <author>
+      <name>Philip Wiese</name>
+    </author>
+    <author>
+      <name>Francesco Conti</name>
+    </author>
+    <author>
+      <name>Alessio Burrello</name>
+    </author>
+    <author>
+      <name>Luca Benini</name>
+    </author>
+  </entry>
+</feed>

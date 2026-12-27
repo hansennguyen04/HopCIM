@@ -1,0 +1,10 @@
+doi,endpoint,accessed_utc,http_status,result
+10.1109/ccmcc67628.2025.11380583,https://api.openalex.org/works/doi:10.1109/ccmcc67628.2025.11380583,2026-12-14T16:43:02+00:00,200,abstract found
+10.1109/tvlsi.2025.3525740,https://api.openalex.org/works/doi:10.1109/tvlsi.2025.3525740,2026-12-14T16:43:03+00:00,200,abstract found
+10.1109/pacet60398.2024.10497068,https://api.openalex.org/works/doi:10.1109/pacet60398.2024.10497068,2026-12-14T16:43:04+00:00,200,abstract found
+10.1007/978-981-92-4805-6_42,https://api.openalex.org/works/doi:10.1007/978-981-92-4805-6_42,2026-12-14T16:43:05+00:00,200,no abstract in OpenAlex
+10.1109/les.2025.3644936,https://api.openalex.org/works/doi:10.1109/les.2025.3644936,2026-12-14T16:43:06+00:00,200,abstract found
+10.1109/isscc49661.2025.10904744,https://api.openalex.org/works/doi:10.1109/isscc49661.2025.10904744,2026-12-14T16:43:07+00:00,200,abstract found
+10.1109/cniot65435.2025.11070537,https://api.openalex.org/works/doi:10.1109/cniot65435.2025.11070537,2026-12-14T16:43:08+00:00,200,abstract found
+10.1016/j.vlsi.2026.102836,https://api.openalex.org/works/doi:10.1016/j.vlsi.2026.102836,2026-12-14T16:43:09+00:00,200,no abstract in OpenAlex
+10.1109/jssc.2026.3660634,https://api.openalex.org/works/doi:10.1109/jssc.2026.3660634,2026-12-14T16:43:10+00:00,200,abstract found

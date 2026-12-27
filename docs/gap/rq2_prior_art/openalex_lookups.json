@@ -1,0 +1,276 @@
+{
+ "accessed": "2026-12-18",
+ "endpoint": "https://api.openalex.org/works",
+ "queries": [
+  {
+   "key": "aladdin",
+   "kind": "filter",
+   "query": "title.search:Aladdin pre-RTL power-performance accelerator simulator",
+   "http": 200,
+   "count": 2,
+   "results": [
+    {
+     "title": "Aladdin: A pre-RTL, power-performance accelerator simulator enabling large design space exploration of customized architectures",
+     "year": 2014,
+     "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+     "doi": "https://doi.org/10.1109/isca.2014.6853196",
+     "openalex": "https://openalex.org/W4231250608",
+     "cited_by": 242,
+     "abstract": "Hardware specialization, in the form of accelerators that provide custom datapath and control for specific algorithms and applications, promises impressive performance and energy advantages compared to traditional architectures. Current research in accelerator analysis relies on RTL-based synthesis flows to produce accurate timing, power, and area estimates. Such techniques not only require significant effort and expertise but are also slow and tedious to use, making large design space exploration infeasible. To overcome this problem, we present Aladdin, a pre-RTL, power-performance accelerator modeling framework and demonstrate its application to system-on-chip (SoC) simulation. Aladdin estimates performance, power, and area of accelerators within 0.9%, 4.9%, and 6.6% with respect to RTL implementations. Integrated with architecture-level core and memory hierarchy simulators, Aladdin provides researchers an approach to model the power and performance of accelerators in an SoC environment."
+    },
+    {
+     "title": "Aladdin: a Pre-RTL, power-performance accelerator simulator enabling large design space exploration of customized architectures",
+     "year": 2014,
+     "venue": "ACM SIGARCH Computer Architecture News",
+     "doi": "https://doi.org/10.1145/2678373.2665689",
+     "openalex": "https://openalex.org/W2162385899",
+     "cited_by": 162,
+     "abstract": "Hardware specialization, in the form of accelerators that provide custom datapath and control for specific algorithms and applications, promises impressive performance and energy advantages compared to traditional architectures. Current research in accelerator analysis relies on RTL-based synthesis flows to produce accurate timing, power, and area estimates. Such techniques not only require significant effort and expertise but are also slow and tedious to use, making large design space exploration infeasible. To overcome this problem, we present Aladdin, a pre-RTL, power-performance accelerator modeling framework and demonstrate its application to system-on-chip (SoC) simulation. Aladdin estimates performance, power, and area of accelerators within 0.9%, 4.9%, and 6.6% with respect to RTL implementations. Integrated with architecture-level core and memory hierarchy simulators, Aladdin provides researchers an approach to model the power and performance of accelerators in an SoC environment"
+    }
+   ]
+  },
+  {
+   "key": "timeloop",
+   "kind": "filter",
+   "query": "title.search:Timeloop systematic approach DNN accelerator evaluation",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "Timeloop: A Systematic Approach to DNN Accelerator Evaluation",
+     "year": 2019,
+     "venue": "IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)",
+     "doi": "https://doi.org/10.1109/ispass.2019.00042",
+     "openalex": "https://openalex.org/W2940862705",
+     "cited_by": 870,
+     "abstract": "This paper presents Timeloop, an infrastructure for evaluating and exploring the architecture design space of deep neural network (DNN) accelerators. Timeloop uses a concise and unified representation of the key architecture and implementation attributes of DNN accelerators to describe a broad space of hardware topologies. It can then emulate those topologies to generate an accurate projection of performance and energy efficiency for a DNN workload through a mapper that finds the best way to schedule operations and stage data on the specified architecture. This enables fair comparisons across different architectures and makes DNN accelerator design more systematic. This paper describes Timeloop's underlying models and algorithms in detail and shows results from case studies enabled by Timeloop, which provide interesting insights into the current state of DNN architecture design. In particular, they reveal that dataflow and memory hierarchy co-design plays a critical role in optimizing energy efficiency. Also, there is currently still not a single architecture that achieves the best performance and energy efficiency across a diverse set of workloads due to flexibility and efficiency trade-offs. These results provide inspiration into possible directions for DNN accelerator research."
+    }
+   ]
+  },
+  {
+   "key": "maestro",
+   "kind": "filter",
+   "query": "title.search:Understanding reuse performance hardware cost DNN dataflow data-centric",
+   "http": 200,
+   "count": 2,
+   "results": [
+    {
+     "title": "Understanding Reuse, Performance, and Hardware Cost of DNN Dataflow: A Data-Centric Approach",
+     "year": 2019,
+     "venue": "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+     "doi": "https://doi.org/10.1145/3352460.3358252",
+     "openalex": "https://openalex.org/W2980200167",
+     "cited_by": 401,
+     "abstract": "The data partitioning and scheduling strategies used by DNN accelerators to leverage reuse and perform staging are known as dataflow, which directly impacts the performance and energy efficiency of DNN accelerators. An accelerator micro architecture dictates the dataflow(s) that can be employed to execute layers in a DNN. Selecting a dataflow for a layer can have a large impact on utilization and energy efficiency, but there is a lack of understanding on the choices and consequences of dataflow, and of tools and methodologies to help architects explore the co-optimization design space. In this work, we first introduce a set of data-centric directives to concisely specify the DNN dataflow space in a compiler-friendly form. We then show how these directives can be analyzed to infer various forms of reuse and to exploit them using hardware capabilities. We codify this analysis into an analytical cost model, MAESTRO (Modeling Accelerator Efficiency via Patio-Temporal Reuse and Occupancy), that estimates various cost-benefit tradeoffs of a dataflow including execution time and energy efficiency for a DNN model and hardware configuration. We demonstrate the use of MAESTRO to drive a hardware design space exploration experiment, which searches across 480M designs to identify 2.5M valid designs at an average rate of 0.17M designs per second, including Pareto-optimal throughput- and energy-optimized design points."
+    },
+    {
+     "title": "Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO",
+     "year": 2018,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.1805.02566",
+     "openalex": "https://openalex.org/W3022644913",
+     "cited_by": 66,
+     "abstract": "The data partitioning and scheduling strategies used by DNN accelerators to leverage reuse and perform staging are known as dataflow, and they directly impact the performance and energy efficiency of DNN accelerator designs. An accelerator microarchitecture dictates the dataflow(s) that can be employed to execute a layer or network. Selecting an optimal dataflow for a layer shape can have a large impact on utilization and energy efficiency, but there is a lack of understanding on the choices and consequences of dataflows, and of tools and methodologies to help architects explore the co-optimization design space. In this work, we first introduce a set of data-centric directives to concisely specify the space of DNN dataflows in a compilerfriendly form. We then show how these directives can be analyzed to infer various forms of reuse and to exploit them using hardware capabilities. We codify this analysis into an analytical cost model, MAESTRO (Modeling Accelerator Efficiency via Spatio-Temporal Reuse and Occupancy), that estimates various cost-benefit tradeoffs of a dataflow including execution time and energy efficiency for a DNN model and hardware configuration. We demonstrate the use of MAESTRO to drive a hardware design space exploration (DSE) experiment, which searches across 480M designs to identify 2.5M valid designs at an average rate of 0.17M designs per second, including Pareto-optimal throughput- and energy-optimized design points."
+    }
+   ]
+  },
+  {
+   "key": "scalesim",
+   "kind": "filter",
+   "query": "title.search:SCALE-Sim systolic CNN accelerator simulator",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "SCALE-Sim: Systolic CNN Accelerator Simulator",
+     "year": 2018,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.1811.02883",
+     "openalex": "https://openalex.org/W2911491685",
+     "cited_by": 483,
+     "abstract": "Systolic Arrays are one of the most popular compute substrates within Deep Learning accelerators today, as they provide extremely high efficiency for running dense matrix multiplications. However, the research community lacks tools to insights on both the design trade-offs and efficient mapping strategies for systolic-array based accelerators. We introduce Systolic CNN Accelerator Simulator (SCALE-Sim), which is a configurable systolic array based cycle accurate DNN accelerator simulator. SCALE-Sim exposes various micro-architectural features as well as system integration parameters to the designer to enable comprehensive design space exploration. This is the first systolic-array simulator tuned for running DNNs to the best of our knowledge. Using SCALE-Sim, we conduct a suite of case studies and demonstrate the effect of bandwidth, data flow and aspect ratio on the overall runtime and energy of Deep Learning kernels across vision, speech, text, and games. We believe that these insights will be highly beneficial to architects and ML practitioners."
+    }
+   ]
+  },
+  {
+   "key": "zigzag",
+   "kind": "filter",
+   "query": "title.search:ZigZag enlarging joint architecture mapping design space exploration DNN accelerators",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "ZigZag: Enlarging Joint Architecture-Mapping Design Space Exploration for DNN Accelerators",
+     "year": 2021,
+     "venue": "IEEE Transactions on Computers",
+     "doi": "https://doi.org/10.1109/tc.2021.3059962",
+     "openalex": "https://openalex.org/W3132942233",
+     "cited_by": 258,
+     "abstract": "Building efficient embedded deep learning systems requires a tight co-design between DNN algorithms, hardware, and algorithm-to-hardware mapping, a.k.a. dataflow. However, owing to the large joint design space, finding an optimal solution through physical implementation becomes infeasible. To tackle this problem, several design space exploration (DSE) frameworks have emerged recently, yet they either suffer from long runtimes or a limited exploration space. This article introduces ZigZag, a rapid DSE framework for DNN accelerator architecture and mapping. ZigZag extends the common DSE with uneven mapping opportunities and smart mapping search strategies. Uneven mapping decouples operands (W/I/O), memory hierarchy, and mappings (temporal/spatial), opening up a whole new space for DSE, and thus better design points are found by ZigZag compared to other SotAs. For this, ZigZag uses an enhanced nested-for-loop format as a uniform representation to integrate algorithm, accelerator, and algorithm-to-accelerator mapping. ZigZag consists of three key components: 1) an analytical energy-performance-area Hardware Cost Estimator, 2) two Mapping Search Engines that support spatial and temporal even/uneven mapping search, and 3) an Architecture Generator that auto-explores the wide memory hierarchy design space. Benchmarking experiments against published works, in-house accelerator, and existing DSE frameworks, together with three case studies, show the reliability and capability of ZigZag. Up to 64 percent more energy-efficient solutions are found compared to other SotAs, due to ZigZag's uneven mapping capabilities."
+    }
+   ]
+  },
+  {
+   "key": "zigzag_imc",
+   "kind": "filter",
+   "query": "title.search:Benchmarking modeling analog digital SRAM in-memory computing architectures",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "Benchmarking and modeling of analog and digital SRAM in-memory computing architectures",
+     "year": 2023,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2305.18335",
+     "openalex": "https://openalex.org/W4378942239",
+     "cited_by": 31,
+     "abstract": "In-memory-computing is emerging as an efficient hardware paradigm for deep neural network accelerators at the edge, enabling to break the memory wall and exploit massive computational parallelism. Two design models have surged: analog in-memory-computing (AIMC) and digital in-memory-computing (DIMC), offering a different design space in terms of accuracy, efficiency and dataflow flexibility. This paper targets the fair comparison and benchmarking of both approaches to guide future designs, through a.) an overview of published architectures; b.) an analytical cost model for energy and throughput; c.) scheduling of workloads on a variety of modeled IMC architectures for end-to-end network efficiency analysis, offering valuable workload-hardware co-design insights."
+    }
+   ]
+  },
+  {
+   "key": "cimloop",
+   "kind": "filter",
+   "query": "title.search:CiMLoop compute-in-memory modeling tool",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "CiMLoop: A Flexible, Accurate, and Fast Compute-In-Memory Modeling Tool",
+     "year": 2024,
+     "venue": "IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)",
+     "doi": "https://doi.org/10.1109/ispass61541.2024.00012",
+     "openalex": "https://openalex.org/W4400681289",
+     "cited_by": 68,
+     "abstract": "Compute-In-Memory (CiM) is a promising solution to accelerate Deep Neural Networks (DNNs) as it can avoid energy-intensive DNN weight movement and use memory arrays to perform low-energy, high-density computations. These benefits have inspired research across the CiM stack, but CiM research often focuses on only one level of the stack (i.e., devices, circuits, architecture, workload, or mapping) or only one design point (e.g., one fabricated chip). There is a need for a full-stack modeling tool to evaluate design decisions in the context of full systems (e.g., see how a circuit impacts system energy) and to perform rapid early -stage exploration of the CiM co-design space. To address this need, we propose CiMLoop: an open-source tool to model diverse CiM systems and explore decisions across the CiM stack. CiMLoop introduces (1) a flexible specification that lets users describe, model, and map workloads to both circuits and architecture, (2) an accurate energy model that captures the interaction between DNN operand values, hardware data representations, and analog/digital values propagated by circuits, and (3) a fast statistical model that can explore the design space orders-of-magnitude more quickly than other high-accuracy models. Using CiMLoop, researchers can evaluate design choices at different levels of the CiM stack, co-design across all levels, fairly compare different implementations, and rapidly explore the design space."
+    }
+   ]
+  },
+  {
+   "key": "pret",
+   "kind": "filter",
+   "query": "title.search:case for the precision timed PRET machine",
+   "http": 200,
+   "count": 1,
+   "results": [
+    {
+     "title": "The Case for the Precision Timed (PRET) Machine",
+     "year": 2007,
+     "venue": "ACM/IEEE Design Automation Conference (DAC)",
+     "doi": "https://doi.org/10.1145/1278480.1278545",
+     "openalex": "https://openalex.org/W2151653149",
+     "cited_by": 276,
+     "abstract": "Patterson and Ditzel [12] did not invent reduced instruction set computers (RISC) in 1980. Earlier computers all had reduced instruction sets. Instead, they argued that trends in computer architecture had gotten off the sweet spot, and that by dropping back a few years and forking a new version of architectures, leveraging what had been learned, they could get better computers by employing simpler instruction sets."
+    }
+   ]
+  },
+  {
+   "key": "wcet_dnn",
+   "kind": "search",
+   "query": "time-predictable deep neural network accelerator worst-case execution time",
+   "http": 200,
+   "count": 2031,
+   "results": [
+    {
+     "title": "Time-Predictable Acceleration of Deep Neural Networks on FPGA SoC Platforms",
+     "year": 2021,
+     "venue": "IEEE Real-Time Systems Symposium (RTSS)",
+     "doi": "https://doi.org/10.1109/rtss52674.2021.00047",
+     "openalex": "https://openalex.org/W4200195825",
+     "cited_by": 48,
+     "abstract": "This work focuses on the time-predictable execution of Deep Neural Networks (DNNs) accelerated on FPGA System-on-Chips (SoCs). The modern DPU accelerator by Xilinx is considered. An extensive profiling campaign targeting the Zynq Ultrascale+ platform has been performed to study the execution behavior of the DPU when accelerating a set of state-of-the-art DNNs for Advanced Driver Assistance Systems (ADAS). Based on the profiling, an execution model is proposed and then used to derive a response-time analysis. A custom FPGA module named DICTAT is also proposed to improve the predictability of the acceleration of DNNs and tighten the analytical bounds. A rich set of experimental results based on both analytical bounds and measurements from the target platform is finally presented to assess the effectiveness and the performance of the proposed approach on ADAS applications."
+    },
+    {
+     "title": "Predictable accelerator design with time-sensitive affine types",
+     "year": 2020,
+     "venue": "ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)",
+     "doi": "https://doi.org/10.1145/3385412.3385974",
+     "openalex": "https://openalex.org/W3015271291",
+     "cited_by": 106,
+     "abstract": "Field-programmable gate arrays (FPGAs) provide an opportunity to co-design applications with hardware accelerators, yet they remain difficult to program. High-level synthesis (HLS) tools promise to raise the level of abstraction by compiling C or C++ to accelerator designs. Repurposing legacy software languages, however, requires complex heuristics to map imperative code onto hardware structures. We find that the black-box heuristics in HLS can be unpredictable: changing parameters in the program that should improve performance can counterintuitively yield slower and larger designs. This paper proposes a type system that restricts HLS to programs that can predictably compile to hardware accelerators. The key idea is to model consumable hardware resources with a time-sensitive affine type system that prevents simultaneous uses of the same hardware structure. We implement the type system in Dahlia, a language that compiles to HLS C++, and show that it can reduce the size of HLS parameter spaces while accepting Pareto-optimal designs."
+    },
+    {
+     "title": "DERCA: DetERministic Cycle-Level Accelerator on Reconfigurable Platforms in DNN-Enabled Real-Time Safety-Critical Systems",
+     "year": 2025,
+     "venue": "IEEE Real-Time Systems Symposium (RTSS)",
+     "doi": "https://doi.org/10.1109/rtss66672.2025.00039",
+     "openalex": "https://openalex.org/W7117687032",
+     "cited_by": 7,
+     "abstract": "Deep neural network (DNN) models are increasingly deployed in real-time, safety-critical systems such as autonomous vehicles, driving the need for specialized AI accelerators. However, most existing accelerators support only non-preemptive execution or limited preemptive scheduling at the coarse granularity of DNN layers. This restriction leads to frequent priority inversion due to the scarcity of preemption points, resulting in unpredictable execution behavior and, ultimately, system failure. To address these limitations and improve the real-time performance of AI accelerators, we propose DERCA, a novel accelerator architecture that supports fine-grained, intra-layer flexible preemptive scheduling with cycle-level determinism. DERCA incorporates an on-chip Earliest Deadline First (EDF) scheduler to reduce both scheduling latency and variance, along with a customized dataflow design that enables intralayer preemption points (PPs) while minimizing the overhead associated with preemption. Leveraging the limited preemptive task model, we perform a comprehensive predictability analysis of DERCA, enabling formal schedulability analysis and optimized placement of preemption points within the constraints of limited preemptive scheduling. We implement DERCA on the AMD ACAP VCK190 reconfigurable platform. Experimental results show that DERCA outperforms state-of-the-art designs using non-preemptive and layer-wise preemptive dataflows, with less than 5 % overhead in worst-case execution time (WCET) and only 6% additional resource utilization. DERCA is open-sourced on GitHub: https://github.com/arc-research-lab/DERCA"
+    },
+    {
+     "title": "DeltaRNN: A Power-efficient Recurrent Neural Network Accelerator",
+     "year": 2018,
+     "venue": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA)",
+     "doi": "https://doi.org/10.1145/3174243.3174261",
+     "openalex": "https://openalex.org/W2788838111",
+     "cited_by": 180,
+     "abstract": "Recurrent Neural Networks (RNNs) are widely used in speech recognition and natural language processing applications because of their capability to process temporal sequences. Because RNNs are fully connected, they require a large number of weight memory accesses, leading to high power consumption. Recent theory has shown that an RNN delta network update approach can reduce memory access and computes with negligible accuracy loss. This paper describes the implementation of this theoretical approach in a hardware accelerator called \"DeltaRNN\" (DRNN). The DRNN updates the output of a neuron only when the neuron\u00bbs activation changes by more than a delta threshold. It was implemented on a Xilinx Zynq-7100 FPGA. FPGA measurement results from a single-layer RNN of 256 Gated Recurrent Unit (GRU) neurons show that the DRNN achieves 1.2 TOp/s effective throughput and 164 GOp/s/W power efficiency. The delta update leads to a 5.7x speedup compared to a conventional RNN update because of the sparsity created by the DN algorithm and the zero-skipping ability of DRNN."
+    },
+    {
+     "title": "Deterministic Inference on Distributed AI Accelerators Interconnected by TSN",
+     "year": 2026,
+     "venue": "Research Square",
+     "doi": "https://doi.org/10.21203/rs.3.rs-9246074/v1",
+     "openalex": "https://openalex.org/W7155070077",
+     "cited_by": 0,
+     "abstract": "Deep neural networks (DNNs) are increasingly critical to embedded and cyber\u2013physical systems that demand strict real-time guarantees. However, the computational intensity of modern DNNs often exceeds the capacity of individual resource-constrained nodes. While distributing inference across multiple nodes offers a scalable alternative, achieving deterministic end-to-end latency remains difficult due to heterogeneous hardware, complex layer dependencies, and non-deterministic communication delays. This paper introduces a execution time(ET)-aware two-level scheduling framework designed to provide predictable, distributed DNN inference on FPGA-based accelerators interconnected via time-triggered networking. The proposed approach bridges the gap between hardware-level execution and system-level coordination. At the lower level, we employ cycle-accurate instruction analysis to derive tight Worst-Case Execution Time (WCET) bounds for individual neural network layers. At the higher level, a static scheduling algorithm maps tasks to heterogeneous processors and allocates communication slots while respecting data dependencies and deterministic network constraints. The framework supports both layer-level and block-level scheduling, enabling flexible task decomposition to exploit inter-layer and intra-layer parallelism. At the higher level, a static scheduling algorithm maps these layers to heterogeneous processors and allocates communication slots, ensuring all data dependencies and network constraints are met deterministically. To validate the framework, we developed a cycle-accurate simulator of the Time Triggered-Versatile Tensor Accelerator (TT-VTA) using SystemC and implemented time-sensitive networking in OMNeT++. Evaluations using representative CNN models demonstrate that the proposed framework enables predictable, periodic inference with reduced end-to-end latency compared to single-node execution, consistently approaching the theoretical lower bound. Furthermore, block-level scheduling improves load balancing, increases processor utilization, and eliminates anomalous scheduling behavior observed under coarse-grained partitioning. These results indicate that ET-aware distributed scheduling provides the assured performance necessary for safety-critical real-time applications."
+    }
+   ]
+  },
+  {
+   "key": "cim_cycle_rtl",
+   "kind": "search",
+   "query": "cycle-accurate performance model compute-in-memory accelerator validated against RTL",
+   "http": 200,
+   "count": 2521,
+   "results": [
+    {
+     "title": "NeuroSim Simulator for Compute-in-Memory Hardware Accelerator: Validation and Benchmark",
+     "year": 2021,
+     "venue": "Frontiers in Artificial Intelligence",
+     "doi": "https://doi.org/10.3389/frai.2021.659060",
+     "openalex": "https://openalex.org/W3165929947",
+     "cited_by": 76,
+     "abstract": "Compute-in-memory (CIM) is an attractive solution to process the extensive workloads of multiply-and-accumulate (MAC) operations in deep neural network (DNN) hardware accelerators. A simulator with options of various mainstream and emerging memory technologies, architectures, and networks can be a great convenience for fast early-stage design space exploration of CIM hardware accelerators. DNN+NeuroSim is an integrated benchmark framework supporting flexible and hierarchical CIM array design options from a device level, to a circuit level and up to an algorithm level. In this study, we validate and calibrate the prediction of NeuroSim against a 40-nm RRAM-based CIM macro post-layout simulations. First, the parameters of a memory device and CMOS transistor are extracted from the foundry's process design kit (PDK) and employed in the NeuroSim settings; the peripheral modules and operating dataflow are also configured to be the same as the actual chip implementation. Next, the area, critical path, and energy consumption values from the SPICE simulations at the module level are compared with those from NeuroSim. Some adjustment factors are introduced to account for transistor sizing and wiring area in the layout, gate switching activity, post-layout performance drop, etc. We show that the prediction from NeuroSim is precise with chip-level error under 1% after the calibration. Finally, the system-level performance benchmark is conducted with various device technologies and compared with the results before the validation. The general conclusions stay the same after the validation, but the performance degrades slightly due to the post-layout calibration."
+    },
+    {
+     "title": "System-Level Modeling of Digital In-Memory Computing Accelerators in gem5 for Edge SoC",
+     "year": 2026,
+     "venue": "IEEE International System-on-Chip Conference (SOCC)",
+     "doi": "https://doi.org/10.1109/socc71045.2026.11773907",
+     "openalex": "https://openalex.org/W7236118415",
+     "cited_by": 0,
+     "abstract": "Register transfer level (RTL) simulation provides high accuracy but is prohibitively slow for system-level exploration, making it unsuitable for evaluating accelerator integration in modern system-on-chip (SoC) designs. While architectural simulators such as gem5 enable system-level analysis, they lack support for emerging paradigms such as digital in-memory computing (DIMC), where computation and memory are tightly coupled. In this work, we present a novel, cycle-accurate gem5 framework for modeling DIMC accelerators at the system-level. The proposed model is a generic, parametric abstraction that captures the functional behavior, latency, and energy characteristics of multiple published DIMC architectures. It achieves high fidelity, with cycle-time errors up to 1.0%, throughput errors up to 3.7%, and energy deviations up to 0.05% when validated against reported silicon results. We integrate the model as a loosely coupled accelerator within a 28 nm edge SoC and perform comprehensive system-level evaluation, including design space exploration (DSE) for edge artificial intelligence (AI) workloads. The results demonstrate significant improvements in performance and energy efficiency compared to CPU-based execution, highlighting the importance of system-level co-design when deploying DIMC accelerators."
+    },
+    {
+     "title": "Automatic Generation of Cycle-Accurate Timing Models from RTL for Hardware Accelerators",
+     "year": 2024,
+     "venue": null,
+     "doi": "https://doi.org/10.1145/3676536.3676657",
+     "openalex": "https://openalex.org/W4409282400",
+     "cited_by": 2,
+     "abstract": "Simulation is widely used during different stages of hardware development. This paper focuses on one specific type of simulation - cycle-accurate timing simulation, which measures the number of cycles for a given computation. We propose a pioneering approach for automatically generating cycle-accurate timing models of hardware accelerators from their RTL designs based on dependency analysis and constraint solving, making this the first technique of its kind in this domain. We demonstrate the applicability of our approach for six non-trivial designs. We show that our method achieves a 1.5x-6.9x speedup for cycle-accurate simulation over RTL models for computation-intensive accelerators, demonstrating its effectiveness. Our approach provides a cost-effective way to quickly determine the execution time of accelerators."
+    },
+    {
+     "title": "SiFI-AI: A Fast and Flexible RTL Fault Simulation Framework Tailored for AI Models and Accelerators",
+     "year": 2023,
+     "venue": "ACM Great Lakes Symposium on VLSI (GLSVLSI)",
+     "doi": "https://doi.org/10.1145/3583781.3590226",
+     "openalex": "https://openalex.org/W4378800858",
+     "cited_by": 23,
+     "abstract": "For AI-based systems in safety-critical domains, it is inevitable to understand the impact of random hardware faults affecting the target hardware accelerators. The high degree of data reuse makes Deep Neural Network (DNN) accelerators susceptible to significant fault propagation and hence hazardous predictions. Therefore, we present SiFI-AI, a simulation framework for fault injection in DNN accelerators. SiFI-AI proposes a hybrid simulation approach combining fast AI inference with cycle-accurate RTL simulation. Time-expensive RTL simulation is only used to accurately target registers in the hardware through condition-based fault injection. This enables to reveal vulnerable DNN layers and the related fault origin. In a resilience study with 1.5~M fault injection experiments, we analyze representative DNNs and a state-of-the-art DNN accelerator to identify vulnerable layers. The study only takes 1.15 days which is 7x faster than state-of-the-art. Our experiments show the high impact of control register faults and that narrow and deep layers are 10x more resilient compared to the wide and shallow layers of a DNN."
+    },
+    {
+     "title": "RTL Design of a CNN-Based FPGA Accelerator for Handwritten Digit Recognition",
+     "year": 2026,
+     "venue": "International Conference on Emerging VLSI and Semiconductor Technology for AI and Computing Applications (EVST)",
+     "doi": "https://doi.org/10.1109/evst69093.2026.11660556",
+     "openalex": "https://openalex.org/W7171999663",
+     "cited_by": 0,
+     "abstract": "Handwritten digit recognition plays a key role in areas like mail sorting, banking, and document processing. Software-based Convolutional Neural Networks (CNNs) achieve high recognition accuracy, but their computing power and energy needs limit their use in embedded systems. This paper presents the design and RTL-level simulation of a CNN-based hardware accelerator for handwritten digit recognition targeting a Xilinx Kintex-7 FPGA. The accelerator implements a modified LeNet-5 CNN architecture entirely in Verilog using fixed-point arithmetic. It consists of convolution layers followed by ReLU activation and max pooling, along with a fully connected output layer. The CNN model is trained offline using Python, and the trained and quantized weights and biases are converted to fixed-point representation and mapped directly into the RTL design. A streaming, line-buffer-based architecture is employed to efficiently generate convolution windows and enable continuous data flow through the network. The design is verified at the RTL level using cycle-accurate simulation with MNIST test images, ensuring functional correctness of all network layers. The proposed accelerator achieves a classification accuracy of 91% on 1,000 MNIST test images while utilizing 12,709 Slice LUTs and 238 DSP slices, with only 796 trainable parameters. These results demonstrate that the RTL-based CNN accelerator provides an effective trade-off between recognition accuracy and hardware resource utilization, making it suitable for embedded FPGA-based inference. Hardware implementation and on-board validation are planned as future work."
+    }
+   ]
+  }
+ ]
+}

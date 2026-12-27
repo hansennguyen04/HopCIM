@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Zjaie3yf7MzF/Q+pogKVp0ge0ew</id>
+  <title>arXiv Query: search_query=( (all:"compute-in-memory" OR all:"computing-in-memory") AND all:SRAM AND (all:"error correction" OR all:"bit error" OR all:"fault tolerant") ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:10:19Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22compute-in-memory%22+OR+all:%22computing-in-memory%22)+AND+(all:SRAM+AND+(all:%22error+correction%22+OR+(all:%22bit+error%22+OR+all:%22fault+tolerant%22))))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2506.02311v2</id>
+    <title>Unicorn-CIM: Uncovering the Vulnerability and Improving the Resilience of High-Precision Compute-in-Memory</title>
+    <updated>2025-07-21T03:18:39Z</updated>
+    <link href="https://arxiv.org/abs/2506.02311v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.02311v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compute-in-memory (CIM) architecture has been widely
+  explored to address the von Neumann bottleneck in accelerating deep
+  neural networks (DNNs). However, its reliability remains largely understudied, particularly in the emerging domain of floating-point (FP)
+  CIM, which is crucial for speeding up high-precision inference and on device training. This paper introduces Unicorn-CIM, a framework to
+  uncover the vulnerability and improve the resilience of high-precision
+  CIM, built on static random-access memory (SRAM)-based FP CIM
+  architecture. Through the development of fault injection and extensive
+  characterizations across multiple DNNs, Unicorn-CIM reveals how soft
+  errors manifest in FP operations and impact overall model performance.
+  Specifically, we find that high-precision DNNs are extremely sensitive
+  to errors in the exponent part of FP numbers. Building on this insight,
+  Unicorn-CIM develops an efficient algorithm-hardware co-design method
+  that optimizes model exponent distribution through fine-tuning and
+  incorporates a lightweight Error Correcting Code (ECC) scheme to
+  safeguard high-precision DNNs on FP CIM. Comprehensive experiments
+  show that our approach introduces just an 8.98% minimal logic overhead
+  on the exponent processing path while providing robust error protection
+  and maintaining model accuracy. This work paves the way for developing
+  more reliable and efficient CIM hardware.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-02T22:59:49Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Qiufeng Li</name>
+    </author>
+    <author>
+      <name>Yiwen Liang</name>
+    </author>
+    <author>
+      <name>Weidong Cao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.02737v1</id>
+    <title>Ouroboros: Wafer-Scale SRAM CIM with Token-Grained Pipelining for Large Language Model Inference</title>
+    <updated>2026-03-03T08:41:33Z</updated>
+    <link href="https://arxiv.org/abs/2603.02737v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.02737v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conventional LLM inference architectures suffer from high energy and latency due to frequent data movement across memory hierarchies. We propose Ouroboros, a wafer-scale SRAM-based Computing-in-Memory (CIM) architecture that executes all operations in situ, eliminating off-chip migration. To maximize its limited first-level capacity, we introduce three innovations:
+  Token-Grained Pipelining: Replaces sequence-level pipelining to mitigate length variations, boosting utilization and reducing activation storage. Distributed Dynamic KV Cache Management: Decouples memory from compute to leverage fragmented SRAM for efficient KV storage. Communication-Aware Mapping: Optimizes core allocation for locality and fault tolerance across the wafer.
+  Experimental results show Ouroboros achieves average gains of $4.1\times$ in throughput and $4.2\times$ in energy efficiency, peaking at $9.1\times$ and $17\times$ for the 13B model.
+  (*Due to the notification of arXiv "The Abstract field cannot be longer than 1,920 characters", the appeared Abstract is shortened. For the full Abstract, please download the Article.)</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-03T08:41:33Z</published>
+    <arxiv:comment>17 pages, 21 figures, ASPLOS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yiqi Liu</name>
+    </author>
+    <author>
+      <name>Yudong Pan</name>
+    </author>
+    <author>
+      <name>Mengdi Wang</name>
+    </author>
+    <author>
+      <name>Shixin Zhao</name>
+    </author>
+    <author>
+      <name>Haonan Zhu</name>
+    </author>
+    <author>
+      <name>Yinhe Han</name>
+    </author>
+    <author>
+      <name>Lei Zhang</name>
+    </author>
+    <author>
+      <name>Ying Wang</name>
+    </author>
+  </entry>
+</feed>

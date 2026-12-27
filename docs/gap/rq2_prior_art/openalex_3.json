@@ -1,0 +1,864 @@
+{
+ "K1": {
+  "query": "Think Fast: A Tensor Streaming Processor (TSP) for Accelerating Deep Learning Workloads",
+  "count": 136,
+  "results": [
+   {
+    "title": "Think Fast: A Tensor Streaming Processor (TSP) for Accelerating Deep Learning Workloads",
+    "year": 2020,
+    "doi": "https://doi.org/10.1109/isca45697.2020.00023",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": null,
+    "abstract": "In this paper, we introduce the Tensor Streaming Processor (TSP) architecture, a functionally-sliced microarchitecture with memory units interleaved with vector and matrix deep learning functional units in order to take advantage of dataflow locality of deep learning operations. The TSP is built based on two key observations: (1) machine learning workloads exhibit abundant data parallelism, which can be readily mapped to tensors in hardware, and (2) a simple and deterministic processor with producer-consumer stream programming model enables precise reasoning and control of hardware components, achieving good performance and power efficiency. The TSP is designed to exploit parallelism inherent in machine-learning workloads including instruction-level, memory concurrency, data and model parallelism, while guaranteeing determinism by eliminating all reactive elements in the hardware (e.g. arbiters, and caches). Early ResNet50 image classification results demonstrate 20.4K processed images per second (IPS) with a batch-size of one\u2014 a $4 \\times$ improvement compared to other modern GPUs and accelerators [44]. Our first ASIC implementation of the TSP architecture yields a computational density of more than 1 TeraOp/s per square mm of silicon for its $25 \\times 29$ mm 14nm chip operating at a nominal clock frequency of 900 MHz. The TSP demonstrates a novel hardware-software approach to achieve fast, yet predictable, performance on machine-learning workloads within a desired power envelope."
+   },
+   {
+    "title": "Answer Fast: Accelerating BERT on the Tensor Streaming Processor",
+    "year": 2022,
+    "doi": "https://doi.org/10.1109/asap54787.2022.00022",
+    "venue": "IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP)",
+    "oa": "https://arxiv.org/pdf/2206.11062",
+    "abstract": "Transformers have become a predominant machine learning workload, they are not only the de-facto standard for natural language processing tasks, but they are also being deployed in other domains such as vision and speech recognition. Many of the transformer-based applications are real-time systems such as machine translation and web search. These real time systems often come with strict end-to-end inference latency requirements. Unfortunately, while the majority of the transformer computation comes from matrix multiplications, transformers also include several non-linear components that tend to become the bottleneck during an inference. In this work, we accelerate the inference of BERT models on the tensor streaming processor. By carefully fusing all the nonlinear components with the matrix multiplication components, we are able to efficiently utilize the on-chip matrix multiplication units resulting in a deterministic tail latency of 130 \u03bcs for a batch-1 inference through BERT-base, which is 6\u00d7 faster than the current state-of-the-art."
+   },
+   {
+    "title": "A software-defined tensor streaming multiprocessor for large-scale machine learning",
+    "year": 2022,
+    "doi": "https://doi.org/10.1145/3470496.3527405",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3470496.3527405",
+    "abstract": "We describe our novel commercial software-defined approach for large-scale interconnection networks of tensor streaming processing (TSP) elements. The system architecture includes packaging, routing, and flow control of the interconnection network of TSPs. We describe the communication and synchronization primitives of a bandwidth-rich substrate for global communication. This scalable communication fabric provides the backbone for large-scale systems based on a software-defined Dragonfly topology, ultimately yielding a parallel machine learning system with elasticity to support a variety of workloads, both training and inference. We extend the TSP's producer-consumer stream programming model to include global memory which is implemented as logically shared, but physically distributed SRAM on-chip memory. Each TSP contributes 220 MiBytes to the global memory capacity, with the maximum capacity limited only by the network's scale --- the maximum number of endpoints in the system. The TSP acts as both a processing element (endpoint) and network switch for moving tensors across the communication links. We describe a novel software-controlled networking approach that avoids the latency variation introduced by dynamic contention for network links. We describe the topology, routing and flow control to characterize the performance of the network that serves as the fabric for a large-scale parallel machine learning system with up to 10,440 TSPs and more than 2 TeraBytes of global memory accessible in less than 3 microseconds of end-to-end system latency."
+   }
+  ]
+ },
+ "K2": {
+  "query": "A software-defined tensor streaming multiprocessor for large-scale machine learning",
+  "count": 2016,
+  "results": [
+   {
+    "title": "A software-defined tensor streaming multiprocessor for large-scale machine learning",
+    "year": 2022,
+    "doi": "https://doi.org/10.1145/3470496.3527405",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3470496.3527405",
+    "abstract": "We describe our novel commercial software-defined approach for large-scale interconnection networks of tensor streaming processing (TSP) elements. The system architecture includes packaging, routing, and flow control of the interconnection network of TSPs. We describe the communication and synchronization primitives of a bandwidth-rich substrate for global communication. This scalable communication fabric provides the backbone for large-scale systems based on a software-defined Dragonfly topology, ultimately yielding a parallel machine learning system with elasticity to support a variety of workloads, both training and inference. We extend the TSP's producer-consumer stream programming model to include global memory which is implemented as logically shared, but physically distributed SRAM on-chip memory. Each TSP contributes 220 MiBytes to the global memory capacity, with the maximum capacity limited only by the network's scale --- the maximum number of endpoints in the system. The TSP acts as both a processing element (endpoint) and network switch for moving tensors across the communication links. We describe a novel software-controlled networking approach that avoids the latency variation introduced by dynamic contention for network links. We describe the topology, routing and flow control to characterize the performance of the network that serves as the fabric for a large-scale parallel machine learning system with up to 10,440 TSPs and more than 2 TeraBytes of global memory accessible in less than 3 microseconds of end-to-end system latency."
+   },
+   {
+    "title": "Improving Communication in Chip Multiprocessors Using Emerging Technologies and Machine Learning",
+    "year": 2017,
+    "doi": null,
+    "venue": "TSpace (University of Toronto)",
+    "oa": "https://utoronto.scholaris.ca/bitstreams/8ba5fa8d-d0e9-4008-96cf-af3e38e19a91/download",
+    "abstract": "Technology scaling along with power and thermal limitations ushers the industry to the many-core system era. Thread level parallelism and complex applications demand a communication architecture that can provide high bandwidth communication and facilitate efficient usage of the computational units. Therefore, the communication architecture plays a major role in the performance of applications and the energy expended on data movements. The communication framework can be viewed at: 1) the interconnect infrastructure (physical) level and, 2) the inter-thread communication (logical) level. This thesis offers three different approaches to address the communication issues in many-core systems at the physical and the logical levels. First, we propose a novel low-power all-optical Networks-on-Chip (NoC) with a deterministic wavelength routing algorithm. This routing algorithm is based on wavelength division multiplexing that allows us to reduce the number of wavelengths and optimize micro-ring resonators in optical switches. The key advantages of our optical network are simplicity and lower power consumption. Second, to improve performance of on-chip interconnect infrastructure, we employ three-dimensional (3D) integration technology. To tackle the temperature issues in 3D NoCs, we model the mapping problem as an Integer Linear Programing (ILP) problem and propose three static ILP-based thermal-aware mapping algorithms. We then investigate the thermal constraints and their effects on temperature and performance. Third, we propose a new scheme to dynamically predict the critical path of a multi-threaded application. We formulate the cache statistics and the barrier arrival times as a machine learning problem to predict critical threads. We propagate criticality of these critical threads to the other threads using lock contention information. This dissertation demonstrates how opportunities at the physical and logical levels can be used to improve the communication framework."
+   },
+   {
+    "title": "Auto-Differentiation of Relational Computations for Very Large Scale Machine Learning",
+    "year": 2023,
+    "doi": "https://doi.org/10.48550/arxiv.2306.00088",
+    "venue": "International Conference on Machine Learning",
+    "oa": "https://proceedings.mlr.press/v202/tang23a/tang23a.pdf",
+    "abstract": "The relational data model was designed to facilitate large-scale data management and analytics. We consider the problem of how to differentiate computations expressed relationally. We show experimentally that a relational engine running an auto-differentiated relational algorithm can easily scale to very large datasets, and is competitive with state-of-the-art, special-purpose systems for large-scale distributed machine learning."
+   }
+  ]
+ },
+ "K3": {
+  "query": "Performance Interfaces for Hardware Accelerators",
+  "count": 76396,
+  "results": [
+   {
+    "title": "The Case for Performance Interfaces for Hardware Accelerators",
+    "year": 2023,
+    "doi": "https://doi.org/10.1145/3593856.3595904",
+    "venue": "Workshop on Hot Topics in Operating Systems",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3593856.3595904",
+    "abstract": "While systems designers are increasingly turning to hardware accelerators for performance gains, realizing these gains is painstaking and error-prone. It can take several person-months to determine if a given accelerator is a good fit for a given piece of code, and accelerators that cost millions of dollars to build can slow down the very systems they were designed to accelerate. We argue that hardware accelerators must come with performance interfaces---interfaces that provide usable information about the accelerator's performance behavior just like semantic interfaces do for functionality---to facilitate their correct use. Since accelerators do not provide new functionality and are only useful if they improve system performance, performance interfaces are as integral to their correct use as semantic interfaces."
+   },
+   {
+    "title": "LogCA: A High-Level Performance Model for Hardware Accelerators",
+    "year": 2017,
+    "doi": "https://doi.org/10.1145/3079856.3080216",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": null,
+    "abstract": "With the end of Dennard scaling, architects have increasingly turned to special-purpose hardware accelerators to improve the performance and energy efficiency for some applications. Unfortunately, accelerators don't always live up to their expectations and may under-perform in some situations. Understanding the factors which effect the performance of an accelerator is crucial for both architects and programmers early in the design stage. Detailed models can be highly accurate, but often require low-level details which are not available until late in the design cycle. In contrast, simple analytical models can provide useful insights by abstracting away low-level system details. In this paper, we propose LogCA---a high-level performance model for hardware accelerators. LogCA helps both programmers and architects identify performance bounds and design bottlenecks early in the design cycle, and provide insight into which optimizations may alleviate these bottlenecks. We validate our model across a variety of kernels, ranging from sub-linear to super-linear complexities on both on-chip and off-chip accelerators. We also describe the utility of LogCA using two retrospective case studies. First, we discuss the evolution of interface design in SUN/Oracle's encryption accelerators. Second, we discuss the evolution of memory interface design in three different GPU architectures. In both cases, we show that the adopted design optimizations for these machines are similar to LogCA's suggested optimizations. We argue that architects and programmers can use insights from these retrospective studies for improving future designs."
+   },
+   {
+    "title": "HiPPAI: High Performance Portable Accelerator Interface for SoCs",
+    "year": 2009,
+    "doi": "https://doi.org/10.1109/hipc.2009.5433219",
+    "venue": "IEEE International Conference on High Performance Computing, Data, and Analytics",
+    "oa": null,
+    "abstract": "Specialized hardware accelerators are enabling today's System on Chip (SoC) platforms to target various applications. In this paper we show that as these SoCs evolve in complexity and usage, the programming models for such platforms need to evolve beyond the traditional driver oriented architecture. Using a test set up that employs a programmable FPGA based accelerator to implement one of the critical computation functions of a Mobile Augmented Reality based workload, we describe the performance drawbacks that a conventional programming model brings to compute environments employing hardware accelerators. We show that these performance issues become more critical as the interface latencies continue to improve over time with better hardware integration and efficient interconnect technologies. Under these usage scenarios, we show with measurements that the software overheads enforced by the current programming model, like those associated with system calls, memory copy and memory address translations account for a major part of the performance overheads. We then propose a novel High Performance Portable Accelerator Interface (HiPPAI) for SoC platforms using hardware accelerators to reduce the software overheads mentioned above. In addition, we position the new programming interface to allow for function portability between software and hardware function accelerators to reduce the application development effort. Our proposed model relies on two major building blocks for performance improvement. A uniform virtual memory addressing model based on hardware IOMMU support and direct user mode access to accelerators. We demonstrate how these enhancements reduce the overheads of system calls and address translations at the user/kernel boundary in traditional software stacks and enable function portability."
+   }
+  ]
+ },
+ "K4": {
+  "query": "The Case for Performance Interfaces for Hardware Accelerators",
+  "count": 67517,
+  "results": [
+   {
+    "title": "The Case for Performance Interfaces for Hardware Accelerators",
+    "year": 2023,
+    "doi": "https://doi.org/10.1145/3593856.3595904",
+    "venue": "Workshop on Hot Topics in Operating Systems",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3593856.3595904",
+    "abstract": "While systems designers are increasingly turning to hardware accelerators for performance gains, realizing these gains is painstaking and error-prone. It can take several person-months to determine if a given accelerator is a good fit for a given piece of code, and accelerators that cost millions of dollars to build can slow down the very systems they were designed to accelerate. We argue that hardware accelerators must come with performance interfaces---interfaces that provide usable information about the accelerator's performance behavior just like semantic interfaces do for functionality---to facilitate their correct use. Since accelerators do not provide new functionality and are only useful if they improve system performance, performance interfaces are as integral to their correct use as semantic interfaces."
+   },
+   {
+    "title": "LogCA: A High-Level Performance Model for Hardware Accelerators",
+    "year": 2017,
+    "doi": "https://doi.org/10.1145/3079856.3080216",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": null,
+    "abstract": "With the end of Dennard scaling, architects have increasingly turned to special-purpose hardware accelerators to improve the performance and energy efficiency for some applications. Unfortunately, accelerators don't always live up to their expectations and may under-perform in some situations. Understanding the factors which effect the performance of an accelerator is crucial for both architects and programmers early in the design stage. Detailed models can be highly accurate, but often require low-level details which are not available until late in the design cycle. In contrast, simple analytical models can provide useful insights by abstracting away low-level system details. In this paper, we propose LogCA---a high-level performance model for hardware accelerators. LogCA helps both programmers and architects identify performance bounds and design bottlenecks early in the design cycle, and provide insight into which optimizations may alleviate these bottlenecks. We validate our model across a variety of kernels, ranging from sub-linear to super-linear complexities on both on-chip and off-chip accelerators. We also describe the utility of LogCA using two retrospective case studies. First, we discuss the evolution of interface design in SUN/Oracle's encryption accelerators. Second, we discuss the evolution of memory interface design in three different GPU architectures. In both cases, we show that the adopted design optimizations for these machines are similar to LogCA's suggested optimizations. We argue that architects and programmers can use insights from these retrospective studies for improving future designs."
+   },
+   {
+    "title": "LogCA: A High-Level Performance Model for Hardware Accelerators",
+    "year": 2017,
+    "doi": "https://doi.org/10.1145/3140659.3080216",
+    "venue": "ACM SIGARCH Computer Architecture News",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3140659.3080216",
+    "abstract": "With the end of Dennard scaling, architects have increasingly turned to special-purpose hardware accelerators to improve the performance and energy efficiency for some applications. Unfortunately, accelerators don't always live up to their expectations and may under-perform in some situations. Understanding the factors which effect the performance of an accelerator is crucial for both architects and programmers early in the design stage. Detailed models can be highly accurate, but often require low-level details which are not available until late in the design cycle. In contrast, simple analytical models can provide useful insights by abstracting away low-level system details. In this paper, we propose LogCA---a high-level performance model for hardware accelerators. LogCA helps both programmers and architects identify performance bounds and design bottlenecks early in the design cycle, and provide insight into which optimizations may alleviate these bottlenecks. We validate our model across a variety of kernels, ranging from sub-linear to super-linear complexities on both on-chip and off-chip accelerators. We also describe the utility of LogCA using two retrospective case studies. First, we discuss the evolution of interface design in SUN/Oracle's encryption accelerators. Second, we discuss the evolution of memory interface design in three different GPU architectures. In both cases, we show that the adopted design optimizations for these machines are similar to LogCA's suggested optimizations. We argue that architects and programmers can use insights from these retrospective studies for improving future designs."
+   }
+  ]
+ },
+ "K5": {
+  "query": "LightningSim fast and accurate trace-based simulation for high-level synthesis",
+  "count": 16,
+  "results": [
+   {
+    "title": "LightningSim: Fast and Accurate Trace-Based Simulation for High-Level Synthesis",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/fccm57271.2023.00010",
+    "venue": "IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+    "oa": "https://arxiv.org/pdf/2304.11219",
+    "abstract": "High-Level Synthesis allows hardware designers to create complex RTL designs using C/C++. The traditional HLS workflow involves iterations of C/C++ simulation for partial functional verification and HLS synthesis for coarse timing estimates. However, neither C/C++ simulation nor HLS synthesis estimates can account for complex behaviors like FIFO interactions and pipeline stalls, thereby obscuring problems like deadlocks and latency overheads. Such problems are revealed only through C/RTL co-simulation, which is typically orders of magnitude slower than either C/C++ simulation or HLS synthesis, far too slow to integrate into the edit-run development cycle. Addressing this, we propose LightningSim, a fast simulation tool for HLS that combines the speed of native C/C++ with the accuracy of C/RTL co-simulation. LightningSim directly operates on the LLVM intermediate representation (IR) code and accurately simulates a hardware design's dynamic behavior. First, it traces LLVM IR execution to capture the run-time information; second, it maps the static HLS scheduling information to the trace to simulate the dynamic behavior; third, it calculates stalls and deadlocks from inter-function interactions to get precise cycle counts. Evaluated on 33 benchmarks, LightningSim produces 99.9%-accurate timing estimates up to 95x faster than RTL simulation. Our code is publicly available on GitHub.11https://github.com/sharc-lab/LightningSim"
+   },
+   {
+    "title": "LightningSim Benchmark Projects",
+    "year": 2023,
+    "doi": "https://doi.org/10.5281/zenodo.7679416",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "oa": "https://zenodo.org/record/7679417",
+    "abstract": "This dataset consists of 33 High-Level Synthesis projects for AMD/Xilinx Vitis HLS 2021.1, which were used in the evaluation of LightningSim: Fast and Accurate Trace-Based Simulation for High-Level Synthesis. These benchmark projects come from several sources: Projects whose names contain \u201cbasic_examples_vhls\u201d are derived from Xilinx Vitis HLS Introductory Examples, version 2021.1. Projects whose names contain \u201cpp4fpgas\u201d are derived from the examples from Kastner et al.\u2019s Parallel Programming for FPGAs book. Projects whose names contain \u201cflowgnn\u201d are derived from Sarkar et al.\u2019s \u201cFlowGNN: A Dataflow Architecture for Universal Graph Neural Network Inference via Multi-Queue Streaming.\u201d All projects were modified to ensure that the \u201csetup.tcl\u201d script inside each project directory can be used to setup a Vitis HLS project with name \u201cproject\u201d containing a solution with name \u201csolution1\u201d which is able to be synthesized and co-simulated under AMD/Xilinx Vitis HLS 2021.1."
+   },
+   {
+    "title": "LightningSimV2: Faster and Scalable Simulation for High-Level Synthesis via Graph Compilation and Optimization",
+    "year": 2024,
+    "doi": "https://doi.org/10.1109/fccm60383.2024.00021",
+    "venue": "IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+    "oa": "https://arxiv.org/pdf/2404.09471",
+    "abstract": "High-Level Synthesis (HLS) enables rapid prototyping of complex hardware designs by translating C or C++ code to low-level RTL code. However, the testing and evaluation of HLS designs still typically rely on slow RTL-level simulators that can take hours to provide feedback, especially for complex designs. A recent work, LightningSim, helps to solve this problem by providing a simulation workflow one to two orders of magnitude faster than RTL simulation. However, it still exhibits inefficiencies due to several types of redundant computation, making it slow for large design simulation and design space exploration. Addressing these inefficiencies, we introduce LightningSimV2, a much faster and scalable simulation tool. LightningSimV2 features three main innovations. First, we perform compile-time static analysis, exploiting the repetitive structures in HLS designs, e.g., loops, to reduce the simulation workload. Second, we propose a novel graph-based simulation approach, with decoupled simulation graph construction step and graph traversal step, significantly reducing repeated computation. Third, benefiting from the decoupled approach, LightningSimV2 can perform incremental stall analysis extremely fast, enabling highly efficient design space exploration of large numbers of complex hardware parameters, e.g., optimal FIFO depths. Moreover, the DSE is well-suited for parallel computing, further improving the DSE efficiency. Compared with LightningSim, LightningSimV2 achieves up to 3.5\u00d7 speedup in full simulation and up to 577\u00d7 speed up for incremental DSE. Our code is open-source on GitHub at https://github.com/sharc-lab/LightningSim/tree/v0.2.0."
+   }
+  ]
+ },
+ "K6": {
+  "query": "Modular Hardware Design with Timeline Types",
+  "count": 24692,
+  "results": [
+   {
+    "title": "Modular Hardware Design with Timeline Types",
+    "year": 2023,
+    "doi": "https://doi.org/10.1145/3591234",
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3591234",
+    "abstract": "Modular design is a key challenge for enabling large-scale reuse of hardware modules. Unlike software, however, hardware designs correspond to physical circuits and inherit constraints from them. Timing constraints\u2014which cycle a signal arrives, when an input is read\u2014and structural constraints\u2014how often a multiplier accepts new inputs\u2014are fundamental to hardware interfaces. Existing hardware design languages do not provide a way to encode these constraints; a user must read documentation, build scripts, or in the worst case, a module\u2019s implementation to understand how to use it. We present Filament, a language for modular hardware design that supports the specification and enforcement of timing and structural constraints for statically scheduled pipelines. Filament uses timeline types, which describe the intervals of clock-cycle time when a given signal is available or required. Filament enables safe composition of hardware modules, ensures that the resulting designs are correctly pipelined, and predictably lowers them to efficient hardware."
+   },
+   {
+    "title": "Modular Hardware Architecture for the Development of Underwater Vehicles Based on Systems Engineering",
+    "year": 2021,
+    "doi": "https://doi.org/10.3390/jmse9050516",
+    "venue": "Journal of Marine Science and Engineering",
+    "oa": "https://www.mdpi.com/2077-1312/9/5/516/pdf?version=1620717970",
+    "abstract": "This paper addresses the development of a modular hardware architecture for the design/construction/operation of a remotely operated vehicle (ROV), based on systems engineering. The Vee model is first presented as a sequential process that emphasizes the validation processes with stakeholders and verification plans in the development and production stages of the ROV\u2019s life cycle. The conceptual design process starts with the mapping of user requirements to engineering specifications, using the House of Quality (HoQ), a quality function deployment tool that allows executing a functional-division-based hardware design process that facilitates the integration of components and subsystems, as desired for modular architectures. Then, the functional division and hardware architectures are described, and their connection is made through the proposed system architecture that sets the foundation for the definition of a physical architecture, as it involves flows that connect abstract functions with a real context. Development and production stages are exemplified through the design, construction, and integration of some hardware components needed for the remotely operated vehicle Pionero500, and the operational stage briefly describes the first sea trials conducted for the ROV. Systems engineering has shown to be a very useful tool for the development of marine vehicles and marine engineering projects that require modular architectures."
+   },
+   {
+    "title": "Model-based systems engineering in modular design",
+    "year": 2019,
+    "doi": "https://doi.org/10.1017/dsj.2019.15",
+    "venue": "Design Science",
+    "oa": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1F2CA6970FB1461B1EFB1E40DCD7C141/S2053470119000155a.pdf/div-class-title-model-based-systems-engineering-in-modular-design-div.pdf",
+    "abstract": "Modular design allows to reduce costs based on scaling effects. However, due to strong alternating effects between the resulting modules and products, methods and tools are required that enable engineers to use specific views in which the respective information can be linked and retrieved according to the situation. Within the scope of this paper, the model-based systems engineering (MBSE) approach is used to model the complex real-world problem of vehicle modular kits. The aim is to investigate the potentials in this context, how modular kits and products can be efficiently modeled and finally how MBSE can support modular design. In order to investigate this in detail, two extensive studies are carried out in a company over a period of three years. The studies show that modular kits lead to an increased complexity of development. Across industries and companies, the demand for reference product models is shown, which facilitate the unification of inhomogeneous partial models and serve as a knowledge repository for the development of future product generations. On this basis, a framework is derived which enables the reuse of large proportions of the product models of previous product generations. This framework is evaluated on the basis of five case studies."
+   }
+  ]
+ },
+ "K7": {
+  "query": "The essence of Bluespec: a core language for rule-based hardware design",
+  "count": 104,
+  "results": [
+   {
+    "title": "The essence of Bluespec: a core language for rule-based hardware design",
+    "year": 2020,
+    "doi": "https://doi.org/10.1145/3385412.3385965",
+    "venue": "ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3385412.3385965",
+    "abstract": "The Bluespec hardware-description language presents a significantly higher-level view than hardware engineers are used to, exposing a simpler concurrency model that promotes formal proof, without compromising on performance of compiled circuits. Unfortunately, the cost model of Bluespec has been unclear, with performance details depending on a mix of user hints and opaque static analysis of potential concurrency conflicts within a design. In this paper we present Koika, a derivative of Bluespec that preserves its desirable properties and yet gives direct control over the scheduling decisions that determine performance. Koika has a novel and deterministic operational semantics that uses dynamic analysis to avoid concurrency anomalies. Our implementation includes Coq definitions of syntax, semantics, key metatheorems, and a verified compiler to circuits. We argue that most of the extra circuitry required for dynamic analysis can be eliminated by compile-time BSV-style static analysis."
+   },
+   {
+    "title": "A Golden Age of Hardware Description Languages: Applying Programming Language Techniques to Improve Design Productivity",
+    "year": 2019,
+    "doi": "https://doi.org/10.4230/lipics.snapl.2019.7",
+    "venue": "DROPS (Schloss Dagstuhl \u2013 Leibniz Center for Informatics)",
+    "oa": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol136-snapl2019/LIPIcs.SNAPL.2019.7/LIPIcs.SNAPL.2019.7.pdf",
+    "abstract": "Leading experts have declared that there is an impending golden age of computer architecture. During this age, the rate at which architects will be able to innovate will be directly tied to the design and implementation of the hardware description languages they use. Thus, the programming languages community stands on the critical path to this new golden age. This implies that we are also on the cusp of a golden age of hardware description languages. In this paper, we discuss the intellectual challenges facing researchers interested in hardware description language design, compilers, and formal methods. The major theme will be identifying opportunities to apply programming language techniques to address issues in hardware design productivity. Then, we present a vision for a multi-language system that provides a framework for developing solutions to these intellectual problems. This vision is based on a meta-programmed host language combined with a core embedded hardware description language that is used as the basis for the research and development of a sea of domain-specific languages. Central to the design of this system is the core language which is based on an abstraction that provides a general mechanism for the composition of hardware components described in any language."
+   },
+   {
+    "title": "Spade\u2014A Modern Hardware Description Language",
+    "year": 2026,
+    "doi": "https://doi.org/10.1145/3793550",
+    "venue": "ACM Transactions on Reconfigurable Technology and Systems",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3793550",
+    "abstract": "The need for custom hardware to meet compute demands is ever-increasing. However, the hardware description languages (HDLs) that these accelerators are primarily built with were designed in the 1980s which means that they are missing out on over 35 years of development in programming language design. In this article, we present Spade\u2014a new HDL that takes inspiration from modern software language design and aims to be more productive than traditional HDLs without sacrificing performance. This is achieved through a mix of building abstractions for common hardware constructs such as pipelines, and outright borrowing ideas from software, such as a type system that comes close in power to that of Rust or Haskell. Compared to contemporary HDLs such as Chisel, which are embedded in a host language, Spade is a standalone language with a type system that is available in hardware, not just at elaboration-time. Its abstractions also build on top of the RTL abstraction instead of replacing it as is done in languages like BlueSpec and in high-level synthesis."
+   }
+  ]
+ },
+ "K8": {
+  "query": "Application-level Validation of Accelerator Designs Using a Formal Software/Hardware Interface",
+  "count": 7703,
+  "results": [
+   {
+    "title": "Application-level Validation of Accelerator Designs Using a Formal Software/Hardware Interface",
+    "year": 2024,
+    "doi": "https://doi.org/10.1145/3639051",
+    "venue": "ACM Transactions on Design Automation of Electronic Systems",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3639051",
+    "abstract": "Ideally, accelerator development should be as easy as software development. Several recent design languages/tools are working toward this goal, but actually testing early designs on real applications end-to-end remains prohibitively difficult due to the costs of building specialized compiler and simulator support. We propose a new first-in-class, mostly automated methodology termed \u201c3LA\u201d to enable end-to-end testing of prototype accelerator designs on unmodified source applications. A key contribution of 3LA is the use of a formal software/hardware interface that specifies an accelerator\u2019s operations and their semantics. Specifically, we leverage the Instruction-level Abstraction (ILA) formal specification for accelerators that has been successfully used thus far for accelerator implementation verification. We show how the ILA for accelerators serves as a software/hardware interface, similar to the Instruction Set Architecture for processors, that can be used for automated development of compilers and instruction-level simulators. Another key contribution of this work is to show how ILA-based accelerator semantics enables extending recent work on equality saturation to auto-generate basic compiler support for prototype accelerators in a technique we term \u201cflexible matching.\u201d By combining flexible matching with simulators auto-generated from ILA specifications, our approach enables end-to-end evaluation with modest engineering effort. We detail several case studies of 3LA, which uncovered an unknown flaw in a recently published accelerator and facilitated its fix."
+   },
+   {
+    "title": "Formal Techniques for Effective Co-verification of Hardware/Software Co-designs",
+    "year": 2017,
+    "doi": "https://doi.org/10.1145/3061639.3062253",
+    "venue": "ACM/IEEE Design Automation Conference (DAC)",
+    "oa": "https://ora.ox.ac.uk/objects/uuid:01e3de52-a922-409a-b526-f3265bec195f/files/m003b0db4560fa43b855b09b88484adeb",
+    "abstract": "Verification is indispensable for building reliable of hardware/software co-designs. However, the scope of formal methods in this domain is limited. This is attributed to the lack of unified property specification languages, the semantic gap between hardware and software components, and the lack of verifiers that support both C and Verilog/VHDL. To address these limitations, we present an approach that uses a bounded co-verification tool, HW-CBMC, for formally validating hardware/software co-designs written in Verilog and C. Properties are expressed in C enriched with special-purpose primitives that capture temporal correlation between hardware and software events. We present an industrial case-study, proving bounded safety properties as well as discovering critical co-design bugs on a large and complex text analytics FPGA accelerator from IBM\u00ae."
+   },
+   {
+    "title": "Automatic generation of hardware/software interfaces",
+    "year": 2012,
+    "doi": "https://doi.org/10.1145/2150976.2151011",
+    "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+    "oa": "https://dspace.mit.edu/bitstream/1721.1/121451/2/asplos_2012.pdf",
+    "abstract": "Enabling new applications for mobile devices often requires the use of specialized hardware to reduce power consumption. Because of time-to-market pressure, current design methodologies for embedded applications require an early partitioning of the design, allowing the hardware and software to be developed simultaneously, each adhering to a rigid interface contract. This approach is problematic for two reasons: (1) a detailed hardware-software interface is difficult to specify until one is deep into the design process, and (2) it prevents the later migration of functionality across the interface motivated by efficiency concerns or the addition of features. We address this problem using the Bluespec Codesign Language~(BCL) which permits the designer to specify the hardware-software partition in the source code, allowing the compiler to synthesize efficient software and hardware along with transactors for communication between the partitions. The movement of functionality across the hardware-software boundary is accomplished by simply specifying a new partitioning, and since the compiler automatically generates the desired interface specifications, it eliminates yet another error-prone design task. In this paper we present BCL, an extension of a commercially available hardware design language (Bluespec SystemVerilog), a new software compiling scheme, and preliminary results generated using our compiler for various hardware-software decompositions of an Ogg Vorbis audio decoder, and a ray-tracing application."
+   }
+  ]
+ },
+ "T1": {
+  "query": "cycle-exact performance prediction neural network accelerator before RTL",
+  "count": 970,
+  "results": [
+   {
+    "title": "VersaGNN: a Versatile accelerator for Graph neural networks",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2105.01280",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2105.01280",
+    "abstract": "\\textit{Graph Neural Network} (GNN) is a promising approach for analyzing graph-structured data that tactfully captures their dependency information via node-level message passing. It has achieved state-of-the-art performances in many tasks, such as node classification, graph matching, clustering, and graph generation. As GNNs operate on non-Euclidean data, their irregular data access patterns cause considerable computational costs and overhead on conventional architectures, such as GPU and CPU. Our analysis shows that GNN adopts a hybrid computing model. The \\textit{Aggregation} (or \\textit{Message Passing}) phase performs vector additions where vectors are fetched with irregular strides. The \\textit{Transformation} (or \\textit{Node Embedding}) phase can be either dense or sparse-dense matrix multiplication. In this work, We propose \\textit{VersaGNN}, an ultra-efficient, systolic-array-based versatile hardware accelerator that unifies dense and sparse matrix multiplication. By applying this single optimized systolic array to both aggregation and transformation phases, we have significantly reduced chip sizes and energy consumption. We then divide the computing engine into blocked systolic arrays to support the \\textit{Strassen}'s algorithm for dense matrix multiplication, dramatically scaling down the number of multiplications and enabling high-throughput computation of GNNs. To balance the workload of sparse-dense matrix multiplication, we also introduced a greedy algorithm to combine sparse sub-matrices of compressed format into condensed ones to reduce computational cycles. Compared with current state-of-the-art GNN software frameworks, \\textit{VersaGNN} achieves on average 3712$\\times$ speedup with 1301.25$\\times$ energy reduction on CPU, and 35.4$\\times$ speedup with 17.66$\\times$ energy reduction on GPU."
+   },
+   {
+    "title": "RAS: A Bit-Exact rANS Accelerator For High-Performance Neural Lossless Compression",
+    "year": 2025,
+    "doi": "https://doi.org/10.48550/arxiv.2511.04684",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2511.04684",
+    "abstract": "Data centers handle vast volumes of data that require efficient lossless compression, yet emerging probabilistic models based methods are often computationally slow. To address this, we introduce RAS, the Range Asymmetric Numeral System Acceleration System, a hardware architecture that integrates the rANS algorithm into a lossless compression pipeline and eliminates key bottlenecks. RAS couples an rANS core with a probabilistic generator, storing distributions in BF16 format and converting them once into a fixed-point domain shared by a unified division/modulo datapath. A two-stage rANS update with byte-level re-normalization reduces logic cost and memory traffic, while a prediction-guided decoding path speculatively narrows the cumulative distribution function (CDF) search window and safely falls back to maintain bit-exactness. A multi-lane organization scales throughput and enables fine-grained clock gating for efficient scheduling. On image workloads, our RTL-simulated prototype achieves 121.2x encode and 70.9x decode speedups over a Python rANS baseline, reducing average decoder binary-search steps from 7.00 to 3.15 (approximately 55% fewer). When paired with neural probability models, RAS sustains higher compression ratios than classical codecs and outperforms CPU/GPU rANS implementations, offering a practical approach to fast neural lossless compression."
+   },
+   {
+    "title": "Wireless Chip-Scale Communications for Neural Network Accelerators",
+    "year": 2019,
+    "doi": null,
+    "venue": "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)",
+    "oa": "https://upcommons.upc.edu/bitstreams/030f1639-0c6d-4d88-9acc-e196e4b6543c/download",
+    "abstract": "Wireless on-chip communications have been proposed as a complement to conventional Network-on-Chip (NoC) paradigms in manycore processors. In massively parallel architectures, the fast broadcast and reconfigurability capabilities of the wireless plane open the door to new scalable and adaptive architectures with significant impact on a plethora of fields. This thesis aims to explore such impact in the all-pervasive field of AI accelerators, designing and evaluating new accelerators augmented with wireless on-chip communication."
+   },
+   {
+    "title": "I Know What You See: Power Side-Channel Attack on Convolutional Neural Network Accelerators",
+    "year": 2018,
+    "doi": "https://doi.org/10.1145/3274694.3274696",
+    "venue": "Annual Computer Security Applications Conference",
+    "oa": "https://arxiv.org/pdf/1803.05847",
+    "abstract": "Deep learning has become the de-facto computational paradigm for various kinds of perception problems, including many privacy-sensitive applications such as online medical image analysis. No doubt to say, the data privacy of these deep learning systems is a serious concern. Different from previous research focusing on exploiting privacy leakage from deep learning models, in this paper, we present the first attack on the implementation of deep learning models. To be specific, we perform the attack on an FPGA-based convolutional neural network accelerator and we manage to recover the input image from the collected power traces without knowing the detailed parameters in the neural network. For the MNIST dataset, our power side-channel attack is able to achieve up to 89% recognition accuracy."
+   },
+   {
+    "title": "Data multiplexed and hardware reused architecture for deep neural network accelerator",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.neucom.2021.11.018",
+    "venue": "Neurocomputing",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S0925231221016933/pdf",
+    "abstract": "Despite many decades of research on high-performance Deep Neural Network (DNN) accelerators, their massive computational demand still requires resource-efficient, optimized and parallel architecture for computational acceleration. Contemporary hardware implementations of DNNs face the burden of excess area requirement due to resource-intensive elements such as multipliers and non-linear Activation Functions (AFs). This paper proposes DNN with reused hardware-costly AF by multiplexing data using shift-register. The on-chip quantized log2 based memory addressing with an optimized technique is used to access input features, weights, and biases. This way the external memory bandwidth requirement is reduced and dynamically adjusted for DNNs. Further, high-throughput and resource-efficient memory elements for sigmoid activation function are extracted using the Taylor series and its order expansion have been tuned for better test accuracy. The performance is validated and compared with previous works for the MNIST dataset. Besides, the digital design of AF is synthesized at 45 nm technology node and physical parameters are compared with previous works. The proposed hardware reused architecture is verified for neural network 16:16:10:4 using 8-bit dynamic fixed-point arithmetic and implemented on Xilinx Zynq xc7z010clg400 SoC using 100 MHz clock. The implemented architecture uses 25% less hardware resources and consumes 12% less power without performance loss, compared to other state-of-the-art implementations, as lower hardware resources and power consumption are especially important for increasingly important edge computing solutions."
+   },
+   {
+    "title": "FPGA-Based Accelerators of Deep Learning Networks for Learning and Classification: A Review",
+    "year": 2018,
+    "doi": "https://doi.org/10.1109/access.2018.2890150",
+    "venue": "IEEE Access",
+    "oa": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08594633.pdf",
+    "abstract": "Due to recent advances in digital technologies, and availability of credible data, an area of artificial intelligence, deep learning, has emerged and has demonstrated its ability and effectiveness in solving complex learning problems not possible before. In particular, convolutional neural networks (CNNs) have demonstrated their effectiveness in the image detection and recognition applications. However, they require intensive CPU operations and memory bandwidth that make general CPUs fail to achieve the desired performance levels. Consequently, hardware accelerators that use application-specific integrated circuits, field-programmable gate arrays (FPGAs), and graphic processing units have been employed to improve the throughput of CNNs. More precisely, FPGAs have been recently adopted for accelerating the implementation of deep learning networks due to their ability to maximize parallelism and their energy efficiency. In this paper, we review the recent existing techniques for accelerating deep learning networks on FPGAs. We highlight the key features employed by the various techniques for improving the acceleration performance. In addition, we provide recommendations for enhancing the utilization of FPGAs for CNNs acceleration. The techniques investigated in this paper represent the recent trends in the FPGA-based accelerators of deep learning networks. Thus, this paper is expected to direct the future advances on efficient hardware accelerators and to be useful for deep learning researchers."
+   },
+   {
+    "title": "Ultra-low latency and extreme-throughput neural network accelerators on FPGA",
+    "year": 2026,
+    "doi": "https://doi.org/10.17619/unipb/1-2821",
+    "venue": "Habilitation Regulations of the Faculty of Mechanical Engineering (University of Paderborn)",
+    "oa": "https://nbn-resolving.org/urn:nbn:de:hbz:466:2-60613",
+    "abstract": "Viele Anwendungen von neuronalen Netzen auf Edge-Ger\u00e4ten, wie die Erkennung von Netzwerkintrusionen, Experimente in der Teilchenphysik, drahtlose Kommunikationssysteme sowie diverse Zeitreihenanwendungen, haben extrem hohe Anforderungen an die Leistung, besonders was die Latenz betrifft. Auch wenn es in den letzten Jahren Fortschritte bei den konventionellen systolischen Array-Architekturen gegeben hat, schr\u00e4nkt deren feste funktionale Struktur \u00fcber die verschiedenen Netzwerkschichten hinweg die Flexibilit\u00e4t immer noch ein. Au\u00dferdem sind sie stark von externem Speicher abh\u00e4ngig, um Netzwerkparameter und Zwischenergebnisse abzulegen, was zus\u00e4tzliche Latenz- und Energieaufw\u00e4nde zur Folge hat. Es hat sich ein gro\u00dfes Interesse daran entwickelt, neuronale Netzmodelle als optimierte Datenflussarchitekturen auf FPGAs abzubilden, weil sie das Potenzial haben, extrem niedrige Latenzen, einen au\u00dferordentlich hohen Durchsatz und eine hohe Energieeffizienz zu vereinen. Der Stil der direkten Logikimplementierung von Deep Neural Networks (DNNs) auf FPGAs erf\u00fcllt die strengen Anforderungen an Durchsatz und Latenz und ist daher besonders geeignet f\u00fcr Anwendungen, die einen extrem hohen Durchsatz und eine ultraniedrige Latenz ben\u00f6tigen. Die Berechnung jedes einzelnen Neurons wird \u00fcber alle Schichten des Netzwerks in diesen Architekturen vollst\u00e4ndig entrollt (fully unrolled), was Speicherzugriffe zum Speichern und Laden von Gewichten, Bias-Werten und Zwischenergebnissen \u00fcberfl\u00fcssig macht. Dies wird erreicht, indem entweder die Gewichte allein oder die Gewichte, Bias-Werte und Aktivierungsfunktionen direkt in die Logik integriert werden. Zus\u00e4tzlich k\u00f6nnen architektonische Anpassungen wie Pipelining weitere Fortschritte in Bezug auf Latenz und Durchsatz erm\u00f6glichen. Eine Einschr\u00e4nkung der direkten Logikimplementierung ist jedoch, dass sie nicht gut skaliert; mit zunehmender Gr\u00f6\u00dfe des neuronalen Netzes k\u00f6nnen die ben\u00f6tigten Hardware-Ressourcen potenziell exponentiell anwachsen. Diese Dissertation hat das Ziel, die Machbarkeit sowie die Vor- und Nachteile der Abbildung neuronaler Netzmodelle auf FPGA-Plattformen im Stil der direkten Logikimplementierung zu erforschen, um ultraniedrige Latenzen, einen extrem hohen Durchsatz und eine hohe Energieeffizienz zu erm\u00f6glichen. Um dieses Ziel zu erreichen, werden sowohl neue als auch bew\u00e4hrte Verfahren zum Pruning und zur Quantisierung auf algorithmischer Ebene sowie hardwareseitige Approximationstechniken betrachtet. Diese Methoden senken die Rechenkosten und entfernen redundante Verbindungen, was das Skalierbarkeitsproblem angeht. In Bezug auf die Netzwerkmodelle stehen in diesem Promotionsprojekt sowohl Feed-Forward Neural Networks (FFNNs) als auch Recurrent Neural Networks (RNNs) im Fokus. Vor allem wird Reservoir Computing (RC) als alternatives RNN-Modell angesehen, wobei das Echo State Network (ESN), die bekannteste Variante, als vielversprechende Alternative zu herk\u00f6mmlichen RNNs erforscht wird. ESNs sind eine einfachere, weniger rechenintensive und hardwareeffiziente Methode zur Analyse von Zeitreihen. Zur Bewertung kommen Multi-Layer Perceptrons (MLPs) und Convolutional Neural Networks (CNNs) zum Einsatz. Die Versuche mit rekurrenten Netzwerken werden auf zwei Hauptaufgabenkategorien angewendet: (i) Zeitreihenklassifikation (Time-Series Classification, TSC) und (ii) Zeitreihenvorhersage oder Regression (Time-Series Forecasting)."
+   },
+   {
+    "title": "Programmable Address Generation Unit for Deep Neural Network Accelerators",
+    "year": 2020,
+    "doi": null,
+    "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+    "oa": "https://kth.diva-portal.org/smash/get/diva2:1422835/FULLTEXT01.pdf",
+    "abstract": "The Convolutional Neural Networks are getting more and more popular due to their applications in revolutionary technologies like Autonomous Driving, Biomedical Imaging, and Natural Language Processing. With this increase in adoption, the complexity of underlying algorithms is also increasing. This trend entails implications for the computation platforms as well, i.e. GPUs, FPGA, or ASIC based accelerators, especially for the Address Generation Unit (AGU), which is responsible for the memory access. Existing accelerators typically have Parametrizable Datapath AGUs, which have minimal adaptability towards evolution in algorithms. Hence new hardware is required for new algorithms, which is a very inefficient approach in terms of time, resources, and reusability. In this research, six algorithms with different implications for hardware are evaluated for address generation, and a fully Programmable AGU (PAGU) is presented, which can adapt to these algorithms. These algorithms are Standard, Strided, Dilated, Upsampled and Padded convolution, and MaxPooling. The proposed AGU architecture is a Very Long Instruction Word based Application Specific Instruction Processor which has specialized components like hardware counters and zero-overhead loops and a powerful Instruction Set Architecture (ISA), which can model static and dynamic constraints and affine and non-affine Address Equations. The target has been to minimize the flexibility vs. area, power, and performance trade-off. For a working test network of Semantic Segmentation, results have shown that PAGU shows close to the ideal performance, one cycle per address, for all the algorithms under consideration excepts Upsampled Convolution for which it is 1.7 cycles per address. The area of PAGU is approx. 4.6 times larger than the Parametrizable Datapath approach, which is still reasonable considering the high flexibility benefits. The potential of PAGU is not just limited to neural network applications but also in more general digital signal processing areas, which can be explored in the future."
+   }
+  ]
+ },
+ "T2": {
+  "query": "timing contract hardware accelerator cycle count verified latency",
+  "count": 1632,
+  "results": [
+   {
+    "title": "The World Model Hardware Accelerator",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2609.16244",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2609.16244",
+    "abstract": "Diffusion transformers invert the arithmetic that autoregressive decoding made familiar. There is no token-by-token recurrence: every denoising step is a full-sequence forward pass over static shapes, so the entire schedule is known at compile time and the only serial dimension is the step count itself. We exploit that structure in WMHA, a latency-first diffusion-transformer inference accelerator: a very-long-instruction-word sequencer issues four engines from one instruction word, a weight-stationary 16x16 dual-dot array streams FP8 and BF16 contractions, and a single-pass online-softmax attention pipeline keeps keys and values resident through a skewed software pipeline. The design is specified in a frozen micro-architecture document, implemented in synthesizable SystemVerilog, and verified against a double-precision reference model by a UVM environment whose acceptance criterion is semantic: the device must run a real denoising trajectory and reduce mean squared error against a clean latent by at least a factor of ten. It does so by a factor of 23, at both synthesized configurations, with zero element failures across 237 million checked values. Eleven application benchmarks built from published model shapes, including the original diffusion-transformer configuration, run on the device and report measured occupancy beside separately labelled projections. Five engines are taken to routed layout in sky130 with parasitic-annotated timing and measured-activity power; the full chip is synthesized, and the host limit that stopped its place-and-route is quantified together with the machine that would remove it."
+   },
+   {
+    "title": "Design and Implementation of a Custom Hardware Accelerator for SZx Compression in Chipyard",
+    "year": 2025,
+    "doi": "https://doi.org/10.1145/3731599.3767367",
+    "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3731599.3767367",
+    "abstract": "Data movement bottlenecks have emerged as a dominant performance limiter in modern computing systems. At the same time, scientific detectors are generating unprecedented data volumes: X-ray detectors may soon produce terabytes per second and high-energy physics experiments demand bandwidth on the order of petabytes per second. Streaming compression offers a promising path to reducing data movement overhead, and hardware accelerators can further improve data throughput, while the exploration of system-level hardware compressors remains largely unexplored. This paper presents a preliminary study toward enabling hardware evaluation of streaming compressors. We design and implement a custom hardware accelerator for scientific data compression using modern hardware description languages, providing a complete end-to-end hardware acceleration system for CPU-based platforms. Our prototype features a multi-stage state machine, parallel element processing, and optimized data transfers, achieving 1.45 \u00d7 speedup over a software baseline with comparable quality, with 31% fewer cycles per element and 45% faster compression throughput."
+   },
+   {
+    "title": "Efficient algorithms for Monte Carlo particle transport on AI accelerator hardware",
+    "year": 2023,
+    "doi": "https://doi.org/10.1016/j.cpc.2023.109072",
+    "venue": "Computer Physics Communications",
+    "oa": "https://www.sciencedirect.com/science/article/am/pii/S0010465523004174",
+    "abstract": ""
+   },
+   {
+    "title": "Cryogenic hardware accelerator for quantum state discrimination at 4K",
+    "year": 2026,
+    "doi": "https://doi.org/10.1038/s44335-026-00085-1",
+    "venue": "npj Unconventional Computing",
+    "oa": "https://www.nature.com/articles/s44335-026-00085-1.pdf",
+    "abstract": "A quantum computing unit (QPU) requires tight integration with supporting classical electronic circuits (CEC). Current systems use room temperature electronics, such as CPU hosts and field programmable field arrays (FPGAs), for the CEC. Unfortunately, this approach faces scalability issues due to spatial, mechanical, and thermal constraints. Implementing the CEC with superconducting computing offers a potential solution, as superconducting circuits can operate at over 50 GHz with very low switching energy inside the cryogenic refrigerator. This work introduces a novel superconducting, machine learning based, hardware accelerator for qubit state discrimination that operates natively at 4 K. Our accelerator addresses one of the major superconducting challenges, in particular the low area density that had hindered practical superconducting prototypes, by using a biologically inspired data representation that enables minimum footprint computing units. Our proposed superconducting ML accelerator for qubit state discrimination is 12X faster and requires 20X less area than state-of-the-art, requiring less than 17k JJs for the computing elements."
+   },
+   {
+    "title": "EVMx: An FPGA-Based Accelerator for Smart Contract Processing",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/tvlsi.2025.3628118",
+    "venue": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+    "oa": "https://ieeexplore.ieee.org/ielx8/92/11361320/11230572.pdf?arnumber=11230572",
+    "abstract": "Ethereum leverages smart contracts (SCs) to power decentralized applications (dApps), with execution handled by the Ethereum virtual machine (EVM) within an Ethereum client. Other blockchain platforms, including Avalanche, Polkadot, Aurora, and Cardano, have also adopted the EVM. However, the performance of the EVM is often constrained by the limitations of general-purpose processors, a challenge that has been explored in the literature. This work aims to further address the limitation by proposing EVMx, a dedicated single-core SC execution engine implemented on a field programmable gate array (FPGA). EVMx follows a processor-like architecture inspired by the RISC philosophy. By exploiting the parallelism and high-speed processing capabilities of FPGA hardware, EVMx achieves a 61% to 99% reduction in execution time for commonly used operation codes compared to traditional central processing unit (CPU)-based environments. Furthermore, EVMx executes entire Ethereum blocks with a percentage reduction in execution time between 6% and 56% against comparable FPGA implementations and 98% to 99% compared to CPU-based EVMs in the literature. These results demonstrate the potential of EVMx to significantly accelerate SC execution and enhance the performance of EVM-compatible blockchains."
+   },
+   {
+    "title": "Transformer Accelerator (TFA): A Macro-Op INT8 Hardware Chip for Transformer Inference and Machine Translation",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2608.23582",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2608.23582",
+    "abstract": "We present the Transformer Accelerator (TFA), a synthesizable, parameterizable INT8 memory-to-memory engine for transformer inference. One time-multiplexed datapath handles prompt processing and autoregressive generation. TFA implements matrix multiplication, softmax, RMSNorm, elementwise, and copy/gather operations through eight 512-bit macro-op descriptors. Offline-compiled programs are fetched, validated, and dispatched through AXI interfaces, supporting encoder, decoder, and encoder-decoder models. The RTL combines an output-stationary multiply-accumulate array with ping-pong buffers that overlap DMA and compute, bit-exact reciprocal-square-root and divide units, key-value-cache and embedding addressing, and an abort-safe zero-padding write engine. A UVM environment byte-compares outputs against a bit-exact golden model. Across 25 tests and 34 constrained-random runs, TFA achieved zero mismatches, 100% functional coverage, and 94.96% code coverage. We compiled the t5-small encoder-decoder pipeline for English-to-French, German, and Romanian translation. On ten multilingual proverbs, TFA executed 70,320 descriptors and matched 37.9 MB of golden-model output with zero mismatches. INT8 output matched the floating-point reference token-for-token on five sentences; the rest produced valid alternative translations. Randomized-Hadamard reparameterization recovered about 11 dB of per-tensor INT8 signal-to-noise ratio across layers. The verification configuration achieved about 20x end-to-end speedup over a 22-thread CPU, while larger designs are projected to reduce energy per token by about 1000x. After RAM inference recoding, logic area fell to 2.73 mm2, and the design completed design-rule-clean synthesis and place-and-route on SkyWater sky130. TFA demonstrates end-to-end, bit-exact execution of pretrained transformers using compact hardware and compiler-managed quantization."
+   },
+   {
+    "title": "SIMA: Scalable Scratchpad-Based Index-Matching Hardware Accelerator for Sparse Linear Algebra",
+    "year": 2026,
+    "doi": "https://doi.org/10.1145/3845613",
+    "venue": "ACM Transactions on Architecture and Code Optimization",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3845613?download=true",
+    "abstract": "Sparse linear algebra kernels are becoming increasingly important in applications across the graph, machine learning, and high-performance computing domains. For compressed sparse data representations, index-matching is critical in these kernels due to time-consuming memory accesses. Exploiting parallelism for this operation is not trivial. State-of-the-art hardware supporting index-matching in SIMD/SIMT general-purpose accelerators based on Vector Processing Unitss or General-Purpose Graphic Processing Unitss architectures exhibits limited scalability. Moreover, alternative hash-based approaches do not leverage all the available parallelism. In this work, we propose SIMA, a S calable, scratchpad-based, I ndex- M atching hardware A ccelerator for sparse linear algebra in SIMD/SIMT general-purpose accelerators. SIMA follows a hash-based index-matching approach that provides a simple and scalable microarchitecture, while also leveraging both index and match parallelism, contrasting with the state-of-the-art. SIMA combines a multi-banked scratchpad, that enables leveraging index parallelism with reduced area and power, with cache-like functionality that supports match parallelism. In addition, SIMA can also mitigate the impact of index collisions with a novel mechanism that leverages index misses. SIMA achieves savings of, at least, 94.08% and 72.65% for area and leakage power, respectively, when compared to the state-of-the-art. These improvements translate to an average speedup of at least 1.97\u00d7 across the different evaluated groups of real-world matrices and sparse kernels, with an average increase in energy efficiency of at least 6.91\u00d7. In addition, contrary to alternative hash-based approaches, SIMA can leverage all the available parallelism, outperforming all evaluated baselines when computing General Sparse Matrix-Sparse Matrix Multiplication (SpGEMM) with large matrices. Moreover, SIMA improves existing hash-based proposals by accommodating hardware-friendly hash functions, reducing index collisions and increasing memory utilization."
+   },
+   {
+    "title": "Intelligence on the Device: Pricing Privacy, Latency and Hardware Reach in AI M&A",
+    "year": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.24383903",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "oa": "https://zenodo.org/records/24383904/files/P1026_Intelligence_On_Device.pdf",
+    "abstract": "A Transaction Framework for Hybrid Inference Economics, Installed-Base Access and Defensible Edge Value"
+   }
+  ]
+ },
+ "T3": {
+  "query": "compile-time known cycle count deterministic neural network accelerator compiler",
+  "count": 2220,
+  "results": [
+   {
+    "title": "Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices",
+    "year": 2019,
+    "doi": "https://doi.org/10.1109/jetcas.2019.2910232",
+    "venue": "IEEE Journal on Emerging and Selected Topics in Circuits and Systems",
+    "oa": "https://arxiv.org/pdf/1807.07928",
+    "abstract": "A recent trend in deep neural network (DNN) development is to extend the reach of deep learning applications to platforms that are more resource and energy-constrained, e.g., mobile devices. These endeavors aim to reduce the DNN model size and improve the hardware processing efficiency and have resulted in DNNs that are much more compact in their structures and/or have high data sparsity. These compact or sparse models are different from the traditional large ones in that there is much more variation in their layer shapes and sizes and often require specialized hardware to exploit sparsity for performance improvement. Therefore, many DNN accelerators designed for large DNNs do not perform well on these models. In this paper, we present Eyeriss v2, a DNN accelerator architecture designed for running compact and sparse DNNs. To deal with the widely varying layer shapes and sizes, it introduces a highly flexible on-chip network, called hierarchical mesh, that can adapt to the different amounts of data reuse and bandwidth requirements of different data types, which improves the utilization of the computation resources. Furthermore, Eyeriss v2 can process sparse data directly in the compressed domain for both weights and activations and therefore is able to improve both processing speed and energy efficiency with sparse models. Overall, with sparse MobileNet, Eyeriss v2 in a 65-nm CMOS process achieves a throughput of 1470.6 inferences/s and 2560.3 inferences/J at a batch size of 1, which is 12.6\u00d7 faster and 2.5\u00d7 more energyefficient than the original Eyeriss running MobileNet."
+   },
+   {
+    "title": "TauLang: A Language and Compiler for Space-Time Programming on Statically Scheduled Accelerators",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2611.06079",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2611.06079",
+    "abstract": "Statically scheduled accelerators such as Groq's Tensor Streaming Processor (TSP) achieve low-latency large language model inference by stripping dynamic synchronization hardware from the chip. With no caches, arbiters, or hardware schedulers, the compiler must fix the exact slice and issue cycle of every operation, so when an operation runs is a condition for correctness. Existing kernel languages cannot target such machines because they rely on hardware to resolve cycle timing and instead encode schedules implicitly in code structure. We present TauLang, a kernel language and compiler that makes time a first-class citizen of the program. The programmer schedules operations, loops, and composed kernels with parameterized explicit times, so exploring schedules means changing parameter values rather than rewriting code. TauLang validates explicit times algebraically in TauIR, its timed intermediate representation. It then solves tensor placement and cycle scheduling jointly in an integer linear program, using explicit times to group connected operations into timing clusters that prune the search space. On a cycleaccurate model of a TSP-like machine, joint search achieves a $1.40\\times$ latency speedup across ten kernels over a space-first flow. A few explicit time pins keep latency within one cycle of the untimed schedules and scale joint search to 1,636 GEMM blocks, whereas untimed search finds no schedule at 32."
+   },
+   {
+    "title": "Agile Autotuning of a Transprecision Tensor Accelerator Overlay for TVM Compiler Stack",
+    "year": 2020,
+    "doi": "https://doi.org/10.1109/fpl50879.2020.00058",
+    "venue": "International Conference on Field Programmable Logic and Applications (FPL)",
+    "oa": "https://arxiv.org/pdf/2004.10854",
+    "abstract": "Specialized accelerators for tensor-operations, such as blocked-matrix operations and multi-dimensional convolutions, have emerged as powerful architecture choices for high-performance Deep-Learning computing. The rapid development of frameworks, models, and precision options challenges the adaptability of such tensor-accelerators since the adaptation to new requirements incurs significant engineering costs. Programmable tensor accelerators offer a promising alternative by allowing reconfiguration of a virtual architecture that overlays on top of the physical FPGA configurable fabric. We propose an overlay (\u03c4-VTA) and an optimization method guided by agile-inspired auto-tuning techniques. We achieve higher performance of up to 2.5x and faster convergence of up to 8.1x."
+   },
+   {
+    "title": "AIE4ML: An End-to-End Framework for Compiling Neural Networks for the Next Generation of AMD AI Engines",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/fccm68464.2026.00035",
+    "venue": "IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+    "oa": "https://arxiv.org/pdf/2512.15946",
+    "abstract": "Efficient AI inference on AMD\u2019s Versal AI Engine (AIE) is challenging due to tightly coupled VLIW execution, explicit datapaths, and local memory management. Prior work focused on first-generation AIE kernel optimizations, without tackling full neural network execution across the 2D array. In this work, we present AIE4ML, the first comprehensive framework for converting AI models automatically into optimized firmware targeting the AIE-ML generation devices, also with forward compatibility for the newer AIE-MLv2 architecture. At the single-kernel level, we attain performance close to the architectural peak. At the graph and system levels, we provide a structured parallelization method that can scale across the 2D AIE-ML fabric and exploit its dedicated memory tiles to stay entirely on-chip throughout the model execution. As a demonstration, we designed a generalized and highly efficient linear-layer implementation with intrinsic support for fused bias addition and ReLU activation. Also, as our framework necessitates the generation of multi-layer implementations, our approach systematically derives deterministic, compact, and topology-optimized placements tailored to the physical 2D grid of the device through a novel graph placement and search algorithm. Finally, the framework seamlessly accepts quantized models imported from high-level tools such as hls4ml or PyTorch while preserving bit-exactness. In layer scaling benchmarks, we achieve up to 98.6% efficiency relative to the single-kernel baseline, utilizing 296 of 304 AIE tiles (97.4%) of the device with entirely on-chip data movement. With evaluations across real-world model topologies, we demonstrate that AIE4ML delivers GPU-class throughput under microsecond latency constraints, making it a practical companion for ultra-low-latency environments such as trigger systems in particle physics experiments."
+   },
+   {
+    "title": "Quantized Neural Networks: Training Neural Networks with Low Precision Weights and Activations",
+    "year": 2016,
+    "doi": "https://doi.org/10.48550/arxiv.1609.07061",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/1609.07061",
+    "abstract": "We introduce a method to train Quantized Neural Networks (QNNs) --- neural networks with extremely low precision (e.g., 1-bit) weights and activations, at run-time. At train-time the quantized weights and activations are used for computing the parameter gradients. During the forward pass, QNNs drastically reduce memory size and accesses, and replace most arithmetic operations with bit-wise operations. As a result, power consumption is expected to be drastically reduced. We trained QNNs over the MNIST, CIFAR-10, SVHN and ImageNet datasets. The resulting QNNs achieve prediction accuracy comparable to their 32-bit counterparts. For example, our quantized version of AlexNet with 1-bit weights and 2-bit activations achieves $51\\%$ top-1 accuracy. Moreover, we quantize the parameter gradients to 6-bits as well which enables gradients computation using only bit-wise operation. Quantized recurrent neural networks were tested over the Penn Treebank dataset, and achieved comparable accuracy as their 32-bit counterparts using only 4-bits. Last but not least, we programmed a binary matrix multiplication GPU kernel with which it is possible to run our MNIST QNN 7 times faster than with an unoptimized GPU kernel, without suffering any loss in classification accuracy. The QNN code is available online."
+   },
+   {
+    "title": "Unified Buffer: Compiling Image Processing and Machine Learning Applications to Push-Memory Accelerators",
+    "year": 2023,
+    "doi": "https://doi.org/10.1145/3572908",
+    "venue": "ACM Transactions on Architecture and Code Optimization",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3572908",
+    "abstract": "Image processing and machine learning applications benefit tremendously from hardware acceleration. Existing compilers target either FPGAs, which sacrifice power and performance for programmability, or ASICs, which become obsolete as applications change. Programmable domain-specific accelerators, such as coarse-grained reconfigurable arrays (CGRAs), have emerged as a promising middle-ground, but they have traditionally been difficult compiler targets since they use a different memory abstraction. In contrast to CPUs and GPUs, the memory hierarchies of domain-specific accelerators use push memories: memories that send input data streams to computation kernels or to higher or lower levels in the memory hierarchy and store the resulting output data streams. To address the compilation challenge caused by push memories, we propose that the representation of these memories in the compiler be altered to directly represent them by combining storage with address generation and control logic in a single structure\u2014a unified buffer. The unified buffer abstraction enables the compiler to separate generic push memory optimizations from the mapping to specific memory implementations in the backend. This separation allows our compiler to map high-level Halide applications to different CGRA memory designs, including some with a ready-valid interface. The separation also opens the opportunity for optimizing push memory elements on reconfigurable arrays. Our optimized memory implementation, the Physical Unified Buffer, uses a wide-fetch, single-port SRAM macro with built-in address generation logic to implement a buffer with two read and two write ports. It is 18% smaller and consumes 31% less energy than a physical buffer implementation using a dual-port memory that only supports two ports. Finally, our system evaluation shows that enabling a compiler to support CGRAs leads to performance and energy benefits. Over a wide range of image processing and machine learning applications, our CGRA achieves 4.7\u00d7 better runtime and 3.5\u00d7 better energy-efficiency compared to an FPGA."
+   },
+   {
+    "title": "Programmable Manycore Accelerator for Machine Learning, Convolutional Neural Network and Binary Neural Network",
+    "year": 2017,
+    "doi": "https://doi.org/10.13016/m24wry-1rop",
+    "venue": "Maryland Shared Open Access Repository (USMAI Consortium)",
+    "oa": "http://hdl.handle.net/11603/15511",
+    "abstract": "Lightweight Machine Learning (ML) and Convolution Neural Network (CNN) can offer solutions for wearable cognitive devices and the resource-constrained Internet of Things (IoT) platforms. However, the implementation of ML and CNN kernels are computationally intensive and faces memory storage issues on tiny embedded platforms. In recent years, heterogeneous hardware and acceleration, where compute intensive tasks are performed on kernel specific cores, have gained attention with growing interest in the industry to develop tiny lightweight manycore accelerators that address these issues. In this thesis, we propose two extended versions of an existing manycore architecture ``PENC: Power Efficient Nano Cluster\" which can efficiently implement common ML and CNN kernels with much-reduced computation and memory complexity. First, we propose ``PACENet: Programmable many-core ACcElerator'', which has CNN specific instructions for frequently used kernels such as convolution, activation functions such as ReLU (RELU) and Max-pool (MP), and machine learning specific instructions for Manhattan distance calculation (MNT). Secondly, we propose ``BiNMAC: Binarized Neural network Manycore ACcelerator'' that implements the binary neural network. Reducing weights to binary format will not only reduce memory access bottleneck but also reduce computations since most arithmetic operations are replaced with bit-wise operations. To add binarized CNN capability, we implemented instructions such as Batch XOR, and XNOR, PCNT (population count), PCH (patch selection) and BCAST (a communication-based instruction) in the existing instruction set hardware. Both PACENet and BiNMAC cores were fully synthesized and placed and routed using TSMC 65~nm CMOS technology. Each single processing core of PACENet occupies 98.7um2 area and consumes 32.2mW power operating at 1GHz frequency and 1V, while BiNMAC single core occupies 97.9um2 area and consumes 31.1mW power. Compared to existing PENC manycore architecture, PACENet achieves 13.3% area reduction and 14.1% power reduction at 1GHz frequency. Compared to the original PENC architecture, BiNMAC achieves 17.1% area reduction and 13.2% power reduction at 1GHz frequency. To conclude this work, we also evaluated the performance of PACENet and BiNMAC accelerators with respect to personalized biomedical applications namely stress detection and seizure detection, and computer vision namely object detection application. The stress detection and seizure detection application are evaluated on ARL dataset and Boston hospital dataset for K-nearest neighbor algorithm. The proposed PACENet shows 59% increase in throughput, and 43.7% reduction in energy consumption for stress detection application, whereas, for seizure detection application, PACENet improves 60% throughput and 43.6% reduction in energy consumption in comparison to the PENC manycore. For computer vision application, we evaluated ResNet-20 network trained using CIFAR-10 dataset for both PACENet and BiNMAC accelerators. PACENet achieves 2.3x higher throughput per watt performance and requires 57.3% less reduction in energy consumption compared to the PENC manycore. For SensorNet implementation, the proposed BiNMAC achieves 1.8x higher throughput and consumes 13x less energy as compared to PENC manycore, while the ResNet-20 network implementation takes 36x higher throughput consuming 195x less energy."
+   },
+   {
+    "title": "Binarized Neural Networks: Training Deep Neural Networks with Weights and Activations Constrained to +1 or -1",
+    "year": 2016,
+    "doi": "https://doi.org/10.48550/arxiv.1602.02830",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/1602.02830",
+    "abstract": "We introduce a method to train Binarized Neural Networks (BNNs) - neural networks with binary weights and activations at run-time. At training-time the binary weights and activations are used for computing the parameters gradients. During the forward pass, BNNs drastically reduce memory size and accesses, and replace most arithmetic operations with bit-wise operations, which is expected to substantially improve power-efficiency. To validate the effectiveness of BNNs we conduct two sets of experiments on the Torch7 and Theano frameworks. On both, BNNs achieved nearly state-of-the-art results over the MNIST, CIFAR-10 and SVHN datasets. Last but not least, we wrote a binary matrix multiplication GPU kernel with which it is possible to run our MNIST BNN 7 times faster than with an unoptimized GPU kernel, without suffering any loss in classification accuracy. The code for training and running our BNNs is available on-line."
+   }
+  ]
+ },
+ "T4": {
+  "query": "digital compute-in-memory compiler cycle-accurate model validated RTL",
+  "count": 3158,
+  "results": [
+   {
+    "title": "Automatic Generation of Cycle-Accurate Timing Models from RTL for Hardware Accelerators",
+    "year": 2024,
+    "doi": "https://doi.org/10.1145/3676536.3676657",
+    "venue": null,
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3676536.3676657",
+    "abstract": "Simulation is widely used during different stages of hardware development. This paper focuses on one specific type of simulation - cycle-accurate timing simulation, which measures the number of cycles for a given computation. We propose a pioneering approach for automatically generating cycle-accurate timing models of hardware accelerators from their RTL designs based on dependency analysis and constraint solving, making this the first technique of its kind in this domain. We demonstrate the applicability of our approach for six non-trivial designs. We show that our method achieves a 1.5x-6.9x speedup for cycle-accurate simulation over RTL models for computation-intensive accelerators, demonstrating its effectiveness. Our approach provides a cost-effective way to quickly determine the execution time of accelerators."
+   },
+   {
+    "title": "Regression-based RTL power modeling",
+    "year": 2000,
+    "doi": "https://doi.org/10.1145/348019.348081",
+    "venue": "ACM Transactions on Design Automation of Electronic Systems",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/348019.348081",
+    "abstract": "Register-transfer level (RTL) power estimation is a key feature for synthesis-based design flows. The main challenge in establishing a sound RTL power estimation methodology is the construction of accurate, yet efficient, models of the power dissipation of functional macros. Such models should be automatically built, and should produce reliable average power estimates. In this paper we propose a general methodology for building and tuning RTL power models. We address both hard macros (presynthesized functional blocks)and soft macros (functional units for which only a synthesizable HDL description is provided). We exploit linear regression and its nonparametric extensions to express the dependency of power dissipation on input and output activity. Bottom-up off-line characterization of regression-based power macromodels is discussed in detail. Moreover, we introduce a low overhead on-line characterization method for enhancing the accuracy of off-line characterization."
+   },
+   {
+    "title": "In-memory hyperdimensional computing",
+    "year": 2020,
+    "doi": "https://doi.org/10.1038/s41928-020-0410-3",
+    "venue": "Nature Electronics",
+    "oa": "https://arxiv.org/pdf/1906.01548",
+    "abstract": ""
+   },
+   {
+    "title": "Rhea: a Framework for Fast Design and Validation of RTL Cache-Coherent Memory Subsystems",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/iccad66269.2025.11240659",
+    "venue": null,
+    "oa": "https://arxiv.org/pdf/2508.03837",
+    "abstract": "Designing and validating efficient cache-coherent memory subsystems is a critical yet complex task in the development of modern multi-core system-on-chip architectures. Rhea is a unified framework that streamlines the design and system-level validation of RTL cache-coherent memory subsystems. On the design side, Rhea generates synthesizable, highly configurable RTL supporting various architectural parameters. On the validation side, Rhea integrates Verilator\u2019s cycle-accurate RTL simulation with gem5\u2019s full-system simulation, allowing realistic workloads and operating systems to run alongside the actual RTL under test. We apply Rhea to design MSI-based RTL memory subsystems with one and two levels of private caches and scaling up to sixteen cores. Their evaluation with 22 applications from state-of-the-art benchmark suites shows intermediate performance relative to gem5 Ruby\u2019s MI and MOESI models. The hybrid gem5-Verilator co-simulation flow incurs a moderate simulation overhead, up to 2.7 times compared to gem5 MI, but achieves higher fidelity by simulating real RTL hardware. This overhead decreases with scale, down to 1.6 times in sixteen-core scenarios. These results demonstrate Rhea\u2019s effectiveness and scalability in enabling fast development of RTL cache-coherent memory subsystem designs."
+   },
+   {
+    "title": "System-Level Modeling of Digital In-Memory Computing Accelerators in gem5 for Edge SoC",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/socc71045.2026.11773907",
+    "venue": "IEEE International System-on-Chip Conference (SOCC)",
+    "oa": "https://re.public.polimi.it/bitstream/11311/1333986/3/Preprint_System-Level_Modeling_of_Digital_In-Memory_Computing_Accelerators_in_gem5_for_Edge_SoC.pdf",
+    "abstract": "Register transfer level (RTL) simulation provides high accuracy but is prohibitively slow for system-level exploration, making it unsuitable for evaluating accelerator integration in modern system-on-chip (SoC) designs. While architectural simulators such as gem5 enable system-level analysis, they lack support for emerging paradigms such as digital in-memory computing (DIMC), where computation and memory are tightly coupled. In this work, we present a novel, cycle-accurate gem5 framework for modeling DIMC accelerators at the system-level. The proposed model is a generic, parametric abstraction that captures the functional behavior, latency, and energy characteristics of multiple published DIMC architectures. It achieves high fidelity, with cycle-time errors up to 1.0%, throughput errors up to 3.7%, and energy deviations up to 0.05% when validated against reported silicon results. We integrate the model as a loosely coupled accelerator within a 28 nm edge SoC and perform comprehensive system-level evaluation, including design space exploration (DSE) for edge artificial intelligence (AI) workloads. The results demonstrate significant improvements in performance and energy efficiency compared to CPU-based execution, highlighting the importance of system-level co-design when deploying DIMC accelerators."
+   },
+   {
+    "title": "Computation-in-Memory: From Circuits to Compilers",
+    "year": 2021,
+    "doi": "https://doi.org/10.4233/uuid:9f2a640e-0f19-4d4d-9feb-e27e3e963fcb",
+    "venue": "Research Repository (Delft University of Technology)",
+    "oa": "https://repository.tudelft.nl/file/File_b9a8cb30-25d7-4b72-ba3d-343985e912d8",
+    "abstract": "Memristive devices are promising candidates as a complement to CMOS devices. These devices come with several advantages such as non-volatility, high density, good scalability, and CMOS compatibility. They enable in-memory computing paradigms since they can be used for both storing and computing. However, building in-memory computing systems using memristive devices is still in an early research stage. Therefore, challenges still exist with respect to the development of devices, circuits, architectures, design automation, and applications. This thesis focuses on developing memristive device-based circuits, their usage in in-memory computing architectures, and design automation methodologies to create or use such circuits. Circuit Level \u2013 We propose two logical operation schemes based on memristive devices. The first one uses resistive sensing to perform logical operations. It modifies the sense amplifier in such a way that it can compare the overall current with references and output the logical operation result. During sensing, the resistance of memristive devices remains unchanged. Therefore, endurance and lifetime are not reduced. This scheme provides a solution for maintaining a relatively long lifetime in logic operations for memristive devices that have low endurance. The second scheme is the enhanced version of the first one. It uses two different sensing paths for AND and OR operations. In this way, the correctness of logic operations can be guaranteed even if large resistance variation exists in memristive devices. Architecture Level \u2013 We present three in-memory computing architectures based on memristive devices. The first one is a heterogeneous architecture containing an accelerator for vector bit-wise logical operations and a CPU. The accelerator communicates with the CPU or accesses the external memory directly. The second one is to accelerate automata processing. In this architecture, memristive memory arrays store configuration information and conduct computation as well. This architecture outperforms similar ones that are built with conventional memory technologies. The third one is an improved version of the second one. It breaks the routing network into multiple pipeline stages, each processing a different input sequence. In this way, the architecture achieves a higher throughput with a negligible area overhead. Design Automation \u2013 A synthesis flow for computation-in-memory architectures and a compiler for automata processors are presented. The synthesis flow is proposed based on the concept of skeletons, which relates an algorithmic structure to a pre-defined solution template. This solution template contains scheduling, placement, and routing information needed for the hardware generation. After the user rewrites the algorithm using skeletons, the tool generates the desired circuit by instantiating the solution template. The automata processor compiler generates configuration bits according to the input automata. It uses multiple strategies to transform given automata, so that constraint conflicts can be resolved automatically. It also optimizes the mapping for storage utilization."
+   },
+   {
+    "title": "TPCS: A Cycle-Level Simulation Paradigm with Native Execution Semantics for RTL Modeling and Generation",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/tc.2026.3765491",
+    "venue": "IEEE Transactions on Computers",
+    "oa": "https://arxiv.org/pdf/2610.13067",
+    "abstract": "The growing diversity of domain-specific architectures and microarchitectural designs demands fast and accurate evaluation methods during early design stages. However, existing approaches suffer from a fundamental trade-off: high-level simulators offer speed but lack fidelity, while RTL-based tools provide accuracy at the cost of significant simulation overhead. This gap limits efficient pre-RTL microarchitecture exploration. Therefore, we propose Transaction-Pruned Cycle Simulation (TPCS), a novel modeling and simulation framework. It serves as a unified intermediate abstraction spanning microarchitecture modeling, cycle-accurate simulation, and synthesizable RTL implementation. TPCS organizes combinational logic as transaction-based function invocations and leverages host CPU control flow to naturally prune inactive logic, eliminating the need for explicit event scheduling or signal tracking. This enables cycle-accurate simulation with significantly improved performance. TPCS preserves structural correspondence with RTL and supports automatic generation of synthesizable designs. TPCS achieves 36$\\times$-42$\\times$ speedups over parallel Verilator on SMP systems and 3.4$\\times$-7.2$\\times$ over single-threaded Verilator on accelerators, with cycle-level waveform agreement on the evaluated traces. The generated RTL demonstrates comparable timing and area to handcrafted implementations, with relative changes of -4.7\\% to +2.6\\% in clock period and -3.3\\% to +4.0\\% in standard-cell area. By bridging the abstraction gap between high-level modeling and RTL design, TPCS enables a unified and agile pre-RTL workflow, allowing efficient microarchitecture exploration with both high performance and implementation fidelity."
+   },
+   {
+    "title": "Accelerating Fault Injection for Validating Processor RTL Implementations",
+    "year": 2024,
+    "doi": "https://doi.org/10.1145/3676536.3676759",
+    "venue": null,
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3676536.3676759",
+    "abstract": "With the increasing probability of software errors being caused by hardware transient faults, hardware engineers require better methods to evaluate the impact of faults and determine how to harden their products against them. This paper presents novel techniques to accurately and efficiently simulate faults on processors by dynamically switching, with little designer effort, a simulation from RTL-level-or-lower to instruction-level. When combined with known techniques, the proposed techniques make fault modeling orders-of-magnitude faster than RTL simulation while achieving the same level of accuracy, enabling fast identification of the portions of the design that would benefit most from hardening, and providing statistical guarantees of a design's resistance to faults."
+   }
+  ]
+ },
+ "T5": {
+  "query": "bit-exact TensorFlow Lite accelerator verification RTL FPGA int8 RISC-V",
+  "count": 7,
+  "results": [
+   {
+    "title": "TRISTAN and ISOLDE: European Pathways to High-Performance RISC-V Systems",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/electronics15225338",
+    "venue": "Electronics",
+    "oa": "https://doi.org/10.3390/electronics15225338",
+    "abstract": "The pursuit of technological sovereignty is a central pillar of the European industrial strategy, driving the critical need for open-source, high-performance computing solutions that reduce reliance on proprietary intellectual property. Supported by the Chips Joint Undertaking within Horizon Europe, the TRISTAN and ISOLDE projects are at the forefront of this mission, synergizing to expand, mature, and industrialize the European RISC-V ecosystem. While TRISTAN aims to strengthen the foundational RISC-V open-source community by focusing on SoC HW and SW building blocks and a comprehensive end-to-end EDA infrastructure, ISOLDE extends this ecosystem across the entire software stack, targeting high-performance, security and safety aspects for key domains such as automotive, aerospace, and IoT. Together, these projects emphasize seamless interoperability and collaboration, sharing a unified virtual repository for IP distribution. This paper details the extensive collaborative developments of the consortium partners, highlighting their specific contributions to high-performance RISC-V architectures."
+   },
+   {
+    "title": "Quantization of Deep Neural Networks for Medical Image Analysis: A Systematic Review and Meta-Analysis",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/technologies14010076",
+    "venue": "Technologies",
+    "oa": "https://www.mdpi.com/2227-7080/14/1/76/pdf?version=1769091663",
+    "abstract": "Neural network quantization has become established as a key strategy for transitioning medical imaging models from research environments to clinical devices and resource-constrained edge platforms; however, the available evidence remains fragmented and focused on highly heterogeneous use cases. This study presents a systematic review of 72 studies on quantization applied to medical images, following PRISMA guidelines, with the aim of characterizing the relationship among quantization technique, network architecture, imaging modality, and execution environment, as well as their impact on latency, memory footprint, and clinical deployment. Based on a structured variable matrix, we analyze\u2014through tailored visualizations\u2014usage patterns of Post-Training Quantization (PTQ), Quantization-Aware Training (QAT), mixed precision, and binary/low-bit schemes across frameworks such as PyTorch V 2.6.0, TensorFlow 2.19.0, and TensorFlow Lite, executed on server-class GPUs, edge/embedded devices, and specialized hardware. The results reveal a strong concentration of evidence in PyTorch/TensorFlow pipelines using INT8 or mixed precision on GPUs and edge platforms, contrasted with limited attention to PACS/RIS interoperability, model lifecycle management, energy consumption, cost, and regulatory traceability. We conclude that, although quantization can approximate real-time performance and reduce memory footprint, its clinical adoption remains constrained by integration challenges, model governance requirements, and the maturity of the hardware\u2013software ecosystem."
+   },
+   {
+    "title": "Design and Implementation of a Memory Efficient Hardware Accelerator for Online Learning in Neuromorphic Systems",
+    "year": 2025,
+    "doi": null,
+    "venue": "Qucosa (Saxon State and University Library Dresden)",
+    "oa": "https://tud.qucosa.de/api/qucosa%3A106632/attachment/ATT-0/",
+    "abstract": "Deep neural networks (DNNs) and artificial intelligence (AI) have been deployed in an increasing number of applications in recent years. Training DNNs requires substantial memory, computational power, and energy. Exploring algorithms for training neural networks in a memory-efficient manner is a significant area of research, as memory-efficient learning enables the deployment of neural networks on hardware with limited memory, while also reducing power consumption by minimizing memory transactions. In this thesis, various memory-efficient learning rules are examined. The e-prop algorithm, a biologically plausible learning rule, was chosen, and a three-layer spiking recurrent neural network was implemented on the multi-core SpiNNaker2 and trained using the e-prop learning rule. I achieved a test accuracy of 91.12% on the Google Speech Commands dataset, with the best validation accuracy, while consuming 0.6% less memory compared to the backpropagation through time (BPTT) algorithm, which is widely used for training recurrent neural networks (RNNs). Furthermore, I demonstrated that training on the SpiNNaker chip is approximately 4.2 times more energy-efficient than on the V100 GPU. Next, existing hardware accelerators and neural processing units (NPUs) for training were examined, and different algorithms, including multilayer perceptron (MLP), gated recurrent unit (GRU), and spiking recurrent neural network (SRNN), were profiled to determine the primitive operations and bottlenecks. A new, general-purpose hardware accelerator for online learning (NLU) was developed. NLU can be integrated into a multi-core system, such as SpiNNaker, to enhance the training process. A chip was fabricated, and the design was validated in silicon. It was shown that NLU could accelerate the e-prop algorithm for training SRNNs by more than 12 times while using over 19 times less energy compared to the RISC-V implementation with floating-point unit. It also improved the performance of MLP and GRU networks by more than 27 times and 37 times, respectively.:1 Introduction 1 1.1 Background and Motivation 1 1.2 Literature review: Algorithms 6 1.2.1 Memory-efficient training on MLP and CNN 6 1.2.2 Memory-efficient training on CNN 8 1.2.3 Memory-efficient training on RNN 8 1.2.4 Deep learning software 12 1.3 Literature review: Hardware 14 1.3.1 GPU 15 1.3.2 Network-Specific Accelerators 17 1.3.3 Domain-Specific Accelerators (DSA) 20 1.3.4 Neural Processing Units (NPUs) 23 1.4 SpiNNaker2 27 1.5 Summary of deep learning hardware 30 1.6 Thesis Organization 33 1.7 Author\u2019s Contributions 34 2 Memory Efficient Online Learning: Algorithm Implementation 35 2.1 Network model 35 2.1.1 Algorithm selection 35 2.1.2 Network architecture 35 2.1.3 E-prop equations 36 2.1.4 Compare RTRL and e-prop 38 2.1.5 The Learning Mechanism of E-Prop 40 2.1.6 Dataset 40 2.1.7 Preprocessing 41 2.1.8 Spike neuron models 41 2.1.9 Pseudo Gradients 42 2.1.10 Optimization 43 2.1.11 Network study 43 2.2 E-prop implementation steps 45 2.2.1 Single-PE implementation 45 2.2.2 Parallelization approaches 47 2.2.3 Implementation of e-prop on multiple processing elements 51 2.3 SpiNNaker2 implementation results 51 2.3.1 Comparison of SpiNNaker2 implementation and TensorFlow 52 2.3.2 Clock profiling 53 2.3.3 Power and Energy Consumption 53 2.3.4 Memory analysis of e-prop and BPTT 56 2.3.5 Architecture exploration 57 2.3.6 Fitted functions for one PE with two memories 58 2.3.7 Compare one memory with two memories 58 2.4 Compare With State-Of-The-Art 59 2.4.1 Related works on e-prop 62 2.4.2 Summary 62 3 Optimizing Memory Footprint and Profiling for Hardware Design 63 3.1 Low-rank representation 63 3.1.1 Simulation Result 64 3.1.2 Comparison of Standard and Low-Rank Representations 65 3.2 Quantization 67 3.2.1 Mixed precision training with Float16 70 3.2.2 Mixed precision training with BFloat16 71 3.2.3 Rounding 73 3.2.4 Analysis of Floating-Point Operations on SpiNNaker2 74 3.2.5 Summary of mixed precision training 76 3.3 Sparsity 76 3.3.1 Dynamic Sparse Training (DST) 77 3.3.2 Simulation result 80 3.3.3 Recent Advances in Dynamic Sparse Training 81 3.4 Primitive operations and Profiling 82 3.5 Operations 84 3.5.1 Elementwise Operations 84 3.5.2 Vector-Matrix Multiplication 88 3.5.3 Transpose Vector-Matrix Multiplication 88 3.5.4 Activation Functions 90 3.6 Summary 92 4 Neural Learning Unit: Hardware Design and Implementation 93 4.1 Design a Hardware Accelerator 93 4.1.1 Requirements and Design Criteria 93 4.1.2 Design Space Exploration 94 4.2 The Accelerator Architecture 98 4.2.1 Dynamic Control Unit (DCU) 100 4.2.2 Tile Allocation Engine (TAE) 104 4.2.3 Neural Compute Pipeline (NCP) 104 4.2.4 Data and Operation Flow 107 4.3 Design Methodology and ImplementationWorkflow 110 4.3.1 Golden Reference Model 110 4.3.2 RTL Design 111 4.3.3 Functional Verification 111 4.3.4 Physical Implementation 112 4.3.5 Software Toolchain 112 4.4 Measurement Results 112 4.4.1 System on Chip (SoC) 112 4.4.2 Measurement Setup 115 4.4.3 Post-Silicon Functional Verification 115 4.4.4 Evaluations 115 4.4.5 Programmability 116 4.4.6 Area 117 4.4.7 Performance and power 117 4.4.8 Roofline Model 120 4.5 Online learning 121 4.6 ComparingWith State-Of-The-Art 128 4.6.1 Normalisation and Reporting Conventions 128 4.6.2 Comparability 130 4.6.3 ReckOn 131 4.6.4 SENECA 132 4.6.5 Vecim 133 4.6.6 RedMule 134 4.6.7 DF-LNPU 135 4.6.8 Trainer 135 4.6.9 On-Chip Training Accelerator (OCT) 136 4.6.10 CNN Training Processor (CTP) 136 4.6.11 NVIDIA A100 137 4.6.12 Architectural Trade-offs 138 4.7 Application Scope 138 4.8 Summary 139 5 Summary and Outlook 141 5.1 Summary 141 5.2 Outlook 143 Bibliography 145"
+   },
+   {
+    "title": "Edge Intelligence: A Review of Deep Neural Network Inference in Resource-Limited Environments",
+    "year": 2025,
+    "doi": "https://doi.org/10.3390/electronics14122495",
+    "venue": "Electronics",
+    "oa": "https://www.mdpi.com/2079-9292/14/12/2495/pdf?version=1750401119",
+    "abstract": "Deploying deep neural networks (DNNs) in resource-limited environments\u2014such as smartwatches, IoT nodes, and intelligent sensors\u2014poses significant challenges due to constraints in memory, computing power, and energy budgets. This paper presents a comprehensive review of recent advances in accelerating DNN inference on edge platforms, with a focus on model compression, compiler optimizations, and hardware\u2013software co-design. We analyze the trade-offs between latency, energy, and accuracy across various techniques, highlighting practical deployment strategies on real-world devices. In particular, we categorize existing frameworks based on their architectural targets and adaptation mechanisms and discuss open challenges such as runtime adaptability and hardware-aware scheduling. This review aims to guide the development of efficient and scalable edge intelligence solutions."
+   },
+   {
+    "title": "Best Practices for the Deployment of Edge Inference: The Conclusions to Start Designing",
+    "year": 2021,
+    "doi": "https://doi.org/10.3390/electronics10161912",
+    "venue": "Electronics",
+    "oa": "https://www.mdpi.com/2079-9292/10/16/1912/pdf?version=1628581937",
+    "abstract": "The number of Artificial Intelligence (AI) and Machine Learning (ML) designs is rapidly increasing and certain concerns are raised on how to start an AI design for edge systems, what are the steps to follow and what are the critical pieces towards the most optimal performance. The complete development flow undergoes two distinct phases; training and inference. During training, all the weights are calculated through optimization and back propagation of the network. The training phase is executed with the use of 32-bit floating point arithmetic as this is the convenient format for GPU platforms. The inference phase on the other hand, uses a trained network with new data. The sensitive optimization and back propagation phases are removed and forward propagation is only used. A much lower bit-width and fixed point arithmetic is used aiming a good result with reduced footprint and power consumption. This study follows the survey based process and it is aimed to provide answers such as to clarify all AI edge hardware design aspects from the concept to the final implementation and evaluation. The technology as frameworks and procedures are presented to the order of execution for a complete design cycle with guaranteed success."
+   },
+   {
+    "title": "Advancements in neural network acceleration: a comprehensive review",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.icte.2025.10.015",
+    "venue": "ICT Express",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S2405959525001687/pdf",
+    "abstract": "The rapid growth of short video platforms, along with advances in big data and the Internet of Things (IoT), has significantly increased the volume of data being generated, providing a strong foundation for the development of artificial intelligence (AI). Among AI technologies, deep learning based on neural networks has achieved notable success in fields such as speech recognition, natural language processing, and image analysis. However, as these models become more complex, traditional hardware architectures face growing limitations. The slowdown of Moore's Law and increasing concerns about power consumption highlight the urgent need for more efficient hardware solutions. In resource-constrained environments like real-time and edge computing, achieving a balance between performance, power, and latency is especially important. This review addresses these challenges through three main contributions: (1) it categorizes and analyzes key optimization techniques at both the algorithm and hardware levels, offering a clear theoretical framework; (2) it summarizes recent advancements in accelerator design, with a focus on technologies such as collaborative acceleration and in-memory computing; and (3) it explores future trends and challenges, offering insights into the evolution of neural network accelerators and potential solutions to emerging technical bottlenecks."
+   },
+   {
+    "title": "D8.5 \u2013 Call Announcement and Guide for Applicants - Call Nr 2",
+    "year": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.18456897",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "oa": "https://zenodo.org/records/18456898/files/D8.5%20%E2%80%93%C2%A0Call%20Announcement%20and%20Guide%20for%20Applicants%20-%20Call%20Nr%202.pdf",
+    "abstract": "This deliverable provides a set of documents to inform the potential applicants and other involved parties of the details of the dAIEDGE 2nd Open Call for Collaborative Projects, for its successful execution, including: Open Call Announcement (CA) \u2013 an overview on key data such as the identification of the project and the call, the activities eligible for financial support, total available funding, key dates, participation duration and further information and contact points that will be published after Project Officer approval on the EC Competitive Calls website. Guide for Applicants (GfA) \u2013 a step-by-step guide with detailed information on the Eligibility Criteria, the Application Process and the Evaluation Stages of this Open Call. It also includes two Annex, the first one with the list and information about the Industrial Challenges defined by dAIEDGE Consortium for this Open Call and the second one including an introduction to the dAIEDGE-VLab."
+   }
+  ]
+ },
+ "T6": {
+  "query": "analytical latency model DNN accelerator validated against RTL zero error cycles",
+  "count": 287,
+  "results": [
+   {
+    "title": "Sparseloop: An Analytical Approach To Sparse Tensor Accelerator Modeling",
+    "year": 2022,
+    "doi": "https://doi.org/10.1109/micro56248.2022.00096",
+    "venue": "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+    "oa": "https://arxiv.org/pdf/2205.05826",
+    "abstract": "In recent years, many accelerators have been proposed to efficiently process sparse tensor algebra applications (e.g., sparse neural networks). However, these proposals are single points in a large and diverse design space. The lack of systematic description and modeling support for these sparse tensor accelerators impedes hardware designers from efficient and effective design space exploration. This paper first presents a unified taxonomy to systematically describe the diverse sparse tensor accelerator design space. Based on the proposed taxonomy, it then introduces Sparseloop, the first fast, accurate, and flexible analytical modeling framework to enable early-stage evaluation and exploration of sparse tensor accelerators. Sparseloop comprehends a large set of architecture specifications, including various dataflows and sparse acceleration features (e.g., elimination of zero-based compute). Using these specifications, Sparseloop evaluates a design\u2019s processing speed and energy efficiency while accounting for data movement and compute incurred by the employed dataflow, including the savings and overhead introduced by the sparse acceleration features using stochastic density models. Across representative accelerator designs and workloads, Sparseloop achieves over 2000\u00d7 faster modeling speed than cycle-level simulations, maintains relative performance trends, and achieves 0.1% to 8% average error. The paper also presents example use cases of Sparseloop in different accelerator design flows to reveal important design insights."
+   },
+   {
+    "title": "Thales: Formulating and Estimating Architectural Vulnerability Factors for DNN Accelerators",
+    "year": 2022,
+    "doi": "https://doi.org/10.48550/arxiv.2212.02649",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2212.02649",
+    "abstract": "As Deep Neural Networks (DNNs) are increasingly deployed in safety critical and privacy sensitive applications such as autonomous driving and biometric authentication, it is critical to understand the fault-tolerance nature of DNNs. Prior work primarily focuses on metrics such as Failures In Time (FIT) rate and the Silent Data Corruption (SDC) rate, which quantify how often a device fails. Instead, this paper focuses on quantifying the DNN accuracy given that a transient error has occurred, which tells us how well a network behaves when a transient error occurs. We call this metric Resiliency Accuracy (RA). We show that existing RA formulation is fundamentally inaccurate, because it incorrectly assumes that software variables (model weights/activations) have equal faulty probability under hardware transient faults. We present an algorithm that captures the faulty probabilities of DNN variables under transient faults and, thus, provides correct RA estimations validated by hardware. To accelerate RA estimation, we reformulate RA calculation as a Monte Carlo integration problem, and solve it using importance sampling driven by DNN specific heuristics. Using our lightweight RA estimation method, we show that transient faults lead to far greater accuracy degradation than what todays DNN resiliency tools estimate. We show how our RA estimation tool can help design more resilient DNNs by integrating it with a Network Architecture Search framework."
+   },
+   {
+    "title": "Dependable DNN Accelerator for Safety-Critical Systems: A Review on the Aging Perspective",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/access.2023.3300376",
+    "venue": "IEEE Access",
+    "oa": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10198265.pdf",
+    "abstract": "Nowadays, artificial intelligence (AI) and deep learning (DL) progressively adapt to various spheres of our lives. These disciplines contain safety-critical applications such as autonomous driving with a high risk of human injury in the case of malfunction, requiring a high promise of dependability. Even the dependability becomes more crucial as shrinking CMOS technology feature size worsens the resilience concerns due to factors like aging. This paper addresses the overarching dependability issue of advanced deep neural networks (DNN) accelerators from the aging perspective. Especially, a comprehensive survey and taxonomy of techniques used to evaluate and mitigate aging effects are introduced. We cover different aging effects like permanent faults, timing errors, and lifetime issues. We review research by the layer-wise approach and categorize several resilience classes to bring out major features. The concluding part of this review highlights the questions answered and several future research directions. This study is expected to benefit researchers in different areas of DNN deployment, especially the dependability of this emergent paradigm."
+   },
+   {
+    "title": "Mirage: An RNS-Based Photonic Accelerator for DNN Training",
+    "year": 2024,
+    "doi": "https://doi.org/10.1109/isca59077.2024.00016",
+    "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+    "oa": "https://arxiv.org/pdf/2311.17323",
+    "abstract": "Photonic computing is a compelling avenue for performing highly efficient matrix multiplication, a crucial operation in Deep Neural Networks (DNNs). While this method has shown great success in DNN inference, meeting the high precision demands of DNN training proves challenging due to the precision limitations imposed by costly data converters and the analog noise inherent in photonic hardware. This paper proposes Mirage, a photonic DNN training accelerator that overcomes the precision challenges in photonic hardware using the Residue Number System (RNS). RNS is a numeral system based on modular arithmetic-allowing us to perform high-precision operations via multiple low-precision modular operations. In this work, we present a novel micro-architecture and dataflow for an RNS-based photonic tensor core performing modular arithmetic in the analog domain. By combining RNS and photonics, Mirage provides high energy efficiency without compromising precision and can successfully train state-of-the-art DNNs achieving accuracy comparable to FP32 training. Our study shows that on average across several DNNs when compared to systolic arrays, Mirage achieves more than $23.8 \\times$ faster training and $32.1 \\times$ lower EDP in an iso-energy scenario and consumes $42.8 \\times$ lower power with comparable or better EDP in an iso-area scenario."
+   },
+   {
+    "title": "Marvel: A Data-centric Compiler for DNN Operators on Spatial Accelerators",
+    "year": 2020,
+    "doi": "https://doi.org/10.48550/arxiv.2002.07752",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2002.07752",
+    "abstract": "The efficiency of a spatial DNN accelerator depends heavily on the compiler and its cost model ability to generate optimized mappings for various operators of DNN models on to the accelerator's compute and memory resources. But, existing cost models lack a formal boundary over the operators for precise and tractable analysis, which poses adaptability challenges for new DNN operators. To address this challenge, we leverage the recently introduced Maestro Data-Centric (MDC) notation. We develop a formal understanding of DNN operators whose mappings can be described in the MDC notation, because any mapping adhering to the notation is always analyzable by the MDC's cost model. Furthermore, we introduce a transformation for translating mappings into the MDC notation for exploring the mapping space. Searching for the optimal mappings is challenging because of the large space of mappings, and this challenge gets exacerbated with new operators and diverse accelerator configurations. To address this challenge, we propose a decoupled off-chip/on-chip approach that decomposes the mapping space into off-chip and on-chip subspaces, and first optimizes the off-chip subspace followed by the on-chip subspace. The motivation for this decomposition is to reduce the size of the search space dramatically and also to prioritize the optimization of off-chip data movement, which is 2-3 orders of magnitude more compared to the on-chip data movement. We implemented our approach in a tool called {\\em Marvel}, and another major benefit of our approach is that it is applicable to any DNN operator conformable with the MDC notation."
+   },
+   {
+    "title": "NeuroSim Simulator for Compute-in-Memory Hardware Accelerator: Validation and Benchmark",
+    "year": 2021,
+    "doi": "https://doi.org/10.3389/frai.2021.659060",
+    "venue": "Frontiers in Artificial Intelligence",
+    "oa": "https://www.frontiersin.org/articles/10.3389/frai.2021.659060/pdf",
+    "abstract": "Compute-in-memory (CIM) is an attractive solution to process the extensive workloads of multiply-and-accumulate (MAC) operations in deep neural network (DNN) hardware accelerators. A simulator with options of various mainstream and emerging memory technologies, architectures, and networks can be a great convenience for fast early-stage design space exploration of CIM hardware accelerators. DNN+NeuroSim is an integrated benchmark framework supporting flexible and hierarchical CIM array design options from a device level, to a circuit level and up to an algorithm level. In this study, we validate and calibrate the prediction of NeuroSim against a 40-nm RRAM-based CIM macro post-layout simulations. First, the parameters of a memory device and CMOS transistor are extracted from the foundry's process design kit (PDK) and employed in the NeuroSim settings; the peripheral modules and operating dataflow are also configured to be the same as the actual chip implementation. Next, the area, critical path, and energy consumption values from the SPICE simulations at the module level are compared with those from NeuroSim. Some adjustment factors are introduced to account for transistor sizing and wiring area in the layout, gate switching activity, post-layout performance drop, etc. We show that the prediction from NeuroSim is precise with chip-level error under 1% after the calibration. Finally, the system-level performance benchmark is conducted with various device technologies and compared with the results before the validation. The general conclusions stay the same after the validation, but the performance degrades slightly due to the post-layout calibration."
+   },
+   {
+    "title": "HyST-DNA: Hybrid SRAM-TCAM DNN accelerator with genetic optimization on FPGA",
+    "year": 2026,
+    "doi": "https://doi.org/10.1007/s44443-026-01039-0",
+    "venue": "Journal of King Saud University - Computer and Information Sciences",
+    "oa": "https://link.springer.com/content/pdf/10.1007/s44443-026-01039-0.pdf",
+    "abstract": "Edge intelligence applications demand high-throughput and energy-efficient hardware accelerators under strict power, latency, and resource constraints in real-time environments. Conventional compute-centric architectures rely heavily on sequential multiply-accumulate (MAC) operations and frequent off-chip memory access, resulting in high energy consumption, increased latency, and bandwidth bottlenecks. These limitations become more pronounced as neural network models scale in size and complexity. While Ternary Content-Addressable Memory (TCAM) offers an alternative through parallel associative search and constant-time pattern matching, it suffers from excessive power consumption and limited adaptability due to continuous match-line activation. This work proposes a hybrid SRAM-TCAM memory-centric deep neural network (DNN) architecture that integrates three tightly coupled subsystems. First, a two-layer autoencoder with ReLU activations compresses 128-bit input feature vectors to 32-bit latent codes, achieving a compression ratio $$\\eta = 4\\times $$ and a $$75\\%$$ BRAM saving. Second an on-chip dual-port BRAM data-locality buffer exploits the compressed representation to eliminate inter-layer off-chip DRAM accesses in the critical inference path. Third, a $$256 \\times 32$$ -bit Ternary Content-Addressable Memory array provides O(1) parallel associative inference. A software-only Genetic Algorithm (GA) with Roulette Wheel Selection (RWS) optimizes TCAM configuration offline prior to FPGA deployment; the converged 8,480-bit chromosome is loaded once at startup and remain static during inference, adding zero dynamic power overhead. The proposed architecture, implemented on a Xilinx Artix-7 FPGA, achieves a $$42.3\\%$$ reduction in power compared to a conventional MAC-based baseline (120.5 mW vs. 208.7 mW), an end-to-end throughput of 108.47 Mops reflecting steady-state pipelined operation at 108.47 MHz ( $$2.42\\times $$ speedup), and an inference accuracy of $$95.3\\%$$ \u2013 a $$1.5\\%$$ degradation attributable to quantization, evaluated on the benchmark dataset. Power figures are obtained from the Vivado Power Estimator tool (post-implementation) at nominal supply voltage of 1 V. These results demonstrate an efficient and scalable solution for next-generation edge AI inference systems."
+   },
+   {
+    "title": "AutoDNNchip: An Automated DNN Chip Predictor and Builder for Both FPGAs and ASICs",
+    "year": 2020,
+    "doi": "https://doi.org/10.1145/3373087.3375306",
+    "venue": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA)",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3373087.3375306",
+    "abstract": "Recent breakthroughs in Deep Neural Networks (DNNs) have fueled a growing demand for domain-specific hardware accelerators (i.e., DNN chips). However, designing DNN chips is non-trivial because: (1) mainstream DNNs have millions of parameters and billions of operations; (2) the design space is large due to numerous design choices of dataflows, processing elements, memory hierarchy, etc.; and (3) there is an algorithm/hardware co-design need for the same DNN functionality to have a different decomposition that would require different hardware IPs and thus correspond to dramatically different performance/energy/area tradeoffs. Therefore, DNN chips often take months to years to design and require a large team of cross-disciplinary experts. To enable fast and effective DNN chip design, we propose AutoDNNchip - a DNN chip generator that can automatically produce both FPGA- and ASIC-based DNN chip implementation (i.e., synthesizable RTL code with optimized algorithm-to-hardware mapping) from DNNs developed by machine learning frameworks (e.g., PyTorch) for a designated application and dataset without humans in the loop. Specifically, AutoDNNchip consists of 2 integrated enablers: (1) a Chip Predictor, which can accurately and efficiently predict a DNN accelerator's energy, throughput, latency, and area based on the DNN model parameters, hardware configurations, technology-based IPs, and platform constraints; and (2) a Chip Builder, which can automatically explore the design space of DNN chips (including IP selections, block configurations, resource balancing, etc.), optimize chip designs via the Chip Predictor, and then generate synthesizable RTL code with optimized dataflows to achieve the target design metrics. Experimental results show that our Chip Predictor's predicted performance differs from real-measured ones by <10% when validated using 15 DNN models and 4 platforms (edge-FPGA/TPU/GPU and ASIC). Furthermore, DNN accelerators generated by our AutoDNNchip can achieve better (up to 3.86X improvement) performance than that of expert-crafted state-of-the-art FPGA- and ASIC-based accelerators, showing the effectiveness of AutoDNNchip. Our open-source code can be found at https://github.com/RICE-EIC/AutoDNNchip.git."
+   }
+  ]
+ },
+ "T7": {
+  "query": "formal verification of performance cycle count hardware accelerator",
+  "count": 8500,
+  "results": [
+   {
+    "title": "FireBridge: Cycle-Accurate Hardware + Firmware Co-Verification for Modern Accelerators",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2603.25969",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2603.25969",
+    "abstract": "Hardware-firmware integration is becoming a productivity bottleneck due to the increasing complexity of accelerators, characterized by intricate memory hierarchies and firmware-intensive execution. While numerous verification techniques focus on early-stage, approximate modeling of such systems to speed up initial development, developers still rely heavily on FPGA emulation to integrate firmware with RTL/HLS hardware, resulting in significant delays in debug iterations and time-to-market. We present a fast, cycle-accurate co-verification framework that bridges production firmware and RTL/gate-level hardware. FIREBRIDGE enables firmware debugging, profiling, and verification in seconds using standard simulators such as VCS, Vivado Xsim, or Xcelium, by compiling the firmware for x86 and bridging it with simulated subsystems via randomized memory bridges. Our approach provides off-chip data movement profiling, memory congestion emulation, and register-level protocol testing, which are critical for modern accelerator verification. We demonstrate a speedup of up to 50x in debug iteration over the conventional FPGA-based flow for system integration between RTL/HLS and production firmware on various types of accelerators, such as systolic arrays and CGRAs, while ensuring functional equivalence. FIREBRIDGE accelerates system integration by supporting robust co-verification of hardware and firmware, and promotes a structured, parallel development workflow tailored for teams building heterogeneous computing platforms. Repository: https://github.com/abarajithan11/axis-systolic-array/tree/master/firebridge"
+   },
+   {
+    "title": "Hardware Accelerator of Matrix Multiplication on FPGAs : Hardware Accelerator of Matrix Multiplication on FPGAs",
+    "year": 2018,
+    "doi": null,
+    "venue": "Uppsala University Publications (Uppsala University)",
+    "oa": "https://uu.diva-portal.org/smash/get/diva2:1265778/FULLTEXT01.pdf",
+    "abstract": "To solve the computational complexity and time-consuming problem of large matrix multiplication, this thesis design a hardware accelerator using parallel computation structure based on FPGA. After function simulation in ModelSim, matrix multiplication functional modules as a custom component used as a coprocessor in co-operation with Nios II CPU by Avalon bus interface. To analyze computation performance of the hardware accelerator, two software systems are designed for comparison. The results show that the hardware accelerator can improve the computational performance of matrix multiplication significantly."
+   },
+   {
+    "title": "Scaling Up Hardware Accelerator Verification using A-QED with Functional Decomposition",
+    "year": 2021,
+    "doi": "https://doi.org/10.34727/2021/isbn.978-3-85448-046-4_12",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2108.06081",
+    "abstract": "Hardware accelerators (HAs) are essential building blocks for fast and energy-efficient computing systems. Accelerator Quick Error Detection (A-QED) is a recent formal technique which uses Bounded Model Checking for pre-silicon verification of HAs. A-QED checks an HA for self-consistency, i.e., whether identical inputs within a sequence of operations always produce the same output. Under modest assumptions, A-QED is both sound and complete. However, as is well-known, large design sizes significantly limit the scalability of formal verification, including A-QED. We overcome this scalability challenge through a new decomposition technique for A-QED, called A-QED with Decomposition (A-QED$^2$). A-QED$^2$ systematically decomposes an HA into smaller, functional sub-modules, called sub-accelerators, which are then verified independently using A-QED. We prove completeness of A-QED$^2$; in particular, if the full HA under verification contains a bug, then A-QED$^2$ ensures detection of that bug during A-QED verification of the corresponding sub-accelerators. Results on over 100 (buggy) versions of a wide variety of HAs with millions of logic gates demonstrate the effectiveness and practicality of A-QED$^2$."
+   },
+   {
+    "title": "XPath Hardware Accelerator",
+    "year": 2007,
+    "doi": null,
+    "venue": "NCSU Libraries Repository (North Carolina State University Libraries)",
+    "oa": "http://www.lib.ncsu.edu/resolver/1840.16/487",
+    "abstract": ""
+   },
+   {
+    "title": "Stepwise Debugging for Hardware Accelerators",
+    "year": 2023,
+    "doi": "https://doi.org/10.1145/3575693.3575717",
+    "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3575693.3575717",
+    "abstract": "High-level programming models for hardware design let domain experts quickly produce specialized accelerators. However, tools for debugging these accelerators remain tied to low-level hardware description languages (HDLs). High-level descriptions contain control-flow information that is lost in HDL code. We describe Cider, a stepwise debugger that exploits this information to provide software-like debugging abstractions for languages that compile to hardware. Cider uses Calyx, an intermediate language for accelerator generators that preserves control information. Cider provides breakpoints, watchpoints, state inspection, and source-level position mapping. Using case studies that examine one new and two preexisting accelerator generators, we demonstrate how Cider helps find and localize previously unreported bugs. By directly simulating a control-rich representation, Cider avoids wasting effort on inactive parts of the design and, despite being largely unoptimized, performs competitively with open-source HDL simulators."
+   },
+   {
+    "title": "Securing Hardware Accelerators: A New Challenge for High-Level Synthesis",
+    "year": 2017,
+    "doi": "https://doi.org/10.1109/les.2017.2774800",
+    "venue": "IEEE Embedded Systems Letters",
+    "oa": "https://re.public.polimi.it/bitstream/11311/1069649/1/esl17-securityhls.pdf",
+    "abstract": "High-level synthesis (HLS) tools have made significant progress in the past few years, improving the design productivity for hardware accelerators and becoming mainstream in industry to create specialized system-on-chip architectures. Increasing the level of security of these heterogeneous architectures is becoming critical. However, state-of-the-art security countermeasures are still applied only to the code executing on the processor cores or manually implemented into the generated components, leading to suboptimal and sometimes even insecure designs. This letter discusses extensions to HLS tools for creating secure heterogeneous architectures."
+   },
+   {
+    "title": "Usage-Based RTL Subsetting for Hardware Accelerators",
+    "year": 2022,
+    "doi": "https://doi.org/10.1145/3508352.3549391",
+    "venue": "International Conference on Computer Aided Design",
+    "oa": "https://dl.acm.org/doi/pdf/10.1145/3508352.3549391",
+    "abstract": "Recent years have witnessed increasing use of domain-specific accelerators in computing platforms to provide power-performance efficiency for emerging applications. To increase their applicability within the domain, these accelerators tend to support a large set of functions, e.g. Nvidia's open-source Deep Learning Accelerator, NVDLA, supports five distinct groups of functions [17]. However, an individual use case of an accelerator may utilize only a subset of these functions. The unused functions lead to unnecessary overhead of silicon area, power, and hardware verification/hardware-software co-verification complexity. This motivates our research question: Given an RTL design for an accelerator and a subset of functions of interest, can we automatically extract a subset of the RTL that is sufficient for these functions and sequentially equivalent to the original RTL? We call this the Usage-based RTL Subsetting problem, referred to as the RTL subsetting problem in short. We first formally define this problem and show that it can be formulated as a program synthesis problem, which can be solved by performing expensive hyperproperty checks. To overcome the high cost, we propose multiple levels of sound over-approximations to construct an effective algorithm based on relatively less expensive temporal property checking and taint analysis for information flow checking. We demonstrate the acceptable computation cost and the quality of the results of our algorithm through several case studies of accelerators from different domains. The applicability of our proposed algorithm can be seen in its ability to subset the large NVDLA accelerator (with over 50,000 registers and 1,600,000 gates) for the group of convolution functions, where the subset reduces the total number of registers by 18.6% and the total number of gates by 37.1%."
+   },
+   {
+    "title": "Hardware-Based WebAssembly Accelerator for Embedded System",
+    "year": 2024,
+    "doi": "https://doi.org/10.3390/electronics13203979",
+    "venue": "Electronics",
+    "oa": "https://www.mdpi.com/2079-9292/13/20/3979/pdf?version=1728545201",
+    "abstract": "WebAssembly (WASM) has emerged as a novel standard aimed at enhancing the performance of web applications, developed to complement traditional JavaScript. By offering a platform-independent binary code format, WASM facilitates rapid and efficient execution within web browsers. This attribute is particularly advantageous for tasks demanding significant computational power. However, in resource-constrained environments such as embedded systems, the processing speed and memory requirements of WASM become prominent drawbacks. To address these challenges, this paper introduces the design and implementation of a hardware accelerator specifically for WASM. The proposed WASM accelerator achieves up to a 142-fold increase in computation speed for the selected algorithms compared to embedded systems. This advancement significantly enhances the execution efficiency and real-time processing capabilities of WASM in embedded systems. The paper analyzes the fundamentals of WebAssembly and provides a comprehensive description of the architecture of the accelerator designed to optimize WASM execution. Also, this paper includes the implementation details and the evaluation process, validating the utility and effectiveness of this methodology. This research makes a critical contribution to extending the applicability of WASM in embedded systems, offering a strategic direction for future technological advancements that ensure efficient execution of WASM in resource-limited environments."
+   }
+  ]
+ },
+ "T8": {
+  "query": "preregistered prediction computer architecture simulator validation",
+  "count": 460,
+  "results": [
+   {
+    "title": "Dynamical decoupling, not error detection, protects an idle quantum register on heavy-hex: a preregistered code-space Hayden-Preskill test on IBM Heron r2, and a validated design for Quantinuum H2",
+    "year": 2026,
+    "doi": "https://doi.org/10.13140/rg.2.2.17756.22402",
+    "venue": null,
+    "oa": "https://zenodo.org/records/24426216/files/xtop005_codespace_hp.pdf",
+    "abstract": "Preregistered (10.5281/zenodo.24425416) hardware test on ibm_marrakesh, 216 circuits, 63 QPU seconds. A [[4,2,2]]-encoded idle reference register (5-CNOT star encoder fitted to heavy-hex) did not improve Hayden-Preskill-style entanglement recovery; staggered native-gate XY4 dynamical decoupling raised two-pair Bell fidelity by 0.10-0.18 at a 20 microsecond idle window (4 of 4 DD tests supported, Holm alpha = 0.01). The simulator with IBM's published noise model predicted the opposite on both counts. Includes a full-encoding design for Quantinuum H2 (72 circuits, every H2-1-compiled circuit verified exactly), predictions under an H2-like noise model, and exact HQC costs: 1,336 HQC for the decisive comparison at 500 shots. Version 1.1: cites the trapped-ion precedents (Landsman et al. 2019, verified scrambling; Linke et al. 2017, fault-tolerant [[4,2,2]] error detection and the IBM/ion-trap architecture comparison; Pino et al. 2021; Gaebler et al. 2021) and notes that the H2 noise model omits mid-circuit-measurement crosstalk. Data and results are unchanged."
+   },
+   {
+    "title": "When Do Entangling Gates Add Predictive Signal? A Preregistered Falsification Study for Hybrid Quantum-Classical Combinatorial Optimization",
+    "year": 2026,
+    "doi": "https://doi.org/10.21203/rs.3.rs-11192113/v1",
+    "venue": "Research Square",
+    "oa": "https://www.researchsquare.com/article/rs-11192113/latest.pdf",
+    "abstract": "\\small\\noindent Choosing the best heuristic for a combinatorial optimization instance depends on landscape structure that cheap graph descriptors capture only partly. We test whether a small quantum circuit, used as a fixed feature map, adds predictive signal about solver performance beyond such descriptors. Graphs are spectrally compressed to eight supernodes and encoded in a single-layer circuit of $R_Y$ rotations and $R_{XX}$ entangling gates; eight pooled statistics computed from $Z$- and $X$-basis expectation values feed a classical ridge readout. In a preregistered protocol on 10{,}000 simulated graphs the features add $\\dR = 0.0208$ (Nadeau--Bengio corrected 95\\% CI $[0.0202, 0.0214]$, permutation $p = 1/1001 \\approx 0.001$) over twelve descriptors. They exceed random-projection and random-Fourier controls; a paired test does not separate them from a random $\\tanh$ reservoir ($p = 0.22$). \\textbf{However, flexible classical models with access to the same compressed graph input $(h,J)$---Random Forest ($\\dR = 0.179$) and XGBoost ($\\dR = 0.145$)---dramatically exceed Q1, as does a simple linear ridge ($\\dR = 0.030$). The quantum feature map does not provide superior predictive signal beyond what classical models extract from the same input.} Removing the entangling gates lowers the gain ($p<10^{-7}$), and the Z-basis component of the gain peaks at half entangling strength (exploratory), consistent with a closed-form phase-accumulation mechanism. The qualitative conclusion $\\dR > 0$ is robust across solver budgets $\\{25, 50, 100\\}$. On a 20-qubit trapped-ion processor with a matching native gate set, hardware features reproduce simulated ones (mean $r = 0.81$, 200 shots); at $n = 250$ a simulation-trained readout applied to hardware features gives $\\dR = +0.016$ (calibrated), and the Q1$-$Q0 difference ($+0.310$, calibrated) is driven by Q0 collapsing under noise rather than entanglement adding information, as confirmed by a noise-augmented readout control. We propose a quantum-centric supercomputing (QCSC) architecture that \\emph{projects} a $2\\times$ QPU-time reduction through graph packing. \\textbf{We claim no quantum advantage.} The contribution is a falsification-tested, mechanistically interpretable, hardware-portable feature map---not a superior predictor. The quantum features do not improve practical solver selection (45.1\\% accuracy with or without $Q$). The signal does not generalize to most out-of-distribution graph families under the corrected protocol."
+   },
+   {
+    "title": "Generative Quantum Search for Combinatorial Optimization: A Preregistered Falsification Study of Shallow QAOA-Derived Proposal Distributions for Classically Refined Solution Subspaces",
+    "year": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.23013242",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "oa": "https://zenodo.org/records/23013243/files/GQO_QSS_FINAL.pdf",
+    "abstract": "We port the Generative Quantum Eigensolver + Quantum-Selected Configuration Interaction (GQE+QSCI) architecture from quantum chemistry to combinatorial graph optimization. Our framework, GQO+QSS (Generative Quantum Optimization + Quantum-Selected Search), formalizes the key quantity as recovery-basin mass p_r(q,G) = Pr[x ~ q contains a state in A_r(G)], where A_r(G) is the set of states whose r-flip expansion after repair intersects the optimal solution set. We test whether shallow quantum samplers (QAOA, learned generative policy) can place more probability mass in the recovery basin than strong classical samplers for MWIS (Maximum Weighted Independent Set). All 150 ground truths are certified with CBC + brute-force verification. Exact recovery-basin masks are enumerated for all n<=20 instances. Nine samplers are compared on a preregistered held-out test set. Result: Scenario C (falsification). Tabu search dominates (p_r=0.82-0.94), SA is second, and all quantum samplers lose to both at every problem size. The learned classical policy matches oracle QAOA, confirming no structural quantum advantage. The earlier positive oracle result was an artifact of per-instance best-of-50 configuration selection. We claim no quantum advantage."
+   },
+   {
+    "title": "Adaptive Learning in Implantable Brain\u2013Computer Interfaces: Closed-Loop Neural Decoding, Decoder Recalibration, and In-Silico Validation Using Publicly Available Neural Data",
+    "year": 2026,
+    "doi": "https://doi.org/10.5281/zenodo.24974197",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "oa": "https://zenodo.org/records/24974198/files/Aligning%20Drifting%20Neural%20Signals%20Decoder%20Stability%20Recalibration%20and%20In-Silico%20Closed-Loop%20Evaluation%20for%20Implantable%20Brain%E2%80%93Computer%20Interfaces%20Using%20Public%20Data.pdf",
+    "abstract": "Implantable brain\u2013computer interfaces (BCIs) can restore movement and communication after paralysis, but the mapping between recorded neural activity and intended behavior drifts, so a decoder trained once and then frozen loses accuracy unless recalibrated. This dissertation asked how large that drift is, which decoder architectures resist it, which adaptation methods recover it and at what cost in labeled calibration data, and whether an adaptive stimulation policy outperforms a fixed one when a simulated neural population drifts. A preregistered secondary-data computational experiment used only public, no-registration recordings: scalp electroencephalography (EEGMMIDB and BNCI 001-2014), intracortical data (MC_Maze, four FALCON sub-benchmarks, and the Willett handwriting recordings), and one intracranial recording used for demonstration. A speech dataset blocked by an HTTP 403 response and one FALCON sub-benchmark were excluded. Analyses used chronological splits, linear mixed-effects models, Holm correction, and bias-corrected and accelerated bootstrap intervals; the fourth question was examined in 1,350 synthetic closed-loop simulation runs. Of seven hypotheses, three were supported, two were partially supported, and two were not supported. Frozen decoders declined sharply across days on intracortical data (for example, \u0394R2 = \u22121.5775 on FALCON M1-A, pHolm = .0059) but not significantly on separate-day scalp EEG (pHolm = .152), and latent factors were more stable than raw channels on 4 of 4 datasets. Deep decoders dominated same-day reaching (Neural Data Transformer R2 = 0.8963 vs. 0.4344 for a regularized Kalman filter), yet none outperformed that baseline across days on FALCON, and latent-dynamics models did not degrade more slowly than other architectures. Manifold stabilization closed a median 71.55% of the across-day performance gap (95% CI [61.73%, 90.82%]), and cross-participant EEG transfer cost 8.20 percentage points relative to cross-session transfer, with pretraining helping most when labels were scarce. In the synthetic simulation, adaptive stimulation used about 27% less energy but tracked its target about 2.5% less accurately, a trade-off the preregistered dual-improvement rule classified as not supported. The findings point to alignment of drifting signals, rather than decoder architecture, as the more dependable lever against nonstationarity, and they argue for evaluating closed-loop policies on accuracy and energy jointly before any physical test."
+   },
+   {
+    "title": "MODERN APPROACHES TO DEVELOPING ADAPTIVE TRAINING SIMULATOR SYSTEMS BASED ON MATHEMATICAL MODELING",
+    "year": 2026,
+    "doi": null,
+    "venue": "International journal of technology and academic research",
+    "oa": "https://waerasia.org/index.php/ijtar/article/download/1004/941",
+    "abstract": "\u0412 \u0434\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0435 \u0440\u0430\u0441\u0441\u043c\u0430\u0442\u0440\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0435 \u043f\u043e\u0434\u0445\u043e\u0434\u044b \u043a \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0435 \u0430\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u044b\u0445 \u0441\u0438\u0441\u0442\u0435\u043c \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0435 \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u043c\u043e\u0434\u0435\u043b\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f. \u041f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u044b \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043c\u043e\u0434\u0435\u043b\u0438 \u0438 \u043f\u0440\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b \u0434\u043b\u044f \u043e\u0446\u0435\u043d\u043a\u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f \u043e\u0431\u0443\u0447\u0430\u044e\u0449\u0435\u0433\u043e\u0441\u044f, \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u043a\u0438 \u0441\u043b\u043e\u0436\u043d\u043e\u0441\u0442\u0438 \u0437\u0430\u0434\u0430\u0447, \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0442\u043d\u043e\u0439 \u0441\u0432\u044f\u0437\u0438 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u0438 \u0441\u0438\u0441\u0442\u0435\u043c\u044b."
+   },
+   {
+    "title": "Physical Fidelity of Learned Nonlinear Vehicle Dynamics: Validation Selection, Observational Bias, and Architecture-Conditioned Inductive Bias",
+    "year": 2026,
+    "doi": "https://doi.org/10.21203/rs.3.rs-11443334/v1",
+    "venue": "Research Square",
+    "oa": "https://www.researchsquare.com/article/rs-11443334/latest.pdf",
+    "abstract": "Learned vehicle-dynamics models can reproduce nominal trajectories while misrepresenting local tangent and finite-time behavior. We evaluate this discrepancy using analytical 3-, 7-, and 14-state nonlinear vehicle models with vector-field, Jacobian, directional-deformation, and frozen-local propagator metrics. Reference-based validation selectors substantially enrich critical-region coverage: at a 10\\% budget, symmetric growth reaches macro recall 0.4338 versus 0.1011 for random sampling. In fresh-seed training, physics-inspired selection reduces 14-state Jacobian error by 2.09\\%, below the predefined 5\\% practical threshold, while the 5.80\\% propagator reduction is not significant after Holm correction. A coverage-constrained Lagrangian selector improves Jacobian error by 16.5\\% but worsens propagator error by 27.6\\%, showing that better local derivative fidelity does not guarantee better finite-time response. Adaptive loss balancing and Adam-to-L-BFGS refinement provide no consistent gains, and architecture effects depend on learner parameterization. A post-hoc state-resolved analysis of 716 frozen checkpoints further shows that training interventions redistribute fidelity across physical states: M1 improves the longitudinal, pitch-rate, and wheel-spin equations while degrading lateral-velocity and roll-rate dynamics. These results support target-specific, coverage-aware training and validation rather than assuming that more physics-selected data or stronger physical priors improve all fidelity measures."
+   },
+   {
+    "title": "A Verification And Validation Framework For Model-Based Systems Engineering Using Executable Architecture Models And Integrated Simulation",
+    "year": 2026,
+    "doi": null,
+    "venue": "DigitalCommons@UTEP (The University of Texas at El Paso)",
+    "oa": "https://scholarworks.utep.edu/context/open_etd/article/5656/viewcontent/Cruz_utep_0459D_15157.pdf",
+    "abstract": "Model-Based Systems Engineering (MBSE) reaches its full value when architecture does more than describe a system. It should help engineers carry stakeholder need and system intent into executable analysis, preserve the configuration and criteria used, and return evidence that can be reviewed in the same architecture context. This dissertation develops and evaluates a seven phase, architecture-driven verification and validation framework for that purpose. The framework defines the responsibilities that connect SysML architecture, controlled execution, domain simulation, configuration management, persistent data, analytics, and accountable engineering review. A reusable Cameo/SysML digital test environment plugin provides the reference implementation for orchestration and model feedback, while each domain test environment retains authority over its physics and native results. The framework is applied to two different aerospace problems. A 180-run turbofan campaign evaluates three engine variants across representative environments, command profiles, and afterburner schedules. It demonstrates how architecture defined intent can produce requirement-level evidence and support a transparent selection of a well-rounded configuration. A rocket three-degree-of-freedom study applies the same lifecycle to a controlled 600-motor sample across four mission presets, demonstrating that the framework can transfer while the domain equations, scenarios, metrics, and applicability rules remain system specific. Across both cases, the contract structure, request and manifest exchange, persistent run identity, metric-to-requirement binding, and review boundary remain stable. The result is a practical verification and validation foundation that gives systems engineers, simulation specialists, subsystem teams, and reviewers a shared, traceable basis for engineering decisions. With additional fidelity, hardware, enterprise services, and operational data, this foundation can mature into a broader digital thread and support digital-twin development."
+   },
+   {
+    "title": "Separating Decision Time from Decision Quality in the Real-Time Gap of Distilled Deciders: Evidence from a Game and a Conveyor Simulator",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2610.04810",
+    "venue": "arXiv",
+    "oa": "https://arxiv.org/pdf/2610.04810",
+    "abstract": "Real-time agents are often evaluated with the world paused, or with decision time rounded to whole ticks (tick conversion). Tick conversion predicts almost no loss for a learned decider whose hit accuracy falls by 14.8 percentage points (pp) on the same games in asynchronous play. We instead split the decider's gap to a zero-latency teacher into time and quality components. In ViZDoom, we train a small decider by imitating a scripted teacher, run the game on wall-clock time, and add a control in which the teacher waits for a call to the decider's server before deciding. On a Windows host, three preregistered studies put the time component at 6.5\u20138.7 pp and the quality component at 6.3\u20138.6 pp. On a Linux host that skips 0.08\u20130.09% of ticks, the time component disappeared (-0.1 pp; paired 95% bootstrap interval [-0.4, 0.0]) while the quality component remained (5.6 pp [3.7, 7.5]). Retraining on teacher-labelled states from the decider's own play (DAgger) improved it on new games on both hosts (2.6 pp [0.4, 4.9] and 3.1 pp [1.1, 5.2]), a preregistered partial success. Imposing one delay schedule on every arm in live play left a quality component of 5.8 pp [4.0, 7.5] on 100 new games, and retraining cut the decider's disagreement with the teacher on its own states from 22.7% to 14.9%. In a conveyor simulator with a 400 ms deadline, delay past it erased the quality component. A latency-matched control whose delays match the decider's shows which remedy to try. Preprint of a manuscript submitted to Knowledge-Based Systems. Main text and supplementary material."
+   }
+  ]
+ },
+ "T9": {
+  "query": "compute-in-memory accelerator performance model validation silicon latency error",
+  "count": 6792,
+  "results": [
+   {
+    "title": "NeuroSim Simulator for Compute-in-Memory Hardware Accelerator: Validation and Benchmark",
+    "year": 2021,
+    "doi": "https://doi.org/10.3389/frai.2021.659060",
+    "venue": "Frontiers in Artificial Intelligence",
+    "oa": "https://www.frontiersin.org/articles/10.3389/frai.2021.659060/pdf",
+    "abstract": "Compute-in-memory (CIM) is an attractive solution to process the extensive workloads of multiply-and-accumulate (MAC) operations in deep neural network (DNN) hardware accelerators. A simulator with options of various mainstream and emerging memory technologies, architectures, and networks can be a great convenience for fast early-stage design space exploration of CIM hardware accelerators. DNN+NeuroSim is an integrated benchmark framework supporting flexible and hierarchical CIM array design options from a device level, to a circuit level and up to an algorithm level. In this study, we validate and calibrate the prediction of NeuroSim against a 40-nm RRAM-based CIM macro post-layout simulations. First, the parameters of a memory device and CMOS transistor are extracted from the foundry's process design kit (PDK) and employed in the NeuroSim settings; the peripheral modules and operating dataflow are also configured to be the same as the actual chip implementation. Next, the area, critical path, and energy consumption values from the SPICE simulations at the module level are compared with those from NeuroSim. Some adjustment factors are introduced to account for transistor sizing and wiring area in the layout, gate switching activity, post-layout performance drop, etc. We show that the prediction from NeuroSim is precise with chip-level error under 1% after the calibration. Finally, the system-level performance benchmark is conducted with various device technologies and compared with the results before the validation. The general conclusions stay the same after the validation, but the performance degrades slightly due to the post-layout calibration."
+   },
+   {
+    "title": "System-Level Modeling of Digital In-Memory Computing Accelerators in gem5 for Edge SoC",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/socc71045.2026.11773907",
+    "venue": "IEEE International System-on-Chip Conference (SOCC)",
+    "oa": "https://re.public.polimi.it/bitstream/11311/1333986/3/Preprint_System-Level_Modeling_of_Digital_In-Memory_Computing_Accelerators_in_gem5_for_Edge_SoC.pdf",
+    "abstract": "Register transfer level (RTL) simulation provides high accuracy but is prohibitively slow for system-level exploration, making it unsuitable for evaluating accelerator integration in modern system-on-chip (SoC) designs. While architectural simulators such as gem5 enable system-level analysis, they lack support for emerging paradigms such as digital in-memory computing (DIMC), where computation and memory are tightly coupled. In this work, we present a novel, cycle-accurate gem5 framework for modeling DIMC accelerators at the system-level. The proposed model is a generic, parametric abstraction that captures the functional behavior, latency, and energy characteristics of multiple published DIMC architectures. It achieves high fidelity, with cycle-time errors up to 1.0%, throughput errors up to 3.7%, and energy deviations up to 0.05% when validated against reported silicon results. We integrate the model as a loosely coupled accelerator within a 28 nm edge SoC and perform comprehensive system-level evaluation, including design space exploration (DSE) for edge artificial intelligence (AI) workloads. The results demonstrate significant improvements in performance and energy efficiency compared to CPU-based execution, highlighting the importance of system-level co-design when deploying DIMC accelerators."
+   },
+   {
+    "title": "A Binary Convolution Accelerator Based on Compute-in-Memory",
+    "year": 2025,
+    "doi": "https://doi.org/10.3390/electronics15010117",
+    "venue": "Electronics",
+    "oa": "https://www.mdpi.com/2079-9292/15/1/117/pdf?version=1766678166",
+    "abstract": "As AI workloads move to edge devices, the von Neumann architecture is hindered by memory- and power-wall limitations We present an SRAM-based compute-in-memory binary convolution accelerator that stores and transports only 1-bit weights and activations, maps MACs to bitwise XNOR\u2013popcount, and fuses BatchNorm, HardTanh, and binarization into a single affine-and-threshold uni. Residual paths are handled by in-accumulator summation to minimize data movement. FPGA validation shows 87.6% CIFAR 10 accuracy consistent with a bit-accurate software reference, a compute-only latency of 2.93 ms per 32 \u00d7 32 image at 50 MHz, sustained at only 1.52 W. These results demonstrate an efficient and practical path to deploying edge models under tight power and memory budgets."
+   },
+   {
+    "title": "Neural architecture search for in-memory computing-based deep learning accelerators",
+    "year": 2024,
+    "doi": "https://doi.org/10.1038/s44287-024-00052-7",
+    "venue": "Nature Reviews Electrical Engineering",
+    "oa": "https://arxiv.org/pdf/2612.03598",
+    "abstract": ""
+   },
+   {
+    "title": "Photonic-Electronic Integrated Circuits for High-Performance Computing and AI Accelerators",
+    "year": 2024,
+    "doi": "https://doi.org/10.1109/jlt.2024.3427716",
+    "venue": "Journal of Lightwave Technology",
+    "oa": "https://arxiv.org/pdf/2403.14806",
+    "abstract": "In recent decades, the demand for computational power has surged, particularly with the rapid expansion of artificial intelligence (AI). As we navigate the post-Moore's law era, the limitations of traditional electrical digital computing, including process bottlenecks and power consumption issues, are propelling the search for alternative computing paradigms. Among various emerging technologies, integrated photonics stands out as a promising solution for next-generation high-performance computing, thanks to the inherent advantages of light, such as low latency, high bandwidth, and unique multiplexing techniques. Furthermore, the progress in photonic integrated circuits (PICs), which are equipped with abundant photoelectronic components, positions photonic-electronic integrated circuits as a viable solution for high-performance computing and hardware AI accelerators. In this review, we survey recent advancements in both PIC-based digital and analog computing for AI, exploring the principal benefits and obstacles of implementation. Additionally, we propose a comprehensive analysis of photonic AI from the perspectives of hardware implementation, accelerator architecture, and software-hardware co-design. In the end, acknowledging the existing challenges, we underscore potential strategies for overcoming these issues and offer insights into the future drivers for optical computing."
+   },
+   {
+    "title": "A compute-in-memory chip based on resistive random-access memory",
+    "year": 2022,
+    "doi": "https://doi.org/10.1038/s41586-022-04992-8",
+    "venue": "Nature",
+    "oa": "https://www.nature.com/articles/s41586-022-04992-8.pdf",
+    "abstract": "Realizing increasingly complex artificial intelligence (AI) functionalities directly on edge devices calls for unprecedented energy efficiency of edge hardware. Compute-in-memory (CIM) based on resistive random-access memory (RRAM)1 promises to meet such demand by storing AI model weights in dense, analogue and non-volatile RRAM devices, and by performing AI computation directly within RRAM, thus eliminating power-hungry data movement between separate compute and memory2-5. Although recent studies have demonstrated in-memory matrix-vector multiplication on fully integrated RRAM-CIM hardware6-17, it remains a goal for a RRAM-CIM chip to simultaneously deliver high energy efficiency, versatility to support diverse models and software-comparable accuracy. Although efficiency, versatility and accuracy are all indispensable for broad adoption of the technology, the inter-related trade-offs among them cannot be addressed by isolated improvements on any single abstraction level of the design. Here, by co-optimizing across all hierarchies of the design from algorithms and architecture to circuits and devices, we present NeuRRAM-a RRAM-based CIM chip that simultaneously delivers versatility in reconfiguring CIM cores for diverse model architectures, energy efficiency that is two-times better than previous state-of-the-art RRAM-CIM chips across various computational bit-precisions, and inference accuracy comparable to software models quantized to four-bit weights across various AI tasks, including accuracy of 99.0 percent on MNIST18 and 85.7 percent on CIFAR-1019 image classification, 84.7-percent accuracy on Google speech command recognition20, and a 70-percent reduction in image-reconstruction error on a Bayesian image-recovery task."
+   },
+   {
+    "title": "PCIe and CXL Interconnects for AI Accelerators: Performance, Latency, and Telemetry",
+    "year": 2026,
+    "doi": "https://doi.org/10.22399/ijcesen.4956",
+    "venue": "International Journal of Computational and Experimental Science and Engineering",
+    "oa": "https://www.ijcesen.com/index.php/ijcesen/article/download/4956/1862",
+    "abstract": "The exponential growth of artificial intelligence and high-performance computing workloads has fundamentally transformed system design priorities, shifting performance bottlenecks from computational resources to interconnect infrastructure. Modern AI accelerators demand unprecedented bandwidth and predictable latency characteristics that challenge traditional interconnect technologies, particularly in heterogeneous computing environments where processors, accelerators, and memory expansion devices must communicate efficiently across complex fabric topologies. This article presents a unified framework for characterizing and optimizing PCIe 6.0 and CXL 3.0 interconnect fabrics, addressing critical challenges in latency predictability, throughput maximization, and operational observability. Through comprehensive modeling of protocol stack behaviors, physical layer characteristics, and multi-level switching architectures, the article quantifies end-to-end latency contributors including forward error correction overhead, credit-based flow control delays, and switch traversal costs. A telemetry-driven runtime framework integrates PCIe Advanced Error Reporting and CXL Fabric Manager interfaces to enable adaptive optimization policies encompassing credit-aware scheduling, dynamic link management, intelligent memory tiering, and energy-efficient controller operation. Machine learning classifiers built on historical telemetry data enable predictive maintenance capabilities that identify degrading links before service disruptions occur. Experimental validation across transformer training, large language model inference, and representative scientific computing kernels demonstrates substantial improvements in tail latency, aggregate throughput, and energy efficiency. The article provides practical guidance for fabric architects designing next-generation disaggregated computing infrastructures while identifying critical challenges and opportunities in scaling these approaches to hyper-scale deployments."
+   },
+   {
+    "title": "Heterogeneous integration of 2D memristor arrays and silicon selectors for compute-in-memory hardware in convolutional neural networks",
+    "year": 2025,
+    "doi": "https://doi.org/10.1038/s41467-025-58039-3",
+    "venue": "Nature Communications",
+    "oa": "https://doi.org/10.1038/s41467-025-58039-3",
+    "abstract": "Memristor crossbar arrays (CBAs) based on two-dimensional (2D) materials have emerged as a potential solution to overcome the limitations of energy consumption and latency associated with conventional von Neumann architectures. However, current 2D memristor CBAs encounter specific challenges such as limited array size, high sneak path current, and lack of integration with peripheral circuits for hardware compute-in-memory (CIM) systems. In this work, we demonstrate a hardware CIM system leveraging heterogeneous integration of scalable 2D hafnium diselenide (HfSe2) memristors and silicon (Si) selectors, as well as their integration with peripheral control-sensing circuits. The 32 \u00d7 32 one-selector-one-memristor (1S1R) array mitigates sneak current, achieving 89% yield. The integrated CBA demonstrates an improvement of energy efficiency and response time comparable to state-of-the-art 2D materials-based memristors. To take advantage of low latency devices for achieving low energy systems, we use time-domain sensing circuits with the CBA, whose power consumption surpasses that of analog-to-digital converters (ADCs) by 2.5 folds. The implemented full-hardware binary convolutional neural network (CNN) achieves remarkable accuracy (97.5%) in a pattern recognition task. Additionally, in-built activation functions enhance the energy efficiency of the system. This silicon-compatible heterogeneous integration approach presents a promising hardware solution for artificial intelligence (AI) applications."
+   }
+  ]
+ }
+}

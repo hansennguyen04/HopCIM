@@ -1,0 +1,9 @@
+# MLPerf Tiny runner device list for the CPU-only baseline (sw/applications/tflm_mlperf: TensorFlow Lite Micro
+# on X-HEEP's CV32E20): the same board and port as devices_nexys.yaml; the firmware answers "name%" with
+# m-name-dut-[tflm-cpu], so the runner cannot mistake it for HopCIM's firmware (check_name: hopcim).
+- name: nexys_a7_100t_tflm_cpu
+  type: dut
+  baud: 115200
+  check_name: tflm-cpu
+  usb:
+    0x0403: 0x6010

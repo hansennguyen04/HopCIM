@@ -1,0 +1,2 @@
+c269d897d7b6d75bd5130032a684bfc7b3f31229dc380e866677f2eb774cdfef  /home/hansen0411/APlus_Project/planenest/hw/hopcim_mlperf_open_nexys_15m36.elf
+971ddb49bbf9e3a05574487a11ebd2f7ecc4511e53c1f0b81b3f5d7dd182d1fb  /home/hansen0411/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128ks.bit

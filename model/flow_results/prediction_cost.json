@@ -1,0 +1,29 @@
+{
+ "network": "ARM CNN-S",
+ "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+ "cycles_flow": 46002,
+ "flow_predict": {
+  "median_s": 1.7736,
+  "min_s": 1.7282,
+  "max_s": 1.8977,
+  "n": 5
+ },
+ "flow_in_proc": {
+  "median_s": 1.2623,
+  "min_s": 1.2421,
+  "max_s": 1.3899,
+  "n": 5
+ },
+ "cycles_rtl": 46002,
+ "rtl_run": {
+  "median_s": 0.2008,
+  "min_s": 0.1961,
+  "max_s": 0.2095,
+  "n": 5
+ },
+ "rtl_kcycles_per_s": 406.9,
+ "rtl_build": {
+  "once_s": 6.6,
+  "jobs": 4
+ }
+}

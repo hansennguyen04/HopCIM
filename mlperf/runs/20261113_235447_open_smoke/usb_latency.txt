@@ -1,0 +1,2 @@
+/dev/ttyUSB1: low latency on; latency_timer 16 ms -> 1 ms
+/dev/ttyUSB1: low latency off; latency_timer 1 ms -> 16 ms

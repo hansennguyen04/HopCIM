@@ -1,0 +1,12 @@
+# MLPerf Tiny runner test script for HopCIM, performance mode: the runner's tests_performance.yaml entry for
+# kws01 (loop 5: download, infer N W) with one change, the iteration count N. Each timed window must last at
+# least 10 s; HopCIM takes about 4.8 ms per inference at 15.36 MHz, so 2,500 inferences take about 12 s.
+# (The runner's own file uses 70, sized for the reference DUT.)
+kws01:
+  name: keyword_spotting
+  model: kws01
+  truth_file: y_labels.csv
+  script:
+    - loop 5:
+      - download
+      - infer 2500 10

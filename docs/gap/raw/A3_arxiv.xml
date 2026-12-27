@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/1R1LMaMdLFWv34EAXQgSPaZBnWw</id>
+  <title>arXiv Query: search_query=(all:"in-memory computing" AND all:"keyword spotting") AND submittedDate:"202401010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-14T16:15:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22in-memory+computing%22+AND+all:%22keyword+spotting%22)+AND+submittedDate:%22202401010000+TO+202612312359%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00319v1</id>
+    <title>A PVT-Resilient Subthreshold SRAM-Based In-Memory Computing Accelerator with In-Situ Regulation for Energy-Efficient Spiking Neural Networks</title>
+    <updated>2026-05-01T00:59:28Z</updated>
+    <link href="https://arxiv.org/abs/2605.00319v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00319v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a PVT-resilient, subthreshold SRAM-based computing-in-memory (CIM) macro tailored for energy-efficient spiking neural networks (SNNs). The macro integrates in-situ current sensors and distributed voltage regulators to enable robust large-scale (1024 wordlines, 1304 bitlines and 128 shared neuron cells) subthreshold current-mode CIM, mitigating energy overheads and process-voltage-temperature (PVT) sensitivity. The neuron cells adopt a programmable, memory cell-based firing threshold to enhance neuron robustness against PVT variations. The architecture uses a stride-tick batching schedule to significantly reduce buffer overhead with enhanced input data reuse. Exploiting the high sparsity of SNNs, the proposed system demonstrates significant improvements in energy efficiency and variation tolerance. Fabricated in 28-nm CMOS, the prototype attains 93.64\% accuracy on keyword spotting, delivers up to 1181.42 TOPS/W, and achieves 7.24 TOPS/mm^2, demonstrating a viable and efficient solution for high-performance edge SNN processing.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-01T00:59:28Z</published>
+    <arxiv:comment>accepted in IEEE Transactions on Circuits and Systems I: Regular Papers</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Shih-Hang Kao</name>
+    </author>
+    <author>
+      <name>Yang-Chan Hung</name>
+    </author>
+    <author>
+      <name>I-Wen Wang</name>
+    </author>
+    <author>
+      <name>Bing-Han Liu</name>
+    </author>
+    <author>
+      <name>Yu-Chia Chen</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Shyh-Jye Jou</name>
+    </author>
+    <author>
+      <name>Chien-Nan Liu</name>
+    </author>
+    <author>
+      <name>Hung-Ming Chen</name>
+    </author>
+    <author>
+      <name>Wei-Zen Chen</name>
+    </author>
+    <arxiv:doi>10.1109/TCSI.2026.3685722</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCSI.2026.3685722" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.18271v1</id>
+    <title>Efficient Nonlinear Function Approximation in Analog Resistive Crossbars for Recurrent Neural Networks</title>
+    <updated>2024-11-27T12:06:01Z</updated>
+    <link href="https://arxiv.org/abs/2411.18271v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.18271v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analog In-memory Computing (IMC) has demonstrated energy-efficient and low latency implementation of convolution and fully-connected layers in deep neural networks (DNN) by using physics for computing in parallel resistive memory arrays. However, recurrent neural networks (RNN) that are widely used for speech-recognition and natural language processing have tasted limited success with this approach. This can be attributed to the significant time and energy penalties incurred in implementing nonlinear activation functions that are abundant in such models. In this work, we experimentally demonstrate the implementation of a non-linear activation function integrated with a ramp analog-to-digital conversion (ADC) at the periphery of the memory to improve in-memory implementation of RNNs. Our approach uses an extra column of memristors to produce an appropriately pre-distorted ramp voltage such that the comparator output directly approximates the desired nonlinear function. We experimentally demonstrate programming different nonlinear functions using a memristive array and simulate its incorporation in RNNs to solve keyword spotting and language modelling tasks. Compared to other approaches, we demonstrate manifold increase in area-efficiency, energy-efficiency and throughput due to the in-memory, programmable ramp generator that removes digital processing overhead.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-27T12:06:01Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Junyi Yang</name>
+    </author>
+    <author>
+      <name>Ruibin Mao</name>
+    </author>
+    <author>
+      <name>Mingrui Jiang</name>
+    </author>
+    <author>
+      <name>Yichuan Cheng</name>
+    </author>
+    <author>
+      <name>Pao-Sheng Vincent Sun</name>
+    </author>
+    <author>
+      <name>Shuai Dong</name>
+    </author>
+    <author>
+      <name>Giacomo Pedretti</name>
+    </author>
+    <author>
+      <name>Xia Sheng</name>
+    </author>
+    <author>
+      <name>Jim Ignowski</name>
+    </author>
+    <author>
+      <name>Haoliang Li</name>
+    </author>
+    <author>
+      <name>Can Li</name>
+    </author>
+    <author>
+      <name>Arindam Basu</name>
+    </author>
+  </entry>
+</feed>

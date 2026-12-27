@@ -1,0 +1,168 @@
+{
+ "accessed": "2026-12-18",
+ "endpoint": "https://api.openalex.org/works",
+ "queries": [
+  {
+   "key": "compiler_exact",
+   "kind": "search",
+   "query": "compiler static schedule exact latency prediction DNN accelerator cycle count",
+   "http": 200,
+   "count": 441,
+   "results": [
+    {
+     "title": "Dependable DNN Accelerator for Safety-Critical Systems: A Review on the Aging Perspective",
+     "year": 2023,
+     "venue": "IEEE Access",
+     "doi": "https://doi.org/10.1109/access.2023.3300376",
+     "openalex": "https://openalex.org/W4385453267",
+     "cited_by": 35,
+     "abstract": "Nowadays, artificial intelligence (AI) and deep learning (DL) progressively adapt to various spheres of our lives. These disciplines contain safety-critical applications such as autonomous driving with a high risk of human injury in the case of malfunction, requiring a high promise of dependability. Even the dependability becomes more crucial as shrinking CMOS technology feature size worsens the resilience concerns due to factors like aging. This paper addresses the overarching dependability issue of advanced deep neural networks (DNN) accelerators from the aging perspective. Especially, a comprehensive survey and taxonomy of techniques used to evaluate and mitigate aging effects are introduced. We cover different aging effects like permanent faults, timing errors, and lifetime issues. We review research by the layer-wise approach and categorize several resilience classes to bring out major features. The concluding part of this review highlights the questions answered and several future research directions. This study is expected to benefit researchers in different areas of DNN deployment, especially the dependability of this emergent paradigm."
+    },
+    {
+     "title": "DOSA: Differentiable Model-Based One-Loop Search for DNN Accelerators",
+     "year": 2023,
+     "venue": "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+     "doi": "https://doi.org/10.1145/3613424.3623797",
+     "openalex": "https://openalex.org/W4389491911",
+     "cited_by": 49,
+     "abstract": "In the hardware design space exploration process, it is critical to optimize both hardware parameters and algorithm-to-hardware mappings. Previous work has largely approached this simultaneous optimization problem by separately exploring the hardware design space and the mapspace\u2014both individually large and highly nonconvex spaces\u2014independently. The resulting combinatorial explosion has created significant difficulties for optimizers. In this paper, we introduce DOSA, which consists of differentiable performance models and a gradient descent-based optimization technique to simultaneously explore both spaces and identify high-performing design points. Experimental results demonstrate that DOSA outperforms random search and Bayesian optimization by 2.80 \u00d7 and 12.59 \u00d7, respectively, in improving DNN model energy-delay product, given a similar number of samples. We also demonstrate the modularity and flexibility of DOSA by augmenting our analytical model with a learned model, allowing us to optimize buffer sizes and mappings of a real DNN accelerator and attain a 1.82 \u00d7 improvement in energy-delay product."
+    },
+    {
+     "title": "3D Integrated DNN Accelerators: Recent Trends and Future Prospects",
+     "year": 2026,
+     "venue": "Journal of Low Power Electronics and Applications",
+     "doi": "https://doi.org/10.3390/jlpea16020021",
+     "openalex": "https://openalex.org/W7165147532",
+     "cited_by": 1,
+     "abstract": "The rapid growth of Deep Neural Networks (DNNs) has led to the development of application-specific DNN accelerators. Conventional 2D von Neumann architectures suffer from memory bandwidth limitations between the memory and the processing core. 3D DNN accelerators have emerged as a promising solution by leveraging 3D integration to enable near-memory logic or in-memory computation. By shifting computation closer to memory, these accelerators significantly reduce data movement and therefore latency, resulting in more energy-efficient operations. Monolithic 3D (M3D) integration, in particular, enables high-bandwidth systems by utilizing high-density monolithic inter-tier vias (MIVs). This paper provides a critical review of recent advances in 3D DNN accelerators that combine near-memory and compute-in-memory with various 3D technologies, offering a useful discussion and future prospects of the available technologies and architectures that have advanced the performance of DNN accelerators. Particular attention is devoted to accelerators for emerging transformer-based large language model (LLM) networks due to the higher memory demands. Thermal-aware design techniques of 3D DNN accelerators are also discussed as a means to address the fundamental challenge of heat dissipation. A detailed review is finally conducted on package-level constraints, considering signal integrity, power delivery, and thermo-mechanical reliability."
+    },
+    {
+     "title": "SparseDroop: Hardware\u2013Software Co-Design for Mitigating Voltage Droop in DNN Accelerators",
+     "year": 2025,
+     "venue": "Journal of Low Power Electronics and Applications",
+     "doi": "https://doi.org/10.3390/jlpea16010002",
+     "openalex": "https://openalex.org/W7116925133",
+     "cited_by": 5,
+     "abstract": "Modern deep neural network (DNN) accelerators must sustain high throughput while avoiding performance degradation from supply voltage (VDD) droop, which occurs when large arrays of multiply\u2013accumulate (MAC) units switch concurrently and induce high peak current (ICCmax) transients on the power delivery network (PDN). In this work, we focus on ASIC-class DNN accelerators with tightly synchronized MAC arrays rather than FPGA-based implementations, where such cycle-aligned switching is most pronounced. Conventional guardbanding and reactive countermeasures (e.g., throttling, clock stretching, or emergency DVFS) either waste energy or incur non-trivial throughput penalties. We propose SparseDroop, a unified hardware-conscious framework that proactively shapes instantaneous current demand to mitigate droop without reducing sustained computing rate. SparseDroop comprises two complementary techniques. (1) SparseStagger, a lightweight hardware-friendly droop scheduler that exploits the inherent unstructured sparsity already present in the weights and activations\u2014it does not introduce any additional sparsification. SparseStagger dynamically inspects the zero patterns mapped to each processing element (PE) column and staggers MAC start times within a column so that high-activity bursts are temporally interleaved. This fine-grain reordering smooths ICC trajectories, lowers the probability and depth of transient VDD dips, and preserves cycle-level alignment at tile/row boundaries\u2014thereby maintaining no throughput loss and negligible control overhead. (2) SparseBlock, an architecture-aware, block-wise-structured sparsity induction method that intentionally introduces additional sparsity aligned with the accelerator\u2019s dataflow. By co-designing block layout with the dataflow, SparseBlock reduces the likelihood that all PEs in a column become simultaneously active, directly constraining ICCmax and peak dynamic power on the PDN. Together, SparseStagger\u2019s opportunistic staggering (from existing unstructured weight zeros) and SparseBlock\u2019s structured, layout-aware sparsity induction (added to prevent peak-power excursions) deliver a scalable, low-overhead solution that improves voltage stability, energy efficiency, and robustness, integrates cleanly with the accelerator dataflow, and preserves model accuracy with modest retraining or fine-tuning."
+    },
+    {
+     "title": "Latency Prediction for LLM Inference on NPU Systems",
+     "year": 2026,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2606.18042",
+     "openalex": "https://openalex.org/W7165014856",
+     "cited_by": 1,
+     "abstract": "Deploying Large Language Models (LLMs) requires exploring a large configuration space spanning parallelization strategies, batching techniques, and scheduling policies. Exhaustive measurement across this space is impractical, making latency prediction essential for system optimization. While NPUs have emerged as accelerators designed for LLM inference, no prediction methodology has been established for them. Specifically, applying prior work to LLM inference latency prediction on NPUs faces three challenges: undisclosed microarchitecture of commercial NPUs, unpredictable compiler optimizations, and latency non-linearity induced by bucketing. We present LENS, a latency estimator that predicts NPU inference latency without information on the microarchitecture or compiler, and captures the non-linear latency induced by bucketing. LENS profiles each bucket with two end-to-end (E2E) measurements and composes the results to predict latency for arbitrary input-output length combinations. We validate LENS across NPUs from multiple vendors, several LLMs, and diverse workloads, achieving a mean prediction error of 2.15\\%. We further compare LENS against two methodologically related baselines, confirming the validity of its approach."
+    }
+   ]
+  },
+  {
+   "key": "dimc_compiler",
+   "kind": "search",
+   "query": "digital compute-in-memory compiler mapping cycle-accurate RISC-V",
+   "http": 200,
+   "count": 2813,
+   "results": [
+    {
+     "title": "Scalable and RISC-V Programmable Near-Memory Computing Architectures for Edge Nodes",
+     "year": 2025,
+     "venue": "IEEE Transactions on Emerging Topics in Computing",
+     "doi": "https://doi.org/10.1109/tetc.2025.3555869",
+     "openalex": "https://openalex.org/W4409356439",
+     "cited_by": 42,
+     "abstract": "The widespread adoption of data-centric algorithms, particularly Artificial Intelligence (AI) and Machine Learning (ML), has exposed the limitations of centralized processing infrastructures, driving a shift towards edge computing. This necessitates stringent constraints on energy efficiency, which traditional von Neumann architectures struggle to meet. The Compute-In-Memory (CIM) paradigm has emerged as a better candidate due to its efficient exploitation of the available memory bandwidth. However, existing CIM solutions require a high implementation effort and lack flexibility from a software integration standpoint. This work proposes a novel, software-friendly, general-purpose, and low-integration-effort Near-Memory Computing (NMC) approach, paving the way for the adoption of CIMbased systems in the next generation of edge computing nodes. Two architectural variants, NM-Caesar and NM-Carus, are proposed and characterized to target different trade-offs in area efficiency, performance, and flexibility, covering a wide range of embedded microcontrollers. Post-layout simulations show up to 28.0\u00d7 and 53.9\u00d7 lower execution time and 25.0\u00d7 and 35.6\u00d7 higher energy efficiency at system level, respectively, compared to the execution of the same tasks on a state-of-the-art RISC-V CPU (RV32IMC). NM-Carus achieves a peak energy efficiency of 306.7GOPS/W in 8-bit matrix multiplications, surpassing recent state-of-the-art in- and near-memory circuits."
+    },
+    {
+     "title": "Vitruvius+: An Area-Efficient RISC-V Decoupled Vector Coprocessor for High Performance Computing Applications",
+     "year": 2023,
+     "venue": "ACM Transactions on Architecture and Code Optimization",
+     "doi": "https://doi.org/10.1145/3575861",
+     "openalex": "https://openalex.org/W4311995762",
+     "cited_by": 105,
+     "abstract": "The maturity level of RISC-V and the availability of domain-specific instruction set extensions, like vector processing, make RISC-V a good candidate for supporting the integration of specialized hardware in processor cores for the High Performance Computing (HPC) application domain. In this article, 1 we present Vitruvius+, the vector processing acceleration engine that represents the core of vector instruction execution in the HPC challenge that comes within the EuroHPC initiative. It implements the RISC-V vector extension (RVV) 0.7.1 and can be easily connected to a scalar core using the Open Vector Interface standard. Vitruvius+ natively supports long vectors: 256 double precision floating-point elements in a single vector register. It is composed of a set of identical vector pipelines (lanes), each containing a slice of the Vector Register File and functional units (one integer, one floating point). The vector instruction execution scheme is hybrid in-order/out-of-order and is supported by register renaming and arithmetic/memory instruction decoupling. On a stand-alone synthesis, Vitruvius+ reaches a maximum frequency of 1.4 GHz in typical conditions (TT/0.80V/25\u00b0C) using GlobalFoundries 22FDX FD-SOI. The silicon implementation has a total area of 1.3 mm 2 and maximum estimated power of \u223c920 mW for one instance of Vitruvius+ equipped with eight vector lanes."
+    },
+    {
+     "title": "GVSoC: A Highly Configurable, Fast and Accurate Full-Platform Simulator for RISC-V based IoT Processors",
+     "year": 2021,
+     "venue": "IEEE International Conference on Computer Design: VLSI in Computers and Processors (ICCD)",
+     "doi": "https://doi.org/10.1109/iccd53106.2021.00071",
+     "openalex": "https://openalex.org/W4200106037",
+     "cited_by": 86,
+     "abstract": "The last few years have seen the emergence of IoT processors: ultra-low power systems-on-chips (SoCs) combining lightweight and flexible micro-controller units (MCUs), often based on open-ISA RISC-V cores, with application-specific accelerators to maximize performance and energy efficiency. Overall, this heterogeneity level requires complex hardware and a full-fledged software stack to orchestrate the execution and exploit platform features. For this reason, enabling agile design space exploration becomes a crucial asset for this new class of low-power SoCs. In this scenario, high-level simulators play an essential role in breaking the speed and design effort bottlenecks of cycle-accurate simulators and FPGA prototypes, respectively, while preserving functional and timing accuracy. We present GVSoC, a highly configurable and timing-accurate event-driven simulator that combines the efficiency of C++ models with the flexibility of Python configuration scripts. GVSoC is fully open-sourced, with the intent to drive future research in the area of highly parallel and heterogeneous RISC-V based IoT processors, leveraging three foundational features: Python-based modular configuration of the hardware description, easy calibration of platform parameters for accurate performance estimation, and high-speed simulation. Experimental results show that GVSoC enables practical functional and performance analysis and design exploration at the full-platform level (processors, memory, peripherals and IOs) with a speed-up of 2500\u00d7 with respect to cycle-accurate simulation with errors typically below 10% for performance analysis."
+    },
+    {
+     "title": "Physical Memory Please: Practical Memory-Aliasing Attacks on RISC-V PMP",
+     "year": 2026,
+     "venue": "Proceedings of the Microarchitecture Security Conference",
+     "doi": "https://doi.org/10.46586/uasc.2026.008",
+     "openalex": "https://openalex.org/W7127396038",
+     "cited_by": 5,
+     "abstract": "Recent years have seen a surge in security architectures built on the open RISC-V instruction set architecture. A key enabler of this trend has been the standardized Physical Memory Protection (PMP) extension, safeguarding critical firmware and forming the foundation for, amongst others, versatile Trusted Execution Environments (TEEs). However, while production TEEs on popular x86 and Arm platforms have undergone extensive security vetting, emerging RISC-V TEEs have received far less scrutiny. This paper studies the impact of recent memory-aliasing attacks, originally demonstrated on x86, within the RISC-V ecosystem. We show that a practical memory-aliasing setup can fully bypass PMP-based isolation, enabling arbitrary read and write access to protected memory regions. Using this primitive, we demonstrate end-to-end attacks on the popular RISC-V Keystone TEE, achieving full enclave memory disclosure and, ultimately, completely undermining remote attestation guarantees by extracting the long-term platform measurement key. Leveraging open-source RISC-V firmware, we further develop a practical mitigation that detects rogue DIMM configurations at boot time, effectively preventing software-based memory-aliasing attacks. Our findings nuance the trust in PMP-based isolation and highlight how microarchitectural attack vectors from established architectures like x86 can translate to emerging RISC-V settings."
+    },
+    {
+     "title": "Configurable Hardware Acceleration for Hyperdimensional Computing Extension on RISC-V",
+     "year": 2025,
+     "venue": "IEEE Transactions on Computers",
+     "doi": "https://doi.org/10.1109/tc.2025.3642250",
+     "openalex": "https://openalex.org/W4417201901",
+     "cited_by": 7,
+     "abstract": "Hyperdimensional Computing (HDC) is a neuro-inspired computational model that represents and manipulates information using high-dimensional distributed representations that are combined and compared using simple and highly parallel vector operations. In this work, we present a highly flexible hardware acceleration unit for HDC learning tasks based on the binary spatter-code model. Integrated into the execution stage of the Klessydra-T03 RISC-V core, the unit accelerates the core arithmetic operations of HDC and can be configured at synthesis time in terms of hardware parallelism, supported operations, and size of the local memories, trading off execution time with hardware resources to match application needs. A custom RISC-V Instruction Set Extension efficiently controls the accelerator, with instructions fully integrated into the GNU Compiler Collection toolchain and exposed to the programmer as intrinsics. Dedicated Control and Status Registers allow specifying the characteristics of the high-dimensional space and the target learning tasks at runtime, controlling the hardware loops of the accelerator and enabling the same hardware architecture to be used for various tasks. The dual flexibility coming from hardware configuration and software programmability sets this work apart from application-specific solutions in the literature, offering a unique, versatile accelerator adaptable to a wide range of applications and learning tasks."
+    }
+   ]
+  },
+  {
+   "key": "bitexact_tflm",
+   "kind": "search",
+   "query": "bit-exact TensorFlow Lite Micro accelerator integer inference verification",
+   "http": 200,
+   "count": 170,
+   "results": [
+    {
+     "title": "SECDA: Efficient Hardware/Software Co-Design of FPGA-based DNN Accelerators for Edge Inference",
+     "year": 2021,
+     "venue": "International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)",
+     "doi": "https://doi.org/10.1109/sbac-pad53543.2021.00015",
+     "openalex": "https://openalex.org/W3203860240",
+     "cited_by": 51,
+     "abstract": "Edge computing devices inherently face tight resource constraints, which is especially apparent when deploying Deep Neural Networks (DNN) with high memory and compute demands. FPGAs are commonly available in edge devices. Since these reconfigurable circuits can achieve higher throughput and lower power consumption than general purpose processors, they are especially well-suited for DNN acceleration. However, existing solutions for designing FPGA-based DNN accelerators for edge devices come with high development overheads, given the cost of repeated FPGA synthesis passes, reimplementation in a Hardware Description Language (HDL) of the simulated design, and accelerator system integration. In this paper we propose SECDA, a new hardware/software co-design methodology to reduce design time of optimized DNN inference accelerators on edge devices with FPGAs. SECDA combines cost-effective SystemC simulation with hardware execution, streamlining design space exploration and the development process via reduced design evaluation time. As a case study, we use SECDA to efficiently develop two different DNN accelerator designs on a PYNQ-Z1 board, a platform that includes an edge FPGA. We quickly and iteratively explore the system's hardware/software stack, while identifying and mitigating performance bottlenecks. We evaluate the two accelerator designs with four common DNN models, achieving an average performance speedup across models of up to 3.5\u00d7 with a 2.9\u00d7 reduction in energy consumption over CPU-only inference. Our code is available at https://github.com/gicLAB/SECDA"
+    },
+    {
+     "title": "Optimizing Memory Mapping for Dataflow Inference Accelerators: Efficient Memory Utilization on FPGAs",
+     "year": 2020,
+     "venue": "Research Repository (Delft University of Technology)",
+     "doi": null,
+     "openalex": "https://openalex.org/W3011650643",
+     "cited_by": 1,
+     "abstract": "Convolutional Neural Network (CNN) inference has gained a significant amount of traction for performing tasks like speech recognition and image classification. To improve the accuracy with which these tasks can be performed, CNNs are typically designed to be deep, encompassing a large number of neural network layers. As a result, the computational intensity and storage requirements increase dramatically, necessitating hardware acceleration to reduce the execution latency. Field-Programmable Gate Arrays (FPGAs) in particular are well-suited for hardware acceleration of CNN inference, since the underlying hardware can be tailored to rapidly and efficiently perform the required operations. To this end, Xilinx introduced the FINN (Fast, Scalable Quantized Neural Network Inference on FPGAs) framework to leverage FPGAs for Neural Network (NN) inference. The FINN end-to-end deep learning framework converts high-level descriptions of CNN models into fast and scalable FPGA inference accelerator designs that are based on a custom dataflow architecture. In this dataflow architecture the input data are streamed in a feed forward fashion through a pipeline of per-layer dedicated compute units, that each have on-chip access to the associated NN parameters. In order to keep the compute units occupied, specific throughput requirements have to be satisfied by the memory subsystem. These throughput requirements directly dictate the shapes of the on-chip buffers that contain the NN parameter values. Especially for accelerators that exploit a high degree of parallelism, these memory shapes map poorly to the available on-chip memory resources of FPGA devices. As a result, these resources are typically underutilized, which leads an On-Chip Memory (OCM) deficiency, and limits the amount of parallelism that can be exploited. In this thesis, a methodology is proposed that improves the mapping efficiency of NN parameter buffers to the embedded Block RAM (BRAM) resources on FPGAs, without negatively impacting the accelerator throughput. To accomplish this, an architecture is proposed where the memory subsystem and compute units are decoupled, and operate as a producer-consumer system. Within this architecture, the memory subsystem functions at a higher clock frequency relative to the compute units, which enables the memory subsystem to match the consumption rate of the compute units when multiple NN parameter buffers are clustered within the same BRAM instance. Furthermore, a genetic algorithm is used to find optimal group arrangements for these clusters such that the mapping efficiency is improved, and the throughput requirements are still met. The proposed methodology has been applied to a number of CNN accelerators, and demonstrates BRAM reductions of up to 30%. The observed BRAM reductions enable existing FINN accelerator designs to be ported to smaller FPGA devices while maintaining the computational throughput."
+    },
+    {
+     "title": "Design of a library of generic accelerators of DNN-based inference algorithms for low-end FPGAs",
+     "year": 2022,
+     "venue": "TEC repository (Technological Institute of Costa Rica)",
+     "doi": null,
+     "openalex": "https://openalex.org/W7220330536",
+     "cited_by": 0,
+     "abstract": "Proyecto de Graduaci\u00f3n (Maestr\u00eda en Electr\u00f3nica) Instituto Tecnol\u00f3gico de Costa Rica, Escuela de Ingenier\u00eda Electr\u00f3nica, 2022."
+    },
+    {
+     "title": "Survey of Deep Learning Accelerators for Edge and Emerging Computing",
+     "year": 2024,
+     "venue": "Electronics",
+     "doi": "https://doi.org/10.3390/electronics13152988",
+     "openalex": "https://openalex.org/W4401067709",
+     "cited_by": 66,
+     "abstract": "The unprecedented progress in artificial intelligence (AI), particularly in deep learning algorithms with ubiquitous internet connected smart devices, has created a high demand for AI computing on the edge devices. This review studied commercially available edge processors, and the processors that are still in industrial research stages. We categorized state-of-the-art edge processors based on the underlying architecture, such as dataflow, neuromorphic, and processing in-memory (PIM) architecture. The processors are analyzed based on their performance, chip area, energy efficiency, and application domains. The supported programming frameworks, model compression, data precision, and the CMOS fabrication process technology are discussed. Currently, most commercial edge processors utilize dataflow architectures. However, emerging non-von Neumann computing architectures have attracted the attention of the industry in recent years. Neuromorphic processors are highly efficient for performing computation with fewer synaptic operations, and several neuromorphic processors offer online training for secured and personalized AI applications. This review found that the PIM processors show significant energy efficiency and consume less power compared to dataflow and neuromorphic processors. A future direction of the industry could be to implement state-of-the-art deep learning algorithms in emerging non-von Neumann computing paradigms for low-power computing on edge devices."
+    },
+    {
+     "title": "Fast On-device LLM Inference with NPUs",
+     "year": 2025,
+     "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+     "doi": "https://doi.org/10.1145/3669940.3707239",
+     "openalex": "https://openalex.org/W4407196790",
+     "cited_by": 198,
+     "abstract": "On-device inference for Large Language Models (LLMs), driven by increasing privacy concerns and advancements of mobile-sized models, has gained significant interest. However, even mobile-sized LLMs (e.g., Gemma-2B) encounter unacceptably high inference latency, often bottlenecked by the prefill stage in tasks like screen UI understanding. We present llm.npu, the first LLM inference system utilizing on-device Neural Processing Unit (NPU) offloading to reduce prefill latency. llm.npu enhances NPU offloading efficiency by re-constructing the prompt and model in three levels: (1) At prompt level, it divides variable-length prompts into multiple fixed-sized chunks while maintaining data dependencies; (2) At tensor level, it identifies and extracts significant outliers to run on the CPU/GPU in parallel with minimal overhead; (3) At block level, it schedules Transformer blocks in an out-of-order manner to the CPU/GPU and NPU based on their hardware affinity and sensitivity to accuracy. Compared to competitive baselines, llm.npu achieves 22.4x faster prefill speed and 30.7x energy savings on average, and up to 32.8x speedup in an end-to-end real-world application. For the first time, llm.npu achieves more than 1,000 tokens/sec prefilling for a billion-sized model."
+    }
+   ]
+  }
+ ]
+}

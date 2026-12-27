@@ -1,0 +1,10 @@
+{
+ "query_id": "B1",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"RISC-V compute-in-memory SoC\", \"year\": \"2024-2026\", \"limit\": 50, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-14T16:20:24+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "B1_s2.json"
+}

@@ -1,0 +1,621 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/mYYAQxOMror8FVYhJ+CvIpx71t8</id>
+  <title>arXiv Query: search_query=( (all:"translation validation" OR all:"equivalence checking" OR all:"formal verification") AND all:accelerator AND (all:"deep learning" OR all:"machine learning" OR all:"neural network") ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:11:24Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22translation+validation%22+OR+(all:%22equivalence+checking%22+OR+all:%22formal+verification%22))+AND+(all:accelerator+AND+(all:%22deep+learning%22+OR+(all:%22machine+learning%22+OR+all:%22neural+network%22))))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>25</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2401.16797v2</id>
+    <title>Enhancing Translation Validation of Compiler Transformations with Large Language Models</title>
+    <updated>2024-02-01T00:19:32Z</updated>
+    <link href="https://arxiv.org/abs/2401.16797v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.16797v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a framework that integrates Large Language Models (LLMs) into translation validation, targeting LLVM compiler transformations where formal verification tools fall short. Our framework first utilizes existing formal verification tools for translation validation. In this work, we use Alive2, a well-known tool in LLVM compiler verification, as an example. When formal verification tools are unable to confirm a transformation's soundness, our framework employs fine-tuned LLMs for prediction. It then applies fuzzing to transformations predicted as potentially unsound by the LLMs due to return values or memory inconsistencies, aiming to find counterexamples. In cases where transformations are unsound for other reasons or sound, or if no counterexamples emerge, the framework directly reports these outcomes without further fuzzing. This methodology has shown effectiveness in complex application such as deep-learning accelerator designs, where traditional formal verification tools struggle.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-30T07:24:04Z</published>
+    <arxiv:comment>6 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Yanzhao Wang</name>
+    </author>
+    <author>
+      <name>Fei Xie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.27485v1</id>
+    <title>Automating Formal Verification with Agent-Guided Tree Search</title>
+    <updated>2026-05-26T14:50:47Z</updated>
+    <link href="https://arxiv.org/abs/2605.27485v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.27485v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Formal verification offers a path to provably correct software, but writing verified code remains expensive enough that the technique is rarely used in production. Recent large language models can accelerate this work, and recent benchmarks measure their ability to translate specifications into code and machine-checked proofs of correctness. This thesis evaluates the state of such LLM-driven verified-code generation ("vericoding") in Lean and develops search-based methods for improving verification performance. We first reproduce a subset of the vericoding-benchmark Lean leaderboard on a current cross-vendor model pool, finding that non-reasoning performance remains roughly steady on US closed-source models while open-weight models have slightly improved. We update the iterative methodology of vericoding-benchmark with an agentic loop equipped with mathlib search, finding that model performance greatly improves and scales with agent budget. GPT-5.4 nearly saturates the benchmark at 95.0% on 423 specs with $K=50$ LLM calls. We then design two agent-directed tree-search formulations: a state-based orchestrator that branches on partial-proof states, and a context-based orchestrator that branches on full subagent contexts. Compared against the agent baseline, the context-based design solves a wider range of intermediate-difficulty specs at lower token cost, while the agent baseline retains an advantage on the hardest specs, where uninterrupted iteration matters most. We conclude that search structure has selective advantages over a strong agent baseline, and that more challenging benchmarks drawn from modern code are important to measure and drive further progress in automated formal verification.
+  Code available upon request by contacting the author at leoy@mit.edu.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-26T14:50:47Z</published>
+    <arxiv:comment>78 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Leo Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1810.13072v1</id>
+    <title>Formal Verification of Neural Network Controlled Autonomous Systems</title>
+    <updated>2018-10-31T02:10:14Z</updated>
+    <link href="https://arxiv.org/abs/1810.13072v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1810.13072v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we consider the problem of formally verifying the safety of an autonomous robot equipped with a Neural Network (NN) controller that processes LiDAR images to produce control actions. Given a workspace that is characterized by a set of polytopic obstacles, our objective is to compute the set of safe initial conditions such that a robot trajectory starting from these initial conditions is guaranteed to avoid the obstacles. Our approach is to construct a finite state abstraction of the system and use standard reachability analysis over the finite state abstraction to compute the set of the safe initial states. The first technical problem in computing the finite state abstraction is to mathematically model the imaging function that maps the robot position to the LiDAR image. To that end, we introduce the notion of imaging-adapted sets as partitions of the workspace in which the imaging function is guaranteed to be affine. We develop a polynomial-time algorithm to partition the workspace into imaging-adapted sets along with computing the corresponding affine imaging functions. Given this workspace partitioning, a discrete-time linear dynamics of the robot, and a pre-trained NN controller with Rectified Linear Unit (ReLU) nonlinearity, the second technical challenge is to analyze the behavior of the neural network. To that end, we utilize a Satisfiability Modulo Convex (SMC) encoding to enumerate all the possible segments of different ReLUs. SMC solvers then use a Boolean satisfiability solver and a convex programming solver and decompose the problem into smaller subproblems. To accelerate this process, we develop a pre-processing algorithm that could rapidly prune the space feasible ReLU segments. Finally, we demonstrate the efficiency of the proposed algorithms using numerical simulations with increasing complexity of the neural network controller.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-10-31T02:10:14Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiaowu Sun</name>
+    </author>
+    <author>
+      <name>Haitham Khedr</name>
+    </author>
+    <author>
+      <name>Yasser Shoukry</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.01404v4</id>
+    <title>Provably Bounding Neural Network Preimages</title>
+    <updated>2024-03-17T17:36:02Z</updated>
+    <link href="https://arxiv.org/abs/2302.01404v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.01404v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Most work on the formal verification of neural networks has focused on bounding the set of outputs that correspond to a given set of inputs (for example, bounded perturbations of a nominal input). However, many use cases of neural network verification require solving the inverse problem, or over-approximating the set of inputs that lead to certain outputs. We present the INVPROP algorithm for verifying properties over the preimage of a linearly constrained output set, which can be combined with branch-and-bound to increase precision. Contrary to other approaches, our efficient algorithm is GPU-accelerated and does not require a linear programming solver. We demonstrate our algorithm for identifying safe control regions for a dynamical system via backward reachability analysis, verifying adversarial robustness, and detecting out-of-distribution inputs to a neural network. Our results show that in certain settings, we find over-approximations over 2500x tighter than prior work while being 2.5x faster. By strengthening robustness verification with output constraints, we consistently verify more properties than the previous state-of-the-art on multiple benchmarks, including a large model with 167k neurons in VNN-COMP 2023. Our algorithm has been incorporated into the $α,\!β$-CROWN verifier, available at https://abcrown.org.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-02T20:34:45Z</published>
+    <arxiv:comment>NeurIPS 2023 (Spotlight)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Suhas Kotha</name>
+    </author>
+    <author>
+      <name>Christopher Brix</name>
+    </author>
+    <author>
+      <name>Zico Kolter</name>
+    </author>
+    <author>
+      <name>Krishnamurthy Dvijotham</name>
+    </author>
+    <author>
+      <name>Huan Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.13824v2</id>
+    <title>Fast and Complete: Enabling Complete Neural Network Verification with Rapid and Massively Parallel Incomplete Verifiers</title>
+    <updated>2021-03-16T16:35:00Z</updated>
+    <link href="https://arxiv.org/abs/2011.13824v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.13824v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Formal verification of neural networks (NNs) is a challenging and important problem. Existing efficient complete solvers typically require the branch-and-bound (BaB) process, which splits the problem domain into sub-domains and solves each sub-domain using faster but weaker incomplete verifiers, such as Linear Programming (LP) on linearly relaxed sub-domains. In this paper, we propose to use the backward mode linear relaxation based perturbation analysis (LiRPA) to replace LP during the BaB process, which can be efficiently implemented on the typical machine learning accelerators such as GPUs and TPUs. However, unlike LP, LiRPA when applied naively can produce much weaker bounds and even cannot check certain conflicts of sub-domains during splitting, making the entire procedure incomplete after BaB. To address these challenges, we apply a fast gradient based bound tightening procedure combined with batch splits and the design of minimal usage of LP bound procedure, enabling us to effectively use LiRPA on the accelerator hardware for the challenging complete NN verification problem and significantly outperform LP-based approaches. On a single GPU, we demonstrate an order of magnitude speedup compared to existing LP-based approaches.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-27T16:42:12Z</published>
+    <arxiv:comment>Accepted by ICLR 2021</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Kaidi Xu</name>
+    </author>
+    <author>
+      <name>Huan Zhang</name>
+    </author>
+    <author>
+      <name>Shiqi Wang</name>
+    </author>
+    <author>
+      <name>Yihan Wang</name>
+    </author>
+    <author>
+      <name>Suman Jana</name>
+    </author>
+    <author>
+      <name>Xue Lin</name>
+    </author>
+    <author>
+      <name>Cho-Jui Hsieh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.17854v3</id>
+    <title>Out of the Shadows: Exploring a Latent Space for Neural Network Verification</title>
+    <updated>2026-02-09T14:24:45Z</updated>
+    <link href="https://arxiv.org/abs/2505.17854v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.17854v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural networks are ubiquitous. However, they are often sensitive to small input changes. Hence, to prevent unexpected behavior in safety-critical applications, their formal verification -- a notoriously hard problem -- is necessary. Many state-of-the-art verification algorithms use reachability analysis or abstract interpretation to enclose the set of possible outputs of a neural network. Often, the verification is inconclusive due to the conservatism of the enclosure. To address this problem, we propose a novel specification-driven input refinement procedure, i.e., we iteratively enclose the preimage of a neural network for all unsafe outputs to reduce the set of possible inputs to only enclose the unsafe ones. For that, we transfer output specifications to the input space by exploiting a latent space, which is an artifact of the propagation of a projection-based set representation through a neural network. A projection-based set representation, e.g., a zonotope, is a "shadow" of a higher-dimensional set -- a latent space -- that does not change during a set propagation through a neural network. Hence, the input set and the output enclosure are "shadows" of the same latent space that we can use to transfer constraints. We present an efficient verification tool for neural networks that uses our iterative refinement to significantly reduce the number of subproblems in a branch-and-bound procedure. Using zonotopes as a set representation, unlike many other state-of-the-art approaches, our approach can be realized by only using matrix operations, which enables a significant speed-up through efficient GPU acceleration. We demonstrate that our tool achieves competitive performance compared to the top-ranking tools of the international neural network verification competition.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-23T13:05:07Z</published>
+    <arxiv:comment>Accepted at the 14th International Conference on Learning Representations (ICLR 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Lukas Koller</name>
+    </author>
+    <author>
+      <name>Tobias Ladner</name>
+    </author>
+    <author>
+      <name>Matthias Althoff</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.00986v1</id>
+    <title>A SAT-based approach to rigorous verification of Bayesian networks</title>
+    <updated>2024-08-02T03:06:51Z</updated>
+    <link href="https://arxiv.org/abs/2408.00986v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.00986v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advancements in machine learning have accelerated its widespread adoption across various real-world applications. However, in safety-critical domains, the deployment of machine learning models is riddled with challenges due to their complexity, lack of interpretability, and absence of formal guarantees regarding their behavior. In this paper, we introduce a verification framework tailored for Bayesian networks, designed to address these drawbacks. Our framework comprises two key components: (1) a two-step compilation and encoding scheme that translates Bayesian networks into Boolean logic literals, and (2) formal verification queries that leverage these literals to verify various properties encoded as constraints. Specifically, we introduce two verification queries: if-then rules (ITR) and feature monotonicity (FMO). We benchmark the efficiency of our verification scheme and demonstrate its practical utility in real-world scenarios.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-02T03:06:51Z</published>
+    <arxiv:comment>Workshop on Explainable and Robust AI for Industry 4.0 &amp; 5.0 (X-RAI) at European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ignacy Stępka</name>
+    </author>
+    <author>
+      <name>Nicholas Gisolfi</name>
+    </author>
+    <author>
+      <name>Artur Dubrawski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.01572v1</id>
+    <title>AI-Assisted Hardware Security Verification: A Survey and AI Accelerator Case Study</title>
+    <updated>2026-04-02T03:37:18Z</updated>
+    <link href="https://arxiv.org/abs/2604.01572v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.01572v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As hardware systems grow in complexity, security verification must keep up with them. Recently, artificial intelligence (AI) and large language models (LLMs) have started to play an important role in automating several stages of the verification workflow by helping engineers analyze designs, reason about potential threats, and generate verification artifacts. This survey synthesizes recent advances in AI-assisted hardware security verification and organizes the literature along key stages of the workflow: asset identification, threat modeling, security test-plan generation, simulation-driven analysis, formal verification, and countermeasure reasoning. To illustrate how these techniques can be applied in practice, we present a case study using the open-source NVIDIA Deep Learning Accelerator (NVDLA), a representative modern hardware design. Throughout this study, we emphasize that while AI/LLM-based automation can significantly accelerate verification tasks, its outputs must remain grounded in simulation evidence, formal reasoning, and benchmark-driven evaluation to ensure trustworthy hardware security assurance.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-02T03:37:18Z</published>
+    <arxiv:comment>This paper will be presented at IEEE VLSI Test Symposium (VTS) 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Khan Thamid Hasan</name>
+    </author>
+    <author>
+      <name>Md Ajoad Hasan</name>
+    </author>
+    <author>
+      <name>Nashmin Alam</name>
+    </author>
+    <author>
+      <name>Md. Touhidul Islam</name>
+    </author>
+    <author>
+      <name>Upoma Das</name>
+    </author>
+    <author>
+      <name>Farimah Farahmandi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.14754v2</id>
+    <title>Variables Ordering Optimization in Boolean Characteristic Set Method Using Simulated Annealing and Machine Learning-based Time Prediction</title>
+    <updated>2026-04-18T04:58:50Z</updated>
+    <link href="https://arxiv.org/abs/2509.14754v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.14754v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Solving systems of Boolean equations is a fundamental task in symbolic computation and algebraic cryptanalysis, with wide-ranging applications in cryptography, coding theory, and formal verification. Among existing approaches, the Boolean Characteristic Set (BCS) method[1] has emerged as one of the most efficient algorithms for tackling such problems. However, its performance is highly sensitive to the ordering of variables, with solving times varying drastically under different orderings for fixed variable counts n and equations size m. To address this challenge, this paper introduces a novel optimization framework that synergistically integrates machine learning (ML)-based time prediction with simulated annealing (SA) to efficiently identify high-performance variables orderings. Weconstruct a dataset comprising variable frequency spectrum X and corresponding BCS solving time t for benchmark systems(e.g., n = m = 28). Utilizing this data, we train an accurate ML predictor ft(X) to estimate solving time for any given variables ordering. For each target system, ft serves as the cost function within an SA algorithm, enabling rapid discovery of low-latency orderings that significantly expedite subsequent BCS execution. Extensive experiments demonstrate that our method substantially outperforms the standard BCS algorithm[1], Gröbner basis method [2] and SAT solver[3], particularly for larger-scale systems(e.g., n = 32). Furthermore, we derive probabilistic time complexity bounds for the overall algorithm using stochastic process theory, establishing a quantitative relationship between predictor accuracy and expected solving complexity. This work provides both a practical acceleration tool for algebraic cryptanalysis and a theoretical foundation for ML-enhanced combinatorial optimization in symbolic computation.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-18T09:02:32Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Minzhong Luo</name>
+    </author>
+    <author>
+      <name>Yudong Sun</name>
+    </author>
+    <author>
+      <name>Yin Long</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.05068v1</id>
+    <title>E-Globe: Scalable $ε$-Global Verification of Neural Networks via Tight Upper Bounds and Pattern-Aware Branching</title>
+    <updated>2026-02-04T21:42:29Z</updated>
+    <link href="https://arxiv.org/abs/2602.05068v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.05068v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural networks achieve strong empirical performance, but robustness concerns still hinder deployment in safety-critical applications. Formal verification provides robustness guarantees, but current methods face a scalability-completeness trade-off. We propose a hybrid verifier in a branch-and-bound (BaB) framework that efficiently tightens both upper and lower bounds until an $ε-$global optimum is reached or early stop is triggered. The key is an exact nonlinear program with complementarity constraints (NLP-CC) for upper bounding that preserves the ReLU input-output graph, so any feasible solution yields a valid counterexample and enables rapid pruning of unsafe subproblems. We further accelerate verification with (i) warm-started NLP solves requiring minimal constraint-matrix updates and (ii) pattern-aligned strong branching that prioritizes splits most effective at tightening relaxations. We also provide conditions under which NLP-CC upper bounds are tight. Experiments on MNIST and CIFAR-10 show markedly tighter upper bounds than PGD across perturbation radii spanning up to three orders of magnitude, fast per-node solves in practice, and substantial end-to-end speedups over MIP-based verification, amplified by warm-starting, GPU batching, and pattern-aligned branching.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-04T21:42:29Z</published>
+    <arxiv:comment>16 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Wenting Li</name>
+    </author>
+    <author>
+      <name>Saif R. Kazi</name>
+    </author>
+    <author>
+      <name>Russell Bent</name>
+    </author>
+    <author>
+      <name>Duo Zhou</name>
+    </author>
+    <author>
+      <name>Huan Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1801.01114v2</id>
+    <title>Instruction-Level Abstraction (ILA): A Uniform Specification for System-on-Chip (SoC) Verification</title>
+    <updated>2018-06-14T06:38:15Z</updated>
+    <link href="https://arxiv.org/abs/1801.01114v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1801.01114v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern Systems-on-Chip (SoC) designs are increasingly heterogeneous and contain specialized semi-programmable accelerators in addition to programmable processors. In contrast to the pre-accelerator era, when the ISA played an important role in verification by enabling a clean separation of concerns between software and hardware, verification of these "accelerator-rich" SoCs presents new challenges. From the perspective of hardware designers, there is a lack of a common framework for the formal functional specification of accelerator behavior. From the perspective of software developers, there exists no unified framework for reasoning about software/hardware interactions of programs that interact with accelerators. This paper addresses these challenges by providing a formal specification and high-level abstraction for accelerator functional behavior. It formalizes the concept of an Instruction Level Abstraction (ILA), developed informally in our previous work, and shows its application in modeling and verification of accelerators. This formal ILA extends the familiar notion of instructions to accelerators and provides a uniform, modular, and hierarchical abstraction for modeling software-visible behavior of both accelerators and programmable processors. We demonstrate the applicability of the ILA through several case studies of accelerators (for image processing, machine learning, and cryptography), and a general-purpose processor (RISC-V). We show how the ILA model facilitates equivalence checking between two ILAs, and between an ILA and its hardware finite-state machine (FSM) implementation. Further, this equivalence checking supports accelerator upgrades using the notion of ILA compatibility, similar to processor upgrades using ISA compatibility.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-01-03T18:54:37Z</published>
+    <arxiv:comment>24 pages, 3 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Bo-Yuan Huang</name>
+    </author>
+    <author>
+      <name>Hongce Zhang</name>
+    </author>
+    <author>
+      <name>Pramod Subramanyan</name>
+    </author>
+    <author>
+      <name>Yakir Vizel</name>
+    </author>
+    <author>
+      <name>Aarti Gupta</name>
+    </author>
+    <author>
+      <name>Sharad Malik</name>
+    </author>
+    <arxiv:doi>10.1145/3282444</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3282444" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24398v1</id>
+    <title>DeepNC: A Fast GNN-based Pre-Verification Surrogate for TSN Configuration</title>
+    <updated>2026-07-27T13:14:13Z</updated>
+    <link href="https://arxiv.org/abs/2607.24398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time-Sensitive Networking (TSN) is critical to deterministic communication in safety-critical domains, with formal verification such as Network Calculus (NC) serving as the cornerstone for schedulability guarantees. However, during automated configuration-space exploration, repeated schedulability analysis consumes over 90% of the total configuration time, becoming the primary bottleneck for large-scale TSN configurations. To address this challenge, we propose DeepNC, a novel pre-verification surrogate module that pioneers the structural fusion of NC principles into a Graph Neural Network (GNN) for TSN configuration-space exploration. Rather than replacing formal verification, DeepNC acts as a high-speed pre-verification filter, reserving computationally expensive formal verification only for promising candidates. Extensive evaluations demonstrate that DeepNC significantly improves worst-case delay prediction accuracy over state-of-the-art learning-based methods, increasing the average $R^2$ by 55.8% and reducing the average MAPE by 65.3%. More importantly, its high-fidelity regression substantially reduces the number of formal verification calls during configuration-space exploration by 93.25%, while accelerating NC-based verification by more than two orders of magnitude.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T13:14:13Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Jiayi Zhu</name>
+    </author>
+    <author>
+      <name>Jing Lin</name>
+    </author>
+    <author>
+      <name>Zelong Tian</name>
+    </author>
+    <author>
+      <name>Feng He</name>
+    </author>
+    <author>
+      <name>Luxi Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.20942v1</id>
+    <title>Scenario-based Compositional Verification of Autonomous Systems with Neural Perception</title>
+    <updated>2025-04-29T17:06:22Z</updated>
+    <link href="https://arxiv.org/abs/2504.20942v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.20942v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in deep learning have enabled the development of autonomous systems that use deep neural networks for perception. Formal verification of these systems is challenging due to the size and complexity of the perception DNNs as well as hard-to-quantify, changing environment conditions. To address these challenges, we propose a probabilistic verification framework for autonomous systems based on the following key concepts: (1) Scenario-based Modeling: We decompose the task (e.g., car navigation) into a composition of scenarios, each representing a different environment condition. (2) Probabilistic Abstractions: For each scenario, we build a compact abstraction of perception based on the DNN's performance on an offline dataset that represents the scenario's environment condition. (3) Symbolic Reasoning and Acceleration: The abstractions enable efficient compositional verification of the autonomous system via symbolic reasoning and a novel acceleration proof rule that bounds the error probability of the system under arbitrary variations of environment conditions. We illustrate our approach on two case studies: an experimental autonomous system that guides airplanes on taxiways using high-dimensional perception DNNs and a simulation model of an F1Tenth autonomous car using LiDAR observations.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-29T17:06:22Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Christopher Watson</name>
+    </author>
+    <author>
+      <name>Rajeev Alur</name>
+    </author>
+    <author>
+      <name>Divya Gopinath</name>
+    </author>
+    <author>
+      <name>Ravi Mangal</name>
+    </author>
+    <author>
+      <name>Corina S. Pasareanu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.03517v1</id>
+    <title>IB-Net: Initial Branch Network for Variable Decision in Boolean Satisfiability</title>
+    <updated>2024-03-06T07:54:40Z</updated>
+    <link href="https://arxiv.org/abs/2403.03517v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.03517v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Boolean Satisfiability problems are vital components in Electronic Design Automation, particularly within the Logic Equivalence Checking process. Currently, SAT solvers are employed for these problems and neural network is tried as assistance to solvers. However, as SAT problems in the LEC context are distinctive due to their predominantly unsatisfiability nature and a substantial proportion of UNSAT-core variables, existing neural network assistance has proven unsuccessful in this specialized domain. To tackle this challenge, we propose IB-Net, an innovative framework utilizing graph neural networks and novel graph encoding techniques to model unsatisfiable problems and interact with state-of-the-art solvers. Extensive evaluations across solvers and datasets demonstrate IB-Net's acceleration, achieving an average runtime speedup of 5.0% on industrial data and 8.3% on SAT competition data empirically. This breakthrough advances efficient solving in LEC workflows.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-06T07:54:40Z</published>
+    <arxiv:comment>7 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tsz Ho Chan</name>
+    </author>
+    <author>
+      <name>Wenyi Xiao</name>
+    </author>
+    <author>
+      <name>Junhua Huang</name>
+    </author>
+    <author>
+      <name>Huiling Zhen</name>
+    </author>
+    <author>
+      <name>Guangji Tian</name>
+    </author>
+    <author>
+      <name>Mingxuan Yuan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.23961v1</id>
+    <title>Learning-Based Testing for Deep Learning: Enhancing Model Robustness with Adversarial Input Prioritization</title>
+    <updated>2025-09-28T16:31:30Z</updated>
+    <link href="https://arxiv.org/abs/2509.23961v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.23961v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Context: Deep Neural Networks (DNNs) are increasingly deployed in critical applications, where resilience against adversarial inputs is paramount. However, whether coverage-based or confidence-based, existing test prioritization methods often fail to efficiently identify the most fault-revealing inputs, limiting their practical effectiveness. Aims: This project aims to enhance fault detection and model robustness in DNNs by integrating Learning-Based Testing (LBT) with hypothesis and mutation testing to efficiently prioritize adversarial test cases. Methods: Our method selects a subset of adversarial inputs with a high likelihood of exposing model faults, without relying on architecture-specific characteristics or formal verification, making it adaptable across diverse DNNs. Results: Our results demonstrate that the proposed LBT method consistently surpasses baseline approaches in prioritizing fault-revealing inputs and accelerating fault detection. By efficiently organizing test permutations, it uncovers all potential faults significantly faster across various datasets, model architectures, and adversarial attack techniques. Conclusion: Beyond improving fault detection, our method preserves input diversity and provides effective guidance for model retraining, further enhancing robustness. These advantages establish our approach as a powerful and practical solution for adversarial test prioritization in real-world DNN applications.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-28T16:31:30Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Sheikh Md Mushfiqur Rahman</name>
+    </author>
+    <author>
+      <name>Nasir Eisty</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.24010v1</id>
+    <title>LeGend: A Data-Driven Framework for Lemma Generation in Hardware Model Checking</title>
+    <updated>2026-02-27T13:34:48Z</updated>
+    <link href="https://arxiv.org/abs/2602.24010v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.24010v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Property checking of RTL designs is a central task in formal verification. Among available engines, IC3/PDR is a widely used backbone whose performance critically depends on inductive generalization, the step that generalizes a concrete counterexample-to-induction (CTI) cube into a lemma. Prior work has explored machine learning to guide this step and achieved encouraging results, yet most methods adopt a per-clause graph analysis paradigm: for each clause they repeatedly build and analyze graphs, incurring heavy overhead and creating a scalability bottleneck. We introduce LeGend, which replaces this paradigm with one-time global representation learning. LeGend pre-trains a domain-adapted self-supervised model to produce latch embeddings that capture global circuit properties. These precomputed embeddings allow a lightweight model to predict high-quality lemmas with negligible overhead, effectively decoupling expensive learning from fast inference. Experiments show LeGend accelerates two state-of-the-art IC3/PDR engines across a diverse set of benchmarks, presenting a promising path to scale up formal verification.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-27T13:34:48Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Mingkai Miao</name>
+    </author>
+    <author>
+      <name>Guangyu Hu</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+    <author>
+      <name>Hongce Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.13871v2</id>
+    <title>Hardware-Efficient Neuro-Symbolic Networks with the Exp-Minus-Log Operator</title>
+    <updated>2026-04-21T20:37:31Z</updated>
+    <link href="https://arxiv.org/abs/2604.13871v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.13871v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep neural networks (DNNs) deliver state-of-the-art accuracy on regression and classification tasks, yet two structural deficits persistently obstruct their deployment in safety-critical, resource-constrained settings: (i) opacity of the learned function, which precludes formal verification, and (ii) reliance on heterogeneous, library-bound activation functions that inflate latency and silicon area on edge hardware. The recently introduced Exp-Minus-Log (EML) Sheffer operator, eml(x, y) = exp(x) - ln(y), was shown by Odrzywolek (2026) to be sufficient - together with the constant 1 - to express every standard elementary function as a binary tree of identical nodes. We propose to embed EML primitives inside conventional DNN architectures, yielding a hybrid DNN-EML model in which the trunk learns distributed representations and the head is a depth-bounded, weight-sparse EML tree whose snapped weights collapse to closed-form symbolic sub-expressions. We derive the forward equations, prove computational-cost bounds, analyse inference and training acceleration relative to multilayer perceptrons (MLPs) and physics-informed neural networks (PINNs), and quantify the trade-offs for FPGA/analog deployment. We argue that the DNN-EML pairing closes a literature gap: prior neuro-symbolic and equation-learner approaches (EQL, KAN, AI-Feynman) work with heterogeneous primitive sets and do not exploit a single hardware-realisable Sheffer element. A balanced assessment shows that EML is unlikely to accelerate training, and on commodity CPU/GPU it is also unlikely to accelerate inference; however, on a custom EML cell (FPGA logic block or analog circuit) the asymptotic latency advantage can reach an order of magnitude with simultaneous gain in interpretability and formal-verification tractability.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-15T13:34:10Z</published>
+    <arxiv:comment>This paper has been withdrawn by the authors due to the discovery of a fundamental limitation in EML method</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Eymen Ipek</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.13731v2</id>
+    <title>Breaking the Data Barrier in Learning Symbolic Computation: A Case Study on Variable Ordering Suggestion for Cylindrical Algebraic Decomposition</title>
+    <updated>2026-07-24T15:55:39Z</updated>
+    <link href="https://arxiv.org/abs/2601.13731v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.13731v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic computation, powered by modern computer algebra systems, has important applications in mathematical reasoning through exact deep computations. The efficiency of symbolic computation is largely constrained by such deep computations in high dimension. This creates a fundamental barrier on labelled data acquisition if leveraging supervised deep learning to accelerate symbolic computation. Cylindrical algebraic decomposition (CAD) is a pillar symbolic computation method for reasoning with first-order logic formulas over reals with many applications in formal verification and automatic theorem proving. Variable orderings have a huge impact on its efficiency. Impeded by the difficulty to acquire abundant labelled data, existing learning-based approaches are only competitive with the best expert-based heuristics. In this work, we address this problem by designing a series of intimately connected tasks for which a large amount of annotated data can be easily obtained. We pre-train a Transformer model with these data and then fine-tune it on the datasets for CAD ordering. Experiments on publicly available CAD ordering datasets show that on average the orderings predicted by the new model are significantly better than those suggested by the best heuristic methods.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-20T08:40:35Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Rui-Juan Jing</name>
+    </author>
+    <author>
+      <name>Yuegang Zhao</name>
+    </author>
+    <author>
+      <name>Changbo Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.05577v2</id>
+    <title>BoolE: Exact Symbolic Reasoning via Boolean Equality Saturation</title>
+    <updated>2025-04-20T17:07:48Z</updated>
+    <link href="https://arxiv.org/abs/2504.05577v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.05577v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Boolean symbolic reasoning for gate-level netlists is a critical step in verification, logic and datapath synthesis, and hardware security. Specifically, reasoning datapath and adder tree in bit-blasted Boolean networks is particularly crucial for verification and synthesis, and challenging. Conventional approaches either fail to accurately (exactly) identify the function blocks of the designs in gate-level netlist with structural hashing and symbolic propagation, or their reasoning performance is highly sensitive to structure modifications caused by technology mapping or logic optimization. This paper introduces BoolE, an exact symbolic reasoning framework for Boolean netlists using equality saturation. BoolE optimizes scalability and performance by integrating domain-specific Boolean ruleset for term rewriting. We incorporate a novel extraction algorithm into BoolE to enhance its structural insight and computational efficiency, which adeptly identifies and captures multi-input, multi-output high-level structures (e.g., full adder) in the reconstructed e-graph.
+  Our experiments show that BoolE surpasses state-of-the-art symbolic reasoning baselines, including the conventional functional approach (ABC) and machine learning-based method (Gamora). Specifically, we evaluated its performance on various multiplier architecture with different configurations. Our results show that BoolE identifies $3.53\times$ and $3.01\times$ more exact full adders than ABC in carry-save array and Booth-encoded multipliers, respectively. Additionally, we integrated BoolE into multiplier formal verification tasks, where it significantly accelerates the performance of traditional formal verification tools using computer algebra, demonstrated over four orders of magnitude runtime improvements.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-08T00:25:25Z</published>
+    <arxiv:comment>7 pages, 5 figures, 2 tables. Accepted by DAC 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Jiaqi Yin</name>
+    </author>
+    <author>
+      <name>Zhan Song</name>
+    </author>
+    <author>
+      <name>Chen Chen</name>
+    </author>
+    <author>
+      <name>Qihao Hu</name>
+    </author>
+    <author>
+      <name>Cunxi Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.06733v1</id>
+    <title>Logic-Driven Semantic Communication for Resilient Multi-Agent Systems</title>
+    <updated>2026-01-11T00:54:09Z</updated>
+    <link href="https://arxiv.org/abs/2601.06733v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.06733v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The advent of 6G networks is accelerating autonomy and intelligence in large-scale, decentralized multi-agent systems (MAS). While this evolution enables adaptive behavior, it also heightens vulnerability to stressors such as environmental changes and adversarial behavior. Existing literature on resilience in decentralized MAS largely focuses on isolated aspects, such as fault tolerance, without offering a principled unified definition of multi-agent resilience. This gap limits the ability to design systems that can continuously sense, adapt, and recover under dynamic conditions. This article proposes a formal definition of MAS resilience grounded in two complementary dimensions: epistemic resilience, wherein agents recover and sustain accurate knowledge of the environment, and action resilience, wherein agents leverage that knowledge to coordinate and sustain goals under disruptions. We formalize resilience via temporal epistemic logic and quantify it using recoverability time (how quickly desired properties are re-established after a disturbance) and durability time (how long accurate beliefs and goal-directed behavior are sustained after recovery). We design an agent architecture and develop decentralized algorithms to achieve both epistemic and action resilience. We provide formal verification guarantees, showing that our specifications are sound with respect to the metric bounds and admit finite-horizon verification, enabling design-time certification and lightweight runtime monitoring. Through a case study on distributed multi-agent decision-making under stressors, we show that our approach outperforms baseline methods. Our formal verification analysis and simulation results highlight that the proposed framework enables resilient, knowledge-driven decision-making and sustained operation, laying the groundwork for resilient decentralized MAS in next-generation communication systems.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-11T00:54:09Z</published>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Tamara Alshammari</name>
+    </author>
+    <author>
+      <name>Mehdi Bennis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.15697v1</id>
+    <title>DeepRTL2: A Versatile Model for RTL-Related Tasks</title>
+    <updated>2025-05-28T09:28:39Z</updated>
+    <link href="https://arxiv.org/abs/2506.15697v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.15697v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integration of large language models (LLMs) into electronic design automation (EDA) has significantly advanced the field, offering transformative benefits, particularly in register transfer level (RTL) code generation and understanding. While previous studies have demonstrated the efficacy of fine-tuning LLMs for these generation-based tasks, embedding-based tasks, which are equally critical to EDA workflows, have been largely overlooked. These tasks, including natural language code search, RTL code functionality equivalence checking, and performance prediction, are essential for accelerating and optimizing the hardware design process. To address this gap, we present DeepRTL2, a family of versatile LLMs that unifies both generation- and embedding-based tasks related to RTL. By simultaneously tackling a broad range of tasks, DeepRTL2 represents the first model to provide a comprehensive solution to the diverse challenges in EDA. Through extensive experiments, we show that DeepRTL2 achieves state-of-the-art performance across all evaluated tasks.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-28T09:28:39Z</published>
+    <arxiv:comment>ACL 2025 Findings</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yi Liu</name>
+    </author>
+    <author>
+      <name>Hongji Zhang</name>
+    </author>
+    <author>
+      <name>Yunhao Zhou</name>
+    </author>
+    <author>
+      <name>Zhengyuan Shi</name>
+    </author>
+    <author>
+      <name>Changran Xu</name>
+    </author>
+    <author>
+      <name>Qiang Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.17629v1</id>
+    <title>Monolithic Graph Optimization and Co-Design for FPGA Vision Inference</title>
+    <updated>2026-12-10T20:22:13Z</updated>
+    <link href="https://arxiv.org/abs/2612.17629v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.17629v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fixed-instruction-set neural accelerators execute only the operators that their compilers support, and a loss of accuracy or speed after deployment can originate in the network graph, in its numerics, or in the host runtime. An end-to-end measurement combines these sources, so the loss is easily attributed to the wrong one. This paper describes a measurement-driven methodology that isolates the three sources in a fixed order. It first replaces unsupported activations, such as SiLU, with hardware-compatible alternatives and rewrites dynamic channel splits, such as the chunk operation of the C2f block, into function-preserving static branches. It then verifies that the exported network computes the trained function before quantization error is assessed, and finally evaluates host-side bottlenecks through staged runtime measurements. The use case is YOLOv8m on an FPGA-based deep-learning processing unit; generality is tested on YOLOv5su, from the same detector family, and on SSDLite320, from a different one. For YOLOv8m, these two graph changes collapse 149 compiler partitions into one accelerator subgraph with no host fallback. An FP32 equivalence check then identified a defect in the earlier graph export, before any quantization, so an accuracy collapse resembling a quantization failure cannot be attributed to quantization alone. After correction, features computed on the accelerator and evaluated with the same FP32 detection head reach 68.19% mAP@0.5 on a fixed 500-image COCO val2017 subset, 0.72 points below the matched FP32 reference. In a separate on-board benchmark, the same compiled model sustains 37.40 frames per second in a video pipeline whose timing ends before output readback, detection decoding, and non-maximum suppression. Across the three detectors, the same sequence leads to different, model-specific interventions.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T20:22:13Z</published>
+    <arxiv:comment>23 pages, 12 figures, 14 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Uygar Ege Kocakir</name>
+    </author>
+    <author>
+      <name>H. Fatih Ugurdag</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.08827v2</id>
+    <title>RLSR: Reinforcement Learning from Self Reward</title>
+    <updated>2025-08-06T23:51:16Z</updated>
+    <link href="https://arxiv.org/abs/2505.08827v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.08827v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models can generate solutions to complex problems, but training them with reinforcement learning typically requires verifiable rewards that are expensive to create and not possible for all domains. We demonstrate that LLMs can effectively self-improve through self-judging without reference solutions, leveraging the inherent asymmetry between generating and verifying solutions. Our experiments show that models can provide reliable reward signals without ground truth answers, enabling reinforcement learning in domains where verifiable rewards are impractical. By implementing self-judging across Countdown puzzles and integration problems, we achieve performance comparable to formal verification without ground truth solutions. Most notably, Qwen 2.5 7B DeepSeek Distilled trained with self-rewards qualifies for the prestigious MIT Integration Bee competition, performance through self-supervised improvement. When combined with synthetic question generation, we establish a complete self-improvement loop where models generate practice problems, solve them, and evaluate their own performance without any external validation. Our findings demonstrate that LLM judges can provide effective reward signals for training, unlocking reinforcement learning in countless domains previously limited by reward engineering challenges. This work represents a significant step toward autonomous AI systems that continuously improve through self-directed learning rather than human-guided training, potentially accelerating progress across domains where training data is scarce or evaluation is complex.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-12T23:51:04Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Toby Simonds</name>
+    </author>
+    <author>
+      <name>Kevin Lopez</name>
+    </author>
+    <author>
+      <name>Akira Yoshiyama</name>
+    </author>
+    <author>
+      <name>Dominique Garmier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.08938v2</id>
+    <title>Can We Formally Verify Neural PDE Surrogates? SMT Compilation of Small Fourier Neural Operators</title>
+    <updated>2026-05-27T14:29:52Z</updated>
+    <link href="https://arxiv.org/abs/2605.08938v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.08938v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fourier Neural Operators (FNOs) can greatly accelerate PDE simulation, but they are often used without formal guarantees that they preserve basic physical structure. We show that, once the trained weights and grid are fixed, the spectral convolution in an FNO is a linear map. As a result, the full forward pass is piecewise-linear and can be represented exactly in Z3's linear real arithmetic. We study two encodings. The exact encoding compiles the spectral convolution into a dense matrix multiplication, which is sound for both proofs and counterexamples. The lighter frozen encoding replaces the spectral path with a constant, making it faster but approximate. On 10 small FNO surrogates for 1D advection-diffusion-reaction (85 to 117 parameters, grids 8 to 32), the exact encoding gives 2 sound positivity proofs on linear (ReLU-free) models, 5 sound positivity counterexamples, and 10 sound mass-violation counterexamples; the remaining 3 positivity queries on ReLU models time out. For mass non-increase, Z3 finds worse counterexamples than both gradient-based falsification and Monte Carlo on 7 of 10 models. The frozen encoding scales to grid size 64 with sub-second positivity checks, but it no longer provides certificates for the original FNO. Overall, the results make the soundness--scalability tradeoff explicit and point to what is needed for formal verification of production-scale neural operators.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-09T13:16:24Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ali Baheri</name>
+    </author>
+    <author>
+      <name>Ignacio Laguna Peralta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.12443v5</id>
+    <title>From Legacy Fortran to Portable Kokkos: An Autonomous Agentic AI Workflow</title>
+    <updated>2026-10-28T03:39:23Z</updated>
+    <link href="https://arxiv.org/abs/2509.12443v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.12443v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Scientific applications still rely heavily on legacy Fortran codebases built for homogeneous, CPU-based systems. As High-Performance Computing (HPC) shifts toward GPU-accelerated architectures, many accelerators lack native Fortran bindings, creating a need to translate and optimize legacy code for portability. Kokkos offers performance portability through a single-source C++ abstraction, but manual porting from Fortran demands significant expertise and time. While large language models (LLMs) show promise in source-to-source code generation, their use in autonomous workflows for translating and optimizing parallel code is largely unexplored. This paper presents an agentic AI workflow in which specialized LLM agents collaborate to translate, validate, compile, run, test, debug, and optimize Fortran kernels into portable Kokkos C++ programs without human intervention, bounded by configurable retry and optimization thresholds. We evaluate the pipeline over five runs per configuration on an NVIDIA A100, characterizing its variability in success rates, token cost, and optimization behavior, on benchmark kernels including a real-world multi-file kernel from a production climate model. Proprietary models such as GPT-5 and o4-mini-high completed the full workflow most reliably, producing optimized code that exceeded the Fortran baselines for only a few U.S. dollars, whereas open-weights models such as gpt-oss-120b and Qwen3.5-397B-A17B handled simpler kernels but struggled with complex Kokkos abstractions such as parallel reductions and hierarchical parallelism. This work demonstrates, at the kernel level, the feasibility of agentic AI for Fortran-to-Kokkos transformation and, more broadly, for structured software-engineering tasks such as automated code modernization and refactoring.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-15T20:50:15Z</published>
+    <arxiv:comment>12 pages, 8 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Sparsh Gupta</name>
+    </author>
+    <author>
+      <name>Kamalavasan Kamalakkannan</name>
+    </author>
+    <author>
+      <name>Maxim Moraru</name>
+    </author>
+    <author>
+      <name>Galen Shipman</name>
+    </author>
+    <author>
+      <name>Patrick Diehl</name>
+    </author>
+    <arxiv:doi>10.1109/TSE.2026.3752617</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TSE.2026.3752617" title="doi"/>
+  </entry>
+</feed>

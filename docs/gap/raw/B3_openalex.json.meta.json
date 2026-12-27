@@ -1,0 +1,10 @@
+{
+ "query_id": "B3",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"RISC-V SRAM computing-in-memory processor\", \"filter\": \"publication_year:2024-2026\", \"per_page\": 50}",
+ "accessed_utc": "2026-12-14T16:17:05+00:00",
+ "error": "",
+ "raw_file": "B3_openalex.json",
+ "http_status": 200
+}

@@ -1,0 +1,10 @@
+{
+ "query_id": "D3",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"voltage underscaling neural network accelerator checksum error detection recovery\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:10:29+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "D3_s2.json"
+}

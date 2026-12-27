@@ -1,0 +1,10 @@
+{
+ "query_id": "E5",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"((all:requantization OR all:requantisation) AND (all:hardware OR all:accelerator)) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:15:15+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E5_arxiv.xml"
+}

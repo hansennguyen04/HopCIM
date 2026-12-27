@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/XtXQeRmTgO23EVII7pqKTP6f2Bw</id>
+  <title>arXiv Query: search_query=(all:"bit-flip" AND all:"neural network" AND (all:checksum OR all:detection) AND (all:accelerator OR all:memory) ) AND submittedDate:"201601010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-12-17T11:12:31Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22bit-flip%22+AND+(all:%22neural+network%22+AND+((all:checksum+OR+all:detection)+AND+(all:accelerator+OR+all:memory))))+AND+submittedDate:%22201601010000+TO+202612312359%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>14</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2411.08133v3</id>
+    <title>Impactful Bit-Flip Search on Full-precision Models</title>
+    <updated>2025-02-17T13:50:54Z</updated>
+    <link href="https://arxiv.org/abs/2411.08133v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.08133v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural networks have shown remarkable performance in various tasks, yet they remain susceptible to subtle changes in their input or model parameters. One particularly impactful vulnerability arises through the Bit-Flip Attack (BFA), where flipping a small number of critical bits in a model's parameters can severely degrade its performance. A common technique for inducing bit flips in DRAM is the Row-Hammer attack, which exploits frequent uncached memory accesses to alter data. Identifying susceptible bits can be achieved through exhaustive search or progressive layer-by-layer analysis, especially in quantized networks. In this work, we introduce Impactful Bit-Flip Search (IBS), a novel method for efficiently pinpointing and flipping critical bits in full-precision networks. Additionally, we propose a Weight-Stealth technique that strategically modifies the model's parameters in a way that maintains the float values within the original distribution, thereby bypassing simple range checks often used in tamper detection.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-12T19:24:42Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Nadav Benedek</name>
+    </author>
+    <author>
+      <name>Matan Levy</name>
+    </author>
+    <author>
+      <name>Mahmood Sharif</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.07934v1</id>
+    <title>One-bit Flip is All You Need: When Bit-flip Attack Meets Model Training</title>
+    <updated>2023-08-12T09:34:43Z</updated>
+    <link href="https://arxiv.org/abs/2308.07934v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.07934v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep neural networks (DNNs) are widely deployed on real-world devices. Concerns regarding their security have gained great attention from researchers. Recently, a new weight modification attack called bit flip attack (BFA) was proposed, which exploits memory fault inject techniques such as row hammer to attack quantized models in the deployment stage. With only a few bit flips, the target model can be rendered useless as a random guesser or even be implanted with malicious functionalities. In this work, we seek to further reduce the number of bit flips. We propose a training-assisted bit flip attack, in which the adversary is involved in the training stage to build a high-risk model to release. This high-risk model, obtained coupled with a corresponding malicious model, behaves normally and can escape various detection methods. The results on benchmark datasets show that an adversary can easily convert this high-risk but normal model to a malicious one on victim's side by \textbf{flipping only one critical bit} on average in the deployment stage. Moreover, our attack still poses a significant threat even when defenses are employed. The codes for reproducing main experiments are available at \url{https://github.com/jianshuod/TBA}.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-12T09:34:43Z</published>
+    <arxiv:comment>This work is accepted by the ICCV 2023. 14 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Jianshuo Dong</name>
+    </author>
+    <author>
+      <name>Han Qiu</name>
+    </author>
+    <author>
+      <name>Yiming Li</name>
+    </author>
+    <author>
+      <name>Tianwei Zhang</name>
+    </author>
+    <author>
+      <name>Yuanjie Li</name>
+    </author>
+    <author>
+      <name>Zeqi Lai</name>
+    </author>
+    <author>
+      <name>Chao Zhang</name>
+    </author>
+    <author>
+      <name>Shu-Tao Xia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.08739v2</id>
+    <title>BARE-AI: Bit-Flip Attack Resilience in AI Hardware through Built-in Performance Monitors</title>
+    <updated>2026-10-07T03:33:30Z</updated>
+    <link href="https://arxiv.org/abs/2610.08739v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.08739v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep Neural Networks (DNNs) are integral to many safety critical systems, yet they remain highly vulnerable to bit-flip attacks (BFAs), where a few memory level perturbations can drastically degrade accuracy. Existing defenses incur significant hardware overhead, depend on retraining, or fail against targeted flips. We propose BARE-AI, a runtime framework that detects, localizes, and mitigates BFAs during inference. BARE-AI introduces AI Performance Counters (APCs), lightweight hardware monitors in the accelerator datapath that capture per-layer activation statistics such as sparsity, entropy, kurtosis, and spectral shift. These are analyzed by the Predictive Unit for Layer Security Evaluation (PULSE), a compact detector trained offline as an ensemble of classifiers and realized on-chip as a small neural engine. For explainability and recovery, BARE-AI introduces an Activation Shift Index (ASI) for layer level fault localization and a z-score based repair that resets anomalous weights toward clean layer statistics. Across CNNs, Vision Transformers, and Large Language Models under random, targeted, adaptive, and magnitude based BFAs, BARE-AI achieves up to 98% detection accuracy on vision models and 74% to 95% on language models, restores near clean accuracy for CNNs and ViTs, and provides partial recovery for LLMs. Synthesized at 28nm, the monitoring infrastructure incurs under 3% energy, under 4% area, and about 10% latency overhead, with a configurable operating point that reduces latency overhead to about 6%. Unlike error correcting codes, whose redundancy grows with the number of tolerated flips, BARE-AI's overhead remains constant regardless of attack strength, making it attractive for resource constrained, safety critical edge applications such as autonomous systems, energy, and healthcare.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-06T17:38:24Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Habibur Rahaman</name>
+    </author>
+    <author>
+      <name>Swastik Bhattacharya</name>
+    </author>
+    <author>
+      <name>Sanjay Das</name>
+    </author>
+    <author>
+      <name>Kanad Basu</name>
+    </author>
+    <author>
+      <name>Swarup Bhunia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.01932v1</id>
+    <title>HASHTAG: Hash Signatures for Online Detection of Fault-Injection Attacks on Deep Neural Networks</title>
+    <updated>2021-11-02T22:47:24Z</updated>
+    <link href="https://arxiv.org/abs/2111.01932v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.01932v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose HASHTAG, the first framework that enables high-accuracy detection of fault-injection attacks on Deep Neural Networks (DNNs) with provable bounds on detection performance. Recent literature in fault-injection attacks shows the severe DNN accuracy degradation caused by bit flips. In this scenario, the attacker changes a few weight bits during DNN execution by tampering with the program's DRAM memory. To detect runtime bit flips, HASHTAG extracts a unique signature from the benign DNN prior to deployment. The signature is later used to validate the integrity of the DNN and verify the inference output on the fly. We propose a novel sensitivity analysis scheme that accurately identifies the most vulnerable DNN layers to the fault-injection attack. The DNN signature is then constructed by encoding the underlying weights in the vulnerable layers using a low-collision hash function. When the DNN is deployed, new hashes are extracted from the target layers during inference and compared against the ground-truth signatures. HASHTAG incorporates a lightweight methodology that ensures a low-overhead and real-time fault detection on embedded platforms. Extensive evaluations with the state-of-the-art bit-flip attack on various DNNs demonstrate the competitive advantage of HASHTAG in terms of both attack detection and execution overhead.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-02T22:47:24Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Mojan Javaheripi</name>
+    </author>
+    <author>
+      <name>Farinaz Koushanfar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.08254v1</id>
+    <title>RADAR: Run-time Adversarial Weight Attack Detection and Accuracy Recovery</title>
+    <updated>2021-01-20T18:55:51Z</updated>
+    <link href="https://arxiv.org/abs/2101.08254v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.08254v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Adversarial attacks on Neural Network weights, such as the progressive bit-flip attack (PBFA), can cause a catastrophic degradation in accuracy by flipping a very small number of bits. Furthermore, PBFA can be conducted at run time on the weights stored in DRAM main memory. In this work, we propose RADAR, a Run-time adversarial weight Attack Detection and Accuracy Recovery scheme to protect DNN weights against PBFA. We organize weights that are interspersed in a layer into groups and employ a checksum-based algorithm on weights to derive a 2-bit signature for each group. At run time, the 2-bit signature is computed and compared with the securely stored golden signature to detect the bit-flip attacks in a group. After successful detection, we zero out all the weights in a group to mitigate the accuracy drop caused by malicious bit-flips. The proposed scheme is embedded in the inference computation stage. For the ResNet-18 ImageNet model, our method can detect 9.6 bit-flips out of 10 on average. For this model, the proposed accuracy recovery scheme can restore the accuracy from below 1% caused by 10 bit flips to above 69%. The proposed method has extremely low time and storage overhead. System-level simulation on gem5 shows that RADAR only adds &lt;1% to the inference time, making this scheme highly suitable for run-time attack detection and mitigation.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-20T18:55:51Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Jingtao Li</name>
+    </author>
+    <author>
+      <name>Adnan Siraj Rakin</name>
+    </author>
+    <author>
+      <name>Zhezhi He</name>
+    </author>
+    <author>
+      <name>Deliang Fan</name>
+    </author>
+    <author>
+      <name>Chaitali Chakrabarti</name>
+    </author>
+    <arxiv:doi>10.23919/DATE51398.2021.9474113</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.23919/DATE51398.2021.9474113" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.03816v1</id>
+    <title>Zero Memory Overhead Approach for Protecting Vision Transformer Parameters</title>
+    <updated>2025-07-04T21:32:24Z</updated>
+    <link href="https://arxiv.org/abs/2507.03816v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.03816v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision Transformers (ViTs) have demonstrated superior performance over Convolutional Neural Networks (CNNs) in various vision-related tasks such as classification, object detection, and segmentation due to their use of self-attention mechanisms. As ViTs become more popular in safety-critical applications like autonomous driving, ensuring their correct functionality becomes essential, especially in the presence of bit-flip faults in their parameters stored in memory. In this paper, a fault tolerance technique is introduced to protect ViT parameters against bit-flip faults with zero memory overhead. Since the least significant bits of parameters are not critical for model accuracy, replacing the LSB with a parity bit provides an error detection mechanism without imposing any overhead on the model. When faults are detected, affected parameters are masked by zeroing out, as most parameters in ViT models are near zero, effectively preventing accuracy degradation. This approach enhances reliability across ViT models, improving the robustness of parameters to bit-flips by up to three orders of magnitude, making it an effective zero-overhead solution for fault tolerance in critical applications.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-04T21:32:24Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Fereshteh Baradaran</name>
+    </author>
+    <author>
+      <name>Mohsen Raji</name>
+    </author>
+    <author>
+      <name>Azadeh Baradaran</name>
+    </author>
+    <author>
+      <name>Arezoo Baradaran</name>
+    </author>
+    <author>
+      <name>Reihaneh Akbarifard</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.27621v1</id>
+    <title>A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals</title>
+    <updated>2026-10-20T04:38:23Z</updated>
+    <link href="https://arxiv.org/abs/2610.27621v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.27621v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning (DL) models are increasingly being deployed into radiation-challenging environments in spacecraft, particle accelerators, and, soon, space-based data centers. Instantiated as a learned orchestration of numbers stored in persistent memory, models are susceptible to continual degradation as high-energy particles corrupt data. At inference time, new data passed through the network fundamentally break the off-line assumptions and guarantees of a static model determined during training. To preserve the quality and efficacy of the models, fault tolerance against bit flips is a clear objective. In this work we developed a runtime method for repairing the quantized weights of neural networks (NNs) after bit flips on commodity, commercial off-the-shelf (COTS) hardware, without storing extra replicas. Our work extends the well-established Fault-Aware Training (FAT) paradigm by adding an alignment penalty to concentrate undamaged activations and weights into a low-rank subspace, and we then reconstruct flagged corrupted coordinates from the uncorrupted survivors. We call this method {\it Projection Healing} and apply it to six regression benchmarks on quantized NNs. Holding a FAT checkpoint fixed and toggling only the runtime heal gives a further ${\sim}23\%$ reduction in the native-unit excess integral. Across those datasets the method extends the operational scrub interval by a median of $2.04\times$ at a $+5\%$ RMSE degradation and $1.96\times$ at $+50\%$, compared with $1.62\times$ and $1.07\times$ for classical Single Error Correction, Double Error Detection (SECDED). This introduces a new path towards designing resilient data-driven models, complementing established hardware redundancy, ECC, and FAT-based techniques.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T04:38:23Z</published>
+    <arxiv:comment>22 pages, 4 figures, 11 tables</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Peter Xiangyuan Ma</name>
+    </author>
+    <author>
+      <name>Joshua S. Bloom</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39768v1</id>
+    <title>Security Properties of Neural Networks as Decision Problems</title>
+    <updated>2026-09-30T13:58:46Z</updated>
+    <link href="https://arxiv.org/abs/2609.39768v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39768v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Certifying a deployed neural network raises decision problems that the verification literature has not classified: whether the model carries a backdoor planted in its training data, whether a fault in its stored parameters can drive it into an unsafe state, whether its output leaks a private part of its input. We formalise eight such problems and classify what we can.
+  The organising observation is a logical one. The function computed by a piecewise linear network, together with all its node values, is definable by a quantifier-free formula of real addition of size linear in the network, so a property of the network is a quantifier-alternation sentence, which Sontag's 1985 theorem places in the polynomial hierarchy at the level of its prefix. Membership results are thus corollaries, and the argument makes plain what they need: that the quantified objects are inputs rather than the network's own parameters.
+  Non-interference, monotonicity and counterfactual fairness have exactly the complexity of network equivalence and of interval verification, all co-NP- complete over ReLU. Detection of backdoor triggers from a quantised alphabet is Sigma_2^P-complete, one level above robustness certification, so it does not reduce to polynomially many robustness queries unless the hierarchy collapses. Inversion resistance is co-NP-complete for every l_p metric, p a fixed positive integer. Quantifying over parameters instead of inputs - the fault model of bit-flip attacks, radiation upsets and analog accelerators - makes verification exists-R-complete already for networks of identity nodes, for which every previously studied problem is in P, and it stays so when each parameter is confined to a box of inverse-polynomial width; the corresponding safety question is forall-R-complete for ReLU.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T13:58:46Z</published>
+    <arxiv:comment>26 pages, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Adrian Wurm</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.03225v1</id>
+    <title>Hardware faults that matter: Understanding and Estimating the safety impact of hardware faults on object detection DNNs</title>
+    <updated>2022-09-07T15:27:09Z</updated>
+    <link href="https://arxiv.org/abs/2209.03225v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.03225v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Object detection neural network models need to perform reliably in highly dynamic and safety-critical environments like automated driving or robotics. Therefore, it is paramount to verify the robustness of the detection under unexpected hardware faults like soft errors that can impact a systems perception module. Standard metrics based on average precision produce model vulnerability estimates at the object level rather than at an image level. As we show in this paper, this does not provide an intuitive or representative indicator of the safety-related impact of silent data corruption caused by bit flips in the underlying memory but can lead to an over- or underestimation of typical fault-induced hazards. With an eye towards safety-related real-time applications, we propose a new metric IVMOD (Image-wise Vulnerability Metric for Object Detection) to quantify vulnerability based on an incorrect image-wise object detection due to false positive (FPs) or false negative (FNs) objects, combined with a severity analysis. The evaluation of several representative object detection models shows that even a single bit flip can lead to a severe silent data corruption event with potentially critical safety implications, with e.g., up to (much greater than) 100 FPs generated, or up to approx. 90% of true positives (TPs) are lost in an image. Furthermore, with a single stuck-at-1 fault, an entire sequence of images can be affected, causing temporally persistent ghost detections that can be mistaken for actual objects (covering up to approx. 83% of the image). Furthermore, actual objects in the scene are continuously missed (up to approx. 64% of TPs are lost). Our work establishes a detailed understanding of the safety-related vulnerability of such critical workloads against hardware faults.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-07T15:27:09Z</published>
+    <arxiv:comment>15 pages, accepted in safecomp22 conference</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Syed Qutub</name>
+    </author>
+    <author>
+      <name>Florian Geissler</name>
+    </author>
+    <author>
+      <name>Yang Peng</name>
+    </author>
+    <author>
+      <name>Ralf Grafe</name>
+    </author>
+    <author>
+      <name>Michael Paulitsch</name>
+    </author>
+    <author>
+      <name>Gereon Hinz</name>
+    </author>
+    <author>
+      <name>Alois Knoll</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-031-14835-4_20</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-031-14835-4_20" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.06591v2</id>
+    <title>NAPER: Fault Protection for Real-Time Resource-Constrained Deep Neural Networks</title>
+    <updated>2025-08-27T16:07:17Z</updated>
+    <link href="https://arxiv.org/abs/2504.06591v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.06591v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fault tolerance in Deep Neural Networks (DNNs) deployed on resource-constrained systems presents unique challenges for high-accuracy applications with strict timing requirements. Memory bit-flips can severely degrade DNN accuracy, while traditional protection approaches like Triple Modular Redundancy (TMR) often sacrifice accuracy to maintain reliability, creating a three-way dilemma between reliability, accuracy, and timeliness. We introduce NAPER, a novel protection approach that addresses this challenge through ensemble learning. Unlike conventional redundancy methods, NAPER employs heterogeneous model redundancy, where diverse models collectively achieve higher accuracy than any individual model. This is complemented by an efficient fault detection mechanism and a real-time scheduler that prioritizes meeting deadlines by intelligently scheduling recovery operations without interrupting inference. Our evaluations demonstrate NAPER's superiority: 40% faster inference in both normal and fault conditions, maintained accuracy 4.2% higher than TMR-based strategies, and guaranteed uninterrupted operation even during fault recovery. NAPER effectively balances the competing demands of accuracy, reliability, and timeliness in real-time DNN applications</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-09T05:37:54Z</published>
+    <arxiv:comment>This work has been accepted for publication in IEEE IOLTS 2025. The final published version available via IEEE Xplore</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>"NAPER: Fault Protection for Real-Time Resource-Constrained Deep Neural Networks," 2025 IEEE 31st International Symposium on On-Line Testing and Robust System Design (IOLTS), Ischia, Italy, 2025, pp. 1-8</arxiv:journal_ref>
+    <author>
+      <name>Rian Adam Rajagede</name>
+    </author>
+    <author>
+      <name>Muhammad Husni Santriaji</name>
+    </author>
+    <author>
+      <name>Muhammad Arya Fikriansyah</name>
+    </author>
+    <author>
+      <name>Hilal Hudan Nuha</name>
+    </author>
+    <author>
+      <name>Yanjie Fu</name>
+    </author>
+    <author>
+      <name>Yan Solihin</name>
+    </author>
+    <arxiv:doi>10.1109/IOLTS65288.2025.11116827</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/IOLTS65288.2025.11116827" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.07855v3</id>
+    <title>Machine-learning-assisted correction of correlated qubit errors in a topological code</title>
+    <updated>2018-01-17T16:21:26Z</updated>
+    <link href="https://arxiv.org/abs/1705.07855v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.07855v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A fault-tolerant quantum computation requires an efficient means to detect and correct errors that accumulate in encoded quantum information. In the context of machine learning, neural networks are a promising new approach to quantum error correction. Here we show that a recurrent neural network can be trained, using only experimentally accessible data, to detect errors in a widely used topological code, the surface code, with a performance above that of the established minimum-weight perfect matching (or blossom) decoder. The performance gain is achieved because the neural network decoder can detect correlations between bit-flip (X) and phase-flip (Z) errors. The machine learning algorithm adapts to the physical system, hence no noise model is needed. The long short-term memory layers of the recurrent neural network maintain their performance over a large number of quantum error correction cycles, making it a practical decoder for forthcoming experimental realizations of the surface code.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-22T17:00:38Z</published>
+    <arxiv:comment>10 pages, 5 figures; V3: version accepted by Quantum</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 2, 48 (2018)</arxiv:journal_ref>
+    <author>
+      <name>P. Baireuther</name>
+    </author>
+    <author>
+      <name>T. E. O'Brien</name>
+    </author>
+    <author>
+      <name>B. Tarasinski</name>
+    </author>
+    <author>
+      <name>C. W. J. Beenakker</name>
+    </author>
+    <arxiv:doi>10.22331/q-2018-01-29-48</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2018-01-29-48" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.06380v1</id>
+    <title>Secure and Storage-Efficient Deep Learning Models for Edge AI Using Automatic Weight Generation</title>
+    <updated>2025-07-08T20:33:02Z</updated>
+    <link href="https://arxiv.org/abs/2507.06380v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.06380v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Complex neural networks require substantial memory to store a large number of synaptic weights. This work introduces WINGs (Automatic Weight Generator for Secure and Storage-Efficient Deep Learning Models), a novel framework that dynamically generates layer weights in a fully connected neural network (FC) and compresses the weights in convolutional neural networks (CNNs) during inference, significantly reducing memory requirements without sacrificing accuracy. WINGs framework uses principal component analysis (PCA) for dimensionality reduction and lightweight support vector regression (SVR) models to predict layer weights in the FC networks, removing the need for storing full-weight matrices and achieving substantial memory savings. It also preferentially compresses the weights in low-sensitivity layers of CNNs using PCA and SVR with sensitivity analysis. The sensitivity-aware design also offers an added level of security, as any bit-flip attack with weights in compressed layers has an amplified and readily detectable effect on accuracy. WINGs achieves 53x compression for the FC layers and 28x for AlexNet with MNIST dataset, and 18x for Alexnet with CIFAR-10 dataset with 1-2% accuracy loss. This significant reduction in memory results in higher throughput and lower energy for DNN inference, making it attractive for resource-constrained edge applications.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-08T20:33:02Z</published>
+    <arxiv:comment>7 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Habibur Rahaman</name>
+    </author>
+    <author>
+      <name>Atri Chatterjee</name>
+    </author>
+    <author>
+      <name>Swarup Bhunia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.12347v1</id>
+    <title>An ECC-based Fault Tolerance Approach for DNNs</title>
+    <updated>2025-08-17T12:36:41Z</updated>
+    <link href="https://arxiv.org/abs/2508.12347v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.12347v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep Neural Network (DNN) has achieve great success in solving a wide range of machine learning problems. Recently, they have been deployed in datacenters (potentially for business-critical or industrial applications) and safety-critical systems such as self-driving cars. So, their correct functionality in the presence of potential bit-flip errors on DNN parameters stored in memories plays the key role in their applicability in safety-critical applications. In this paper, a fault tolerance approach based on Error Correcting Codes (ECC), called SPW, is proposed to ensure the correct functionality of DNNs in the presence of bit-flip faults. In the proposed approach, error occurrence is detected by the stored ECC and then, it is correct in case of a single-bit error or the weight is completely set to zero (i.e. masked) otherwise. A statistical fault injection campaign is proposed and utilized to investigate the efficacy of the proposed approach. The experimental results show that the accuracy of the DNN increases by more than 300% in the presence with Bit Error Rate of 10^(-1) in comparison to the case where ECC technique is applied, in expense of just 47.5% area overhead.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-17T12:36:41Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Mohsen Raji</name>
+    </author>
+    <author>
+      <name>Mohammad Zaree</name>
+    </author>
+    <author>
+      <name>Kimia Soroush</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.04563v1</id>
+    <title>RangeGuard: Efficient, Bounded Approximate Error Correction for Reliable DNNs</title>
+    <updated>2026-05-06T07:05:30Z</updated>
+    <link href="https://arxiv.org/abs/2605.04563v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.04563v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As DRAM scales in density and adopts 3D integration, raw fault rates increase and multi-bit errors are no longer rare. Such errors can severely impact Deep Neural Networks (DNNs): although DNNs tolerate small numerical perturbations, random bit flips can create extreme outliers that propagate and sharply degrade accuracy. Large Language Models (LLMs) are particularly vulnerable because attention, residual, and normalization layers can amplify and preserve a single corrupted activation across many layers, destabilizing inference.
+  This paper introduces RangeGuard, a metadata-centric error-correcting framework that provides strong reliability and high efficiency based on bounded approximate correction. Instead of protecting raw bits, RangeGuard encodes compact Range Identifiers (RIDs) that capture the numerical range of each value. These compact metadata enable efficient use of limited redundancy and concentrate protection on range changes, which indicate harmful semantic deviations, while ignoring benign intra-range variations. Upon detecting a range change, RangeGuard restores the correct range and substitutes a representative value, ensuring that error magnitudes are bounded within the range. Based on RIDs, RangeGuard can tolerate 64+ flipped bits using only 16 bits of parity available in GPU memories without a noticeable accuracy loss. By introducing semantic range protection, RangeGuard enables reliable DNN execution even under frequent memory errors and tight redundancy budgets.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-06T07:05:30Z</published>
+    <arxiv:comment>16 pages, 9 figures. Accepted to the 53rd Annual IEEE/ACM International Symposium on Computer Architecture (ISCA 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Hanum Ko</name>
+    </author>
+    <author>
+      <name>Sangheum Yeon</name>
+    </author>
+    <author>
+      <name>Jong Hwan Ko</name>
+    </author>
+    <author>
+      <name>Jungrae Kim</name>
+    </author>
+  </entry>
+</feed>

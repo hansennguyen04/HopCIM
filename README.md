@@ -5,7 +5,8 @@ compute-in-memory (CIM) engine that runs MLPerf Tiny's published int8 DS-CNN, un
 MFCC front-end, the layer sequencer and the live microphone path in hardware, so the CPU sleeps between decisions.
 FPGA prototype on a Digilent Nexys A7-100T. The default design is **S+DWU** (the baseline S with the digital depthwise
 unit); **S** is kept as the comparison baseline (`docs/DESIGNS.md`). Status, questions and plan:
-`docs/HOPCIM_PROPOSAL.md`; results: `docs/EVALUATION.md`; all documents: `docs/README.md`.
+`docs/HOPCIM_PROPOSAL.md`; results: `docs/EVALUATION.md`; all documents: `docs/README.md`. Backup and reproduction map
+(what is on GitHub, what is not and why, tools, datasets): `docs/BACKUP.md`.
 
 ## Layout
 

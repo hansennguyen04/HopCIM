@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/lZHaFYgM+1HdH9xp8lGMX3//ZOM</id>
+  <title>arXiv Query: search_query=(all:"compute-in-memory" AND all:"keyword spotting") AND submittedDate:"202401010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-14T16:15:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22compute-in-memory%22+AND+all:%22keyword+spotting%22)+AND+submittedDate:%22202401010000+TO+202612312359%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35005v1</id>
+    <title>Sub-Model Short-Term Memory Convolutions for Keyword Spotting Systems on Device</title>
+    <updated>2026-09-28T12:07:26Z</updated>
+    <link href="https://arxiv.org/abs/2609.35005v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35005v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Keyword Spotting (KWS) is becoming increasingly important as voice-controlled devices grow more widespread. While voice interaction with smartphones and smart TVs is already common, deploying KWS on heavily resource-constrained edge devices such as wearables remains challenging. These systems must meet high accuracy requirements while operating under strict constraints on computational power, memory footprint, and real-time latency. In this work, we present an application of the STMC (Short-Term Memory Convolutions) framework to adapt a modular CNN model for online, LSTM-like inference. Our approach reduces power consumption and redundant computations while maintaining the stability and simplicity of training CNNs. We achieve up to 82% and 46% MCPS reduction compared to equivalently frequent standard CNN execution and vanilla STMC, respectively. The best configuration achieves 93.8% accuracy on the 11-class Google Speech Commands task and 97.1% on the same task with zero-padded data.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T12:07:26Z</published>
+    <arxiv:comment>Interspeech 2026, 5 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SD"/>
+    <arxiv:journal_ref>Proc. Interspeech 2026, 4077-4081</arxiv:journal_ref>
+    <author>
+      <name>Paweł Warlewski</name>
+    </author>
+    <author>
+      <name>Artur Czeczko</name>
+    </author>
+    <author>
+      <name>Artur Szumaczuk</name>
+    </author>
+    <author>
+      <name>Grzegorz Stefański</name>
+    </author>
+    <author>
+      <name>Szymon Klimaszewski</name>
+    </author>
+    <arxiv:doi>10.21437/Interspeech.2026-1343</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21437/Interspeech.2026-1343" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.02469v1</id>
+    <title>Efficient Continual Learning in Keyword Spotting using Binary Neural Networks</title>
+    <updated>2025-05-05T08:54:19Z</updated>
+    <link href="https://arxiv.org/abs/2505.02469v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.02469v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Keyword spotting (KWS) is an essential function that enables interaction with ubiquitous smart devices. However, in resource-limited devices, KWS models are often static and can thus not adapt to new scenarios, such as added keywords. To overcome this problem, we propose a Continual Learning (CL) approach for KWS built on Binary Neural Networks (BNNs). The framework leverages the reduced computation and memory requirements of BNNs while incorporating techniques that enable the seamless integration of new keywords over time. This study evaluates seven CL techniques on a 16-class use case, reporting an accuracy exceeding 95% for a single additional keyword and up to 86% for four additional classes. Sensitivity to the amount of training samples in the CL phase, and differences in computational complexities are being evaluated. These evaluations demonstrate that batch-based algorithms are more sensitive to the CL dataset size, and that differences between the computational complexities are insignificant. These findings highlight the potential of developing an effective and computationally efficient technique for continuously integrating new keywords in KWS applications that is compatible with resource-constrained devices.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-05T08:54:19Z</published>
+    <arxiv:comment>Accepted for publication on "2025 IEEE Sensors Applications Symposium"</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>2025 IEEE Sensors Applications Symposium (SAS)</arxiv:journal_ref>
+    <author>
+      <name>Quynh Nguyen-Phuong Vu</name>
+    </author>
+    <author>
+      <name>Luciano Sebastian Martinez-Rau</name>
+    </author>
+    <author>
+      <name>Yuxuan Zhang</name>
+    </author>
+    <author>
+      <name>Nho-Duc Tran</name>
+    </author>
+    <author>
+      <name>Bengt Oelmann</name>
+    </author>
+    <author>
+      <name>Michele Magno</name>
+    </author>
+    <author>
+      <name>Sebastian Bader</name>
+    </author>
+    <arxiv:doi>10.1109/SAS65169.2025.11105106</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/SAS65169.2025.11105106" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.09570v1</id>
+    <title>End-to-End Keyword Spotting on FPGA Using Graph Neural Networks with a Neuromorphic Auditory Sensor</title>
+    <updated>2026-05-10T14:31:01Z</updated>
+    <link href="https://arxiv.org/abs/2605.09570v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.09570v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the rapid growth of mobile robotics and embedded intelligence, there is an increasing demand for efficient on-device data processing on edge platforms. A promising research direction is the use of neuromorphic sensors inspired by human sensory systems, which generate sparse, event-based data encoding changes in the environment. In this work, we present the first end-to-end FPGA implementation of a keyword spotting system that integrates a Neuromorphic Auditory Sensor (NAS) and a graph neural network (GNN) on a single FPGA device, enabling real-time processing of raw audio data. The proposed architecture eliminates conventional signal preprocessing and operates directly on event-based audio streams. Leveraging a compute-near-memory network architecture, the system achieves efficient inference with low latency and low power consumption. Experimental results demonstrate an accuracy of 87.43% after quantization on the Google Speech Commands v2 dataset processed through the neuromorphic sensor, with end-to-end latency below 35 us and average power consumption of 1.12 W. The processed datasets, software models, and hardware modules are available at https://github.com/vision-agh/NAS-GNN-KWS.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-10T14:31:01Z</published>
+    <arxiv:comment>Accepted for the ARC 2026 conference</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>ARC 2026. Lecture Notes in Computer Science, vol 16514. Springer, Cham</arxiv:journal_ref>
+    <author>
+      <name>Wiktor Matykiewicz</name>
+    </author>
+    <author>
+      <name>Piotr Wzorek</name>
+    </author>
+    <author>
+      <name>Kamil Jeziorek</name>
+    </author>
+    <author>
+      <name>Tomás Muñoz</name>
+    </author>
+    <author>
+      <name>Antonio Rios-Navarro</name>
+    </author>
+    <author>
+      <name>Angel Jiménez-Fernández</name>
+    </author>
+    <author>
+      <name>Tomasz Kryjak</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-032-29365-7_8</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-032-29365-7_8" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.06362v1</id>
+    <title>A 33.6-136.2 TOPS/W Nonlinear Analog Computing-In-Memory Macro for Multi-bit LSTM Accelerator in 65 nm CMOS</title>
+    <updated>2025-12-06T09:33:15Z</updated>
+    <link href="https://arxiv.org/abs/2512.06362v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.06362v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The energy efficiency of analog computing-in-memory (ACIM) accelerator for recurrent neural networks, particularly long short-term memory (LSTM) network, is limited by the high proportion of nonlinear (NL) operations typically executed digitally. To address this, we propose an LSTM accelerator incorporating an ACIM macro with reconfigurable (1-5 bit) nonlinear in-memory (NLIM) analog-to-digital converter (ADC) to compute NL activations directly in the analog domain using: 1) a dual 9T bitcell with decoupled read/write paths for signed inputs and ternary weight operations; 2) a read-word-line underdrive Cascode (RUDC) technique achieving 2.8X higher read-bitline dynamic range than single-transistor designs (1.4X better over conventional Cascode structure with 7X lower current variation); 3) a dual-supply 6T-SRAM array for efficient multi-bit weight operations and reducing both bitcell count (7.8X) and latency (4X) for 5-bit weight operations. We experimentally demonstrate 5-bit NLIM ADC for approximating NL activations in LSTM cells, achieving average error &lt;1 LSB. Simulation confirms the robustness of NLIM ADC against temperature variations thanks to the replica bias strategy. Our design achieves 92.0% on-chip inference accuracy for a 12-class keyword-spotting task while demonstrating 2.2X higher system-level normalized energy efficiency and 1.6X better normalized area efficiency than state-of-the-art works. The results combine physical measurements of a macro unit-accounting for the majority of LSTM operations (99% linear and 80% nonlinear operations)-with simulations of the remaining components, including additional LSTM and fully connected layers.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-06T09:33:15Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Junyi Yang</name>
+    </author>
+    <author>
+      <name>Xinyu Luo</name>
+    </author>
+    <author>
+      <name>Ye Ke</name>
+    </author>
+    <author>
+      <name>Zheng Wang</name>
+    </author>
+    <author>
+      <name>Hongyang Shang</name>
+    </author>
+    <author>
+      <name>Shuai Dong</name>
+    </author>
+    <author>
+      <name>Zhengnan Fu</name>
+    </author>
+    <author>
+      <name>Xiaofeng Yang</name>
+    </author>
+    <author>
+      <name>Hongjie Liu</name>
+    </author>
+    <author>
+      <name>Arindam Basu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00319v1</id>
+    <title>A PVT-Resilient Subthreshold SRAM-Based In-Memory Computing Accelerator with In-Situ Regulation for Energy-Efficient Spiking Neural Networks</title>
+    <updated>2026-05-01T00:59:28Z</updated>
+    <link href="https://arxiv.org/abs/2605.00319v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00319v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a PVT-resilient, subthreshold SRAM-based computing-in-memory (CIM) macro tailored for energy-efficient spiking neural networks (SNNs). The macro integrates in-situ current sensors and distributed voltage regulators to enable robust large-scale (1024 wordlines, 1304 bitlines and 128 shared neuron cells) subthreshold current-mode CIM, mitigating energy overheads and process-voltage-temperature (PVT) sensitivity. The neuron cells adopt a programmable, memory cell-based firing threshold to enhance neuron robustness against PVT variations. The architecture uses a stride-tick batching schedule to significantly reduce buffer overhead with enhanced input data reuse. Exploiting the high sparsity of SNNs, the proposed system demonstrates significant improvements in energy efficiency and variation tolerance. Fabricated in 28-nm CMOS, the prototype attains 93.64\% accuracy on keyword spotting, delivers up to 1181.42 TOPS/W, and achieves 7.24 TOPS/mm^2, demonstrating a viable and efficient solution for high-performance edge SNN processing.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-01T00:59:28Z</published>
+    <arxiv:comment>accepted in IEEE Transactions on Circuits and Systems I: Regular Papers</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Shih-Hang Kao</name>
+    </author>
+    <author>
+      <name>Yang-Chan Hung</name>
+    </author>
+    <author>
+      <name>I-Wen Wang</name>
+    </author>
+    <author>
+      <name>Bing-Han Liu</name>
+    </author>
+    <author>
+      <name>Yu-Chia Chen</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Shyh-Jye Jou</name>
+    </author>
+    <author>
+      <name>Chien-Nan Liu</name>
+    </author>
+    <author>
+      <name>Hung-Ming Chen</name>
+    </author>
+    <author>
+      <name>Wei-Zen Chen</name>
+    </author>
+    <arxiv:doi>10.1109/TCSI.2026.3685722</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCSI.2026.3685722" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.22072v1</id>
+    <title>CIMR-V: An End-to-End SRAM-based CIM Accelerator with RISC-V for AI Edge Device</title>
+    <updated>2025-03-28T01:28:40Z</updated>
+    <link href="https://arxiv.org/abs/2503.22072v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.22072v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing-in-memory (CIM) is renowned in deep learning due to its high energy efficiency resulting from highly parallel computing with minimal data movement. However, current SRAM-based CIM designs suffer from long latency for loading weight or feature maps from DRAM for large AI models. Moreover, previous SRAM-based CIM architectures lack end-to-end model inference. To address these issues, this paper proposes CIMR-V, an end-to-end CIM accelerator with RISC-V that incorporates CIM layer fusion, convolution/max pooling pipeline, and weight fusion, resulting in an 85.14\% reduction in latency for the keyword spotting model. Furthermore, the proposed CIM-type instructions facilitate end-to-end AI model inference and full stack flow, effectively synergizing the high energy efficiency of CIM and the high programmability of RISC-V. Implemented using TSMC 28nm technology, the proposed design achieves an energy efficiency of 3707.84 TOPS/W and 26.21 TOPS at 50 MHz.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-28T01:28:40Z</published>
+    <arxiv:comment>published in IEEE International Symposium on Circuits and Systems (IEEE ISCAS 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yan-Cheng Guo and</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Chih-Sheng Lin</name>
+    </author>
+    <author>
+      <name>Bo-Cheng Chiou</name>
+    </author>
+    <author>
+      <name>Chih-Ming Lai</name>
+    </author>
+    <author>
+      <name>Shyh-Shyuan Sheu</name>
+    </author>
+    <author>
+      <name>Wei-Chung Lo</name>
+    </author>
+    <author>
+      <name>Shih-Chieh Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.13053v2</id>
+    <title>Traces Propagation: Memory-Efficient and Scalable Forward-Only Learning in Spiking Neural Networks</title>
+    <updated>2025-10-17T12:31:33Z</updated>
+    <link href="https://arxiv.org/abs/2509.13053v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.13053v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spiking Neural Networks (SNNs) provide an efficient framework for processing dynamic spatio-temporal signals and for investigating the learning principles underlying biological neural systems. A key challenge in training SNNs is to solve both spatial and temporal credit assignment. The dominant approach for training SNNs is Backpropagation Through Time (BPTT) with surrogate gradients. However, BPTT is in stark contrast with the spatial and temporal locality observed in biological neural systems and leads to high computational and memory demands, limiting efficient training strategies and on-device learning. Although existing local learning rules achieve local temporal credit assignment by leveraging eligibility traces, they fail to address the spatial credit assignment without resorting to auxiliary layer-wise matrices, which increase memory overhead and hinder scalability, especially on embedded devices. In this work, we propose Traces Propagation (TP), a forward-only, memory-efficient, scalable, and fully local learning rule that combines eligibility traces with a layer-wise contrastive loss without requiring auxiliary layer-wise matrices. TP outperforms other fully local learning rules on NMNIST and SHD datasets. On more complex datasets such as DVS-GESTURE and DVS-CIFAR10, TP showcases competitive performance and scales effectively to deeper SNN architectures such as VGG-9, while providing favorable memory scaling compared to prior fully local scalable rules, for datasets with a significant number of classes. Finally, we show that TP is well suited for practical fine-tuning tasks, such as keyword spotting on the Google Speech Commands dataset, thus paving the way for efficient learning at the edge.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-16T13:11:52Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Lorenzo Pes</name>
+    </author>
+    <author>
+      <name>Bojian Yin</name>
+    </author>
+    <author>
+      <name>Sander Stuijk</name>
+    </author>
+    <author>
+      <name>Federico Corradi</name>
+    </author>
+  </entry>
+</feed>

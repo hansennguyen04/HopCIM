@@ -1,0 +1,10 @@
+{
+ "query_id": "D1",
+ "database": "arXiv",
+ "endpoint": "https://export.arxiv.org/api/query",
+ "params": "{\"search_query\": \"((all:\\\"compute-in-memory\\\" OR all:\\\"in-memory computing\\\" OR all:\\\"computing-in-memory\\\") AND (all:checksum OR all:\\\"algorithm-based fault tolerance\\\" OR all:ABFT)) AND submittedDate:[201601010000 TO 202612312359]\", \"start\": 0, \"max_results\": 25, \"sortBy\": \"relevance\"}",
+ "accessed_utc": "2026-12-17T11:09:55+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D1_arxiv.xml"
+}

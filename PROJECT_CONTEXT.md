@@ -422,7 +422,7 @@ inventions.
 | Shan et al., ISSCC 2020 | measured 28 nm; serial-FFT MFCC circuit; binarised DS-CNN; no CPU | dedicated front-end, custom model |
 | Lee et al., TCAS-I 2026 (KWS-CIM) | eDRAM charge-domain macro; KWS accuracy from software with measured macro statistics | cite its accuracies as such |
 | Kang et al., ASP-DAC 2025 (RV-Flash) | RISC-V + binary eFlash CIM + FP16 vector unit; CIM alone −7.7 to −11.4 % latency | supports the Amdahl argument |
-| CIMR-V (Guo, Chang et al., NYCU/ITRI, ISCAS 2024, arXiv 2503.22072) | the student's own group's work: 28 nm synthesis, 1-bit 10T SRAM CIM, Ibex host, raw-audio binary 1-D CNN, 94.02 % (12 classes) | the advisor will compare against it; learned front-end, custom model |
+| CIMR-V (Guo, Chang et al., NYCU/ITRI, ISCAS 2024, arXiv 2503.22072) | an NYCU/ITRI work, **not the student's group** (corrected 2026-11-26): 28 nm synthesis, 1-bit 10T SRAM CIM, Ibex host, raw-audio binary 1-D CNN, 94.02 % (12 classes) | the advisor will compare against it; learned front-end, custom model |
 | iMCU (Lin et al., JSSC 2024) | measured 28 nm digital-IMC RISC-V MCU running a published MLPerf Tiny model (ResNet) | the reason the claim must say *keyword spotting*: a published MLPerf Tiny model on a digital CIM in a RISC-V MCU exists |
 | Garofalo et al., JETCAS 2022; DIANA (JSSC 2023) with HTVM/MATCH | heterogeneous IMC clusters/SoCs with digital depthwise; HTVM runs the DS-CNN on DIANA | the depthwise split is theirs (§4.3) |
 

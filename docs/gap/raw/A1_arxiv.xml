@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Y1iGXVdqJq5WjvOWw5IDnL+boA0</id>
+  <title>arXiv Query: search_query=(all:"compute-in-memory" AND all:SRAM AND all:"keyword spotting") AND submittedDate:"202401010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-14T16:14:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22compute-in-memory%22+AND+(all:SRAM+AND+all:%22keyword+spotting%22))+AND+submittedDate:%22202401010000+TO+202612312359%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2503.22072v1</id>
+    <title>CIMR-V: An End-to-End SRAM-based CIM Accelerator with RISC-V for AI Edge Device</title>
+    <updated>2025-03-28T01:28:40Z</updated>
+    <link href="https://arxiv.org/abs/2503.22072v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.22072v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing-in-memory (CIM) is renowned in deep learning due to its high energy efficiency resulting from highly parallel computing with minimal data movement. However, current SRAM-based CIM designs suffer from long latency for loading weight or feature maps from DRAM for large AI models. Moreover, previous SRAM-based CIM architectures lack end-to-end model inference. To address these issues, this paper proposes CIMR-V, an end-to-end CIM accelerator with RISC-V that incorporates CIM layer fusion, convolution/max pooling pipeline, and weight fusion, resulting in an 85.14\% reduction in latency for the keyword spotting model. Furthermore, the proposed CIM-type instructions facilitate end-to-end AI model inference and full stack flow, effectively synergizing the high energy efficiency of CIM and the high programmability of RISC-V. Implemented using TSMC 28nm technology, the proposed design achieves an energy efficiency of 3707.84 TOPS/W and 26.21 TOPS at 50 MHz.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-28T01:28:40Z</published>
+    <arxiv:comment>published in IEEE International Symposium on Circuits and Systems (IEEE ISCAS 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Yan-Cheng Guo and</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Chih-Sheng Lin</name>
+    </author>
+    <author>
+      <name>Bo-Cheng Chiou</name>
+    </author>
+    <author>
+      <name>Chih-Ming Lai</name>
+    </author>
+    <author>
+      <name>Shyh-Shyuan Sheu</name>
+    </author>
+    <author>
+      <name>Wei-Chung Lo</name>
+    </author>
+    <author>
+      <name>Shih-Chieh Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00319v1</id>
+    <title>A PVT-Resilient Subthreshold SRAM-Based In-Memory Computing Accelerator with In-Situ Regulation for Energy-Efficient Spiking Neural Networks</title>
+    <updated>2026-05-01T00:59:28Z</updated>
+    <link href="https://arxiv.org/abs/2605.00319v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00319v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a PVT-resilient, subthreshold SRAM-based computing-in-memory (CIM) macro tailored for energy-efficient spiking neural networks (SNNs). The macro integrates in-situ current sensors and distributed voltage regulators to enable robust large-scale (1024 wordlines, 1304 bitlines and 128 shared neuron cells) subthreshold current-mode CIM, mitigating energy overheads and process-voltage-temperature (PVT) sensitivity. The neuron cells adopt a programmable, memory cell-based firing threshold to enhance neuron robustness against PVT variations. The architecture uses a stride-tick batching schedule to significantly reduce buffer overhead with enhanced input data reuse. Exploiting the high sparsity of SNNs, the proposed system demonstrates significant improvements in energy efficiency and variation tolerance. Fabricated in 28-nm CMOS, the prototype attains 93.64\% accuracy on keyword spotting, delivers up to 1181.42 TOPS/W, and achieves 7.24 TOPS/mm^2, demonstrating a viable and efficient solution for high-performance edge SNN processing.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-01T00:59:28Z</published>
+    <arxiv:comment>accepted in IEEE Transactions on Circuits and Systems I: Regular Papers</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Shih-Hang Kao</name>
+    </author>
+    <author>
+      <name>Yang-Chan Hung</name>
+    </author>
+    <author>
+      <name>I-Wen Wang</name>
+    </author>
+    <author>
+      <name>Bing-Han Liu</name>
+    </author>
+    <author>
+      <name>Yu-Chia Chen</name>
+    </author>
+    <author>
+      <name>Tian-Sheuan Chang</name>
+    </author>
+    <author>
+      <name>Shyh-Jye Jou</name>
+    </author>
+    <author>
+      <name>Chien-Nan Liu</name>
+    </author>
+    <author>
+      <name>Hung-Ming Chen</name>
+    </author>
+    <author>
+      <name>Wei-Zen Chen</name>
+    </author>
+    <arxiv:doi>10.1109/TCSI.2026.3685722</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCSI.2026.3685722" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.06362v1</id>
+    <title>A 33.6-136.2 TOPS/W Nonlinear Analog Computing-In-Memory Macro for Multi-bit LSTM Accelerator in 65 nm CMOS</title>
+    <updated>2025-12-06T09:33:15Z</updated>
+    <link href="https://arxiv.org/abs/2512.06362v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.06362v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The energy efficiency of analog computing-in-memory (ACIM) accelerator for recurrent neural networks, particularly long short-term memory (LSTM) network, is limited by the high proportion of nonlinear (NL) operations typically executed digitally. To address this, we propose an LSTM accelerator incorporating an ACIM macro with reconfigurable (1-5 bit) nonlinear in-memory (NLIM) analog-to-digital converter (ADC) to compute NL activations directly in the analog domain using: 1) a dual 9T bitcell with decoupled read/write paths for signed inputs and ternary weight operations; 2) a read-word-line underdrive Cascode (RUDC) technique achieving 2.8X higher read-bitline dynamic range than single-transistor designs (1.4X better over conventional Cascode structure with 7X lower current variation); 3) a dual-supply 6T-SRAM array for efficient multi-bit weight operations and reducing both bitcell count (7.8X) and latency (4X) for 5-bit weight operations. We experimentally demonstrate 5-bit NLIM ADC for approximating NL activations in LSTM cells, achieving average error &lt;1 LSB. Simulation confirms the robustness of NLIM ADC against temperature variations thanks to the replica bias strategy. Our design achieves 92.0% on-chip inference accuracy for a 12-class keyword-spotting task while demonstrating 2.2X higher system-level normalized energy efficiency and 1.6X better normalized area efficiency than state-of-the-art works. The results combine physical measurements of a macro unit-accounting for the majority of LSTM operations (99% linear and 80% nonlinear operations)-with simulations of the remaining components, including additional LSTM and fully connected layers.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-06T09:33:15Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Junyi Yang</name>
+    </author>
+    <author>
+      <name>Xinyu Luo</name>
+    </author>
+    <author>
+      <name>Ye Ke</name>
+    </author>
+    <author>
+      <name>Zheng Wang</name>
+    </author>
+    <author>
+      <name>Hongyang Shang</name>
+    </author>
+    <author>
+      <name>Shuai Dong</name>
+    </author>
+    <author>
+      <name>Zhengnan Fu</name>
+    </author>
+    <author>
+      <name>Xiaofeng Yang</name>
+    </author>
+    <author>
+      <name>Hongjie Liu</name>
+    </author>
+    <author>
+      <name>Arindam Basu</name>
+    </author>
+  </entry>
+</feed>

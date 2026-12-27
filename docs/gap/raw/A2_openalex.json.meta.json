@@ -1,0 +1,10 @@
+{
+ "query_id": "A2",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"compute-in-memory keyword spotting\", \"filter\": \"publication_year:2024-2026\", \"per_page\": 50}",
+ "accessed_utc": "2026-12-14T16:14:16+00:00",
+ "error": "",
+ "raw_file": "A2_openalex.json",
+ "http_status": 200
+}

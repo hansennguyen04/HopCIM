@@ -1,0 +1,10 @@
+{
+ "query_id": "D1",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"algorithm-based fault tolerance checksum compute-in-memory\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:09:44+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "D1_s2.json"
+}

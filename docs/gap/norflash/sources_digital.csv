@@ -1,0 +1,22 @@
+id,reference,doi_or_url,checked
+D1,"Hu et al., Simulation of a Fully Digital CIM for NVM for AI Edge Applications, Micromachines 14(6):1175, 2023",10.3390/mi14061175,full text
+D2,"Hu et al., A 40-nm SONOS Digital CIM Using Simplified LUT Multiplier and Continuous Sample-Hold SA, IEEE TVLSI 2023",10.1109/TVLSI.2023.3305530,abstract
+D3,"Chiu et al., A 22nm 8Mb STT-MRAM Near-Memory-Computing Macro with 8b-Precision, ISSCC 2023",10.1109/ISSCC42615.2023.10067563,abstract
+D4,"You et al., An 8b-Precision 8-Mb STT-MRAM Near-Memory-Compute Macro, IEEE JSSC 2023",10.1109/JSSC.2023.3324335,abstract
+D5,"You et al., A 22nm Nonvolatile AI-Edge Processor ... 47.25Mb STT-MRAM NMC macro, VLSI 2024",10.1109/VLSITechnologyandCir46783.2024.10631408,abstract
+D6,"Zhang et al., A 1-8 b Reconfigurable 64 Mb STT-MRAM Near-Memory Computing Macro, IEEE TCAS-II 2025",10.1109/TCSII.2025.3624565,abstract
+D7,"Lue et al., Prospects of Computing in or Near Flash Memories, IEDM 2024",10.1109/IEDM50854.2024.10873502,abstract
+D8,"Park et al., Flash-Cosmos: In-Flash Bulk Bitwise Operations, MICRO 2022",10.1109/MICRO56248.2022.00069,abstract
+D9,"Miller and Karpuzcu, PRIM: compiler optimization for digital compute in NVM, arXiv 2026",arXiv:2610.17167,abstract
+D10,"Du et al., ROM-SRAM hybrid compute-in-memory for edge AI, J. Supercomputing 2025",10.1007/s11227-025-08080-2,abstract
+D11,"Rios et al., Hybrid SRAM-RRAM In-Memory Computing, DATE 2021",10.23919/DATE51398.2021.9474233,abstract
+D12,"Mahmoodi and Strukov, Internally Analog Externally Digital VMM on NOR Flash, DAC 2018",10.1109/DAC.2018.8465804,title only
+D13,"Kim et al., A Dual-Programmable 2M NOR Flash Architecture for In-Memory Computing, Adv. Sci. 2026",10.1002/advs.77797,abstract
+D14,"Cheng et al., 319.3 TOPS/W CIM engine with 55 nm multi-level NOR flash, JJAP 2026",10.35848/1347-4065/ae4be6,abstract
+D15,"Li et al., A lossless and fully parallel spintronic CIM macro, Nat. Electron. 2025",10.1038/s41928-025-01479-y,title only
+D16,"Gu et al., Readout circuit for CIM based on NOR flash, Microelectron. J. 2025",10.1016/j.mejo.2025.106598,title only
+D17,"Kang et al., RISC-V orchestration of vector units and eFlash CIM arrays, ASP-DAC 2025",10.1145/3658617.3697697,earlier review
+D18,"Infineon, Embedded Flash IP Solutions",https://infineon.com/cms/en/product/memories/embedded-flash-ip-solutions,web
+D19,"Design & Reuse, Cypress licenses 40nm embedded flash IP to UMC",https://www.design-reuse.com/news/36353/cypress-umc-40nm-flash-ip.html,web
+D20,"SkyWater SKY130 PDK, SONOS cells",https://static.fossee.in/esim/skywater-pdk/docs/rules/device-details/special_sonosfet/index.rst,web
+D21,"Kouznetsov (Cypress), Flash Memory Summit 2017 S304A",https://old.flashmemorysummit.com/English/Collaterals/Proceedings/2017/20170810_S304A_Kouznetsov.pdf,web snippet

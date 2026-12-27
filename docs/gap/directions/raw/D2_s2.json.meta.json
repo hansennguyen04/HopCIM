@@ -1,0 +1,10 @@
+{
+ "query_id": "D2",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"digital compute-in-memory low voltage SRAM bit errors error detection correction\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:10:07+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "D2_s2.json"
+}

@@ -1,0 +1,61 @@
+----------------------------------------------------------------------------------------------------
+P1  The paper's energy, rebuilt from its own sense-amplifier currents [A]
+----------------------------------------------------------------------------------------------------
+  energy per SA read: 68-206 fJ (continuous mode), 302 fJ (single read), at an assumed 1.1 V
+  no SA mask                      : 0.61-1.71 pJ per 4b MAC = 1.2-3.3 TOPS/W (2 ops per MAC)
+  SA mask, 44.85 % zero weights   : 0.37-0.97 pJ per 4b MAC = 2.1-5.5 TOPS/W (2 ops per MAC)
+  reported Micromachines 2023 (peak, SA mask): 75.18 TOPS/W = 26.6 fJ per 4b MAC
+  reported TVLSI 2023 (same group, 'up to'): 39.9 TOPS/W = 50.1 fJ per 4b MAC
+  -> the reported figures are 7-64x above this rebuild; the paper states neither VDD nor how
+     operations are counted (e.g. skipped zero inputs), so the gap is unexplained, not disproved.
+----------------------------------------------------------------------------------------------------
+P2  Energy per 1b x 1b product, a rough normalisation across precisions
+----------------------------------------------------------------------------------------------------
+  HopCIM [E], 28 nm: array 0.51 fJ, array + select 1.01 fJ (72.7 fJ per 8b x 9b MAC)
+  paper as reported, 40 nm, Micromachines 2023 (peak, SA mask): 1.66 fJ
+  paper as reported, 40 nm, TVLSI 2023 (same group, 'up to'): 3.13 fJ
+  paper rebuilt (P1): 23-107 fJ
+----------------------------------------------------------------------------------------------------
+P3  Weight bits that must be SENSED, per integration style (HopCIM's own pass counts [M])
+----------------------------------------------------------------------------------------------------
+  style                                                                                   Mbit/inf  Mbit/dec       uJ/dec      uW at U  x AP total
+  A  in-array AND (input bit on the wordline, one sense per weight bit per input bit)       184.39    338.50 23.02-101.55 71.93-317.34  5.30-23.37
+  B  in-array LUT (paper style, 4-bit input chunks: 3 chunks x 12-bit products per MAC)      92.20    162.40 11.04- 48.72 34.51-152.25  2.54-11.21
+  C  read the tile into a latch once per pass, compute with HopCIM's logic                   20.49     29.85  2.03-  8.95  6.34- 27.98  0.47- 2.06
+  D  read each tile once per inference/hop into a small SRAM tile buffer                      0.17      1.22  0.08-  0.37  0.26-  1.14  0.02- 0.08
+  E  reload all 29 tiles once per decision (previous review, Q3)                              0.24      0.24  0.02-  0.07  0.05-  0.22  0.00- 0.02
+  (B's front end assumes 4-bit chunks of its 14-22-bit inputs, about 5 chunks; A-C exclude decoders,
+   wordline drivers and the flash macro's standby, so they are lower bounds on the flash side)
+  A, network only, 50% of input bits skipped as zero: 6.27-27.66 uJ per inference = 34-149x HopCIM's array + select
+  A, network only, 90% of input bits skipped as zero: 1.25-5.53 uJ per inference = 7-30x HopCIM's array + select
+  (D and E count sensing only; the SRAM writes and bus transfer of the previous review's Q3 come on top)
+----------------------------------------------------------------------------------------------------
+P4  What the flash can save: weight-cell leakage [E]
+----------------------------------------------------------------------------------------------------
+  ceiling: 2.47 uW = 18.2% of domains-only 13.58 uW, 8.8% of D4
+  D keeps a 4-tile SRAM buffer (0.34 uW leakage) and reads 1.22 Mbit per decision (0.26-1.14 uW):
+     net saving at most 0.99-1.87 uW (7.3%-13.8% of 13.58 uW), before the flash macro's own standby and wake power
+  C costs 6.3-28.0 uW of sensing to save 2.47 uW of leakage: a net loss
+----------------------------------------------------------------------------------------------------
+P5  Timing: does the network still fit in a hop? [A]
+----------------------------------------------------------------------------------------------------
+  C with   128 bits read per 244-ns cycle: + 160064 cycles serial (longest run  232569 of 81920: MISSES), +137555 with a double-buffered latch
+  C with   512 bits read per 244-ns cycle: +  40016 cycles serial (longest run  112521 of 81920: MISSES), + 17507 with a double-buffered latch
+  C with  1024 bits read per 244-ns cycle: +  20008 cycles serial (longest run   92513 of 81920: MISSES), +     0 with a double-buffered latch
+  C with  2048 bits read per 244-ns cycle: +  10004 cycles serial (longest run   82509 of 81920: MISSES), +     0 with a double-buffered latch
+  C with  4096 bits read per 244-ns cycle: +   5002 cycles serial (longest run   77507 of 81920: fits), +     0 with a double-buffered latch
+  C with  8192 bits read per 244-ns cycle: +   2501 cycles serial (longest run   75006 of 81920: fits), +     0 with a double-buffered latch
+  a 8192-bit latch = 49,152 GE (98,304 double-buffered) at 6 GE per flip-flop; the DWU is 12,414 GE
+----------------------------------------------------------------------------------------------------
+P6  Bit-exactness becomes a rate: sensed-bit errors per year at an ASSUMED raw error rate [A]
+----------------------------------------------------------------------------------------------------
+  style A: 3.34e+16 sensed bits per year -> BER 1e-15: 33.4, BER 1e-12: 33,359.1, BER 1e-09: 33,359,097.4
+  style C: 2.94e+15 sensed bits per year -> BER 1e-15: 2.9, BER 1e-12: 2,941.5, BER 1e-09: 2,941,516.9
+  style D: 1.20e+14 sensed bits per year -> BER 1e-15: 0.1, BER 1e-12: 120.3, BER 1e-09: 120,290.9
+  (no published raw BER for SLC NOR read inside a CIM array was found; ECC can cover C, D and E,
+   whose reads are stored words, but not A, whose sensed bits are products)
+----------------------------------------------------------------------------------------------------
+P7  Area: the most the weight cells could give back [E]
+----------------------------------------------------------------------------------------------------
+  237,568 weight bits x 0.177 um^2 = 0.042 mm^2: the saving if a flash cell took no area
+  style B's 4-entry LUT stores 48 bits per 8-bit weight (6x): 1.43 Mbit

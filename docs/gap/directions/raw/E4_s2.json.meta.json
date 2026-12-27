@@ -1,0 +1,10 @@
+{
+ "query_id": "E4",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"duty-cycled TinyML inference idle energy dominates accelerator leakage event rate\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:14:42+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "E4_s2.json"
+}

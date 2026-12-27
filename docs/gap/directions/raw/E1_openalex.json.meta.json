@@ -1,0 +1,10 @@
+{
+ "query_id": "E1",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"digital compute-in-memory design space exploration memory-to-compute ratio storage compute density\", \"filter\": \"publication_year:2016-2026\", \"per_page\": 25}",
+ "accessed_utc": "2026-12-17T11:13:42+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E1_openalex.json"
+}

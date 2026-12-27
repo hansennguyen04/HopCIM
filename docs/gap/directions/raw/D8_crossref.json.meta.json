@@ -1,0 +1,10 @@
+{
+ "query_id": "D8",
+ "database": "Crossref",
+ "endpoint": "https://api.crossref.org/works",
+ "params": "{\"query.bibliographic\": \"run-time detection of weight bit-flip neural network checksum integrity accelerator\", \"filter\": \"from-pub-date:2016,until-pub-date:2026\", \"rows\": 25, \"select\": \"DOI,title,issued,container-title,author,type,abstract\"}",
+ "accessed_utc": "2026-12-17T11:12:35+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "D8_crossref.json"
+}

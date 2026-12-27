@@ -1,0 +1,728 @@
+{
+ "model": "/home/hansen0411/APlus_Project/ml_zoo_kws/ds_cnn_l/ds_cnn_l_quantized.tflite",
+ "name": "armzoo_ds_cnn_l",
+ "ops": [
+  "RESHAPE",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "CONV_2D",
+  "AVERAGE_POOL_2D",
+  "RESHAPE",
+  "FULLY_CONNECTED",
+  "SOFTMAX"
+ ],
+ "exact": {
+  "inputs": 152,
+  "source": "random and extremes, 100 GSC test clips through HopCIM's integer MFCC (MLPerf's front-end)",
+  "per_op": [
+   {
+    "op": "CONV_2D",
+    "tensor": 28,
+    "wrong": 0
+   },
+   {
+    "op": "DEPTHWISE_CONV_2D",
+    "tensor": 29,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 30,
+    "wrong": 0
+   },
+   {
+    "op": "DEPTHWISE_CONV_2D",
+    "tensor": 31,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 32,
+    "wrong": 0
+   },
+   {
+    "op": "DEPTHWISE_CONV_2D",
+    "tensor": 33,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 34,
+    "wrong": 0
+   },
+   {
+    "op": "DEPTHWISE_CONV_2D",
+    "tensor": 35,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 36,
+    "wrong": 0
+   },
+   {
+    "op": "DEPTHWISE_CONV_2D",
+    "tensor": 37,
+    "wrong": 0
+   },
+   {
+    "op": "CONV_2D",
+    "tensor": 38,
+    "wrong": 0
+   },
+   {
+    "op": "AVERAGE_POOL_2D",
+    "tensor": 39,
+    "wrong": 0
+   },
+   {
+    "op": "FULLY_CONNECTED",
+    "tensor": 41,
+    "wrong": 0
+   }
+  ],
+  "all_exact": true,
+  "class_diff": 0
+ },
+ "bounds": [
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    25,
+    10,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 608609,
+   "acc_bits": 21,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1077711413,
+   "q_max": 2143554189,
+   "shift_min": -10,
+   "shift_max": -6,
+   "act": "RELU"
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 222187,
+   "acc_bits": 19,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1078107935,
+   "q_max": 2137283096,
+   "shift_min": -8,
+   "shift_max": -5,
+   "act": "RELU",
+   "dwu_products_bits": 19,
+   "dwu20_ok": true
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3230252,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1077156954,
+   "q_max": 2146517786,
+   "shift_min": -10,
+   "shift_max": -8,
+   "act": "RELU"
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 215141,
+   "acc_bits": 19,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1082842143,
+   "q_max": 2139797012,
+   "shift_min": -7,
+   "shift_max": -5,
+   "act": "RELU",
+   "dwu_products_bits": 19,
+   "dwu20_ok": true
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3421879,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1075074348,
+   "q_max": 2146943569,
+   "shift_min": -8,
+   "shift_max": -7,
+   "act": "RELU"
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 217903,
+   "acc_bits": 19,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1087571567,
+   "q_max": 2135205075,
+   "shift_min": -8,
+   "shift_max": -6,
+   "act": "RELU",
+   "dwu_products_bits": 19,
+   "dwu20_ok": true
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3268167,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1074439097,
+   "q_max": 2146910146,
+   "shift_min": -8,
+   "shift_max": -7,
+   "act": "RELU"
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 233263,
+   "acc_bits": 19,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1076878190,
+   "q_max": 2140815745,
+   "shift_min": -8,
+   "shift_max": -6,
+   "act": "RELU",
+   "dwu_products_bits": 19,
+   "dwu20_ok": true
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3240962,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1078670144,
+   "q_max": 2145974540,
+   "shift_min": -9,
+   "shift_max": -7,
+   "act": "RELU"
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 260823,
+   "acc_bits": 19,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1074917324,
+   "q_max": 2147436115,
+   "shift_min": -9,
+   "shift_max": -6,
+   "act": "RELU",
+   "dwu_products_bits": 19,
+   "dwu20_ok": true
+  },
+  {
+   "op": "CONV_2D",
+   "out": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3171376,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1079907684,
+   "q_max": 2124548677,
+   "shift_min": -9,
+   "shift_max": -8,
+   "act": "RELU"
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "out": [
+    1,
+    12
+   ],
+   "x_minus_zp_bits": 9,
+   "acc_max": 3306620,
+   "acc_bits": 23,
+   "int32_ok": true,
+   "engine48_ok": true,
+   "q_min": 1837785282,
+   "q_max": 1837785282,
+   "shift_min": -10,
+   "shift_max": -10,
+   "act": "NONE"
+  }
+ ],
+ "layers": [
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    49,
+    10,
+    1
+   ],
+   "out_shape": [
+    1,
+    25,
+    10,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 40,
+   "R": 1,
+   "C": 18,
+   "tiles": 18,
+   "passes": 4500,
+   "cycles": 40533,
+   "act_reads": 0,
+   "requant": 69000,
+   "rule": "passes x 9 + 33",
+   "act_byte_writes": 69000,
+   "act_words_out": 10000
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "in_shape": [
+    1,
+    25,
+    10,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "DWU",
+   "groups": 40,
+   "chunks": 23400,
+   "macs": 161460,
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 23410,
+   "act_reads": 20720,
+   "requant": 17940,
+   "rule": "40 groups x 65 positions x 9 chunks + 10",
+   "unit_supports": false,
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 18,
+   "tiles": 90,
+   "passes": 5850,
+   "cycles": 52681,
+   "act_reads": 2600,
+   "requant": 17940,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "DWU",
+   "groups": 40,
+   "chunks": 23400,
+   "macs": 161460,
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 23410,
+   "act_reads": 19240,
+   "requant": 17940,
+   "rule": "40 groups x 65 positions x 9 chunks + 10",
+   "unit_supports": true,
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 18,
+   "tiles": 90,
+   "passes": 5850,
+   "cycles": 52681,
+   "act_reads": 2600,
+   "requant": 17940,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "DWU",
+   "groups": 40,
+   "chunks": 23400,
+   "macs": 161460,
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 23410,
+   "act_reads": 19240,
+   "requant": 17940,
+   "rule": "40 groups x 65 positions x 9 chunks + 10",
+   "unit_supports": true,
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 18,
+   "tiles": 90,
+   "passes": 5850,
+   "cycles": 52681,
+   "act_reads": 2600,
+   "requant": 17940,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "DWU",
+   "groups": 40,
+   "chunks": 23400,
+   "macs": 161460,
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 23410,
+   "act_reads": 19240,
+   "requant": 17940,
+   "rule": "40 groups x 65 positions x 9 chunks + 10",
+   "unit_supports": true,
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 18,
+   "tiles": 90,
+   "passes": 5850,
+   "cycles": 52681,
+   "act_reads": 2600,
+   "requant": 17940,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "DEPTHWISE_CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "DWU",
+   "groups": 40,
+   "chunks": 23400,
+   "macs": 161460,
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 23410,
+   "act_reads": 19240,
+   "requant": 17940,
+   "rule": "40 groups x 65 positions x 9 chunks + 10",
+   "unit_supports": true,
+   "act_byte_writes": 17940,
+   "act_words_out": 2600
+  },
+  {
+   "op": "CONV_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 18,
+   "tiles": 90,
+   "passes": 5850,
+   "cycles": 52681,
+   "act_reads": 2600,
+   "requant": 17940,
+   "rule": "passes x 9 + 31",
+   "act_byte_writes": 0,
+   "act_words_out": 2600
+  },
+  {
+   "op": "AVERAGE_POOL_2D",
+   "in_shape": [
+    1,
+    13,
+    5,
+    276
+   ],
+   "out_shape": [
+    1,
+    1,
+    1,
+    276
+   ],
+   "engine": "fused into the previous layer's requantisation",
+   "tiles": 0,
+   "passes": 0,
+   "cycles": 0,
+   "act_reads": 0,
+   "requant": 0,
+   "act_byte_writes": 0,
+   "act_words_out": 40
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "in_shape": [
+    1,
+    276
+   ],
+   "out_shape": [
+    1,
+    12
+   ],
+   "engine": "CIM",
+   "rows": 276,
+   "R": 5,
+   "C": 1,
+   "tiles": 5,
+   "passes": 5,
+   "cycles": 128,
+   "act_reads": 0,
+   "requant": 12,
+   "rule": "passes x 9 + 83",
+   "act_byte_writes": 0,
+   "act_words_out": 2
+  }
+ ],
+ "summary": {
+  "name": "armzoo_ds_cnn_l",
+  "tiles_network": 473,
+  "tiles_total": 481,
+  "macros": 31,
+  "act_words_peak_tensor": 10000,
+  "counts": {
+   "passes": 33755,
+   "act_reads": 110680,
+   "act_byte_writes": 230460,
+   "requant": 248412,
+   "macs": 807300,
+   "groups": 200
+  },
+  "cycles": 421116,
+  "worst_hop": 433347,
+  "fmin_mhz": 22.528,
+  "energy_pj": {
+   "CIM array + tile select": 2536319.685431604,
+   "ACT memory": 838476.5157599999,
+   "requantisation": 1283242.9505909996,
+   "sequencer logic": 965215.0535327998,
+   "digital unit": 34531.158523929626,
+   "FEAT memory": 368.26426999999995
+  },
+  "energy_nj": 5658.153628109332,
+  "leak_uw": {
+   "weight cells": 41.00006356521739,
+   "other SRAM": 17.156858915625,
+   "CIM macro logic": 137.64496000000003,
+   "digital logic": 4.802700000000001
+  },
+  "power_uw": {
+   "1": 488.136863886309,
+   "2": 346.4980231835757,
+   "16": 222.56403756868406
+  },
+  "fits": {
+   "tiles": false,
+   "act": false,
+   "dwu": false,
+   "ops": true
+  },
+  "max_layer_tiles": 90
+ }
+}

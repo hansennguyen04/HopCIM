@@ -1,0 +1,5 @@
+session runs/20261113_235808_open_a/sessions/20261113_235821: mode a, 1000 result vectors
+board output = HopCIM golden (integer MFCC) + TFLite Micro output (int8, exact): 1000 of 1000
+top-1 recomputed from the board's vectors: 905/1000 = 90.50 %; runner's results.txt: Top 1% = 90.5
+expected top-1 on the same inputs: 905/1000 = 90.50 %
+CHECK PASS

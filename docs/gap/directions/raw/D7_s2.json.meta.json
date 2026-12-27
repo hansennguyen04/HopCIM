@@ -1,0 +1,10 @@
+{
+ "query_id": "D7",
+ "database": "Semantic Scholar",
+ "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+ "params": "{\"query\": \"compute-in-memory system-level modeling end-to-end macro efficiency versus system efficiency\", \"year\": \"2016-2026\", \"limit\": 25, \"fields\": \"title,year,venue,authors,externalIds,abstract,url,publicationTypes\"}",
+ "accessed_utc": "2026-12-17T11:11:57+00:00",
+ "http_status": 429,
+ "error": "HTTP 429",
+ "raw_file": "D7_s2.json"
+}

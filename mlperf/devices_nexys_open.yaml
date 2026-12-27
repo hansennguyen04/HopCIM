@@ -1,0 +1,10 @@
+# MLPerf Tiny runner device list for HopCIM's open-division firmware (raw 16,000-sample clips in): as
+# devices_nexys.yaml, at 460,800 baud. Each input is 32 kB, which the runner sends as about 1,030 commands of
+# 31 bytes, each waiting for the board's reply; the baud rate changes no timed number (th_infer is timed
+# by the board).
+- name: nexys_a7_100t_hopcim_open
+  type: dut
+  baud: 460800
+  check_name: hopcim
+  usb:
+    0x0403: 0x6010

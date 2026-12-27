@@ -1,0 +1,811 @@
+{
+ "date": "2026-12-19",
+ "log": [
+  [
+   "O11",
+   "\"performance verification\" AND (\"network-on-chip\" OR \"on-chip\" OR NoC) AND (formal OR \"model checking\" OR proof)",
+   5,
+   5
+  ],
+  [
+   "O12",
+   "(\"latency bounds\" OR \"end-to-end latency\" OR \"bounded latency\") AND (\"model checking\" OR \"inductive invariant\" OR \"inductive invariants\") AND (RTL OR circuit OR hardware OR microarchitecture)",
+   3,
+   3
+  ],
+  [
+   "O13",
+   "(\"cycle-accurate\" OR \"cycle accurate\" OR \"cycle-exact\") AND (\"formally verified\" OR \"formal verification\" OR \"machine-checked\" OR \"proof assistant\" OR Coq) AND (hardware OR processor OR RTL)",
+   33,
+   33
+  ],
+  [
+   "O14",
+   "(\"instruction latency\" OR \"instruction timing\" OR \"execution time\") AND (\"formal verification\" OR \"formally verify\" OR \"model checking\") AND RTL",
+   5,
+   5
+  ],
+  [
+   "O15",
+   "(\"provably\" OR \"formally verified\") AND (\"timing-predictable\" OR \"time-predictable\" OR \"predictable timing\") AND (hardware OR processor OR accelerator OR core)",
+   7,
+   7
+  ],
+  [
+   "O16",
+   "(\"deep learning accelerator\" OR \"neural network accelerator\" OR NVDLA OR \"machine learning accelerator\") AND (\"formal property verification\" OR \"theorem proving\" OR \"equivalence checking\" OR \"refinement checking\")",
+   5,
+   5
+  ],
+  [
+   "O17",
+   "(\"static scheduling\" OR \"statically scheduled\" OR schedule) AND accelerator AND (\"formally verified\" OR \"formal verification\" OR \"translation validation\" OR \"equivalence checking\") AND (cycle OR latency)",
+   2,
+   2
+  ],
+  [
+   "O18",
+   "(\"high-level synthesis\") AND (latency OR \"cycle count\") AND (\"formally verified\" OR \"formal proof\" OR \"proven correct\")",
+   9,
+   9
+  ],
+  [
+   "O19",
+   "(\"pre-silicon\" OR RTL) AND (\"performance bugs\" OR \"performance bug\" OR \"performance correctness\") AND (formal OR verification)",
+   6,
+   6
+  ]
+ ],
+ "rows": [
+  {
+   "src": "OpenAlex",
+   "q": "O11",
+   "title": "Compositional Performance Verification of Network-on-Chip Designs",
+   "year": 2014,
+   "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+   "doi": "https://doi.org/10.1109/tcad.2014.2331342",
+   "cites": 7,
+   "abstract": "This paper presents a compositional approach to formally verify quality-of-service properties of network-on-chip designs. A major challenge to scalability is the need to verify worst-case latency bounds for hundreds to thousands of cycles, which are beyond the capacity of state-of-the-art model checkers. The scalability challenge is addressed using a compositional model checking approach. The overall latency bound problem is divided into a number of smaller sub-problems, termed latency lemmas. The sub-problems imply the overall latency bound, but are easier to prove on account of being inductive. A method is presented for computing these lemmas based on the topology of the network and a subset of relevant state, and the latency lemmas are verified using k-induction. The effectiveness of this compositional technique is demonstrated on illustrative examples and an industrial ring interconnection network. In the ring network, a latency bound that cannot be verified in 10 000 s without lemmas is proved inductively in just 75 s when the lemmas are used."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O11",
+   "title": "A formal approach to mpsoc performance verification",
+   "year": 2003,
+   "venue": "Computer",
+   "doi": "https://doi.org/10.1109/mc.2003.1193230",
+   "cites": 183,
+   "abstract": "Multiprocessor system on chip designs use complex on-chip networks to integrate different programmable processor cores, specialized memories, and other components on a single chip. MpSoC have been become the architecture of choice in many industries. Their heterogeneity inevitably increases with intellectual-property integration and component specialization. System integration is becoming a major challenge in their design. Simulation is state of the art in MpSoC performance verification, but it has conceptual disadvantages that become disabling as complexity increases. Formal approaches offer a systematic alternative. The article presents a technology that uses event model interfaces and a novel event flow mechanism that extends formal analysis approaches from real-time system design into the multiprocessor system on chip domain."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O11",
+   "title": "Compositional performance verification of NoC designs",
+   "year": 2012,
+   "venue": "ACM/IEEE International Conference on Formal Methods and Models for Co-Design (MEMOCODE)",
+   "doi": "https://doi.org/10.1109/memcod.2012.6292294",
+   "cites": 11,
+   "abstract": "We present a compositional approach to formally verify quality-of-service (QoS) properties of network-on-chip (NoC) designs. A major challenge to scalability is the need to verify latency bounds for hundreds to thousands of cycles, which are beyond the capacity of state-of-the-art model checkers. We address this challenge by a compositional form of k-induction. The overall latency bound problem is divided into a number of sub-problems, termed latency lemmas. Each latency lemma states that a packet spends a smaller number of cycles at a particular \u201cstage\u201d of progress. We present a partially-automated method of computing these stages based on the topology of the network and a subset of relevant state, and verify the latency lemmas using k-induction. The effectiveness of this compositional technique is demonstrated on illustrative examples as well as an industrial ring interconnection network."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O11",
+   "title": "Abstraction-based performance verification of NoCs",
+   "year": 2011,
+   "venue": "ACM/IEEE Design Automation Conference (DAC)",
+   "doi": "https://doi.org/10.1145/2024724.2024840",
+   "cites": 6,
+   "abstract": "We present an approach to formally analyze quality-of-service (QoS) properties of network-on-chip (NoC) designs. To tackle industrial-scale designs, we adopt an abstraction-based approach, where only the nodes of interest in the network are precisely modeled and the rest of the network is abstracted away as sources and sinks of traffic. We give an automatic technique to infer a traffic model, comprising formal models of sources and sinks, from simulation traces derived from software benchmarks. Experimental results demonstrate that the inferred models generalize well and that our abstraction-based approach can accurately verify industrial-scale NoC designs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O11",
+   "title": "A multi level functional verification of multistage interconnection network for MPSOC",
+   "year": 2009,
+   "venue": "IEEE International Conference on Electronics, Circuits and Systems (ICECS)",
+   "doi": "https://doi.org/10.1109/icecs.2009.5410896",
+   "cites": 5,
+   "abstract": "Network on chip (NOC) has emerged as a promising alternative to ensure communication for Multiprocessor systems on chip (MPSoC). This paper proposes a hybrid verification approach of Delta multistage interconnection networks for MPSoC. At the generic level, we propose a formal specification of the network in the ACL2 theorem proving environment. We will ensure the soundness of our verification approach by using programmable logic circuits for fast performance verification of Delta MIN. We thus show the utility of the hybrid approach to give a more realistic model describing the communication architectures."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O12",
+   "title": "Methods and Tools for End-to-End Latency Analysis and Optimization of a Dual-Processor Control Module",
+   "year": 2012,
+   "venue": "SAE Technical Paper Series",
+   "doi": "https://doi.org/10.4271/2012-01-0029",
+   "cites": 0,
+   "abstract": "Automotive HW/SW architectures are becoming increasingly complex to support the deployment of new safety, comfort, and energy-efficiency features. Such architectures include several software tasks (100+), messages (1000+), computational and communication resources (70+ CPUs, 10+ buses), and (smart) sensors and actuators (20+). To cope with the increasing system complexity at lowest development and product costs, highest safety, and fastest time to market, model-based rapid-prototyping development processes are essential. The processes, coupled with optimization steps aimed at reducing the number of software and hardware resources while satisfying the safety requirements, enable reduction of the system complexity and ease downstream testing/validation efforts. This paper describes a novel model-based design exploration and optimization process for the deployment of a set of software tasks on a dual-processor control module implementing a fail-safe strategy. The fail-safe strategy is realized by a primary and a secondary path, implemented as two separate chains of software tasks executing on two separate processors communication via a SPI (Serial Peripheral Interface) bus. The dual-processor module must satisfy two requirements: first, the latency of the primary path must be bounded to guarantee a safe real time response to changes in the environment; second, the difference between the primary and the secondary path latencies must be bounded to guarantee no data inconsistency occurs (e.g, stale data). In this work, we apply a design exploration and optimization process, based upon a synergetic use of different timing analysis and optimization methods (for example, worst case, probabilistic, and model-checking) and tools, to compute the latency of the paths, and the corres"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O12",
+   "title": "Timing properties analysis of real-time embedded systems with AADL model using model checking",
+   "year": 2010,
+   "venue": "IEEE International Conference on Progress in Informatics and Computing",
+   "doi": "https://doi.org/10.1109/pic.2010.5687484",
+   "cites": 9,
+   "abstract": "A novel approach to analyze timing properties of real-time embedded systems based on the model-driven architecture is proposed in this paper. The scheduling model which describes components of software and hardware as well as the interacting and binding relations of components is abstracted from an AADL model. The task deadline at the component lever and the end-to-end latency at the system lever are analyzed by specifying the scheduling model with the satisfiability modulo theories. An analysis tool is developed to work with the AADL developing environment to analyze the timing properties of the AADL model. The experiment results demonstrate the running performance of the proposed approach."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O12",
+   "title": "Formal Verification and Synthesis for Quality-of- Service in On-Chip Networks",
+   "year": 2013,
+   "venue": "eScholarship (California Digital Library)",
+   "doi": null,
+   "cites": 5,
+   "abstract": "Quality-of-service (QoS) in on-chip communication networks has a tremendous impact on overall system performance in today's era of ever-increasing core counts. Yet, Networks-on-Chip (NoCs) are still designed and analyzed using RTL simulation, or analysis of highly abstracted models. The formal techniques that are used in core components do not find use in QoS verification due to the scale of the problems of interest, such as verifying latency bounds of hundreds of cycles. This dissertation presents my recent work toward leveraging formal methods for NoC design and QoS verification. In particular, it addresses the problems of (1) verifying end-to-end latency bounds in a mesh network using abstraction; (2) scalable latency verification using compositional inductive proofs; and (3) optimal buffer sizing based on bounded model checking."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Rapid, Formal Verification with Automated and Executable, Cycle-accurate simulators, and Generated Testbenches.",
+   "year": 2020,
+   "venue": "Panhellenic Conference on Informatics",
+   "doi": "https://doi.org/10.1145/3437120.3437294",
+   "cites": 0,
+   "abstract": "Advances in silicon integration technology have allowed the emergence of extremely complex Systems-on-Chip and Application-Specific Integrated Circuits. This complexity impacted severely the verification time and effort of delayed products, that due to this they often miss the market window. Engineering teams have experienced exponential verification time increase with the linear complexity increase and the largest proportion of effort is due to segmented, long, tedious, bug-prone and repetitive low level verification. This work presents a High-level Synthesis \u2013 driven formal verification method, aimed in quickly verifying high-level software or hardware code which rapidly converges results from different abstraction levels in a formal design flow. First the benefits of formal techniques are explained and the proposed methodology is outlined. Then 4 converging aspects of our formal methodology, and namely high-level program code verification, cycle-accurate verification, RTL verification and automatically-generated test-benches are explained, discussed and cross-compared. The aim is to rapidly converge all types of possible formal verification types before the final implementation is ported to the manufacturer to create the IC. Our methods are formal and rapid in nature since the automatically generated cycle-accurate simulator, the FSM RTL model and the test benches are extracted from the internal formally Synthesized state schedule models, after the optimization phase is concluded. A large number of benchmarks and real-life applications, were synthesized and verified with the discussed method and in all cases the formal methods caught specification or functional bugs early in the design flow, allowing the rapid implementation of the products."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Cross-party formal verification for hardware trust",
+   "year": 2026,
+   "venue": "K-State Research Exchange (Kansas State University)",
+   "doi": null,
+   "cites": 0,
+   "abstract": "Modern computing systems increasingly depend on hardware as the foundation of system trust. Yet establishing that trust has become substantially more difficult in a semiconductor ecosystem defined by extensive third-party IP reuse, complex system-on-chip integration, tight hardware\u2013software coupling, and globally distributed design, manufacturing, and distribution processes. In such an environment, security threats are no longer confined to isolated implementation bugs within a single module. Instead, vulnerabilities may arise from malicious RTL modifications, unintended interactions among integrated IPs, exploitable dependencies between software and hardware, counterfeit devices introduced into the supply chain, and confidentiality risks during pre-purchase IP evaluation and exchange. Although formal verification remains one of the most powerful approaches for establishing design assurance, existing methods often operate at only a single abstraction level, lose important RTL semantics through synthesis or translation, or implicitly assume trusted relationships among the parties involved. These limitations motivate the need for a broader framework capable of reasoning about hardware trust across both technical abstraction boundaries and organizational trust boundaries. This dissertation addresses that need through a unified perspective on cross-party formal verification for hardware trust. The central premise is that hardware trust must be established progressively across expanding boundaries: first among interacting IPs within an integrated system, then across the hardware\u2013software interface, next across the physical supply chain, and finally across mutually untrusted parties engaged in IP exchange. Rather than treating these settings as unrelated problems, this disser"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Non-cycle-accurate sequential equivalence checking",
+   "year": 2009,
+   "venue": "ACM/IEEE Design Automation Conference (DAC)",
+   "doi": "https://doi.org/10.1145/1629911.1630033",
+   "cites": 34,
+   "abstract": "We present a novel technique for Sequential Equivalence Checking (SEC) between non-cycle-accurate designs. The problem is routinely encountered in verifying the correctness of a system-level model versus an RTL design which has been derived from the former either manually or through high-level synthesis. The existing state-of-the-art in formal verification/SEC does not provide an efficient mechanism to perform such an equivalence check. Our technique reduces the SEC problem to a cycle-accurate equivalence-checking problem by constructing a pair of normalized cycle-accurate designs from the original designs, on which standard equivalence-checking techniques can then be deployed. We report the results of deploying our techniques on several industrial examples."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification",
+   "year": 2026,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2611.36857",
+   "cites": 1,
+   "abstract": "As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specifications has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models. TheoremV bridges two gaps: the abstraction gap between cycle-accurate RTL and high-level reference models, and the representation gap between RTL and proof languages. For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas. For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces. Furthermore, when verification uncovers real RTL bugs, TheoremV leverages proof feedback and agentic diagnosis to guide automated bug repair and then formally proves equivalence of the patched design. On tasks where commercial high-level equivalence checkers time out and existing automated provers fail, TheoremV proves end-to-end functional equivalence for silicon-proven floating-point and matrix units (XiangShan Fudian and NVDLA CMAC) against high-level reference models, and verifies both the multi-cycle PicoRV32 core and the repaired dual-issue out-of-order RIDECORE processor against the official RISC-V Sail specification. In doing so, TheoremV uncovers a specification-violating FENCE bug in Pic"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "\u03bcCFI: Formal Verification of Microarchitectural Control-flow Integrity",
+   "year": 2024,
+   "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "doi": "https://doi.org/10.1145/3658644.3690344",
+   "cites": 17,
+   "abstract": "Formal verification of hardware often requires the creation of clock-cycle accurate properties that need tedious and error-prone adaptations for each design. Property violations further require attention from verification engineers to identify affected instructions. This oftentimes manual effort hinders the adoption of formal verification at scale. This paper introduces Microarchitectural Control-Flow Integrity (\u03bcCFI), a new general security property that can capture multiple classes of vulnerabilities under different threat models, most notably the microarchitectural violation of constant-time execution and (micro-)architectural vulnerabilities that allow an attacker to hijack the (architectural) control flow. We show a novel approach for the verification of \u03bcCFI using a single property that checks for information flows from instruction operands to the program counter by injecting taint at appropriate clock cycles. To check arbitrary sequences of instructions and associate property violations to a specific Instruction Under Verification (IUV), we propose techniques for declassifying tainted data when it is being written to registers and forwarded from the IUV through architecturally known paths. We show that our verification approach is low effort (e.g., requires tagging six signals) while capturing all interactions between unbounded sequences of instructions in the extended threat model of \u00f8urname. We verify four RISC-V CPUs against \u03bcCFI and prove that \u03bcCFI is satisfied in many cases while detecting five new security vulnerabilities (4 CVEs), three of which are in Ibex, which has already been checked by state-of-the-art verification approaches."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Formal verification guided automatic design error diagnosis and correction of complex processors",
+   "year": 2011,
+   "venue": "Proceedings",
+   "doi": "https://doi.org/10.1109/hldvt.2011.6113987",
+   "cites": 6,
+   "abstract": "In this paper we present a method to automatically debug and correct design errors of modern microprocessors. Given a golden sequential model of the processor and the erroneous cycle-accurate model of superscalar out-of-order processors, we employ a multiplexer-based method, which has been used for RTL/gate-level designs, to formally identify the candidate locations for the errors/bugs along with a counter example to guide the error correction mechanism. By analyzing the design and the generated candidate locations and the corresponding counter example, we automatically generate a set of potential solutions to correct the error. Finally, the potential solutions are formally verified against the golden model until the error is corrected. To show the effectiveness of our method, we have chosen a complex out-of-order superscalar processor with timing error recovery mechanisms as our case study. We have injected a number of bugs in the processor model and could successfully find the bugs and also their corresponding fixes."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Formal Verification of Firmware-Based System-on-Chip Modules",
+   "year": 2017,
+   "venue": "Publication Server of Kaiserslautern University of Technology (Kaiserslautern University of Technology)",
+   "doi": null,
+   "cites": 2,
+   "abstract": "In current practices of system-on-chip (SoC) design a trend can be observed to integrate more and more low-level software components into the system hardware at different levels of granularity. The implementation of important control functions and communication structures is frequently shifted from the SoC\u2019s hardware into its firmware. As a result, the tight coupling of hardware and software at a low level of granularity raises substantial verification challenges since the conventional practice of verifying hardware and software independently is no longer sufficient. This calls for new methods for verification based on a joint analysis of hardware and software.\r\n\r\nThis thesis proposes hardware-dependent models of low-level software for performing formal verification. The proposed models are conceived to represent the software integrated with its hardware environment according to the current SoC design practices. Two hardware/software integration scenarios are addressed in this thesis, namely, speed-independent communication of the processor with its hardware periphery and cycle-accurate integration of firmware into an SoC module. For speed-independent hardware/software integration an approach for equivalence checking of hardware-dependent software is proposed and an evaluated. For the case of cycle-accurate hardware/software integration, a model for hardware/software co-verification has been developed and experimentally evaluated by applying it to property checking."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Cycle-accurate information assurance by proof-carrying based signal sensitivity tracing",
+   "year": 2013,
+   "venue": "IEEE International Symposium on Hardware Oriented Security and Trust (HOST)",
+   "doi": "https://doi.org/10.1109/hst.2013.6581573",
+   "cites": 55,
+   "abstract": "We propose a new information assurance model which can dynamically track the information flow in circuit designs and hence protect sensitive data from malicious leakage. Relying on the Coq proof assistant platform, the new model maps register transfer level (RTL) codes written in hardware description languages (HDLs) into structural Coq representatives by assigning all input, output, and internal signal sensitivity levels. The signal sensitivity levels can be dynamically adjusted after each clock cycle based on proposed signal sensitivity transition rules. The development of data secrecy properties and theorem generation functions makes the translation process from security properties to Coq theorems independent of target circuits and, for the first time, makes it possible to construct a property library, facilitating (semi) automation of the proof. The proposed cycle accurate information assurance scheme is successfully demonstrated on cryptographic circuits with various complexities from a small-scale DES encryption core to a state-of-the-art AES encryption design prohibiting the leakage of sensitive information caused by hardware Trojans inserted in RTL codes."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Formal Verification and Debugging of Precise Interrupts on High Performance Microprocessors",
+   "year": 2012,
+   "venue": "ACM Transactions on Design Automation of Electronic Systems",
+   "doi": "https://doi.org/10.1145/2348839.2348841",
+   "cites": 7,
+   "abstract": "The increased parallelism provided by Out-Of-Order (OOO) and superscalar mechanisms have made the control portion of advanced processors more complicated so that the state-of-the-art formal verification techniques for Register-Transfer-Level (RTL) and gate-level designs cannot scale to the complexity of such complicated processors. Moreover, verification and debugging of exceptions and external interrupts on such processors are nontrivial tasks. Because the exceptions arrival time, the external interrupt arrival time, as well as the microprocessor response time must be precise, verification and debugging require sophisticated hardware and software capabilities. This article proposes techniques for effective verification and debugging of cycle-accurate OOO processors in the event of exceptions and external interrupts. The results show that our techniques reduce the complexity of the verification and debugging processes by reducing the number of simulation cycles (3.3 \u00d7 average reduction) and the number of state variables (8.7 \u00d7 average reduction) to be traced for localizing bugs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Converging Formal Verification in a High-Level Synthesis Environment",
+   "year": 2021,
+   "venue": "South-East Europe Design Automation, Computer Engineering, Computer Networks and Social Media Conference (SEEDA-CECNSM)",
+   "doi": "https://doi.org/10.1109/seeda-cecnsm53056.2021.9566251",
+   "cites": 2,
+   "abstract": "Recent advances in silicon chip technology have facilitated the development of very dense Systems-on-Chip (SoC) and Application-Specific Integrated Circuits (ASIC). However this density has made the products often, to fail in the market window. It is widely accepted amongst the engineering community that a large proportion of development effort and delays is due to very extended, detailed, prone to bugs and repetitive low level simulations generated by attempts to cover most corner cases. This paper discusses a Formal High-level Synthesis - based verification method, that is based on high-level compile and execute of program code, and produce simulation engines from various levels in the design flow. Eventually the produced \u201csimulators\u201d execute and converge to the same results, since the Synthesis process is formal. The complete, and rapidimplementation flow is formal becaue the automated cycle-accurate simulator is generated from the the same formal optimized model used by the completed High-level Synthesis flow. A huge number of benchmarks from real-life applications, a few of which are discussed here, were developed and validated with the method presented in this paper and always the formal nature of the tools helped to catch all of the bugs as early as possible in the implementation flow."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Debugging and optimizing high performance superscalar out-of-order processors using formal verification techniques",
+   "year": 2011,
+   "venue": "International Symposium on Quality Electronic Design (ISQED)",
+   "doi": "https://doi.org/10.1109/isqed.2011.5770740",
+   "cites": 2,
+   "abstract": "This paper proposes a multiplexer based method, which has been used for RTL/gate level debugging, into cycle accurate design of high performance microprocessors so that complicated superscalar out-of-order processors with performance optimization techniques can be formally debugged and optimized. The results show that our debugging method reduces the complexity of the counterexamples so that verification engineers can quickly locate the bugs. In addition, our optimization technique not only improves the performance of the target processor by avoiding unnecessary stalls and replays, but also reduces the complexity of the verification process by reducing the size of the formulas to be checked by SAT/SMT solvers despite the fact that the number of simulation cycles increases. The results show that the size of the propositional formulas for verification is reduced by up to an order of magnitude and also their verification time by up to two orders of magnitude has been reduced."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Bit-Precise Formal Verification for SystemC Using Satisfiability Modulo Theories Solving",
+   "year": 2017,
+   "venue": "IFIP advances in information and communication technology",
+   "doi": "https://doi.org/10.1007/978-3-319-90023-0_5",
+   "cites": 5,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Implications of Formal Verification and Modeling Tools for Performing Operational Profile-based Testing of VR Tourism Systems Design",
+   "year": 2018,
+   "venue": "IEEE Global Conference on Consumer Electronics (GCCE)",
+   "doi": "https://doi.org/10.1109/gcce.2018.8574828",
+   "cites": 0,
+   "abstract": "This paper explains the modeling and verification of the operational behavior of a virtual reality (VR) tourism system for the architectural design during the system requirement definition phase of the system development life cycle. Accurately modeled operational behavior can provide deep insights into the navigational transitions through events and activities and helps us identify and quantify the resources being used in the system. This research also aims to identify the most common and initial behavior of tourists, such as participation in events such as photography, paragliding, and hunting events. Also, we can evaluate the complex operational properties of the process of navigation, such as the possibility of accidents during participation in events. This will support the design and development of better and more realistic systems under actual operating conditions. By using the Petri net design tool Hierarchical Petri Net Simulator, we realized an accurate model and analyzed navigation behavior. Further, we generated an operational profile-based testing framework to improve the reliability of the VR application."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Secure-by-Construction Design Methodology for CPUs: Implementing Secure Speculation on the RTL",
+   "year": 2023,
+   "venue": null,
+   "doi": "https://doi.org/10.1109/iccad57390.2023.10323843",
+   "cites": 20,
+   "abstract": "Spectre and Meltdown attacks proved Transient Execution Side Channels to be a notable challenge for designing secure microarchitectures. Various countermeasures against these threats were proposed on the electronic system level. However, addressing all possible attack scenarios requires the design and analysis of bit-and cycle-accurate implementations. We present a novel secure-by-construction RTL design methodology based on a new hardware protection framework underpinned by a generic control infrastructure that can be integrated into industry-grade microarchitectures. The methodology uses formal verification to systematically detect possible leakage paths and to customize the generic infrastructure accordingly for the design. We propose an iterative flow which semi-automatically leads to an RTL design that is guaranteed to be secure w.r.t. transient execution attacks. A case study for the methodology is conducted on BOOMv3, an open-source RISC-V processor with a deep out-of-order pipeline, and the resulting secure RTL design is benchmarked on an FPGA setup. Our design outperforms a design based on conservative countermeasures, improving the incurred overhead by$\\boldsymbol{3}\\times/\\boldsymbol{4}\\times$(depending on the threat model) while maintaining the same level of security."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "FPGA-Accelerated Evaluation and Verification of RTL Designs",
+   "year": 2019,
+   "venue": "UC Berkeley",
+   "doi": null,
+   "cites": 9,
+   "abstract": "This thesis presents fast and accurate RTL simulation methodologies for performance, power, and energy evaluation as well as verification and debugging using FPGAs in the hardware/software co-design flow. Cycle-level microarchitectural software simulation is the bottleneck of the hardware/software co-design cycle due to its slow speed and the difficulty of simulator validation. While simulation sampling can ameliorate some of these challenges, we show that it is often insufficient for rigorous design evaluations. To circumvent the limitations of software-based simulation and sampling, this thesis presents MIDAS v1.0, which automatically generates the FPGA-accelerated RTL simulator as an instance of FAME1 from any RTL. These simulators are not only up to three orders-of-magnitude faster than existing microarchitectural software simulators, but also truly cycle-accurate, as the same RTL is used to build the silicon implementation. The increasing complexity of modern hardware design makes verification challenging, and verification often dominates design costs. While formal verification and unit-level tests can improve the confidence in some blocks or some aspects of a design, dynamic verification using simulators or emulators with real-world applications is usually the only plausible strategy for system-level RTL verification. Therefore, this thesis presents DESSERT, an effective simulation-based RTL verification methodology using FPGAs. The target RTL design is automatically transformed and instrumented to allow deterministic simulation on the FPGA with initialization and state snapshot capture. Assert statements, which are present in RTL for error checking in software simulation, are automatically synthesized for quick error checking on the FPGA, while print statements i"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Methodologies for Accelerated Open-Source Hardware Verification and Optimization",
+   "year": 2025,
+   "venue": "ResearchWorks at the University of Washington (University of Washington)",
+   "doi": null,
+   "cites": 1,
+   "abstract": "The rise in development of open-source hardware and the demand for energy-efficient, high-performance computing have led to increasingly complex processor and accelerator designs. While open-source tools streamline the design process, verification remains challenging and costly, as it requires extensive testing to avoid costly post-silicon faults. Conventional formal verification methods are limited by scalability, slow software simulators are slow, and FPGA prototyping offer limited design visibility. To address these challenges, Condominium is introduced to couple the speed of FPGA emulation with the transparency of RTL simulation. By enabling non-intrusive emulation and cycle-accurate data collection, Condominium provides real-time instruction-level bug localization and fine-grained performance profiling, enabling agile system evaluation methods for hardware engineers. Additionally, Condominium facilitates the precise emulation of peripherals and system calls, bypassing the need for extensive RTL development. Furthermore, this dissertation introduces a novel high-fidelity hardware coverage metric for elevating the efficacy of modern coverage-guided hardware fuzzers. By providing an accurate representation of design exploration By incorporating the relative latency information of the cascaded coverpoints into the metric, this high-fidelity metric aims to provide an accurate representation of design exploration to coverage-guided fuzzers. Through specially designed coverage engines integrated into Condominium, this work enables FPGA acceleration of high-fidelity coverage, addressing the scalability and acceleration issues of previously proposed coverage-guided fuzzers. By providing an environment for accelerated and cycle-accurate hardware emulation and the fine-graine"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Specification and Verification of Strong Timing Isolation of Hardware Enclaves",
+   "year": 2024,
+   "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "doi": "https://doi.org/10.1145/3658644.3690203",
+   "cites": 15,
+   "abstract": "The process isolation enforceable by commodity hardware and operating systems is too weak to protect secrets from malicious code running on the same machine: attacks exploit timing side channels derived from contention on shared microarchitectural resources to extract secrets. With appropriate hardware support, however, we can construct isolated enclaves and safeguard independent processes from interference through timing side channels, a step towards confidentiality and integrity guarantees. In this paper, we describe our work on formally specifying and verifying that a synthesizable hardware architecture implements strong timing isolation for enclaves. We reason about the cycle-accurate semantics of circuits with respect to a trustworthy formulation of strong isolation based on \"air-gapped machines\" and develop a modular proof strategy that sidesteps the need to prove functional correctness of processors. We apply our method on a synthesizable, multicore, pipelined RISC-V design formalized in Coq."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Simulation-Based Hardware Verification with a Graph-Based Specification",
+   "year": 2018,
+   "venue": "Mathematical Problems in Engineering",
+   "doi": "https://doi.org/10.1155/2018/6398616",
+   "cites": 5,
+   "abstract": "Simulation-based verification continues to be the primary technique for hardware verification due to its scalability and ease of use; however, it lacks exhaustiveness. Although formal verification techniques can exhaustively prove functional correctness, they are limited in terms of the scale of their design due to the state-explosion problem. Alternatively, semiformal approaches can involve a compromise between scalability, exhaustiveness, and resource costs. Therefore, we propose an event-driven flow graph-based specification, which can describe the cycle-accurate functional behaviors without the exploration of whole state space. To efficiently generate input sequences according to the proposed specification, we introduce a functional automatic test pattern generation (ATPG) approach, which involves the proposed intelligent redundancy-reduction strategy to solve problems of random test vectors. We also proposed functional coverage criterion based on the formal specification to support a more reliable measure of verification. We implement a verification platform based on the proposed semiformal approach and compare the proposed semiformal approach with the constrained randomized test (CRT) approach. The experiment results show that the proposed semiformal verification method ensures a more exhaustive and effective exploration of the functional correctness of designs under verification (DUVs)."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Hardcaml: An OCaml Hardware Domain-Specific Language for Efficient and Robust Design",
+   "year": 2024,
+   "venue": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA)",
+   "doi": "https://doi.org/10.1145/3626202.3637586",
+   "cites": 13,
+   "abstract": "Hardcaml is an embedded hardware design domain specific language (DSL) implemented in the OCaml programming language. Unlike high level synthesis (HLS), Hardcaml allows for low level control of the underlying hardware for maximum productivity, while abstracting away many of the tedious aspects of traditional hardware definition languages (HDLs) such as Verilog or VHDL. The richness of OCaml's type system combined with Hardcaml's fast circuit elaboration checks reduces the chances of user-introduced bugs and erroneous connections with features like custom type defining, type-safe parameterized modules and elaboration-time bit-width inference and validation. Hardcaml tooling emphasizes fast feedback through simulation, testing, and verification. Hardcaml includes both a native OCaml cycle-accurate and event-driven simulator, along with backend support for external simulators such as Verilator. Unit tests can live in the source code, which can optionally include digital ASCII waveforms representing the simulator's output. Hardcaml also provides tools for SAT proving and formal verification. For several years Hardcaml has been industrially proven in many FPGA designs internally in Jane Street."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Software in a Hardware View: New Models for HW-dependent Software in SoC Verification",
+   "year": 2017,
+   "venue": "Springer eBooks",
+   "doi": "https://doi.org/10.1007/978-3-319-57685-5_4",
+   "cites": 2,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "NePSim: a network processor simulator with a power evaluation framework",
+   "year": 2004,
+   "venue": "IEEE Micro",
+   "doi": "https://doi.org/10.1109/mm.2004.52",
+   "cites": 55,
+   "abstract": "This article presents NePSim, an integrated system that includes a cycle-accurate architecture simulator, an automatic formal verification engine, and a parameterizable power estimator for NPs consisting of clusters of multithreaded execution cores, memory controllers, I/O ports, packet buffers, and high-speed buses. To perform concrete simulation and provide reliable performance and power analysis, we defined our system to comply with Intel's IXP1200 processor specification because academia has widely adopted it as a representative model for NP research."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Atomic Auditability in Financial Execution Pipelines via Hardware-Enforced Ternary States",
+   "year": 2026,
+   "venue": "SSRN Electronic Journal",
+   "doi": "https://doi.org/10.2139/ssrn.6276939",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Security-Quality Scorecard: A Comprehensive Framework for Quantitative Evaluation of Hardware-Enforced Boot Chain Security",
+   "year": 2026,
+   "venue": "International Symposium on Quality Electronic Design (ISQED)",
+   "doi": "https://doi.org/10.1109/isqed69900.2026.11534738",
+   "cites": 0,
+   "abstract": "Modern embedded systems face increasingly sophisticated attacks targeting boot chain vulnerabilities, necessitating rigorous quantitative security evaluation frameworks. Existing approaches lack comprehensive metrics, standardized evaluation methodologies, and hardware-accelerated collection mechanisms with formal completeness guarantees. We present the SecurityQuality Scorecard (SQS), a novel framework that integrates six complementary, low-correlation security metrics\u2014systematically derived from the STRIDE threat taxonomy\u2014with formal verification using Z3 SMT solver for comprehensive evaluation of boot chains. Our framework introduces: (1) mathematically rigorous Formal Coverage Score (FCS) quantifying test completeness via satisfiability modulo theories, (2) hardware/software co-design for real-time metric collection via custom RTL modules, and (3) probabilistic security testing across normal operation and attack scenarios. Through extensive hardware measurement on Zynq-7000 SoC across $\\mathbf{7 5, 0 0 0}$ test samples (three independent replications, 25,000 each) covering 10 security situations, we demonstrate $\\mathbf{9 6 \\%}$ formal coverage score with $\\mathbf{1 0 0 \\%}$ state coverage (11/11 states) and 100% transition coverage (33/33 transitions). Probabilistic attack simulation achieves a Boot Integrity Score (BIS) of $\\mathbf{4 2. 6 6 \\%} \\pm \\mathbf{0. 6 7 \\%}(\\mathbf{C V}=\\mathbf{1. 5 8 \\%})$, validating both functional correctness ($10,666 \\pm 168$ successes) and security resilience (zero bypasses in attack scenarios). Three independent hardware replications demonstrate reproducible measurement with natural statistical variation, confirming the reliability of the framework. The hardware acceleration enables cycle-accurate metric collection with minimal ov"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Checagem de equival\u00eancia de sequ\u00eancias de estados de projetos digitais em RTL com modelos de refer\u00eancia em alto n\u00edvel e de protocolo de comunica\u00e7\u00e3o.",
+   "year": 2014,
+   "venue": "Digital Library of Theses and Dissertations  (Universidade de S\u00e3o Paulo)",
+   "doi": "https://doi.org/10.11606/t.3.2014.tde-23122014-155143",
+   "cites": 0,
+   "abstract": "Functional verification is the group of tasks aiming the discovery of bugs created during integrated circuit design, and represents an important challenge by its strong influence on efficiency throughout production cycles. As an estimative, up to 80% of the whole design costs are due to verification, which makes verification the greatest bottleneck while attempting to reduce time-to-market. Such problem has given rise to a series of techniques to reduce the effort, or to increase verification coverage capability. On the one side, simulation allows finding a good number of bugs, but it is still far from reaching high state coverage because of RTL cycle-accurate slowness. On the other side, formal approaches supply high state coverage. Model checking, for instance, checks the validness of a set of properties for all designs states. However, a strong disadvantage resides in defining and determining the quality of the set of properties to verify, not to mention state explosion. Sequential equivalence checking, which instead of checking properties compares the design with a reference model. Nevertheless, traditionally it can only be applied between circuit descriptions where a one-to-one correspondence for states, as well as for memory elements, is expected. As a remarkable issue, no works were found in literature that dealt with formal verification of RTL designs, while taking care of both computational aspects, present in the high-level reference model, and interface communication aspects, which proceed from the protocol functional specification. This work presents a formal verification methodology, which uses equivalence checking techniques, to validate RTL descriptions through direct comparison with a high-level reference model, and with formal model of the communication"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "KAIROS: Incremental Verification in High-Level Synthesis through Latency-Insensitive Design",
+   "year": 2019,
+   "venue": "Formal Methods in Computer-Aided Design",
+   "doi": "https://doi.org/10.23919/fmcad.2019.8894295",
+   "cites": 12,
+   "abstract": "High-level synthesis (HLS) improves design productivity by replacing cycle-accurate specifications with untimed or transaction-based specifications. Obtaining high-quality RTL implementations requires significant manual effort from designers, who must manipulate the code and evaluate different HLS-knob settings. These modifications can introduce bugs in the RTL implementations. We present KAIROS, a methodology for incremental formal verification in HLS. KAIROS verifies the equivalence of the RTL implementations the designer subsequently derives from the same specification by applying code manipulations and knobs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Embedded System Design: Modeling, Synthesis and Verification",
+   "year": 2009,
+   "venue": "Springer eBooks",
+   "doi": "https://doi.org/10.1007/978-1-4419-0504-8",
+   "cites": 330,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Virtual Yet Precise Prototyping: An Automotive Case Study",
+   "year": 2016,
+   "venue": "HAL",
+   "doi": null,
+   "cites": 12,
+   "abstract": "The paper overviews a joint framework for validating and exploring complex embedded systems. The framework indeed combines AVATAR and SocLib. AVATAR is a Model Driven Engineering approach relying on SysML, and SoCLib is a virtual prototyping platform. The main contribution lies in the new possibility to map AVATAR SysML blocks onto hardware nodes, within a newly conceived Deployment Diagram, and then to transform the latter into SoCLib models. At the AVATAR level, diagrams can be formally verified and simulated in a functional way only, that is, without considering any underlying hardware execution environment. On the contrary, the SocLib models can be simulated taking into account hardware components in an explicit way with a cycle-accurate bit accurate approach. An automotive system is used to present the two abstraction levels, and their support by the TTool toolkit."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "A fault tolerant approach to microprocessor design",
+   "year": 2002,
+   "venue": "International Conference on Dependable Systems & Networks/Proceedings",
+   "doi": "https://doi.org/10.1109/dsn.2001.941425",
+   "cites": 152,
+   "abstract": "We propose a fault-tolerant approach to reliable microprocessor design. Our approach, based on the use of an online checker component in the processor pipeline, provides significant resistance to core processor design errors and operational faults such as supply voltage noise and energetic particle strikes. We show through cycle-accurate simulation and timing analysis of a physical checker design that our approach preserves system performance while keeping area overheads and power demands low. Furthermore, analyses suggest that the checker is a fairly simple state machine that can be formally verified, scaled in performance, and reused. Further simulation analyses show virtually no performance impacts when our simple checker design is coupled with a high-performance microprocessor model. Timing analyses indicate that a fully synthesized unpipelined 4-wide checker component in 0.25 \u03bcm technology is capable of checking Alpha instructions at 288 MHz. Physical analyses also confirm that costs are quite modest; our prototype checker requires less than 6% the area and 1.5% the power of an Alpha 21264 processor in the same technology. Additional improvements to the checker component are described which allow for improved detection of design, fabrication and operational faults."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Template-based synthesis of instruction-level abstractions for SoC verification",
+   "year": 2015,
+   "venue": "Formal Methods in Computer-Aided Design",
+   "doi": "https://doi.org/10.1109/fmcad.2015.7542266",
+   "cites": 35,
+   "abstract": "Contemporary integrated circuits are complex system-on-chip (SoC) designs consisting of programmable cores along with accelerators and peripherals controlled by firmware running on the cores. The functionality of the SoC is implemented by a combination of firmware and hardware components. As a result, verifying these two components separately can miss bugs while attempting to formally verify the full SoC design considering both firmware and hardware is not scalable. An abstraction that can be used instead of the cycle-accurate and bit-precise hardware implementation can be helpful in scalably verifying system-level properties of SoCs. However, constructing such an abstraction to capture all the required details and interactions is error-prone, tedious and time-consuming. Another challenge is ensuring correctness of the abstraction so that properties proven using it are valid. In this paper, we introduce a methodology for SoC verification. We synthesize an instruction-level abstraction (ILA) that precisely captures updates to all firmware-accessible states spanning the cores, accelerators and peripherals. The synthesis algorithm uses a blackbox simulator to synthesize the ILA from a template specification. A \"golden-model\" generated from the ILA is used to verify whether the hardware implementation matches the ILA. We demonstrate the methodology using a small SoC design consisting of the 8051 microcontroller and two cryptographic accelerators. The methodology uncovered 14 bugs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Synthesis-Embedded Verification",
+   "year": 2023,
+   "venue": "South-East Europe Design Automation, Computer Engineering, Computer Networks and Social Media Conference (SEEDA-CECNSM)",
+   "doi": "https://doi.org/10.1109/seeda-cecnsm61561.2023.10470600",
+   "cites": 0,
+   "abstract": "The proliferation of computing systems and subsystems combined with the need for high performance, product security and low energy have forced the development of tools that generate hardware systems and hardware components automatically from higher-level of algorithmic descriptions. The technology background behind this phenomenon is called High-Level Synthesis (HLS) and it has been an active research topic for at least the last 3 decades. HLS hasn't been established as a de facto design approach in industry because of problems with the quality of the generated hardware descriptions and the lack of complete automation and compatibility with all the programming constructs that sometimes require manual rewriting of the whole module in order for the HLS tool to be able to process it. One greater problem is that often the available HLS tools generate bugs in the generated hardware which are difficult to trace and correct, as the generated architecture usually contains hundreds of FSM states. Moreover, verification tasks and flows which are disjoint from the synthesis flows often fails to find all bugs and it is difficult to learn and run easy as in the case of formal verification. Here, we discuss a unique verification strategy that it is integrated in the synthesis flow and it doesn't require any verification skills at all, but only how to compile and run C programs, which are driven by run-time options activated by keystrokes. Moreover, because the verified model is the same as this of the synthesis process, it reassures that the verified module is exactly the same as the generated hardware, so the same regression tests can run as in the high-level specification C/Ada program model. The generated cycle accurate simulators are C programs that model the execution of the for"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Automatic generation of a parameter-domain-based functional input coverage model",
+   "year": 2010,
+   "venue": "IEEE Latin American Test Symposium (LATS)",
+   "doi": "https://doi.org/10.1109/latw.2010.5550344",
+   "cites": 6,
+   "abstract": "IP cores, which are usually described in the RT level, must be thoroughly verified so as not to allow design bugs to inadvertently propagate throughout the system. As the mainstream technique, simulation-based functional verification avoids the state-space explosion issues commonly present in formal verification methodologies. However, since RTL cycle-accurate simulation is relatively slow, the amount of random testing must be limited by completion and sufficiency metrics, identified as the coverage model. The coverage model may be developed after the constrained random stimuli set has been defined, as in a traditional verification flow, or developed before, as in coverage-driven verification. Both approaches make it clear that functional coverage is not a well defined object, whose construction lacks formalism. In the present paper, we propose a strategy to design functional input coverage models on the basis of the PD formalism, by which non-valid input stimuli become evident. Results show that, in contrast to uniform coverage models, PD-coherent coverage models reduce significantly the amount of stimuli wasted on coverage events that, although fulfilled, keep receiving item hits disregarding other less-favored events. Shorter simulation times are achieved for equivalent designs, testbenches, and parameter domains. Also, it can be demonstrated that, as data collected during simulation fits strongly with stimuli generation and functional coverage, it provides information that is easier to interpret, and allows analyzing the DUV's behavior with a relatively higher consistency level."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "The Ring as Machine : A Mixed-Radix, LUT-Mediated, Self-Organizing Computational Architecture : Topological Computation Through Mixed-Radix Phase Lattices",
+   "year": 2026,
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "doi": "https://doi.org/10.5281/zenodo.18188895",
+   "cites": 0,
+   "abstract": "The Ring as Machine : A Mixed-Radix, LUT-Mediated, Self-Organizing Computational Architecture : Topological Computation Through Mixed-Radix Phase Lattices : 10.5281/zenodo.18188896 Vening, E. J.-P. (2026). The Ring as Machine : A Mixed-Radix, LUT-Mediated, Self-Organizing Computational Architecture : Topological Computation Through Mixed-Radix Phase Lattices. Zenodo. https://doi.org/10.5281/zenodo.18188896\u2026 @chargen shares a preprint authored by Edwin Jean-Paul Vening, introducing the RING architecture\u2014a deterministic, drift-free computational system based on a 720-point mixed-radix phase lattice that evolves symbolic states via layered lookup tables (LUTs) without branching or floating-point arithmetic. The architecture leverages topological invariants and contradiction metrics for self-organizing interactions among parallel \"lanes,\" enabling constant-time symbolic transformations suitable for cyclic domains like harmonics and resonance. Key innovations include a physiological field layer modeling multi-rate memory (flow, afterglow, wear) and coherent projections across radices (e.g., 60, 360), positioning RING as a hardware-native alternative for photonic processors and spaceborne autonomy, validated through simulations and prototypes. Mixed-radix number systems (also called mixed-base or variable-base systems) are positional numeral systems where the base (radix) differs from one digit position to the next, unlike fixed-base systems (binary base-2, decimal base-10, hexadecimal base-16) where the radix is constant everywhere. Core Definition & Value CalculationIn a mixed-radix system with radices b\u2080, b\u2081, b\u2082, \u2026, b\u2096 (from least to most significant position), a number with digits d\u2096 d\u2096\u208b\u2081 \u2026 d\u2081 d\u2080 (where 0 \u2264 d\u1d62 < b\u1d62) has the value:value = d\u2096 \u00d7 (b\u2096\u208b\u2081 \u00d7 b\u2096\u208b\u2082 \u00d7 \u2026 \u00d7 b\u2081 \u00d7 b\u2080) +"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O13",
+   "title": "Guest Editor's Introduction to the Special Section on Simulation-Based Design Validation",
+   "year": 2006,
+   "venue": "IEEE Transactions on Computers",
+   "doi": "https://doi.org/10.1109/tc.2006.182",
+   "cites": 1,
+   "abstract": "THE IEEE High Level Design Validation and Test (HLDVT) Workshop was originally established to act as a focal point for research in verification and simulation. This special section on simulation-based design validation is based on the best papers in the Proceedings of HLDVT 2005. The focus areas of HLDVT are well represented by the papers in this special section, including formal verification and simulation-based functional verification research. Several papers in this special section focus on functional test generation, the process of generating test sequences for use during simulation. Boolean satisfiability is a fundamental solving technique which is applied to a wide range of design automation problems, including automatic test generation and model checking. An extension to SAT solving theory is presented in \u201cB-Cubing: New Possibilities for Efficient SAT-Solving\u201d by Domagoj Babi c, Jesse Bingham, and Alan J. Hu, which generalizes the supercubing framework presented in earlier work. This paper proves the correctness of the proposed B-cubing technique using a new construct created for that purpose, the obligation-certification tree. \u201cA New Simulation-Based Property Checking Algorithm Based on Partitioned Alternative Search Space Traversal\u201d by Qingwei Wu and Michael S. Hsiao describes a test generation tool which is used to search for violations of safety properties. A genetic algorithm is used to generate test sequences, together with a Boolean constraint propagation engine which reduces the search space. \u201cSimulationBased Functional Test Generation for Embedded Processors\u201d by Charles H.-P. Wen, Li-C. Wang, and Kwang-Ting Cheng presents a functional test generation technique which uses simulation results to reduce the complexity of the search process. When test generat"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O14",
+   "title": "Formal Verification of Loop Bound Estimation for WCET Analysis",
+   "year": 2014,
+   "venue": "Lecture notes in computer science",
+   "doi": "https://doi.org/10.1007/978-3-642-54108-7_15",
+   "cites": 25,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O14",
+   "title": "EvolveGen : Algorithmic Level Hardware Model Checking Benchmark Generation through Reinforcement Learning",
+   "year": 2026,
+   "venue": "Lecture notes in computer science",
+   "doi": "https://doi.org/10.1007/978-3-032-22749-2_17",
+   "cites": 1,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O14",
+   "title": "Integrating mdg variable ordering in a vhdl-mdg design verification system",
+   "year": 2002,
+   "venue": null,
+   "doi": null,
+   "cites": 0,
+   "abstract": "Formal verification methods involve the use of analytical techniques to prove that the implementation of a system conforms to the specification. As an efficient representation of Extended Finite State Machines, Multiway Decision Graphs (MDG) are suitable for automatic hardware formal verification of Register Transfer Level (RTL) designs. \r\nTo reduce the effects of the state explosion problem in the MDG-based system, we explore automatic static and dynamic variable ordering algorithms. Compared with ROBDDs, the situation is complicated by the presence of first order terms in MDGs. \r\nThe static variable ordering algorithm generates a variable order before an MDG is built and the order is chosen using information about the circuit topology. The dynamic reordering algorithm minimizes the size of the MDG during the verification process and allows a verification task to finish when the task may not complete with a fixed order due to insufficient memory or execution time. We also identify a standard term ordering problem caused by the standard term order used in MDG to order some specific terms. A solution based on function renaming and term rewriting is presented. \r\nThe MDG system has become more efficient with the development of automatic variable ordering. However, the system only accepts MDG-HDL and most of designs in industry are described in VHDL or Verilog. We present a translator which can accept a VHDL model given at the synthesizable RTL level and produce the required representation by the MDG system. \r\nWe integrated the translation and the (re)ordering algorithms into the MDG design verification system. Efficient variable ordering is essential for good functioning of the verification system and automatic translation from VHDL to MDG-HDL makes possible the verificati"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O14",
+   "title": "EASY: Efficient Arbiter SYnthesis from Multi-threaded Code",
+   "year": 2019,
+   "venue": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA)",
+   "doi": "https://doi.org/10.1145/3289602.3293899",
+   "cites": 11,
+   "abstract": "High-Level Synthesis (HLS) tools automatically transform a high-level specification of a circuit into a low-level RTL description. Traditionally, HLS tools have operated on sequential code, however in recent years there has been a drive to synthesize multi-threaded code. A major challenge facing HLS tools in this context is how to automatically partition memory amongst parallel threads to fully exploit the bandwidth available on an FPGA device and avoid memory contention. Current automatic memory partitioning techniques have inefficient arbitration due to conservative assumptions regarding which threads may access a given memory bank. In this paper, we address this problem through formal verification techniques, permitting a less conservative, yet provably correct circuit to be generated. We perform a static analysis on the code to determine which memory banks are shared by which threads. This analysis enables us to optimize the arbitration efficiency of the generated circuit. We apply our approach to the LegUp HLS tool and show that for a set of typical application benchmarks we can achieve up to 87% area savings, and 39% execution time improvement, with little additional compilation time."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O14",
+   "title": "Securing RISC-y computing with Goldcrest",
+   "year": 2025,
+   "venue": "University Library Linz repository (Johannes Kepler Universitat Linz)",
+   "doi": null,
+   "cites": 0,
+   "abstract": "The open standard RISC-V has created plenty of new possibilities for processor research, with the emphasis being on flexibility and openness. This thesis further builds upon previous work, namely the processor Goldcrest, a Verilog-based processor, which joins the compatibility of the RV32I RISC-V instruction set with the minimalism of the One Instruction Set Computer (OISC) principle. Goldcrest achieves this by hiding the main SUbtract and Branch if Less than or EQual to zero (SUBLEQ) core behind a microcoded RISC-V interface, which allows conventional compilers to target the system easily, while the processor design itself still preserves the simplicity of OISC. The main contribution of this thesis is the systematic hardening of Goldcrest against side-channel attacks. The microcode has been formally verified to be functionally correct, which was the basis upon which further safety measures were built. Timing based attacks were mitigated by implementation of RV32IZkt, which ensures data independent execution time at the hardware level. For power-based attacks, the standing hypothesis is that Goldcrest\u2019s microcoded architecture is inherently more resistant to such attacks, due to less leakage. This is then examined through evaluation at the Register Transfer Level (RTL) level, and comparison with existing RISC-V implementations."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Design and Analysis of SIC: A Provably Timing-Predictable Pipelined Processor Core",
+   "year": 2018,
+   "venue": "IEEE Real-Time Systems Symposium (RTSS)",
+   "doi": "https://doi.org/10.1109/rtss.2018.00060",
+   "cites": 38,
+   "abstract": "We introduce the strictly in-order core (SIC), a timing-predictable pipelined processor core. SIC is provably timing compositional and free of timing anomalies. This enables precise and efficient worst-case execution time (WCET) and multi-core timing analysis. SIC's key underlying property is the monotonicity of its transition relation w.r.t. a natural partial order on its microarchitectural states. This monotonicity is achieved by carefully eliminating some of the dependencies between consecutive instructions from a standard in-order pipeline design. SIC preserves most of the benefits of pipelining: it is only about 6-7% slower than a conventional pipelined processor. Its timing predictability enables orders-of-magnitude faster WCET and multi-core timing analysis than conventional designs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Design and analysis of SIC: a provably timing-predictable pipelined processor core",
+   "year": 2019,
+   "venue": "Real-Time Systems",
+   "doi": "https://doi.org/10.1007/s11241-019-09341-z",
+   "cites": 29,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Time-predictable execution of multithreaded applications on multicore systems",
+   "year": 2014,
+   "venue": "Design, Automation, and Test in Europe",
+   "doi": "https://doi.org/10.7873/date2014.042",
+   "cites": 71,
+   "abstract": "In multicore systems, contention for access to main memory between application threads complicates timing analysis and may lead to pessimistic bounds on execution time. This is particularly problematic for real-time applications, which require provable bounds on worst-case performance. In this work, we employ a predictable execution model to schedule memory accesses performed by application threads without relying on unpredictable hardware arbiters. In addition, we statically schedule application's threads with the objective to minimize the application's makespan. Our experimental evaluation with NAS Parallel Benchmarks on 4-core system indicates that the proposed execution scheme yields an aggregated improvement of 21% over contention execution in which application's threads uncontrollably access main memory."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "A Formal Verification Methodology for Real-time Field Programmable Gate Array (FPGA)",
+   "year": 2017,
+   "venue": "NDSU Repository (North Dakota State University)",
+   "doi": null,
+   "cites": 0,
+   "abstract": "Real-time systems in safety-critical and mission-critical domains have stringent or hard timing constraints. The correctness of such systems is of prime importance to avoid any unacceptable consequences like a big financial loss or a human life loss. With dynamic performance demands and the system complexity, there is an increased difficulty to prove and verify the correctness of a real-time system design. There is a shifting trend of implementing the complex real-time systems using hardware based solutions instead of software based solutions. The interaction between multiple system components and functional behavior of individual modules needs to be checked for correctness not only functionally, but also with respect to the time. Field programmable gate arrays (FPGAs) are getting popular in a wide variety of safety-critical real- time system applications for last two decades. FPGAs have predictable timing behavior, low cost and they outperform over general purpose CPUs. In this dissertation, we present a new formal verification approach that addresses the functional and timing correctness attributes of FPGA-based designs in safety-critical real-time applications. Our technique is a refinement-based deductive verification technique, which tells what it means for a system at lower abstraction level to be equivalent to a system specification at a higher level. We used the notion of Well-Founded Simulation, which explains the reasoning for a single step transition of RTL design in FPGA implementation. Initially, the system specification is obtained as a timed transition model. The implementation circuit in FPGA is also modeled as a timed transition system. Stuttering phenomenon and rank are used to prove the safety and liveness properties of the system. We devised a set of"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Design Verification of Multi-Chiplet AI Accelerators: Challenges and Solutions",
+   "year": 2025,
+   "venue": "International Journal of Computational and Experimental Science and Engineering",
+   "doi": "https://doi.org/10.22399/ijcesen.4357",
+   "cites": 1,
+   "abstract": "The verification of multi-chiplet AI accelerators represents one of the most formidable challenges in contemporary semiconductor design, driven by the industry's transition from monolithic architectures to heterogeneous integration strategies that combine multiple specialized dies within a single package. This paradigm shift addresses fundamental limitations in Moore's Law scaling by enabling the integration of chiplets fabricated on different process nodes, optimized for specific functions such as computation, memory management, and input-output operations. However, this architectural evolution introduces unprecedented verification complexity stemming from the integration of billions of transistors across multiple dies, each containing intricate intellectual property blocks and subsystems that must communicate through sophisticated die-to-die protocols. The verification process must address not only functional correctness but also critical non-functional properties, including thermal management across stacked dies, signal integrity through vertical interconnects, power delivery network integrity, and timing predictability across asynchronous clock domains. Traditional monolithic verification approaches prove inadequate for these distributed systems, necessitating advanced methodologies that combine hardware-accelerated emulation platforms, distributed simulation techniques employing virtual channels, formal verification methods for protocol compliance, and intelligent clock gating strategies. Despite these sophisticated approaches, significant challenges persist, including substantial infrastructure costs, extended debugging cycles for distributed simulations that can span days or weeks, a combinatorial explosion of the verification space, and the complexity of achievi"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Partial order based non-preemptive communication scheduling towards real-time networks-on-chip",
+   "year": 2021,
+   "venue": "ACM Symposium on Applied Computing",
+   "doi": "https://doi.org/10.1145/3412841.3441895",
+   "cites": 7,
+   "abstract": "Due to the increasing performance requirement of cyber-physical systems, many-core processors with high parallelism are gaining wide utilization, where network-on-chip (NoC) is a prevalent choice for inter-core communication. Unfortunately, the contention on NoCs introduces large timing uncertainties, which complicates the response time estimation. To address this problem, for real-time applications modeled as a directed acyclic graph (DAG), we introduce DAG-Order, a partial order based time-predictable scheduling paradigm, resulting in real-time NoCs. Specifically, DAG-Order is built upon an existing single-cycle long-range traversal (SLT) NoC that is to simplify the process of validation and verification. Then, DAG-Order is proposed based on a dynamic scheduling approach, which jointly considers communication as well as computation workloads, and matches SLT NoC. DAG-Order achieves provably bound safety by enforcing certain partial order constraints among edges/vertices that eliminate the execution-timing anomaly during the runtime phase. Finally, an effective algorithm exploring for a proper schedule order is deployed to tighten the upper bound. Experimental results demonstrate that DAG-Order performs better than state-of-the-art scheduling approaches."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O15",
+   "title": "Model Based Development of Embedded Systems using Logical Clock Constraints and Timed Automata",
+   "year": 2013,
+   "venue": "DiVA (M\u00e4lardalen University College)",
+   "doi": null,
+   "cites": 3,
+   "abstract": "In modern times, human life is intrinsically depending on real-time embedded systems (RTES) with increasingly safety-critical and mission-critical features, for instance, in domains such as automotive and avionics. These systems are characterized by stringent functional requirements and require predictable timing behavior. However, the complexity of RTES has been ever increasing requiring systematic development methods. To address these concerns, model-based frameworks and component-based design methodologies have emerged as a feasible solution. Further, system artifacts such as requirements/specifications, architectural designs as well as behavioral models like statemachine views are integrated within the development process. However, several challenges remain to be addressed, out of which two are especially important: expressiveness, to represent the real-time and causality behavior, and analyzability, to support verification of functional and timing behavior. As the main research contribution, this thesis presents design and verification techniques for model-based development of RTES, addressing expressiveness and analyzability for architectural and behavioral models. To begin with, we have proposed a systematic design process to support component-based development. Next, we have provided a real-time semantic basis, in order to support expressiveness and verification for structural and behavioral models. This is achieved by defining an intuitive formal semantics for real-time component models, using ProCom, a component model developed at our research centre, and also using the CCSL (Clock Constraint Specification Language), an expressive language for specification of timed causality behavior. This paves the way for formal verification of both architectural and behavi"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O16",
+   "title": "Certifying Sequential Consistency of Machine Learning Accelerators",
+   "year": 2023,
+   "venue": "Lecture notes in computer science",
+   "doi": "https://doi.org/10.1007/978-981-99-7584-6_10",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O16",
+   "title": "A Method of Verification in Chisel Based Deep Learning Accelerator Design",
+   "year": 2020,
+   "venue": "IEEE International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA)",
+   "doi": "https://doi.org/10.1109/iciba50161.2020.9277284",
+   "cites": 2,
+   "abstract": "Chisel is a new generation of hardware construction language (HCL) for agile development. More and more developers have developed their project in agile design. At the same time, a considerable part of Verilog-based design has also been released in agile design versions. However, there is no comprehensive verification flow for Chisel based design. Due to the difficulties of verification in Chisel based design, it is a tough task to attach Chisel based design on Verilog based design. We purpose a feasible verification flow in chisel-based deep learning accelerator (DLA) design, which is composed by performance equivalence check at module-level and function equivalence check at pin-level. Compared to Universe Verification Method in RTL level codes that cost considerable time and funds, this verification flow improves the verification efficiency and reduce the difficulty of debug."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O16",
+   "title": "An Equivalence Checking Framework for Agile Hardware Design",
+   "year": 2023,
+   "venue": "Asia and South Pacific Design Automation Conference (ASP-DAC)",
+   "doi": "https://doi.org/10.1145/3566097.3567843",
+   "cites": 4,
+   "abstract": "Agile hardware design enables designers to produce new design iterations efficiently. Equivalence checking is critical in ensuring that a new design iteration conforms to its specification. In this paper, we introduce an equivalence checking framework for hardware designs represented in HalideIR. HalideIR is a popular intermediate representation in software domains such as deep learning and image processing, and it is increasingly utilized in agile hardware design. We have developed a fully automatic equivalence checking workflow seamlessly integrated with HalideIR and several optimizations that leverage the incremental nature of agile hardware design to scale equivalence checking. Evaluations of two deep learning accelerator designs show our automatic equivalence checking framework scales to hardware designs of practical sizes and detects inconsistencies that manually crafted tests have missed."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O16",
+   "title": "QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification",
+   "year": 2026,
+   "venue": "arXiv",
+   "doi": "https://doi.org/10.48550/arxiv.2611.36857",
+   "cites": 1,
+   "abstract": "As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specifications has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models. TheoremV bridges two gaps: the abstraction gap between cycle-accurate RTL and high-level reference models, and the representation gap between RTL and proof languages. For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas. For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces. Furthermore, when verification uncovers real RTL bugs, TheoremV leverages proof feedback and agentic diagnosis to guide automated bug repair and then formally proves equivalence of the patched design. On tasks where commercial high-level equivalence checkers time out and existing automated provers fail, TheoremV proves end-to-end functional equivalence for silicon-proven floating-point and matrix units (XiangShan Fudian and NVDLA CMAC) against high-level reference models, and verifies both the multi-cycle PicoRV32 core and the repaired dual-issue out-of-order RIDECORE processor against the official RISC-V Sail specification. In doing so, TheoremV uncovers a specification-violating FENCE bug in Pic"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O16",
+   "title": "Automated Verification of Compiler Transformations",
+   "year": 2024,
+   "venue": "PDXScholar  (Portland State University)",
+   "doi": "https://doi.org/10.15760/etd.3854",
+   "cites": 0,
+   "abstract": "The ever-growing complexity of software and its target hardware makes it increasingly challenging to develop reliable compilers that preserve the semantics of source code during compilation. Traditional testing methods often lack sufficient test coverage and fail to identify subtle errors and undefined behaviors that can lead to compiler malfunctions. Furthermore, while formal compiler certification ensures semantic preservation through theorem proving, the inherent complexity of this process makes re-certification after each compiler revision substantially labor-intensive. This often significantly hinders the improvement of compilers. This research aims to bridge the gap between increasing compiler complexity and the limited scalability of formal verification techniques. We present a comprehensive approach for automatic verification of compiler transformations that are the core components of any compiler design. Our approach particularly targets the foundations of state-of-the-art compilers: their intermediate representations (IRs). It provides automated verification algorithms that formally compare the IRs before and after a compiler transformation and systematically enumerate the execution paths of such transformation. First, we have developed an automated equivalence checking framework for hardware designs represented in HalideIR, the foundation of several well-known hardware design compilers. This framework conducts scalable equivalence checking by analyzing structural similarities in HalideIR across various design iterations. It identifies minimal design constructs essential for verification and performs efficient localized checks. Its application in deep learning accelerator designs has proven its capability to detect inconsistencies that manual testing fails to "
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O17",
+   "title": "POWER7: verification challenge of a multi-core processor",
+   "year": 2009,
+   "venue": null,
+   "doi": "https://doi.org/10.1145/1687399.1687551",
+   "cites": 7,
+   "abstract": "Over the years functional hardware verification has made significant progress in the areas of traditional simulation techniques, hardware accelerator usage and last but not least formal verification approaches. This has been sufficient to deal with the additional design content and complexity increase that has been happening at the same time. For POWER7, IBM's first high end 8-core microprocessor, these incremental improvements in verification have been deemed not to be enough by themselves, because the chip was not just a remap of an existing design with more cores. The infrastructure on the chip had to be changed significantly, while at the same time the business side requested a shorter development cycle with perfect quality but without growing the team. Looking at these constraints a two phase approach seemed to be the only solution. This paper commences with the highlights of the first phase, where improvements to the existing process have been identified. This includes topics ranging from enhanced test case generation, over advancements in structural checking to the extensions of the formal verification scope both in property checking and sequential equivalence checking. At the same time, the paper describes the second phase which has targeted the exploitation of synergy across the various verification activities. The active interlock between simulation, formal verification and the design has helped to reduce workload and improved the project schedule. And the usage of coverage in holistic way from unit level simulation to acceleration has led to new innovations and new insight, which improved the overall verification process. Finally, an outlook on future challenges and future trends is given."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O17",
+   "title": "Pure Algebraic Primitives for Autoregressive Transformers",
+   "year": 2026,
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "doi": "https://doi.org/10.5281/zenodo.24688471",
+   "cites": 0,
+   "abstract": "Standard transformer architectures depend fundamentally on transcendental functions: softmax attention computes exponentials, rotary position embeddings evaluate trigonometric functions, feed-forward networks evaluate sigmoidal activations, and output heads evaluate LogSumExp. On modern hardware accelerators, these operations demand specialized function units, extensive look-up tables, or polynomial series approximations that consume disproportionate silicon area, introduce precision asymmetries, and incur memory traffic. I present the Algebraic Transformer, an autoregressive sequence model whose training objective and gradient are completely devoid of transcendental operations. Rooted in hyperbolic geometry, this architecture establishes: (i) an exact hyperbolic attention mechanism parameterized by the birational link \u03c1(x) = x + \u221a(1 + x\u00b2) = exp(asinh(x)), satisfying an Abelian rapidity group law \u03c1(x \u2295 y) = \u03c1(x)\u03c1(y); (ii) rational position rotations on SO(d) constructed via the birational Cayley transform with frequencies initialized through successive square roots; (iii) the Algebraic Linear Unit (ALU), a cancellation-free gated activation with a division-free vector-Jacobian product; and (iv) Alg-CE, a purely algebraic maximum-likelihood head with an exact rational-radical gradient and intrinsic Lorentzian logit regularization. I formally verify the mathematical foundations of this architecture in Lean 4, certifying 76 theorems across 11 modules with zero unproven axioms, and further proving on paper a dimension-independent 1-Lipschitz bound ||J|| \u2264 1 on the attention operator. Pretrained from scratch on FineWeb-Edu across three compute scales (125M, 350M, and 1B parameters), the Algebraic Transformer consistently achieves lower held-out cross-entropy loss by 0.025 to"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "KAIROS: Incremental Verification in High-Level Synthesis through Latency-Insensitive Design",
+   "year": 2019,
+   "venue": "Formal Methods in Computer-Aided Design",
+   "doi": "https://doi.org/10.23919/fmcad.2019.8894295",
+   "cites": 12,
+   "abstract": "High-level synthesis (HLS) improves design productivity by replacing cycle-accurate specifications with untimed or transaction-based specifications. Obtaining high-quality RTL implementations requires significant manual effort from designers, who must manipulate the code and evaluate different HLS-knob settings. These modifications can introduce bugs in the RTL implementations. We present KAIROS, a methodology for incremental formal verification in HLS. KAIROS verifies the equivalence of the RTL implementations the designer subsequently derives from the same specification by applying code manipulations and knobs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "ElasticMiter: Formally Verified Dataflow Circuit Rewrites",
+   "year": 2025,
+   "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+   "doi": "https://doi.org/10.1145/3676641.3715993",
+   "cites": 7,
+   "abstract": "Dataflow circuits have been studied for decades as a way to implement both asynchronous and synchronous designs, and, more recently, have attracted attention as the target of high-level synthesis (HLS) compilers. Yet, little is known about mechanisms to systematically transform and optimize the datapaths of the obtained circuits into functionally equivalent but simpler ones. The main challenge is that of equivalence verification: The latency-insensitive nature of dataflow circuits is incompatible with the standard notion of sequential equivalence, which prevents the direct usage of standard sequential equivalence verification strategies and hinders the development of formally verified dataflow circuit transformations in HLS. In this paper, we devise a generic framework for verifying the equivalence of latency-insensitive circuits. To showcase the practical usefulness of our verification framework, we develop a graph rewriting system that systematically transforms dataflow circuits into simpler ones. We employ our framework to verify our graph rewriting patterns and thus prove that the obtained circuits are equivalent to the original ones. Our work is the first to formally verify dataflow circuit transformations and is a foundation for building formally verified dataflow HLS compilers."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "A Framework for High Level Synthesis Using Taylor Decomosition System",
+   "year": 2013,
+   "venue": "ScholarWorks@UMassAmherst (University of Massachusetts Amherst)",
+   "doi": "https://doi.org/10.7275/m6q8-7f18",
+   "cites": 0,
+   "abstract": "This thesis extends the work and application of Taylor Expansion Diagrams (TED) as a framework for high level synthesis and verification of data-flow and arithmetic-intensive designs. It shows that TEDs can be used for different high level optimization objectives and that TED-based optimizations and transformations translate into actual gains in hardware. The first metric it tackles is area and latency optimization. This optimization has been studied in previous works, but reported gains were marginal and not driven by actual hardware performance. Specifically, the previously used metrics for decomposition targeted the minimization of the number of operations in the arithmetic data-path, assuming that this optimization would translate into latency or area gains. We show that such minimization does not produce noticeable hardware gains in terms of resource utilization or performance. We demonstrate that we can obtain more efficient hardware implementations with other decomposition methods which directly address those tangible hardware metrics. In this manner we demonstrate that TED is a valid framework for area and latency optimization and put a closure on this subject. Furthermore, we propose an extension to Taylor Expansion Diagrams to represent sequential arithmetic data-paths with registers. This extension allows TED to be used for register and delay minimization, while at the same time performing factorizations and common subexpression eliminations in the data-flow graph. It also enables transformation of one type of design into another, which is particularly useful in DSP design and filter optimizations. TED is shown as a valid framework for retiming and throughput optimizations. Finally, we show that TED can also be used to evaluate accuracy (and compute round-off"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "Using high-level synthesis and formal analysis to predict and preempt attacks on industrial control systems",
+   "year": 2014,
+   "venue": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA)",
+   "doi": "https://doi.org/10.1145/2554688.2554759",
+   "cites": 8,
+   "abstract": "Industrial control systems (ICSes) have the conflicting requirements of security and network access. In the event of large-scale hostilities, factories and infrastructure would more likely be targeted by computer viruses than the bomber squadrons used in WWII. ICS zero-day exploits are now a commodity sold on brokerages to interested parties including nations. We mitigate these threats not by bolstering perimeter security, but rather by assuming that potentially all layers of ICS software have already been compromised and are capable of launching a latent attack while reporting normal system status to human operators. In our approach, application-specific configurable hardware is the final authority for scrutinizing controller commands and process sensors, and can monitor and override operations at the lowest (I/O pin) level of a configurable system-on-chip platform. The process specifications, stability-preserving backup controller, and switchover logic are specified and formally verified as C code, and synthesized into hardware to resist software reconfiguration attacks. To provide greater assurance that the backup controller can be invoked before the physical process becomes unstable, copies of the production controller task and plant model are accelerated to preview the controller's behavior in the near future."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "A Formally Verified Peak-Power Reduction Technique for Hardware Synthesis from Concurrent Action-Oriented Specifications",
+   "year": 2009,
+   "venue": "Journal of Low Power Electronics",
+   "doi": "https://doi.org/10.1166/jolpe.2009.1015",
+   "cites": 2,
+   "abstract": "High-level Concurrent Action-Oriented Specifications (CAOS) of hardware designs based on concurrent atomic actions can be synthesized into efficient hardware implementations as exemplified by the Bluespec Compiler. However, peak-power aware synthesis has not been available for such compilers. In this paper, we propose a technique for peak-power reduction (without unduly compromising latency) during high-level synthesis from CAOS. We demonstrate the efficacy of our technique through experimental results on some benchmark designs from Bluespec Inc. The proposed technique involves rescheduling of the actions of a design, necessitating the verification of resulting hardware against the results of standard synthesis. Thus, we also formally verify various power-minimized designs to ensure that the proposed technique preserves their correctness while reducing the peak-power."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "Optimization and Verification Techniques for Hardware Synthesis from Concurrent Action-Oriented Specifications",
+   "year": 2008,
+   "venue": "VTechWorks (Virginia Tech)",
+   "doi": null,
+   "cites": 3,
+   "abstract": "This dissertation addresses the issues of high power consumption and verification associated with a novel hardware design methodology based on high-level synthesis using action-oriented specifications. High-level synthesis of hardware designs is the process of automatically converting high-level behavioral specifications of designs into their corresponding RTL (Register Transfer Level) descriptions. From a designer's perspective, writing high-level specifications of a design alleviates the burden of handling various scheduling and concurrency issues, which can be automatically handled by the high-level synthesis tool. In the recent past, EDA (Electronic Design Automation) industry has seen efforts by various vendors to make such synthesis process practical for generating efficient hardware designs. In most of these cases, the inputs to high-level synthesis tools are the control data-flow graphs (CDFGs) or hierarchical variants of those. These models sequentialize parts of the computation in the form of computation threads. In contrast, in the last couple of years, advances have been made in an alternative high-level hardware design methodology where the specifications are action-oriented rather than the composition of sequential threads. In this paradigm, a hardware design is described in terms of atomic actions and then synthesized into the RTL code. Action-oriented synthesis process inherently targets the reduction of area and latency of a hardware design. However, two important issues that have not been addressed adequately are (1) power optimizations during such synthesis and (2) verification of action-oriented specifications and synthesized power-minimized implementations of the designs. With the proliferation of power-hungry portable devices, ever shrinking geomet"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "Hardware/Software Co-Assurance for the Rust Programming Language Applied to Zero Trust Architecture Development",
+   "year": 2023,
+   "venue": "ACM SIGAda Ada Letters",
+   "doi": "https://doi.org/10.1145/3591335.3591340",
+   "cites": 5,
+   "abstract": "Zero Trust Architecture requirements are of increasing importance in critical systems development. Zero trust tenets hold that no implicit trust be granted to assets based on their physical or network location. Zero Trust development focuses on authentication, authorization, and shrinking implicit trust zones to the most granular level possible, while maintaining availability and minimizing authentication latency. Performant, high-assurance cryptographic primitives are thus central to successfully realizing a Zero Trust Architecture. The Rust programming language has garnered significant interest and use as a modern, type-safe, memory-safe, and potentially formally analyzable programming language. Our interest in Rust particularly stems from its potential as a hardware/software co-assurance language for developing Zero Trust Architectures. We describe a novel environment enabling Rust to be used as a High-Level Synthesis (HLS) language, suitable for secure and performant Zero Trust application development. Many incumbent HLS languages are a subset of C, and inherit many of the well-known security shortcomings of that language. A Rust-based HLS brings a single modern, type-safe, memory-safe, high-assurance development language for both hardware and software. To study the benefits of this approach, we crafted a Rust HLS subset, and developed a frontend to the hardware/software co-assurance toolchain due to Russinoff and colleagues at Arm, used primarily for floating-point hardware formal verification. This allows us to leverage a number of existing hardware/software co-assurance tools with a minimum investment of time and effort. In this paper, we describe our Rust subset, detail our prototype toolchain, and describe the implementation, performance analysis, formal verifi"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "PREFACE - A Reinforcement Learning Framework for Code Verification via LLM Prompt Repair",
+   "year": 2025,
+   "venue": "ACM Great Lakes Symposium on VLSI (GLSVLSI)",
+   "doi": "https://doi.org/10.1145/3716368.3735300",
+   "cites": 4,
+   "abstract": "Large Language Models (LLMs) have emerged as powerful tools for code generation. Yet, they often struggle to produce code that is both syntactically and semantically correct, particularly when correctness must be formally verified. Addressing this gap, we present a novel, model-agnostic framework that couples LLMs with a lightweight reinforcement learning (RL) agent to enable scalable, robust, and formally verifiable code generation without the need for costly model fine-tuning. Centered on the generation of Dafny code, a formally verifiable programming language, our system initiates with LLM-generated code, which is rigorously evaluated within an integrated verification environment. Upon failure, we feed the erroneous code and error metadata to an RL agent trained to explore the prompt-code space (i.e., the set of possible prompt edits paired with their resulting generated code variants). This agent strategically selects corrective prompts to minimize verification iterations, effectively steering the LLM toward correct outputs using its latent capabilities. Once verified, Dafny code can be systematically translated to C for high-level synthesis (HLS), ensuring correctness-by-construction in downstream hardware design workflows. On a 100\u2011task benchmark, PREFACE\u2019s error\u2011guided prompt refinement raises verification success by up to 21% \u2014 14% for ChatGPT\u20114o, 17% for ChatGPT\u2011o1\u2011mini, 10% for Qwen2.5\u2011Coder\u201114B, 4% for Qwen2.5\u20117B, and 21% for Gemini\u20112\u2011Flash\u2014demonstrating substantial gains across diverse LLMs."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O18",
+   "title": "Efficient Data Steering in Dataflow Circuits",
+   "year": 2026,
+   "venue": "Infoscience (Ecole Polytechnique F\u00e9d\u00e9rale de Lausanne)",
+   "doi": "https://doi.org/10.5075/epfl-thesis-10946",
+   "cites": 0,
+   "abstract": "Dataflow circuits implement a handshake protocol that dynamically determines the execution of circuit components at runtime. They are particularly well-suited for applications with variable-latency operations, where accurate scheduling depends on runtime events such as memory dependencies. Recently, dataflow circuits have gained attention as targets for novel high-level synthesis (HLS) tools and have proven effective in accelerating irregular and control-dominated imperative programs. A key feature that makes dataflow circuits attractive for HLS is their ability to explicitly represent data-dependent conditionals and loop constructs using specialized, composable components. These components enable explicit steering of data between functional units, thereby capturing runtime decisions of the program's control flow. However, implementing such data steering is nontrivial and can significantly impact not only the correctness of the resulting circuits, but also their performance and area. The primary challenge lies in extracting parallelism from the inherently sequential imperative programs. The main contribution of this thesis is a set of techniques for exploiting parallelism in dataflow circuits generated from imperative programs through efficient steering of data between functional units. These techniques improve performance while preserving the circuit's original semantics, typically achieving faster execution with modest area overhead and, in some cases, even reduced area. The thesis is organized into two parts. In the first part, we present strategies for generating dataflow circuits with efficient data steering logic from imperative programs, exposing parallelism across different control-independent structures within the circuit. We then further refine the steering lo"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "Case Study: SoC Performance Verification and Static Verification of RTL Parameters",
+   "year": 2019,
+   "venue": "International Workshop on Microprocessor Test and Verification (MTV)",
+   "doi": "https://doi.org/10.1109/mtv48867.2019.00021",
+   "cites": 9,
+   "abstract": "Modern SoCs are developed by integrating several hundreds of IPs like hardware accelerators, I/O interfaces, memories, controllers, third party IPs, etc. It mostly uses several interconnects or cache coherent network for integration. Such complicated SoCs are prone to design errors that may affect, not only functionality but also performance. Performance bugs are much more difficult to detect in comparison to functional bugs. Even bug free performance will vary for a given application for a given SoC micro architecture and RTL design parameters. In majority of cases, performance bug detection and localization have been conducted manually and these are very challenging tasks. To localize such performance bugs in micro-architecture of various design components or interconnects using emulator/FPGA based environment is very challenging task. In this paper, we are discussing three approaches to deal with such problems. One approach deals with detection of critical data paths of the design by drawing directed graph of data paths. Later, dynamic performance simulations are run on those paths of the design by stressing all relevant design units. The second approach is about localization of performance bug. Third approach is to extract the RTL design parameters of the various components and analyze these parameters with various stakeholders before declaring the logic freeze of the device. On applying these, we found some critical performance bugs in design which were not found with conventional techniques. The proposed methodologies reduced overall performance verification time and improved quality of design."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "Ensuring dependable processor performance: an experience report on pre-silicon performance validation",
+   "year": 2002,
+   "venue": "International Conference on Dependable Systems & Networks/Proceedings",
+   "doi": "https://doi.org/10.1109/dsn.2001.941432",
+   "cites": 10,
+   "abstract": "The focus of today's processor validation methodology is primarily on ensuring functional integrity. Increasingly, however, pre-silicon performance validation is becoming part of the design verification challenge. Identification and elimination of performance deficiencies and bugs in the design prior to tape-out is an important aspect of building robust and dependable hardware. Many performance bugs are caused by latent functional defects in the pre-silicon software model of the machine. Besides, robust performance can be a key determinant of quality of service in applications like Web-serving. The authors review the performance validation methodology that they have developed and experimented with over the past few years. They also present examples and experimental results illustrating the use of this methodology in high end PowerPC processor development projects. The scope of the paper is limited to architectural performance, measured by metrics like instructions per cycle (IPC) or its inverse, CPI."
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "Tutorial T3A Beyond RTL: Advanced Digital System Design",
+   "year": 2006,
+   "venue": null,
+   "doi": null,
+   "cites": 0,
+   "abstract": "This tutorial focuses on advanced techniques to cope with the complexity of designing modern digital chips which are complete systems often containing multiple processors, complex IP blocks and high-speed buses and interconnection networks. This tutorial addresses the following emerging challenges: architectural exploration, HW/SW co-design, complex control and concurrency, correctness and verification, timing closure, and low-power. The tutorial will focus on language facilities and synthesis techniques that dramatically simplify and shorten the process of correct chip design by raising the level of abstraction on multiple dimensions without sacrificing final hardware quality. The tutorial will cover the following topics in detail: High-Level Language Facilities: - Modeling concurrency and managing shared resources with atomic rules - Building scalable designs with modules and rule-based interfaces - Synthesizing rules into hardware, including scheduling - Improving correctness through advanced types and type-checking - Managing power with systematic clock domains - Leveraging advanced parameterization to promote reuse Methodologies: - Systematic refinement from transaction-level models to synthesizable implementations - Architectural exploration for optimal designs - Simulation and co-simulation of complex systems - How verification is shortened by designing with abstraction - Systematic debugging/verification: functional correctness vs. performance correctness - Systematic modification for timing closure: retiming and rebalancing Lectures will include numerous code examples and walk-throughs"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "QED: Scalable Consistency Verification of Memory Instruction Reordering in Hardware",
+   "year": 2026,
+   "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+   "doi": "https://doi.org/10.1109/isca66397.2026.00156",
+   "cites": 2,
+   "abstract": "Memory consistency models (MCMs) in out-oforder-issue microprocessor-based shared-memory systems are notoriously non-intuitive and a source of hardware design bugs. Previous hardware verification work is limited to (1) in-orderissue processors, (2) proving the correctness only for some test cases, or (3) bounded verification that does not scale in practice beyond 7 instructions across all threads. Because cache coherence (i.e., write serialization and (non-)multi-copy write atomicity) and pipeline front-end verification and testing are well-studied, we focus on memory instruction ordering in the load-store queue (LSQ) of an out-of-order-issue processor. We show that our approach, called QED, needs to consider (1) only a small subset of instruction pairs and not all in-flight instructions, and (2) only one external event from other cores at a time per instruction of a pair (e.g., an invalidation), where only the events' ordering matters but not their originating cores. We call these results as two+two. Exhaustively exploring all pairs of instruction types and all types of event pairs intervening between each instruction pair, QED checks whether each of a reordered pair's execution trace leads to a cycle, which is well known to indicate an MCM violation. The MCM-violating execution traces in each instruction pair's exploration result in a decision tree of simple, narrowlydefined predicates to be evaluated in the RTL implementation. Our two+two result proves that the number of predicates for all MCMs is independent of program length and of the numbers of in-flight memory instructions and cores. Nevertheless, each predicate must explore all of the LSQ's RTL state. To combat RTL state space explosion, QED employs novel, empirical state space reduction, which itself is verifi"
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "Testing for Function and Performance: Towards an Integrated Processor Validation Methodology",
+   "year": 2000,
+   "venue": "Journal of Electronic Testing",
+   "doi": "https://doi.org/10.1023/a:1008363921045",
+   "cites": 7,
+   "abstract": ""
+  },
+  {
+   "src": "OpenAlex",
+   "q": "O19",
+   "title": "SystemVerilog-Driven Design Framework for Performance-Optimized MAC Units in AI CNN Hardware",
+   "year": 2026,
+   "venue": "Algorithms for intelligent systems",
+   "doi": "https://doi.org/10.1007/978-3-032-32423-8_32",
+   "cites": 0,
+   "abstract": ""
+  }
+ ]
+}

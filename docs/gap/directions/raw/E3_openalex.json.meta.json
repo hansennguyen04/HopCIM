@@ -1,0 +1,10 @@
+{
+ "query_id": "E3",
+ "database": "OpenAlex",
+ "endpoint": "https://api.openalex.org/works",
+ "params": "{\"search\": \"leakage power compute-in-memory macro idle standby power gating digital CIM\", \"filter\": \"publication_year:2016-2026\", \"per_page\": 25}",
+ "accessed_utc": "2026-12-17T11:14:17+00:00",
+ "http_status": 200,
+ "error": "",
+ "raw_file": "E3_openalex.json"
+}
