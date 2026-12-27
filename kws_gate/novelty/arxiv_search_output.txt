@@ -1,0 +1,10 @@
+  2026-09-18 | Design Space Exploration of In-Memory Computing Implementations for Discrete Fourier Transform | http://arxiv.org/abs/2609.21537v1
+A 2024-09-27 | Analog fast Fourier transforms for scalable and efficient signal processing | http://arxiv.org/abs/2409.19071v3
+  2022-05-07 | Realizing Ultra-Fast and Energy-Efficient Baseband Processing Using Analogue Resistive Switching Memory | http://arxiv.org/abs/2205.03561v1
+  2023-08-19 | Realizing In-Memory Baseband Processing for Ultra-Fast and Energy-Efficient 6G | http://arxiv.org/abs/2308.10009v1
+  2025-07-15 | Fault-Free Analog Computing with Imperfect Hardware | http://arxiv.org/abs/2507.11134v1
+  2023-08-08 | Collaborative Acceleration for FFT on Commercial Processing-In-Memory Architectures | http://arxiv.org/abs/2308.03973v1
+  2023-04-05 | FourierPIM: High-Throughput In-Memory Fast Fourier Transform and Polynomial Multiplication | http://arxiv.org/abs/2304.02336v1
+  2026-09-10 | PHAT: PHotonic Accelerator for TFHE | http://arxiv.org/abs/2609.11613v1
+  2019-04-05 | Single-Carrier Index Modulation for IoT Uplink | http://arxiv.org/abs/1904.03297v1
+unique arXiv entries scanned: 107

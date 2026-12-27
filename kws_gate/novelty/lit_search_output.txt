@@ -1,0 +1,85 @@
+unique works screened: 1444; survivors (CIM term + FFT/MFCC term): 80; with an audio/speech term: 16; IEEE DOIs among survivors: 33
+A IEEE 2025 | AM-CIM: Approximate Memory Based Near Sensor Compute-in-Memory Architecture for Keyword Spotting | IEEE Transactions on Circuits and Systems I Regular Papers | https://doi.org/10.1109/tcsi.2025.3580398
+A      2025 | Analogue speech recognition based on physical computing | Nature | https://doi.org/10.1038/s41586-025-09501-1
+A      2025 | Robust Dialect Feature Extraction for Tibetan Speech via Perturbation-Aware Training in Memristive Neural Netw | None | https://doi.org/10.36227/techrxiv.175623101.13915987/v2
+A      2025 | Robust Dialect Feature Extraction for Tibetan Speech via Perturbation-Aware Training in Memristive Neural Netw | None | https://doi.org/10.36227/techrxiv.175623101.13915987/v1
+A      2025 | Analogue speech recognition based on physical computing | Zenodo (CERN European Organization for Nuclear Research) | https://doi.org/10.5281/zenodo.17999310
+A      2025 | Real-time signal processing enabled by fused networks on a memristor-based system on a chip | Science Advances | https://doi.org/10.1126/sciadv.adv3436
+A IEEE 2024 | SHIFFT: A Scalable Hybrid In-Memory Computing FFT Accelerator | IEEE Computer Society Annual Symposium on VLSI | https://doi.org/10.1109/isvlsi61997.2024.00034
+A      2024 | Analog fast Fourier transforms for scalable and efficient signal processing | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2409.19071
+A IEEE 2023 | A 0.61-μW Fully Integrated Keyword-Spotting ASIC With Real-Point Serial FFT-Based MFCC and Temporal Depthwise  | IEEE Journal of Solid-State Circuits | https://doi.org/10.1109/jssc.2023.3339528
+A IEEE 2022 | Fast Fourier Transform (FFT) Using Flash Arrays for Noise Signal Processing | IEEE Electron Device Letters | https://doi.org/10.1109/led.2022.3183111
+A      2022 | Proton Tunable Analog Transistor for Low Power Computing | None | https://doi.org/10.2172/1889340
+A IEEE 2022 | A 11.6μ W Computing-on-Memory-Boundary Keyword Spotting Processor with Joint MFCC-CNN Ternary Quantization | IEEE International Symposium on Circuits and Systems proceedings | https://doi.org/10.1109/iscas48785.2022.9937206
+A IEEE 2022 | An 82nW 0.53pJ/SOP Clock-Free Spiking Neural Network with 40µs Latency for AloT Wake-Up Functions Using Ultima | Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference | https://doi.org/10.1109/isscc42614.2022.9731795
+A      2022 | Improved Feature Parameter Extraction from Speech Signals Using Machine Learning Algorithm | Sensors | https://doi.org/10.3390/s22218122
+A      2014 | Design of a High Speed FFT Processor | None | None
+A      2014 | Variation in Noise Parameter Estimates for Background Noise Classification | None | None
+       2026 | Implementation of small-point FFT with low latency and low power consumption using SRAM-based computing-in-mem | Microelectronics Journal | https://doi.org/10.1016/j.mejo.2026.107467
+       2026 | Bandwidth, Not FLOPS: FFT Kernels, Matrix Units and SAR Imaging on Apple M6 | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2609.32237
+       2026 | Design Space Exploration of In-Memory Computing Implementations for Discrete Fourier Transform | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2609.21537
+       2026 | Evaluation of Design Metrics for DFT Implemented Using In-Memory Computing | Lund University Publications Student Papers (Lund University) | None
+       2026 | Integrated photonic computing-in-memory with 2D-addressable VCSELs arrays for phase change materials actuation | Optics Express | https://doi.org/10.1364/oe.596616
+  IEEE 2026 | MORE-CIM: MXINT RRAM/SRAM Hybrid Compute-in-Memory Architecture for Fourier-Based Transformers via Operation-U | IEEE Transactions on Circuits and Systems I Regular Papers | https://doi.org/10.1109/tcsi.2026.3737166
+       2026 | Neural dynamical systems on ferroelectric compute-in-memory for real-time forecasting | Neuromorphic Computing and Engineering | https://doi.org/10.1088/2634-4386/aeac81
+       2026 | Multi-stage cascaded structure for large-point FFT based on memristor crossbar arrays | AIP Advances | https://doi.org/10.1063/5.0333479
+       2026 | Genesis-D: A Clifford Cl(3,0) Thermodynamic Field Architecture for Cognitive Computing with Topological Memory | Zenodo (CERN European Organization for Nuclear Research) | https://doi.org/10.5281/zenodo.18929804
+       2026 | PHAT: PHotonic Accelerator for TFHE | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2609.11613
+  IEEE 2025 | ReFFT: An Energy-Efficient RRAM-Based FFT Accelerator | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | https://doi.org/10.1109/tcad.2025.3627146
+       2025 | Energy optimization in near-memory computing through local instruction generation | theses.fr (ABES) | None
+  IEEE 2024 | CSIFA: A Configurable SRAM-based In-Memory FFT Accelerator | IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP) | https://doi.org/10.1109/asap61560.2024.00040
+       2024 | Schemes for Resource-Efficient Generation of Twiddle Factors for Fixed-Radix FFT Algorithms | Engineering Open Access | https://doi.org/10.33140/eoa.02.03.12
+       2024 | Towards Reliable and Energy-Efficient RRAM Based Discrete Fourier Transform Accelerator | Design, Automation, and Test in Europe | https://doi.org/10.23919/date58400.2024.10546709
+       2024 | Pimacolaba: Collaborative Acceleration for FFT on Commercial Processing-In-Memory Architectures | International Symposium on Memory Systems (MEMSYS) | https://doi.org/10.1145/3695794.3695796
+  IEEE 2024 | Novel Access Patterns Based on Overlapping Loading and Processing Times to Reduce Latency and Increase Through | Proceedings/Proceedings - Symposium on Computer Arithmetic | https://doi.org/10.1109/arith61463.2024.00018
+       2024 | A DfT Strategy for Guaranteeing ReRAM’s Quality after Manufacturing | Journal of Electronic Testing | https://doi.org/10.1007/s10836-024-06108-8
+  IEEE 2024 | A Memristor-Based Winograd Fast Fourier Transform Computation Circuit | International Conference on Electronic Information Engineering and Computer Technology (EIECT) | https://doi.org/10.1109/eiect64462.2024.10866317
+       2024 | SARDIMM: High-Speed Near-Memory Processing Architecture for Synthetic Aperture Radar Imaging | Applied Sciences | https://doi.org/10.3390/app14177601
+       2023 | Reordering-Less FFT: A Novel FFT Processor with Parallel Input/Output in Normal Order | International Conference on Software, Telecommunications and Computer Networks (SoftCOM) | https://doi.org/10.23919/softcom58365.2023.10271684
+       2023 | Collaborative Acceleration for FFT on Commercial Processing-In-Memory Architectures | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2308.03973
+  IEEE 2023 | Design of Fixed-point FFT Algorithm Based on Memristor | International Conference on Computers and Artificial Intelligence Technology (CAIT) | https://doi.org/10.1109/cait59945.2023.10468999
+       2023 | FourierPIM: High-throughput in-memory Fast Fourier Transform and polynomial multiplication | Memories - Materials Devices Circuits and Systems | https://doi.org/10.1016/j.memori.2023.100034
+  IEEE 2023 | Fully Parallel and Reconfigurable Realization of DFT/IDFT using In-Memory Computing | International Conference on Wireless Networks and Mobile Communications (WINCOM) | https://doi.org/10.1109/wincom59760.2023.10322956
+  IEEE 2023 | Realizing In-Memory Baseband Processing for Ultrafast and Energy-Efficient 6G | IEEE Internet of Things Journal | https://doi.org/10.1109/jiot.2023.3307405
+       2023 | DFT Implementation for a Large SoC | Tampere University Institutional Repository (Tampere University) | None
+  IEEE 2023 | Frequency and noise characterization for baseband signal processing on neuromorphic circuits | IEEE Interregional NEWCAS Conference (NEWCAS) | https://doi.org/10.1109/newcas57931.2023.10198095
+       2023 | Energy-efficient high-fidelity image reconstruction with memristor arrays for medical diagnosis | Nature Communications | https://doi.org/10.1038/s41467-023-38021-7
+  IEEE 2022 | RM-NTT: An RRAM-Based Compute-in-Memory Number Theoretic Transform Accelerator | IEEE Journal on Exploratory Solid-State Computational Devices and Circuits | https://doi.org/10.1109/jxcdc.2022.3202517
+  IEEE 2022 | Accelerating RRAM Testing with a Low-cost Computation-in-Memory based DFT | IEEE International Test Conference (ITC) | https://doi.org/10.1109/itc50671.2022.00085
+  IEEE 2022 | Modeling and Mitigating the Interconnect Resistance Issue in Analog RRAM Matrix Computing Circuits | IEEE Transactions on Circuits and Systems I Regular Papers | https://doi.org/10.1109/tcsi.2022.3199453
+       2022 | Realizing Ultra-Fast and Energy-Efficient Baseband Processing Using Analogue Resistive Switching Memory | arXiv (Cornell University) | https://doi.org/10.48550/arxiv.2205.03561
+       2022 | HDnn-PIM: Efficient in Memory Design of Hyperdimensional Computing with Feature Extraction | ACM Great Lakes Symposium on VLSI (GLSVLSI) | https://doi.org/10.1145/3526241.3530331
+  IEEE 2021 | A memory bandwidth improvement with memory space partitioning for single-precision floating-point FFT on Strat | Proceedings | https://doi.org/10.1109/cluster48925.2021.00117
+       2021 | A Novel Design of High Speed Memory-Based FFT Processor Using Adaptive Technique | Mathematical Statistician and Engineering Applications | None
+  IEEE 2021 | Implementation of Discrete Fourier Transform using RRAM Arrays with Quasi-Analog Mapping for High-Fidelity Med | Technical digest - International Electron Devices Meeting/Technical digest | https://doi.org/10.1109/iedm19574.2021.9720547
+  IEEE 2021 | Validating a DFT Strategy’s Detection Capability regarding Emerging Faults in RRAMs | IFIP/IEEE International Conference on Very Large Scale Integration | https://doi.org/10.1109/vlsi-soc53125.2021.9606993
+  IEEE 2021 | Design of Tunable Analog Filters Using Memristive Crossbars | IEEE International Symposium on Circuits and Systems proceedings | https://doi.org/10.1109/iscas51556.2021.9401275
+       2021 | Memristor-based signal processing for edge computing | Tsinghua Science & Technology | https://doi.org/10.26599/tst.2021.9010043
+  IEEE 2020 | Verification and Testing Considerations of an In-Memory AI Chip | IEEE North Atlantic Test Workshop (NATW) | https://doi.org/10.1109/natw49237.2020.9153079
+  IEEE 2020 | Near Memory Acceleration on High Resolution Radio Astronomy Imaging | Mediterranean Conference on Embedded Computing (MECO) | https://doi.org/10.1109/meco49872.2020.9134089
+       2019 | An Ultra-Area-Efficient 1024-Point In-Memory FFT Processor | Micromachines | https://doi.org/10.3390/mi10080509
+  IEEE 2018 | Testing Resistive Memories: Where are We and What is Missing? | IEEE International Test Conference (ITC) | https://doi.org/10.1109/test.2018.8624895
+  IEEE 2018 | A Generic Methodology to Compute Design Sensitivity to SEU in SRAM-Based FPGA | Euromicro Conference on Digital System Design (DSD) | https://doi.org/10.1109/dsd.2018.00050
+       2018 | Design and implementation of a conflict-free memory accessing technique for FFT on multicluster VLIW DSP | IEICE Electronics Express | https://doi.org/10.1587/elex.15.20180674
+       2017 | A memory-based FFT processor using modified signal flow graph with novel conflict-free address schemes | IEICE Electronics Express | https://doi.org/10.1587/elex.14.20170660
+  IEEE 2016 | Memory Based Floating Point FFT Processor Using Vedic Multiplication for Pulse Doppler RADAR | International Conference on Micro-Electronics and Telecommunication Engineering | https://doi.org/10.1109/icmete.2016.40
+  IEEE 2016 | Accelerating Discrete Fourier Transforms with dot-product engine | IEEE International Conference on Rebooting Computing (ICRC) | https://doi.org/10.1109/icrc.2016.7738682
+       2016 | Dot-product engine for neuromorphic computing | ACM/IEEE Design Automation Conference (DAC) | https://doi.org/10.1145/2897937.2898010
+       2012 | Analytical method of real sequence FFT algorithm using memory cell diagram | Jisuanji gongcheng yu sheji | None
+       2011 | High performance FFT computation based on CUDA | Jisuanji yingyong yanjiu | None
+  IEEE 2010 | Streaming FFT Asynchronously on Graphics Processor Units | International Forum on Information Technology and Applications | https://doi.org/10.1109/ifita.2010.76
+       2008 | A multi-radix FFT processor using Pipeline in Memory-based Architecture (PIMA) FOR DVB-T/H systems | International Conference Mixed Design of Integrated Circuits and Systems | None
+       2008 | A multi-radix FFT processor using Pipeline in Memory-based Architecture (PIMA) FOR DVB-T/H systems | International Conference Mixed Design of Integrated Circuits and Systems | None
+  IEEE 2002 | Reduce FFT memory reference for low power applications | IEEE International Conference on Acoustics Speech and Signal Processing | https://doi.org/10.1109/icassp.2002.1005369
+  IEEE 2002 | Twiddle-factor-based FFT algorithm with reduced memory access | IEEE International Parallel and Distributed Processing Symposium (IPDPS) | https://doi.org/10.1109/ipdps.2002.1015572
+  IEEE 2002 | Dynamic data layouts for cache-conscious factorization of DFT | IEEE International Parallel and Distributed Processing Symposium (IPDPS) | https://doi.org/10.1109/ipdps.2000.846054
+       2000 | Efficient FFTs on IRAM | None | None
+  IEEE 2000 | A hardware efficient control of memory addressing for high-performance FFT processors | IEEE Transactions on Signal Processing | https://doi.org/10.1109/78.824693
+       1997 | Multiprocessor out-of-core FFTs with distributed memory and parallel disks (extended abstract) | None | https://doi.org/10.1145/266220.266227
+       1997 | Out-of-core FFTs with parallel disks | ACM SIGMETRICS Performance Evaluation Review | https://doi.org/10.1145/270900.270902
+       1989 | FFTs in External or Hierarchical Memory | None | None
+       1987 | Disk Interleaving and Very Large Fast Fourier Transforms | The International Journal of High Performance Computing Applications | https://doi.org/10.1177/109434208700100307
+
+IEEE Xplore manual query strings (Command Search):
+("compute-in-memory" OR "computing-in-memory" OR "in-memory computing" OR "computing-on-memory" OR "processing-in-memory") AND (FFT OR "Fourier" OR MFCC OR "Mel" OR spectrogram) AND ("keyword spotting" OR speech OR audio)
+("compute-in-memory" OR "computing-in-memory" OR "in-memory computing") AND ("FFT" OR "fast Fourier transform" OR "DFT")

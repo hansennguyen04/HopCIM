@@ -1,0 +1,13 @@
+0x2001001c in ?? ()
+Loading section .vectors, size 0x80 lma 0x0
+Loading section .init, size 0x5e lma 0x180
+Loading section .text, size 0x13860 lma 0x1e0
+Loading section .rodata, size 0x18c74 lma 0x13a40
+Loading section .eh_frame, size 0x50 lma 0x2c6b4
+Loading section .data, size 0x1938 lma 0x2d000
+Loading section .sdata, size 0xc lma 0x2e938
+Start address 0x00000180, load size 188230
+Transfer rate: 58 KB/sec, 11072 bytes/write.
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.

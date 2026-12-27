@@ -1,0 +1,7 @@
+TFLM ResNet8: setup 689326 cycles, arena 54364 of 57344 bytes used
+image 0: class 3 (label 3, HopCIM's class 3), outputs exact, Invoke 227382204 cycles, input copy 30789
+image 1: class 8 (label 8, HopCIM's class 8), outputs exact, Invoke 227392444 cycles, input copy 30789
+Invoke per inference: 227382204..227392444 cycles, mean 227387324; input copy 30789..30789 cycles
+2 images: 0 with outputs different from TFLite Micro on the host, 0 failed invokes; class = label 2/2, = HopCIM's 2/2
+TFLM resnet: 2 images exact -> PASS
+done

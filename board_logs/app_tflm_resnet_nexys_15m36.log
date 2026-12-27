@@ -1,0 +1,190 @@
+$You are executing from: /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180
+USING VENV
+rm -f -r sw/build
+make[1]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw'
+[1;32mINFO: Using RISCV_XHEEP from environment or command line: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14[0m
+Re-run cmake no build system arguments
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-gcc
+-- The C compiler identification is GNU 10.1.0
+-- The CXX compiler identification is GNU 10.1.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+[35mInternal application[m
+[33mCompiler flags:     -march=rv32imc     -w -O2 -g     -nostartfiles     -ffunction-sections     -DHOST_BUILD     -DON_CHIP     -DINTERNAL_CRTO     -DportasmHANDLE_INTERRUPT=vSystemIrqHandler    -DREFERENCE_CLOCK_Hz=15360000 -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit -fno-unwind-tables -fno-asynchronous-unwind-tables -fdata-sections -DTF_LITE_STATIC_MEMORY -DNDEBUG -DTF_LITE_STRIP_ERROR_STRINGS -DTFLM_REMOVE_VIRTUAL_DELETE -DTF_LITE_DISABLE_X86_NEON -DFLATBUFFERS_LOCALE_INDEPENDENT=0 -DFLATBUFFERS_PREFER_PRINTF=1 -DTF_LITE_MCU_DEBUG_LOG -DTF_LITE_USE_GLOBAL_CMATH_FUNCTIONS -DTF_LITE_USE_GLOBAL_MIN -DTF_LITE_USE_GLOBAL_MAX -fpermissive -fno-delete-null-pointer-checks -I/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/hw/ip/hopcim/third_party/tflm -I/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/hw/ip/hopcim/third_party/tflm/third_party/flatbuffers/include -DOPENTITAN_SW_DEVICE_LIB_BASE_FREESTANDING_ASSERT_H_ -include /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/hw/ip/hopcim/third_party/tflm_xheep_assert.h   -mabi=ilp32[m
+[35mLinker file: /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/linker/link.ld[m
+-- [35mCLANG_LINKER_USE_LD = '0'
+-- [35mUsing GCC specific linker flags[m
+[32mRISCV_XHEEP env variable: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14
+[35mLib Folder RISCV-GCC: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/riscv64-unknown-elf/lib[m
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build
+Build
+make -s -C build
+make[2]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+make[3]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+make[4]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+Dependee "/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build/CMakeFiles/main.elf.dir/DependInfo.cmake" is newer than depender "/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build/CMakeFiles/main.elf.dir/depend.internal".
+Dependee "/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build/CMakeFiles/main.elf.dir/depend.internal".
+Scanning dependencies of target main.elf
+make[4]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+make[4]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+[  1%] Building C object CMakeFiles/main.elf.dir/applications/tflm_resnet/main.c.obj
+[  2%] Building ASM object CMakeFiles/main.elf.dir/device/lib/crt/crt0.S.obj
+[  4%] Building ASM object CMakeFiles/main.elf.dir/device/lib/crt/vectors.S.obj
+[  5%] Building C object CMakeFiles/main.elf.dir/device/bsp/w25q/w25q.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/bsp/w25q/w25q.c:58:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[  6%] Building C object CMakeFiles/main.elf.dir/device/lib/base/memory.c.obj
+[  8%] Building C object CMakeFiles/main.elf.dir/device/lib/base/mmio.c.obj
+[  9%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/dma/dma.c.obj
+[ 10%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/fast_intr_ctrl/fast_intr_ctrl.c.obj
+[ 12%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/gpio/gpio.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/gpio/gpio.c:40:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 13%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/i2c/i2c.c.obj
+[ 15%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/i2s/i2s.c.obj
+[ 16%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/i2s_tx_sink/i2s_tx_sink.c.obj
+[ 17%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/im2col_spc/im2col.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/im2col_spc/im2col.h:22,
+                 from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/im2col_spc/im2col.c:12:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 19%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/pad_control/pad_control.c.obj
+[ 20%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/power_manager/power_manager.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/power_manager/power_manager.c:11:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 21%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/rv_plic/rv_plic.c.obj
+[ 23%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/rv_timer/rv_timer.c.obj
+[ 24%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/serial_link/serial_link.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/serial_link/serial_link.h:12,
+                 from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/drivers/serial_link/serial_link.c:3:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 26%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/serial_link/serial_link_xheep_wrapper_driver.c.obj
+[ 27%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/soc_ctrl/soc_ctrl.c.obj
+[ 28%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/spi_host/spi_host.c.obj
+[ 30%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/uart/uart.c.obj
+[ 31%] Building C object CMakeFiles/main.elf.dir/device/lib/drivers/w25q128jw_controller/w25q128jw_controller.c.obj
+[ 32%] Building C object CMakeFiles/main.elf.dir/device/lib/runtime/core_v_mini_mcu.c.obj
+[ 34%] Building C object CMakeFiles/main.elf.dir/device/lib/runtime/handler.c.obj
+[ 35%] Building C object CMakeFiles/main.elf.dir/device/lib/runtime/init.c.obj
+[ 36%] Building C object CMakeFiles/main.elf.dir/device/lib/runtime/syscalls.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/runtime/syscalls.c:37:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 38%] Building C object CMakeFiles/main.elf.dir/device/lib/sdk/dma/dma_sdk.c.obj
+[ 39%] Building C object CMakeFiles/main.elf.dir/device/lib/sdk/i2c/i2c_sdk.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/sdk/i2c/i2c_sdk.h:18,
+                 from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/sdk/i2c/i2c_sdk.c:10:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 41%] Building C object CMakeFiles/main.elf.dir/device/lib/sdk/spi/spi_sdk.c.obj
+[ 42%] Building C object CMakeFiles/main.elf.dir/device/lib/sdk/spi_slave/spi_slave_sdk.c.obj
+[ 43%] Building C object CMakeFiles/main.elf.dir/device/lib/sdk/timer/timer_sdk.c.obj
+In file included from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/sdk/timer/timer_sdk.h:21,
+                 from /home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/lib/sdk/timer/timer_sdk.c:12:
+/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/device/target/nexys-a7-100t/x-heep.h:8:9: note: '#pragma message: the x-heep.h for NEXYS-A7-100T is used'
+    8 | #pragma message ( "the x-heep.h for NEXYS-A7-100T is used" )
+      |         ^~~~~~~
+[ 45%] Building ASM object CMakeFiles/main.elf.dir/device/lib/drivers/power_manager/power_manager_cpu_restore.S.obj
+[ 46%] Building ASM object CMakeFiles/main.elf.dir/device/lib/drivers/power_manager/power_manager_cpu_store.S.obj
+[ 47%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/resnet_model_data.cpp.obj
+[ 49%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/arena_allocator/single_arena_buffer_allocator.cpp.obj
+[ 50%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/flatbuffer_conversions.cpp.obj
+[ 52%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/flatbuffer_utils.cpp.obj
+[ 53%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/add.cpp.obj
+[ 54%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/add_common.cpp.obj
+[ 56%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/conv.cpp.obj
+[ 57%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/conv_common.cpp.obj
+[ 58%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/fully_connected.cpp.obj
+[ 60%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/fully_connected_common.cpp.obj
+[ 61%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/internal/common.cpp.obj
+[ 63%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/internal/portable_tensor_utils.cpp.obj
+[ 64%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/internal/quantization_util.cpp.obj
+[ 65%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/kernel_util.cpp.obj
+[ 67%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/log_softmax.cpp.obj
+[ 68%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/pooling.cpp.obj
+[ 69%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/pooling_common.cpp.obj
+[ 71%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/reshape.cpp.obj
+[ 72%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/reshape_common.cpp.obj
+[ 73%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/softmax.cpp.obj
+[ 75%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/kernels/softmax_common.cpp.obj
+[ 76%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/memory_helpers.cpp.obj
+[ 78%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/memory_planner/greedy_memory_planner.cpp.obj
+[ 79%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/memory_planner/linear_memory_planner.cpp.obj
+[ 80%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/memory_planner/non_persistent_buffer_planner_shim.cpp.obj
+[ 82%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_allocation_info.cpp.obj
+[ 83%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_allocator.cpp.obj
+[ 84%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_common.cpp.obj
+[ 86%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_context.cpp.obj
+[ 87%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_interpreter.cpp.obj
+[ 89%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_interpreter_context.cpp.obj
+[ 90%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_interpreter_graph.cpp.obj
+[ 91%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_op_resolver.cpp.obj
+[ 93%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_resource_variable.cpp.obj
+[ 94%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm/tensorflow/lite/micro/micro_utils.cpp.obj
+[ 95%] Building CXX object CMakeFiles/main.elf.dir/applications/tflm_resnet/tflm_glue.cpp.obj
+[ 97%] Building CXX object CMakeFiles/main.elf.dir/device/lib/runtime/heap.cpp.obj
+[ 98%] Building CXX object CMakeFiles/main.elf.dir/device/lib/runtime/syscalls_cpp.cpp.obj
+[100%] Linking CXX executable main.elf
+Invoking: C Disassemble ( CMakeFiles/main.dir/main.c.obj)
+Invoking: Disassemble (/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump)
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 17193
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 1325
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset c9f
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset caf
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 138b
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 139b
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 13ab
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset c6b
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 1463d
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 1465d
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 1466d
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 3d3a
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 369b
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset c66
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 128c
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump: DWARF error: could not find variable specification at offset 15a19
+Invoking: Hexdump
+Invoking: SREC Hexdump
+Invoking: Binary dump
+Invoking: Linker script copy
+make[4]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+[100%] Built target main.elf
+make[3]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+make[2]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw/build'
+make[1]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep-256k-c180/sw'
+Total space: 256.0 kB = Continuous: [32, 32, 32, 32, 32, 32, 32, 32] kB + Interleaved: [0] kB
+Bank        Start      End   Sz(kB)  Usd(kB)  Req(kB)  Utilz(%)    Contents
+ram0:         0.0    180.0    180.0    177.5    177.5      98.6    Code (C), ROData (R)
+ram1:       180.0    256.0     76.0     73.4     73.4      96.6    Data (d)
+Code placement: execute from RAM.
+
+Cont 0 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC 	 99.2%
+Cont 1 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC 	100.0%
+Cont 2 CCCCCCCCCCCCCCRRRRRRRRRRRRRRRRRR 	100.0%
+Cont 3 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR 	100.0%
+Cont 4 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR 	100.0%
+Cont 5 RRRRRRRRRRRRRRRRRR--dddddddddddd 	 93.0%
+Cont 6 dddddddddddddddddddddddddddddddd 	100.0%
+Cont 7 dddddddddddddddddddddddddddddd-- 	 91.8%

@@ -1,0 +1,1325 @@
+
+*** Running vivado
+    with args -log xilinx_core_v_mini_mcu_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source xilinx_core_v_mini_mcu_wrapper.tcl -notrace
+
+
+****** Vivado v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Sun Nov  8 14:36:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xilinx_core_v_mini_mcu_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1400.047 ; gain = 0.023 ; free physical = 9761 ; free virtual = 12354
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/Vivado/2024.1/data/ip'.
+Command: link_design -top xilinx_core_v_mini_mcu_wrapper -part xc7a100tcsg324-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Device 21-9227] Part: xc7a100tcsg324-1 does not have CEAM library.
+INFO: [Project 1-454] Reading design checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/ip/xilinx_mem_gen_llc_cache/xilinx_mem_gen_llc_cache.dcp' for cell 'x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/spi_subsystem_i/w25q128jw_controller_i/gen_cache.flash_llc_cache_i/cache_data/tc_ram_i'
+INFO: [Project 1-454] Reading design checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/ip/xilinx_mem_gen_8192/xilinx_mem_gen_8192.dcp' for cell 'x_heep_system_i/core_v_mini_mcu_i/memory_subsystem_i/ram0_i/tc_ram_i'
+INFO: [Project 1-454] Reading design checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0.dcp' for cell 'xilinx_clk_wizard_wrapper_i/xilinx_clk_wizard_i/clk_wiz_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00.85 ; elapsed = 00:00:00.85 . Memory (MB): peak = 1889.336 ; gain = 0.000 ; free physical = 9116 ; free virtual = 11574
+INFO: [Netlist 29-17] Analyzing 6879 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0_board.xdc] for cell 'xilinx_clk_wizard_wrapper_i/xilinx_clk_wizard_i/clk_wiz_0/inst'
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0_board.xdc] for cell 'xilinx_clk_wizard_wrapper_i/xilinx_clk_wizard_i/clk_wiz_0/inst'
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0.xdc] for cell 'xilinx_clk_wizard_wrapper_i/xilinx_clk_wizard_i/clk_wiz_0/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0.xdc:54]
+get_clocks: Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 2776.879 ; gain = 689.328 ; free physical = 10492 ; free virtual = 12661
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.gen/sources_1/bd/xilinx_clk_wizard/ip/xilinx_clk_wizard_clk_wiz_0_0/xilinx_clk_wizard_clk_wiz_0_0.xdc] for cell 'xilinx_clk_wizard_wrapper_i/xilinx_clk_wizard_i/clk_wiz_0/inst'
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/pin_assign.xdc]
+INFO: [Vivado 12-4777] Setting CLOCK_DEDICATED_ROUTE constraint on the PARENT net instead of the specified net segment (net name: rst_led_o_OBUF). Placer only honors CLOCK_DEDICATED_ROUTE when set on the PARENT net, e.g. net segment directly connected to the driver. To eliminate this message, please update your constraint to specify the PARENT net instead. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/pin_assign.xdc:17]
+WARNING: [Vivado 12-507] No nets matched 'jtag_tck_i_IBUF'. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/pin_assign.xdc:100]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/pin_assign.xdc:100]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/pin_assign.xdc]
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/constraints.xdc]
+INFO: [Timing 38-2] Deriving generated clocks [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/constraints.xdc:10]
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/dm_obi_top_i/i_dm_top/i_dm_csrs/dmcontrol_q_reg[ndmreset]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/constraints.xdc:10]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/rstgen_i/i_rstgen_bypass/synch_regs_q_reg[3]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/constraints.xdc:11]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/nexys/constraints.xdc]
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc]
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/pad_control_i/pad_control_reg_top_i/u_pad_mux_spi_slave_mosi/q_reg[*]/Q' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:8]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/pad_control_i/pad_control_reg_top_i/u_pad_mux_spi_slave_miso/q_reg[*]/Q' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:9]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/pad_control_i/pad_control_reg_top_i/u_pad_mux_spi_slave_sck/q_reg[*]/Q' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:10]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/pad_control_i/pad_control_reg_top_i/u_pad_mux_spi_slave_cs/q_reg[*]/Q' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:11]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg2_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:14]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/curr_addr_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:14]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg1_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:17]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/curr_addr_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:17]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg2_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:20]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/tx_counter_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:20]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg1_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:23]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/tx_counter_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:23]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg2_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:26]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/FSM_sequential_OBI_CS_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:26]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg1_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:29]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/FSM_sequential_OBI_CS_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:29]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/addr_reg_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:32]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_obiplug/curr_addr_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:32]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'spi_slave_mosi_io' matched to 'port' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:36]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:36]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_rxreg/data_int_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:39]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:39]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_rxreg/counter_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:42]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:42]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_rxreg/counter_trgt_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:45]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:45]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_rxreg/running_reg/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:48]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:48]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_rxreg/counter_trgt_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:52]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:52]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/FSM_sequential_state_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:56]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:56]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/cmd_reg_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:59]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/rdwr_reg_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:59]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/ctrl_addr_valid_reg/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:62]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_syncro/valid_reg_reg[0]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:62]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/wptr_q_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:66]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/gen_sync[*].i_sync/reg_q_reg[0]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:66]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+WARNING: [Vivado 12-1580] clock, cell, port or pin 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_word[*].data_q_reg[*][*]/C' not found. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:69]
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:69]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+CRITICAL WARNING: [Vivado 12-4739] set_max_delay:No valid object(s) found for '-from x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_word[*].data_q_reg[*][*]/C'. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:69]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/rptr_q_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:72]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_sync[*].i_sync/reg_q_reg[0]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:72]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/wptr_q_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:76]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/gen_sync[*].i_sync/reg_q_reg[0]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:76]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+WARNING: [Vivado 12-1580] clock, cell, port or pin 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_word[*].data_q_reg[*][*]/C' not found. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:79]
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[*]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:79]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+CRITICAL WARNING: [Vivado 12-4739] set_max_delay:No valid object(s) found for '-from x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_word[*].data_q_reg[*][*]/C'. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:79]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/rptr_q_reg[*]/C' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:82]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+INFO: [Vivado 12-2286] Implicit search of objects for pattern 'x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_sync[*].i_sync/reg_q_reg[0]/D' matched to 'pin' objects. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc:82]
+Resolution: To avoid ambiguous patterns, provide proper objects using get commands e.g. [get_nets xyz].
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/spi_slave.xdc]
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/jtag.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'foreach' is not supported in the xdc constraint file. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/jtag.xdc:13]
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/jtag.xdc]
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/sync.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'foreach' is not supported in the xdc constraint file. [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/sync.xdc:9]
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/sync.xdc]
+Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/bscan.xdc]
+Finished Parsing XDC File [/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/fpga/xheep_fpga_support/constraints/common/bscan.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2776.879 ; gain = 0.000 ; free physical = 10557 ; free virtual = 12730
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 220 instances were transformed.
+  IOBUF => IOBUF (IBUF, OBUFT): 44 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 39 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 32 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 103 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 2 instances
+
+66 Infos, 3 Warnings, 5 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:47 ; elapsed = 00:00:39 . Memory (MB): peak = 2776.879 ; gain = 1376.832 ; free physical = 10557 ; free virtual = 12730
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors, 7 Warnings
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.94 . Memory (MB): peak = 2840.910 ; gain = 64.031 ; free physical = 10528 ; free virtual = 12704
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:03 . Memory (MB): peak = 2840.910 ; gain = 0.000 ; free physical = 10428 ; free virtual = 12639
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10448 ; free virtual = 12659
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10448 ; free virtual = 12659
+Phase 1 Initialization | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10448 ; free virtual = 12659
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:02 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10927 ; free virtual = 13135
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:03 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10962 ; free virtual = 13171
+Phase 2 Timer Update And Timing Data Collection | Checksum: 2282b0aeb
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:03 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10970 ; free virtual = 13179
+
+Phase 3 Retarget
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 72 inverters resulting in an inversion of 1709 pins
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 14ddcc8e8
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:04 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11015 ; free virtual = 13224
+Retarget | Checksum: 14ddcc8e8
+INFO: [Opt 31-389] Phase Retarget created 9 cells and removed 91 cells
+INFO: [Opt 31-1021] In phase Retarget, 96 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 154945e3a
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:05 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 10991 ; free virtual = 13200
+Constant propagation | Checksum: 154945e3a
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 30 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 90 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 12c1967b6
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:06 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11478 ; free virtual = 13695
+Sweep | Checksum: 12c1967b6
+INFO: [Opt 31-389] Phase Sweep created 1 cells and removed 107 cells
+INFO: [Opt 31-1021] In phase Sweep, 1129 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 12c1967b6
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:07 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11490 ; free virtual = 13708
+BUFG optimization | Checksum: 12c1967b6
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 12c1967b6
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:07 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11496 ; free virtual = 13714
+Shift Register Optimization | Checksum: 12c1967b6
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: f923b50e
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:07 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11497 ; free virtual = 13715
+Post Processing Netlist | Checksum: f923b50e
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 90 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1972bf9bf
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:10 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11548 ; free virtual = 13766
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11547 ; free virtual = 13765
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1972bf9bf
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11547 ; free virtual = 13765
+Phase 9 Finalization | Checksum: 1972bf9bf
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11547 ; free virtual = 13765
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               9  |              91  |                                             96  |
+|  Constant propagation         |               0  |              30  |                                             90  |
+|  Sweep                        |               1  |             107  |                                           1129  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             90  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1972bf9bf
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 3126.605 ; gain = 0.000 ; free physical = 11547 ; free virtual = 13765
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+
+Finished Running Vector-less Activity Propagation
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 88 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 0 newly gated: 1 Total Ports: 176
+Ending PowerOpt Patch Enables Task | Checksum: 150fa97ec
+
+Time (s): cpu = 00:00:00.49 ; elapsed = 00:00:00.5 . Memory (MB): peak = 3774.445 ; gain = 0.000 ; free physical = 10749 ; free virtual = 13148
+Ending Power Optimization Task | Checksum: 150fa97ec
+
+Time (s): cpu = 00:01:37 ; elapsed = 00:01:07 . Memory (MB): peak = 3774.445 ; gain = 647.840 ; free physical = 10750 ; free virtual = 13149
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 150fa97ec
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3774.445 ; gain = 0.000 ; free physical = 10750 ; free virtual = 13149
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3774.445 ; gain = 0.000 ; free physical = 10750 ; free virtual = 13149
+Ending Netlist Obfuscation Task | Checksum: 17c0b23d2
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3774.445 ; gain = 0.000 ; free physical = 10750 ; free virtual = 13149
+INFO: [Common 17-83] Releasing license: Implementation
+94 Infos, 12 Warnings, 5 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:02:12 ; elapsed = 00:01:24 . Memory (MB): peak = 3774.445 ; gain = 997.566 ; free physical = 10750 ; free virtual = 13149
+INFO: [Vivado 12-24828] Executing command : report_drc -file xilinx_core_v_mini_mcu_wrapper_drc_opted.rpt -pb xilinx_core_v_mini_mcu_wrapper_drc_opted.pb -rpx xilinx_core_v_mini_mcu_wrapper_drc_opted.rpx
+Command: report_drc -file xilinx_core_v_mini_mcu_wrapper_drc_opted.rpt -pb xilinx_core_v_mini_mcu_wrapper_drc_opted.pb -rpx xilinx_core_v_mini_mcu_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11140 ; free virtual = 13210
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11140 ; free virtual = 13210
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.67 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11133 ; free virtual = 13213
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:00.15 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11132 ; free virtual = 13213
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11132 ; free virtual = 13213
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11133 ; free virtual = 13214
+Write Physdb Complete: Time (s): cpu = 00:00:00.74 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11133 ; free virtual = 13214
+INFO: [Common 17-1381] The checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11105 ; free virtual = 13195
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors, 49 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11104 ; free virtual = 13200
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 11939c415
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11111 ; free virtual = 13208
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11111 ; free virtual = 13208
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+WARNING: [Place 30-568] A LUT 'x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/i___7' is driving clock pin of 1058 registers. This could lead to large hold time violations. First few involved registers are:
+	x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[3] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[2] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[1] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[0] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_fifos_i/FIFO_GEN[0].dma_read_fifo_i/mem_q_reg[0][0] {FDCE}
+WARNING: [Place 30-568] A LUT 'x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/counter_trgt[7]_i_3' is driving clock pin of 761 registers. This could lead to large hold time violations. First few involved registers are:
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg0_reg[0] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg0_reg[1] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg0_reg[2] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg0_reg[3] {FDCE}
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_slave_sm/u_spiregs/reg0_reg[4] {FDCE}
+WARNING: [Place 30-574] Poor placement for routing between an IO pin and BUFG. This is normally an ERROR but the CLOCK_DEDICATED_ROUTE constraint is set to FALSE allowing your design to continue. The use of this override is highly discouraged as it may lead to very poor timing results. It is recommended that this error condition be corrected in the design.
+
+	rst_i_IBUF_inst (IBUF.O) is locked to IOB_X0Y144
+	x_heep_system_i/rstgen_i/i_rstgen_bypass/i_tc_clk_mux2_rst_n/xilinx_i_clk_mux2_i/i_BUFGMUX (BUFGCTRL.I0) is provisionally placed by clockplacer on BUFGCTRL_X0Y31
+	x_heep_system_i/rstgen_i/i_rstgen_bypass/i_tc_clk_mux2_rst_no/xilinx_i_clk_mux2_i/i_BUFGMUX (BUFGCTRL.I1) is provisionally placed by clockplacer on BUFGCTRL_X0Y30
+Resolution: Poor placement of an IO pin and a BUFG has resulted in the router using a non-dedicated path between the two.  There are several things that could trigger this DRC, each of which can cause unpredictable clock insertion delays that result in poor timing.  This DRC could be caused by any of the following: (a) a clock port was placed on a pin that is not a CCIO-pin (b)the BUFG has not been placed in the same half of the device or SLR as the CCIO-pin (c) a single ended clock has been placed on the N-Side of a differential pair CCIO-pin.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 237344418
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:04 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11108 ; free virtual = 13206
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 3069e0a55
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:16 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11077 ; free virtual = 13178
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 3069e0a55
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:17 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11077 ; free virtual = 13178
+Phase 1 Placer Initialization | Checksum: 3069e0a55
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:17 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11077 ; free virtual = 13178
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 27f520b15
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:20 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11067 ; free virtual = 13169
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 3080826b6
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:23 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11063 ; free virtual = 13168
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 3080826b6
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:23 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11063 ; free virtual = 13168
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: 1c33bc9b2
+
+Time (s): cpu = 00:02:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11192 ; free virtual = 13299
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 2166 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 911 nets or LUTs. Breaked 0 LUT, combined 911 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11193 ; free virtual = 13302
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            911  |                   911  |           0  |           1  |  00:00:04  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            911  |                   911  |           0  |           9  |  00:00:05  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 22e8b9512
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:10 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11192 ; free virtual = 13301
+Phase 2.4 Global Placement Core | Checksum: 29d9fc282
+
+Time (s): cpu = 00:03:13 ; elapsed = 00:01:12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11192 ; free virtual = 13302
+Phase 2 Global Placement | Checksum: 29d9fc282
+
+Time (s): cpu = 00:03:13 ; elapsed = 00:01:12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11192 ; free virtual = 13302
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 271908fb9
+
+Time (s): cpu = 00:03:25 ; elapsed = 00:01:15 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11189 ; free virtual = 13299
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 2fe004e2e
+
+Time (s): cpu = 00:03:46 ; elapsed = 00:01:21 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11197 ; free virtual = 13307
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 2f5975a13
+
+Time (s): cpu = 00:03:47 ; elapsed = 00:01:22 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11195 ; free virtual = 13310
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 2d83fafdf
+
+Time (s): cpu = 00:03:48 ; elapsed = 00:01:22 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11197 ; free virtual = 13312
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 2772c426c
+
+Time (s): cpu = 00:04:14 ; elapsed = 00:01:28 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11173 ; free virtual = 13306
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 3682fffc0
+
+Time (s): cpu = 00:04:40 ; elapsed = 00:01:52 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11112 ; free virtual = 13282
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 3399c3e52
+
+Time (s): cpu = 00:04:44 ; elapsed = 00:01:55 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11105 ; free virtual = 13281
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 1fd426899
+
+Time (s): cpu = 00:04:44 ; elapsed = 00:01:56 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11104 ; free virtual = 13282
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 1e10ee323
+
+Time (s): cpu = 00:05:22 ; elapsed = 00:02:04 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11067 ; free virtual = 13257
+Phase 3 Detail Placement | Checksum: 1e10ee323
+
+Time (s): cpu = 00:05:23 ; elapsed = 00:02:04 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11066 ; free virtual = 13257
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 1e3f2a762
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.748 | TNS=-347.322 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1721a9e30
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:07 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 8500 ; free virtual = 11137
+INFO: [Place 46-33] Processed net x_heep_system_i/rstgen_i/i_rstgen_bypass/i_tc_clk_mux2_rst_no/xilinx_i_clk_mux2_i/i_BUFGMUX_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/power_manager_i/power_manager_sequence_periph_reset_i/switch_onoff_signal_q_reg_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net cim_endpoint_i/g_fe_cim.i_fe/rst_i, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net x_heep_system_i/rstgen_i/i_rstgen_bypass/i_tc_clk_mux2_rst_no/xilinx_i_clk_mux2_i/i_BUFGMUX_1, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/dm_obi_top_i/i_dm_top/i_dm_csrs/dmcontrol_q_reg[ndmreset]_2, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 5 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 5, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 16a1b7849
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:13 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 8751 ; free virtual = 11541
+Phase 4.1.1.1 BUFG Insertion | Checksum: 1e3f2a762
+
+Time (s): cpu = 00:06:38 ; elapsed = 00:02:35 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 8710 ; free virtual = 11500
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-11.397. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 1d3bfea47
+
+Time (s): cpu = 00:09:01 ; elapsed = 00:04:19 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 8933 ; free virtual = 13047
+
+Time (s): cpu = 00:09:01 ; elapsed = 00:04:19 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 8933 ; free virtual = 13047
+Phase 4.1 Post Commit Optimization | Checksum: 1d3bfea47
+
+Time (s): cpu = 00:09:02 ; elapsed = 00:04:20 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9388 ; free virtual = 13495
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 1d3bfea47
+
+Time (s): cpu = 00:09:03 ; elapsed = 00:04:21 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9580 ; free virtual = 13683
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                8x8|                4x4|
+|___________|___________________|___________________|
+|      South|                2x2|                4x4|
+|___________|___________________|___________________|
+|       East|                8x8|                4x4|
+|___________|___________________|___________________|
+|       West|                1x1|                2x2|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 1d3bfea47
+
+Time (s): cpu = 00:09:04 ; elapsed = 00:04:21 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9617 ; free virtual = 13720
+Phase 4.3 Placer Reporting | Checksum: 1d3bfea47
+
+Time (s): cpu = 00:09:05 ; elapsed = 00:04:22 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9660 ; free virtual = 13763
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9659 ; free virtual = 13763
+
+Time (s): cpu = 00:09:05 ; elapsed = 00:04:22 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9659 ; free virtual = 13763
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 200f9af71
+
+Time (s): cpu = 00:09:05 ; elapsed = 00:04:22 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9787 ; free virtual = 13888
+Ending Placer Task | Checksum: 126b6e391
+
+Time (s): cpu = 00:09:06 ; elapsed = 00:04:23 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9810 ; free virtual = 13917
+142 Infos, 15 Warnings, 5 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:09:11 ; elapsed = 00:04:25 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 9810 ; free virtual = 13917
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_io -file xilinx_core_v_mini_mcu_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.43 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 10013 ; free virtual = 14113
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file xilinx_core_v_mini_mcu_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.98 ; elapsed = 00:00:00.62 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 10015 ; free virtual = 14118
+INFO: [Vivado 12-24828] Executing command : report_utilization -file xilinx_core_v_mini_mcu_wrapper_utilization_placed.rpt -pb xilinx_core_v_mini_mcu_wrapper_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.27 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 10005 ; free virtual = 14124
+Wrote PlaceDB: Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12539 ; free virtual = 16680
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12539 ; free virtual = 16680
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12534 ; free virtual = 16678
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12529 ; free virtual = 16681
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12529 ; free virtual = 16681
+Write Physdb Complete: Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12529 ; free virtual = 16681
+INFO: [Common 17-1381] The checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:29 ; elapsed = 00:00:12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12635 ; free virtual = 16707
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:01:08 ; elapsed = 00:00:13 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12668 ; free virtual = 16748
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 70.04s |  WALL: 14.13s
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12668 ; free virtual = 16748
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.397 | TNS=-345.580 |
+Phase 1 Physical Synthesis Initialization | Checksum: c3063500
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:09 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11917 ; free virtual = 16138
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.397 | TNS=-345.580 |
+
+Phase 2 DSP Register Optimization
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Phase 2 DSP Register Optimization | Checksum: c3063500
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:10 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12020 ; free virtual = 16242
+
+Phase 3 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.397 | TNS=-345.580 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[1]_49[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q_reg[28]_i_2_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_5_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.360 | TNS=-345.532 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[30]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15]_35[30].  Re-placed instance x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15][30]
+INFO: [Physopt 32-735] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15]_35[30]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.360 | TNS=-345.511 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[1]_49[0].  Re-placed instance x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[1][0]
+INFO: [Physopt 32-735] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[1]_49[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.359 | TNS=-345.436 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15]_35[31].  Re-placed instance x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15][31]
+INFO: [Physopt 32-735] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15]_35[31]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.349 | TNS=-345.417 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[15]_35[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q_reg[28]_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_6_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.345 | TNS=-345.413 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[7]_43[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/rptr_q_reg[3][28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/xilinx_iobuf_i/O. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[7]_43[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q_reg[28]_i_2_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/rptr_q_reg[3][28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/xilinx_iobuf_i/O. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.345 | TNS=-345.413 |
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12333 ; free virtual = 16557
+Phase 3 Critical Path Optimization | Checksum: c3063500
+
+Time (s): cpu = 00:00:40 ; elapsed = 00:00:12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12333 ; free virtual = 16557
+
+Phase 4 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.345 | TNS=-345.413 |
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[7]_43[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q_reg[28]_i_2_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/rptr_q_reg[3][28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/xilinx_iobuf_i/O. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[7]_43[28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q_reg[28]_i_2_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[28]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/rptr_q_reg[3][28]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/xilinx_iobuf_i/O. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-11.345 | TNS=-345.413 |
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12008 ; free virtual = 16234
+Phase 4 Critical Path Optimization | Checksum: c3063500
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:13 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12008 ; free virtual = 16234
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12000 ; free virtual = 16226
+INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-11.345 | TNS=-345.413 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  DSP Register   |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Critical Path  |          0.052  |          0.167  |            0  |              0  |                     5  |           0  |           2  |  00:00:02  |
+|  Total          |          0.052  |          0.167  |            0  |              0  |                     5  |           0  |           3  |  00:00:03  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11747 ; free virtual = 15973
+Ending Physical Synthesis Task | Checksum: 20755911a
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:14 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11531 ; free virtual = 15758
+INFO: [Common 17-83] Releasing license: Implementation
+206 Infos, 15 Warnings, 5 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:01:51 ; elapsed = 00:00:28 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11546 ; free virtual = 15773
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.86 ; elapsed = 00:00:00.19 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11518 ; free virtual = 15773
+Wrote PlaceDB: Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11854 ; free virtual = 16315
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11854 ; free virtual = 16315
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11867 ; free virtual = 16328
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11856 ; free virtual = 16325
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11856 ; free virtual = 16325
+Write Physdb Complete: Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11856 ; free virtual = 16326
+INFO: [Common 17-1381] The checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:19 ; elapsed = 00:00:09 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12187 ; free virtual = 16579
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors, 1 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: a24cd23f ConstDB: 0 ShapeSum: 5064ff88 RouteDB: b1d25f96
+Post Restoration Checksum: NetGraph: 3d7d056f | NumContArr: b3ea609a | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 276b95b43
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:26 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12428 ; free virtual = 16826
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 276b95b43
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:27 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12427 ; free virtual = 16826
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 276b95b43
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:27 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12428 ; free virtual = 16826
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 2017b43b5
+
+Time (s): cpu = 00:02:21 ; elapsed = 00:00:48 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11979 ; free virtual = 16666
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-11.329| TNS=-344.837| WHS=-4.753 | THS=-7343.334|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.0889585 %
+  Global Horizontal Routing Utilization  = 0.135692 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 82941
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 82937
+  Number of Partially Routed Nets     = 4
+  Number of Node Overlaps             = 6
+
+Phase 2 Router Initialization | Checksum: 144c734e7
+
+Time (s): cpu = 00:02:53 ; elapsed = 00:00:56 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11975 ; free virtual = 16663
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 144c734e7
+
+Time (s): cpu = 00:02:53 ; elapsed = 00:00:56 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 11975 ; free virtual = 16663
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 30bc8c24a
+
+Time (s): cpu = 00:03:29 ; elapsed = 00:01:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12022 ; free virtual = 16711
+Phase 4 Initial Routing | Checksum: 30bc8c24a
+
+Time (s): cpu = 00:03:30 ; elapsed = 00:01:06 . Memory (MB): peak = 3862.488 ; gain = 0.000 ; free physical = 12022 ; free virtual = 16711
+INFO: [Route 35-580] Design has 32 pins with tight setup and hold constraints.
+
+The top 5 pins with tight setup and hold constraints:
+
++========================================+========================================+==================================================================================================================================================================================================+
+| Launch Setup Clock                     | Launch Hold Clock                      | Pin                                                                                                                                                                                              |
++========================================+========================================+==================================================================================================================================================================================================+
+| clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[3]/D  |
+| clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[18]/D |
+| clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[4]/D  |
+| clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[26]/D |
+| clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | clk_out1_xilinx_clk_wizard_clk_wiz_0_0 | x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_dst/i_spill_register/spill_register_flushable_i/gen_spill_reg.a_data_q_reg[25]/D |
++----------------------------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+File with complete list of pins: tight_setup_hold_pins.txt
+
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 11636
+ Number of Nodes with overlaps = 477
+ Number of Nodes with overlaps = 32
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-11.289| TNS=-369.298| WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 2e59e1a7b
+
+Time (s): cpu = 00:12:25 ; elapsed = 00:04:21 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 4907 ; free virtual = 14957
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 372
+ Number of Nodes with overlaps = 102
+ Number of Nodes with overlaps = 12
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-11.289| TNS=-367.919| WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 217295f77
+
+Time (s): cpu = 00:12:46 ; elapsed = 00:04:29 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 3551 ; free virtual = 14949
+Phase 5 Rip-up And Reroute | Checksum: 217295f77
+
+Time (s): cpu = 00:12:46 ; elapsed = 00:04:29 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 3548 ; free virtual = 14949
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 2ec95a99f
+
+Time (s): cpu = 00:13:08 ; elapsed = 00:04:34 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 2696 ; free virtual = 14390
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-11.289| TNS=-367.919| WHS=N/A    | THS=N/A    |
+
+ Number of Nodes with overlaps = 0
+Phase 6.1 Delay CleanUp | Checksum: 213c60d38
+
+Time (s): cpu = 00:13:13 ; elapsed = 00:04:36 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 2570 ; free virtual = 14312
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 213c60d38
+
+Time (s): cpu = 00:13:13 ; elapsed = 00:04:36 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 2565 ; free virtual = 14309
+Phase 6 Delay and Skew Optimization | Checksum: 213c60d38
+
+Time (s): cpu = 00:13:13 ; elapsed = 00:04:36 . Memory (MB): peak = 5457.445 ; gain = 1594.957 ; free physical = 2562 ; free virtual = 14306
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-11.289| TNS=-367.919| WHS=-9.607 | THS=-258.041|
+
+
+Phase 7.1.1 Lut RouteThru Assignment for hold
+Phase 7.1.1 Lut RouteThru Assignment for hold | Checksum: 2bcce84f2
+
+Time (s): cpu = 00:56:44 ; elapsed = 00:24:55 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 5094 ; free virtual = 13355
+Phase 7.1 Hold Fix Iter | Checksum: 2bcce84f2
+
+Time (s): cpu = 00:56:44 ; elapsed = 00:24:55 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 5094 ; free virtual = 13355
+
+Phase 7.2 Additional Hold Fix
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-12.586| TNS=-662.090| WHS=-0.329 | THS=-0.329 |
+
+Phase 7.2 Additional Hold Fix | Checksum: 3029594ba
+
+Time (s): cpu = 00:57:25 ; elapsed = 00:25:06 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4884 ; free virtual = 13143
+
+Phase 7.3 Non Free Resource Hold Fix Iter
+Phase 7.3 Non Free Resource Hold Fix Iter | Checksum: 2ffae33ad
+
+Time (s): cpu = 00:57:30 ; elapsed = 00:25:07 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4798 ; free virtual = 13057
+WARNING: [Route 35-468] The router encountered 388 pins that are both setup-critical and hold-critical and tried to fix hold violations at the expense of setup slack. Such pins are:
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[30]_i_2/I3
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[2]_i_2/I2
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[24]_i_6__0/I0
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[18]_i_5__0/I0
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[16]_i_6__0/I0
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[10]_i_6__0/I0
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[26]_i_6__0/I1
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[24]_i_6__0/I1
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[18]_i_5__0/I1
+	x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_tx/i_cdc_fifo_gray/i_src/gen_spill_reg.a_data_q[10]_i_6__0/I1
+	.. and 378 more pins.
+
+Phase 7 Post Hold Fix | Checksum: 2ffae33ad
+
+Time (s): cpu = 00:57:30 ; elapsed = 00:25:07 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4785 ; free virtual = 13045
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 36.8456 %
+  Global Horizontal Routing Utilization  = 34.4479 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+--GLOBAL Congestion:
+Utilization threshold used for congestion level computation: 0.85
+Congestion Report
+North Dir 4x4 Area, Max Cong = 94.2568%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X0Y196 -> INT_R_X3Y199
+   NULL_X142Y50 -> INT_R_X57Y51
+   INT_L_X0Y0 -> INT_R_X3Y3
+   INT_L_X4Y0 -> INT_R_X7Y3
+South Dir 8x8 Area, Max Cong = 86.3316%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X0Y192 -> INT_R_X7Y199
+East Dir 2x2 Area, Max Cong = 96.6912%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X56Y50 -> INT_R_X57Y51
+West Dir 4x4 Area, Max Cong = 94.4853%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X0Y196 -> INT_R_X3Y199
+   INT_L_X0Y192 -> INT_R_X3Y195
+   INT_L_X0Y0 -> INT_R_X3Y3
+
+------------------------------
+Reporting congestion hotspots
+------------------------------
+Direction: North
+----------------
+Congested clusters found at Level 2
+Effective congestion level: 3 Aspect Ratio: 0.5 Sparse Ratio: 0.5
+Direction: South
+----------------
+Congested clusters found at Level 3
+Effective congestion level: 3 Aspect Ratio: 1 Sparse Ratio: 1
+Direction: East
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 2 Aspect Ratio: 0.75 Sparse Ratio: 0.5
+Direction: West
+----------------
+Congested clusters found at Level 2
+Effective congestion level: 3 Aspect Ratio: 0.5 Sparse Ratio: 0.5
+
+Phase 8 Route finalize | Checksum: 2ffae33ad
+
+Time (s): cpu = 00:57:31 ; elapsed = 00:25:07 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4734 ; free virtual = 12993
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 2ffae33ad
+
+Time (s): cpu = 00:57:32 ; elapsed = 00:25:08 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4747 ; free virtual = 13007
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 2bfb7e5c7
+
+Time (s): cpu = 00:57:45 ; elapsed = 00:25:16 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4915 ; free virtual = 13182
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 2bfb7e5c7
+
+Time (s): cpu = 00:57:46 ; elapsed = 00:25:16 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4907 ; free virtual = 13174
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=-12.586| TNS=-663.641| WHS=0.049  | THS=0.000  |
+
+WARNING: [Route 35-328] Router estimated timing not met.
+Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
+Phase 12 Post Router Timing | Checksum: 2bfb7e5c7
+
+Time (s): cpu = 00:57:47 ; elapsed = 00:25:16 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4929 ; free virtual = 13197
+Total Elapsed time in route_design: 1516.07 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 137e1956b
+
+Time (s): cpu = 00:57:47 ; elapsed = 00:25:17 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4928 ; free virtual = 13195
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 137e1956b
+
+Time (s): cpu = 00:57:48 ; elapsed = 00:25:18 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4934 ; free virtual = 13203
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+223 Infos, 17 Warnings, 5 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:57:57 ; elapsed = 00:25:23 . Memory (MB): peak = 6929.445 ; gain = 3066.957 ; free physical = 4941 ; free virtual = 13210
+INFO: [Vivado 12-24828] Executing command : report_drc -file xilinx_core_v_mini_mcu_wrapper_drc_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_drc_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_drc_routed.rpx
+Command: report_drc -file xilinx_core_v_mini_mcu_wrapper_drc_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_drc_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_drc_routed.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:31 ; elapsed = 00:00:08 . Memory (MB): peak = 7001.480 ; gain = 72.035 ; free physical = 5538 ; free virtual = 13826
+INFO: [Vivado 12-24828] Executing command : report_methodology -file xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+report_methodology: Time (s): cpu = 00:04:38 ; elapsed = 00:00:48 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5144 ; free virtual = 13849
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -file xilinx_core_v_mini_mcu_wrapper_timing_summary_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_timing_summary_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+CRITICAL WARNING: [Timing 38-282] The design failed to meet the timing requirements. Please see the timing summary report for details on the timing violations.
+report_timing_summary: Time (s): cpu = 00:01:32 ; elapsed = 00:00:21 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5279 ; free virtual = 14074
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file xilinx_core_v_mini_mcu_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file xilinx_core_v_mini_mcu_wrapper_bus_skew_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_bus_skew_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_route_status -file xilinx_core_v_mini_mcu_wrapper_route_status.rpt -pb xilinx_core_v_mini_mcu_wrapper_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file xilinx_core_v_mini_mcu_wrapper_power_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_power_summary_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_power_routed.rpx
+Command: report_power -file xilinx_core_v_mini_mcu_wrapper_power_routed.rpt -pb xilinx_core_v_mini_mcu_wrapper_power_summary_routed.pb -rpx xilinx_core_v_mini_mcu_wrapper_power_routed.rpx
+Running Vector-less Activity Propagation...
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/pdm2pcm_i/clk_int_div_inst/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+WARNING: [Power 33-230] Invalid input clock frequency for x_heep_system_i/core_v_mini_mcu_i/peripheral_subsystem_i/i2s_i/i2s_core_i/i2s_clk_gen_i/i_clk_mux/xilinx_i_clk_mux2_i/i_BUFGMUX. Out of range!
+Resolution: Please refer to Clocking Resources User Guide for valid input clock frequency.
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+243 Infos, 27 Warnings, 6 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:38 ; elapsed = 00:00:17 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5119 ; free virtual = 14053
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file xilinx_core_v_mini_mcu_wrapper_clock_utilization_routed.rpt
+WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
+WARNING: [Device 21-2174] Failed to initialize Virtual grid.
+generate_parallel_reports: Time (s): cpu = 00:07:23 ; elapsed = 00:01:40 . Memory (MB): peak = 7001.480 ; gain = 72.035 ; free physical = 5145 ; free virtual = 14078
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.22 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5128 ; free virtual = 14074
+Wrote PlaceDB: Time (s): cpu = 00:00:14 ; elapsed = 00:00:05 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5041 ; free virtual = 14067
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5041 ; free virtual = 14067
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5034 ; free virtual = 14076
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.12 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5024 ; free virtual = 14073
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5024 ; free virtual = 14074
+Write Physdb Complete: Time (s): cpu = 00:00:16 ; elapsed = 00:00:07 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5023 ; free virtual = 14073
+INFO: [Common 17-1381] The checkpoint '/home/hansen0411/APlus_Project/planenest/hw/x-heep/build_micks/core/nexys-a7-100t-vivado/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.runs/impl_1/xilinx_core_v_mini_mcu_wrapper_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:19 ; elapsed = 00:00:10 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 5069 ; free virtual = 14033
+Command: write_bitstream -force xilinx_core_v_mini_mcu_wrapper.bit -bin_file
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC BUFC-1] Input Buffer Connections: Input buffer x_heep_system_i/pad_ring_i/u_pad_spi_cs_0/xilinx_iobuf_i/IBUF has no loads. It is recommended to have an input buffer drive an internal load.
+WARNING: [DRC BUFC-1] Input Buffer Connections: Input buffer x_heep_system_i/pad_ring_i/u_pad_spi_flash_cs_0/xilinx_iobuf_i/IBUF has no loads. It is recommended to have an input buffer drive an internal load.
+WARNING: [DRC BUFC-1] Input Buffer Connections: Input buffer x_heep_system_i/pad_ring_i/u_pad_spi_flash_sck/xilinx_iobuf_i/IBUF has no loads. It is recommended to have an input buffer drive an internal load.
+WARNING: [DRC BUFC-1] Input Buffer Connections: Input buffer x_heep_system_i/pad_ring_i/u_pad_spi_sck/xilinx_iobuf_i/IBUF has no loads. It is recommended to have an input buffer drive an internal load.
+WARNING: [DRC CFGBVS-1] Missing CFGBVS and CONFIG_VOLTAGE Design Properties: Neither the CFGBVS nor CONFIG_VOLTAGE voltage property is set in the current_design.  Configuration bank voltage select (CFGBVS) must be set to VCCO or GND, and CONFIG_VOLTAGE must be set to the correct configuration voltage, in order to determine the I/O voltage support for the pins in bank 0.  It is suggested to specify these either using the 'Edit Device Properties' function in the GUI or directly in the XDC file using the following syntax:
+
+ set_property CFGBVS value1 [current_design]
+ #where value1 is either VCCO or GND
+
+ set_property CONFIG_VOLTAGE value2 [current_design]
+ #where value2 is the voltage provided to configuration bank 0
+
+Refer to the device configuration user guide for more information.
+WARNING: [DRC CHECK-3] Report rule limit reached: REQP-1839 rule limit reached: 20 violations have been found.
+WARNING: [DRC CHECK-3] Report rule limit reached: REQP-1840 rule limit reached: 20 violations have been found.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/m_ir_reg input cim_endpoint_i/g_fe_cim.i_fe/m_ir_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/p_0_out input cim_endpoint_i/g_fe_cim.i_fe/p_0_out/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/p_0_out__0 input cim_endpoint_i/g_fe_cim.i_fe/p_0_out__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/p_1_out input cim_endpoint_i/g_fe_cim.i_fe/p_1_out/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg input cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg input cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_audio/i_dec/acc0 input cim_endpoint_i/i_audio/i_dec/acc0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_audio/i_dec/acc0 input cim_endpoint_i/i_audio/i_dec/acc0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_audio/i_dec/acc0 input cim_endpoint_i/i_audio/i_dec/acc0/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/g_lane1.r2_m_reg input cim_endpoint_i/i_seq/g_lane1.r2_m_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/g_lane1.r2_m_reg input cim_endpoint_i/i_seq/g_lane1.r2_m_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq input cim_endpoint_i/i_seq/i_log2/sq/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq input cim_endpoint_i/i_seq/i_log2/sq/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__0 input cim_endpoint_i/i_seq/i_log2/sq__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__0 input cim_endpoint_i/i_seq/i_log2/sq__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__1 input cim_endpoint_i/i_seq/i_log2/sq__1/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__1 input cim_endpoint_i/i_seq/i_log2/sq__1/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__2 input cim_endpoint_i/i_seq/i_log2/sq__2/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__2 input cim_endpoint_i/i_seq/i_log2/sq__2/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/q2_m0 input cim_endpoint_i/i_seq/q2_m0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/q2_m0 input cim_endpoint_i/i_seq/q2_m0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/q2_m_reg input cim_endpoint_i/i_seq/q2_m_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/q2_m_reg input cim_endpoint_i/i_seq/q2_m_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/r2_m0 input cim_endpoint_i/i_seq/r2_m0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP cim_endpoint_i/i_seq/r2_m0 input cim_endpoint_i/i_seq/r2_m0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed input x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed input x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed input x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/p_0_out__0 output cim_endpoint_i/g_fe_cim.i_fe/p_0_out__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/p_1_out output cim_endpoint_i/g_fe_cim.i_fe/p_1_out/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output cim_endpoint_i/g_fe_cim.i_fe/sq_im0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output cim_endpoint_i/g_fe_cim.i_fe/sq_re0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_audio/i_dec/acc0 output cim_endpoint_i/i_audio/i_dec/acc0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq output cim_endpoint_i/i_seq/i_log2/sq/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__0 output cim_endpoint_i/i_seq/i_log2/sq__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__1 output cim_endpoint_i/i_seq/i_log2/sq__1/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__2 output cim_endpoint_i/i_seq/i_log2/sq__2/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/p_1_out output cim_endpoint_i/i_seq/p_1_out/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/rb_v571 output cim_endpoint_i/i_seq/rb_v571/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP cim_endpoint_i/i_seq/rb_v571__0 output cim_endpoint_i/i_seq/rb_v571__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed output x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg multiplier stage cim_endpoint_i/g_fe_cim.i_fe/prod_q_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 multiplier stage cim_endpoint_i/g_fe_cim.i_fe/sq_im0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 multiplier stage cim_endpoint_i/g_fe_cim.i_fe/sq_re0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_audio/i_dec/acc0 multiplier stage cim_endpoint_i/i_audio/i_dec/acc0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/g_lane1.r2_m_reg multiplier stage cim_endpoint_i/i_seq/g_lane1.r2_m_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq multiplier stage cim_endpoint_i/i_seq/i_log2/sq/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__0 multiplier stage cim_endpoint_i/i_seq/i_log2/sq__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__1 multiplier stage cim_endpoint_i/i_seq/i_log2/sq__1/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/i_log2/sq__2 multiplier stage cim_endpoint_i/i_seq/i_log2/sq__2/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/p_1_out multiplier stage cim_endpoint_i/i_seq/p_1_out/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/q2_m_reg multiplier stage cim_endpoint_i/i_seq/q2_m_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/rb_v571 multiplier stage cim_endpoint_i/i_seq/rb_v571/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP cim_endpoint_i/i_seq/rb_v571__0 multiplier stage cim_endpoint_i/i_seq/rb_v571__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed multiplier stage x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/mac_res_signed/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[10]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[11]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[12]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[13]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[14]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[15]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[16]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[8]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_im0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_im_reg[9]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[10]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[11]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[12]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[13]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[14]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[15]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[16]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[8]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC DPOR-1] Asynchronous load check: DSP cim_endpoint_i/g_fe_cim.i_fe/sq_re0 output is connected to registers with an asynchronous reset (cim_endpoint_i/g_fe_cim.i_fe/sq_re_reg[9]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+WARNING: [DRC PDRC-153] Gated clock check: Net x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/clk_cg is a gated clock net sourced by a combinational pin x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/i___7/O, cell x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/i___7. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+WARNING: [DRC PDRC-153] Gated clock check: Net x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/CLK is a gated clock net sourced by a combinational pin x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/counter_trgt[7]_i_3/O, cell x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/counter_trgt[7]_i_3. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+WARNING: [DRC PLHOLDVIO-2] Non-Optimal connections which could lead to hold violations: A LUT x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/i___7 is driving clock pin of 1058 cells. This could lead to large hold time violations. Involved cells are:
+x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[0], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[1], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[1]_rep, x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[1]_rep__0, x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[1]_rep__1, x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[1]_rep__2, x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/FSM_onehot_dma_state_q_reg[2], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[0], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[1], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[2], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_control_i/read_data_mask_reg[3], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_fifos_i/FIFO_GEN[0].dma_read_fifo_i/mem_q_reg[0][0], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_fifos_i/FIFO_GEN[0].dma_read_fifo_i/mem_q_reg[0][1], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_fifos_i/FIFO_GEN[0].dma_read_fifo_i/mem_q_reg[0][2], x_heep_system_i/core_v_mini_mcu_i/ao_peripheral_subsystem_i/dma_subsystem_i/dma_i_gen[3].dma_i/dma_buffer_unit_i/dma_buffer_fifos_i/FIFO_GEN[0].dma_read_fifo_i/mem_q_reg[0][3]... and (the first 15 of 1058 listed)
+WARNING: [DRC PLHOLDVIO-2] Non-Optimal connections which could lead to hold violations: A LUT x_heep_system_i/pad_ring_i/u_pad_spi_slave_sck/counter_trgt[7]_i_3 is driving clock pin of 761 cells. This could lead to large hold time violations. Involved cells are:
+x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][0], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][10], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][11], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][12], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][13], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][14], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][15], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][16], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][17], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][18], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][19], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][1], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][20], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][21], x_heep_system_i/core_v_mini_mcu_i/debug_subsystem_i/gen_spi_slave.obi_spi_slave_i/u_dcfifo_rx/i_cdc_fifo_gray/i_src/data_q_reg[0][22]... and (the first 15 of 761 listed)
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/md_state_q_reg[0]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/md_state_q_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/ex_block_i/gen_multdiv_fast.multdiv_i/md_state_q_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][0]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][10]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][11]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][12]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][13]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][14]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][15]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][16]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][17]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][18]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][19]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][4]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/id_stage_i/gen_intermediate_val_reg[0].imd_val_q_reg[0][5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg has an input control pin cim_endpoint_i/i_engine/g_lane[0].g_word[0].mem_reg/ADDRARDADDR[14] (net: cim_endpoint_i/i_engine/adder_result_ext_o[11]) which is driven by a register (x_heep_system_i/core_v_mini_mcu_i/cpu_subsystem_i/cv32e20_i/u_cve2_top/u_cve2_core/load_store_unit_i/addr_last_q_reg[18]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[10] (net: cim_endpoint_i/g_fe_cim.i_fe/k1_reg_n_0_[0]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/k1_reg[0]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[11] (net: cim_endpoint_i/g_fe_cim.i_fe/k1_reg_n_0_[1]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/k1_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[12] (net: cim_endpoint_i/g_fe_cim.i_fe/k1_reg_n_0_[2]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/k1_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[13] (net: cim_endpoint_i/g_fe_cim.i_fe/k1_reg_n_0_[3]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/k1_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[5] (net: cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[0]_rep_n_0) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[0]_rep) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[6] (net: cim_endpoint_i/g_fe_cim.i_fe/cnt[1]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[7] (net: cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[2]_rep__1_n_0) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[2]_rep__1) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[8] (net: cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[3]_0[2]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRARDADDR[9] (net: cim_endpoint_i/g_fe_cim.i_fe/cnt[4]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/cnt_reg[4]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[10] (net: cim_endpoint_i/g_fe_cim.i_fe/t2_k[0]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_k_reg[0]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[11] (net: cim_endpoint_i/g_fe_cim.i_fe/t2_k[1]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_k_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[12] (net: cim_endpoint_i/g_fe_cim.i_fe/t2_k[2]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_k_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[13] (net: cim_endpoint_i/g_fe_cim.i_fe/t2_k[3]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_k_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[5] (net: cim_endpoint_i/g_fe_cim.i_fe/n2[0]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/n2_reg[0]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[6] (net: cim_endpoint_i/g_fe_cim.i_fe/n2[1]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/n2_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[7] (net: cim_endpoint_i/g_fe_cim.i_fe/n2[2]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/n2_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[8] (net: cim_endpoint_i/g_fe_cim.i_fe/n2[3]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/n2_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ADDRBWRADDR[9] (net: cim_endpoint_i/g_fe_cim.i_fe/n2[4]) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/n2_reg[4]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/ENBWREN (net: cim_endpoint_i/g_fe_cim.i_fe/t2_v) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_v_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+WARNING: [DRC REQP-1840] RAMB18 async control check: The RAMB18E1 cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg has an input control pin cim_endpoint_i/g_fe_cim.i_fe/bbuf_reg/WEBWE[3] (net: cim_endpoint_i/g_fe_cim.i_fe/t2_v) which is driven by a register (cim_endpoint_i/g_fe_cim.i_fe/t2_v_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 140 Warnings
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./xilinx_core_v_mini_mcu_wrapper.bit...
+Writing bitstream ./xilinx_core_v_mini_mcu_wrapper.bin...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+255 Infos, 169 Warnings, 6 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:01:51 ; elapsed = 00:00:34 . Memory (MB): peak = 7001.480 ; gain = 0.000 ; free physical = 4897 ; free virtual = 14047
+INFO: [Common 17-206] Exiting Vivado at Sun Nov  8 15:11:37 2026...

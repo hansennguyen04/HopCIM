@@ -1,0 +1,399 @@
+$You are executing from: /home/hansen0411/APlus_Project/planenest/hw/x-heep
+USING VENV
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python util/xheep_gen/mcu_gen.py --config configs/general.py --pads_cfg configs/pad_cfg.py --outtpl "./tb/testharness_pkg.sv.tpl ./tb/testharness.sv.tpl ./tb/tb_util.svh.tpl ./tb/ext_bus.sv.tpl ./sw/linker/link_flash_load.ld.tpl ./sw/linker/link.ld.tpl ./sw/device/lib/crt/crt0.S.tpl ./sw/device/lib/runtime/core_v_mini_mcu.h.tpl ./sw/device/lib/runtime/core_v_mini_mcu_memory.h.tpl ./scripts/pnr/core-v-mini-mcu.dc.upf.tpl ./scripts/pnr/core-v-mini-mcu.upf.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/latex.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/html_style.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/string.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/latex_table.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/html_table.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/latex_longtable.tpl ./.venv/lib/python3.10/site-packages/pandas/io/formats/templates/html.tpl ./util/profile/run_profile.sh.tpl ./hw/fpga/xheep_fpga_support/scripts/nexys/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/zcu102/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/aup-zu3/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/zcu104/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/vpk180/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/pynq-z2/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/scripts/genesys2/generate_sram.tcl.tpl ./hw/fpga/xheep_fpga_support/rtl/sram_wrapper.sv.tpl ./hw/fpga/xheep_fpga_support/constraints/pynq-z2/constraints.xdc.tpl ./hw/fpga/xheep_fpga_support/constraints/pynq-z2/pin_assign.xdc.tpl ./hw/system/pad_control/data/pad_control.hjson.tpl ./hw/system/pad_control/rtl/pad_control.sv.tpl ./hw/system/x_heep_system.sv.tpl ./hw/system/pad_ring.sv.tpl ./hw/vendor/xheep/spi/rtl/spi_subsystem.sv.tpl ./hw/vendor/xheep/dma/data/xheep_dma.hjson.tpl ./hw/vendor/xheep/dma/data/dma_conf.svh.tpl ./hw/core-v-mini-mcu/cpu_subsystem.sv.tpl ./hw/core-v-mini-mcu/include/core_v_mini_mcu_pkg.sv.tpl ./hw/core-v-mini-mcu/ao_peripheral_subsystem.sv.tpl ./hw/core-v-mini-mcu/memory_subsystem.sv.tpl ./hw/core-v-mini-mcu/system_xbar.sv.tpl ./hw/core-v-mini-mcu/system_bus.sv.tpl ./hw/core-v-mini-mcu/peripheral_subsystem.sv.tpl ./hw/core-v-mini-mcu/core_v_mini_mcu.sv.tpl ./hw/ip/pdm2pcm/data/pdm2pcm.hjson.tpl ./hw/ip/pdm2pcm/rtl/pdm2pcm.sv.tpl ./hw/ip/pdm2pcm/rtl/pdm_core.sv.tpl ./hw/ip/soc_ctrl/data/soc_ctrl.hjson.tpl ./hw/ip/power_manager/data/power_manager.hjson.tpl ./hw/ip/power_manager/rtl/power_manager.sv.tpl" --externaltpl "" --cpu  --bus  --memorybanks  --memorybanks_il 
+[94m[MCU-GEN][0m Generating X-HEEP configuration...
+[1mIdx | Name                         | IO cell             | Bondpad             | # pins | Pins[0m
+0   |clk                           | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | clk
+1   |rst                           | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | rst
+2   |boot_select                   | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | boot_select
+3   |jtag_tck                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | jtag_tck
+4   |jtag_tms                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | jtag_tms
+5   |jtag_trst                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | jtag_trst
+6   |jtag_tdi                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | jtag_tdi
+7   |jtag_tdo                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | jtag_tdo
+8   |uart_rx                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | uart_rx
+9   |uart_tx                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | uart_tx
+10  |exit_valid                    | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | exit_valid
+11  |ddr_rcv_clk                   | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | ddr_rcv_clk
+12  |ddr_snd_clk                   | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | ddr_snd_clk
+13  |gpio_0                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | gpio_0
+14  |gpio_1                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_1, ddr_rcv_0
+15  |gpio_2                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_2, ddr_rcv_1
+16  |gpio_3                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_3, ddr_rcv_2
+17  |gpio_4                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | gpio_4
+18  |gpio_5                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | gpio_5
+19  |gpio_6                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_6, ddr_rcv_3
+20  |gpio_7                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_7, ddr_snd_0
+21  |gpio_8                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_8, ddr_snd_1
+22  |gpio_9                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_9, ddr_snd_2
+23  |gpio_10                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | gpio_10, ddr_snd_3
+24  |gpio_11                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | gpio_11
+25  |gpio_12                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | gpio_12
+26  |spi_flash_sck                 | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_sck
+27  |spi_flash_cs_0                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_cs_0
+28  |spi_flash_cs_1                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_cs_1
+29  |spi_flash_sd_0                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_sd_0
+30  |spi_flash_sd_1                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_sd_1
+31  |spi_flash_sd_2                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_sd_2
+32  |spi_flash_sd_3                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_flash_sd_3
+33  |spi_sck                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_sck
+34  |spi_cs_0                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_cs_0
+35  |spi_cs_1                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_cs_1
+36  |spi_sd_0                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_sd_0
+37  |spi_sd_1                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_sd_1
+38  |spi_sd_2                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_sd_2
+39  |spi_sd_3                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 1      | spi_sd_3
+40  |spi_slave_sck                 | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi_slave_sck, gpio_13
+41  |spi_slave_cs                  | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi_slave_cs, gpio_14
+42  |spi_slave_miso                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi_slave_miso, gpio_15
+43  |spi_slave_mosi                | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi_slave_mosi, gpio_16
+44  |pdm2pcm_pdm                   | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | pdm2pcm_pdm, gpio_17
+45  |pdm2pcm_clk                   | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | pdm2pcm_clk, gpio_18
+46  |i2s_sck                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2s_sck, gpio_19
+47  |i2s_ws                        | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2s_ws, gpio_20
+48  |i2s_sd_rx                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2s_sd_rx, gpio_21
+49  |i2s_sd_tx                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2s_sd_tx, gpio_22
+50  |spi2_cs_0                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_cs_0, gpio_23
+51  |spi2_cs_1                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_cs_1, gpio_24
+52  |spi2_sck                      | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_sck, gpio_25
+53  |spi2_sd_0                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_sd_0, gpio_26
+54  |spi2_sd_1                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_sd_1, gpio_27
+55  |spi2_sd_2                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_sd_2, gpio_28
+56  |spi2_sd_3                     | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | spi2_sd_3, gpio_29
+57  |i2c_scl                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2c_scl, gpio_31
+58  |i2c_sda                       | IOCELL_DIGITAL      | BONDPAD_DIGITAL     | 2      | i2c_sda, gpio_30
+[92m[MCU-GEN][0m X-HEEP configuration generated successfully
+[94m[MCU-GEN][0m Processing [1m51[0m templates...
+[93m[MCU-GEN][0m [1/51] testharness_pkg.sv.tpl [93m→[0m testharness_pkg.sv
+[93m[MCU-GEN][0m [2/51] testharness.sv.tpl [93m→[0m testharness.sv
+[93m[MCU-GEN][0m [3/51] tb_util.svh.tpl [93m→[0m tb_util.svh
+[93m[MCU-GEN][0m [4/51] ext_bus.sv.tpl [93m→[0m ext_bus.sv
+[93m[MCU-GEN][0m [5/51] link_flash_load.ld.tpl [93m→[0m link_flash_load.ld
+[93m[MCU-GEN][0m [6/51] link.ld.tpl [93m→[0m link.ld
+[93m[MCU-GEN][0m [7/51] crt0.S.tpl [93m→[0m crt0.S
+[93m[MCU-GEN][0m [8/51] core_v_mini_mcu.h.tpl [93m→[0m core_v_mini_mcu.h
+[93m[MCU-GEN][0m [9/51] core_v_mini_mcu_memory.h.tpl [93m→[0m core_v_mini_mcu_memory.h
+[93m[MCU-GEN][0m [10/51] core-v-mini-mcu.dc.upf.tpl [93m→[0m core-v-mini-mcu.dc.upf
+[93m[MCU-GEN][0m [11/51] core-v-mini-mcu.upf.tpl [93m→[0m core-v-mini-mcu.upf
+[93m[MCU-GEN][0m [12/51] latex.tpl [93m→[0m latex
+[93m[MCU-GEN][0m [13/51] html_style.tpl [93m→[0m html_style
+[93m[MCU-GEN][0m [14/51] string.tpl [93m→[0m string
+[93m[MCU-GEN][0m [15/51] latex_table.tpl [93m→[0m latex_table
+[93m[MCU-GEN][0m [16/51] html_table.tpl [93m→[0m html_table
+[93m[MCU-GEN][0m [17/51] latex_longtable.tpl [93m→[0m latex_longtable
+[93m[MCU-GEN][0m [18/51] html.tpl [93m→[0m html
+[93m[MCU-GEN][0m [19/51] run_profile.sh.tpl [93m→[0m run_profile.sh
+[93m[MCU-GEN][0m [20/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [21/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [22/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [23/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [24/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [25/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [26/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [27/51] generate_sram.tcl.tpl [93m→[0m generate_sram.tcl
+[93m[MCU-GEN][0m [28/51] sram_wrapper.sv.tpl [93m→[0m sram_wrapper.sv
+[93m[MCU-GEN][0m [29/51] constraints.xdc.tpl [93m→[0m constraints.xdc
+[93m[MCU-GEN][0m [30/51] pin_assign.xdc.tpl [93m→[0m pin_assign.xdc
+[93m[MCU-GEN][0m [31/51] pad_control.hjson.tpl [93m→[0m pad_control.hjson
+[93m[MCU-GEN][0m [32/51] pad_control.sv.tpl [93m→[0m pad_control.sv
+[93m[MCU-GEN][0m [33/51] x_heep_system.sv.tpl [93m→[0m x_heep_system.sv
+[93m[MCU-GEN][0m [34/51] pad_ring.sv.tpl [93m→[0m pad_ring.sv
+[93m[MCU-GEN][0m [35/51] spi_subsystem.sv.tpl [93m→[0m spi_subsystem.sv
+[93m[MCU-GEN][0m [36/51] xheep_dma.hjson.tpl [93m→[0m xheep_dma.hjson
+[93m[MCU-GEN][0m [37/51] dma_conf.svh.tpl [93m→[0m dma_conf.svh
+[93m[MCU-GEN][0m [38/51] cpu_subsystem.sv.tpl [93m→[0m cpu_subsystem.sv
+[93m[MCU-GEN][0m [39/51] core_v_mini_mcu_pkg.sv.tpl [93m→[0m core_v_mini_mcu_pkg.sv
+[93m[MCU-GEN][0m [40/51] ao_peripheral_subsystem.sv.tpl [93m→[0m ao_peripheral_subsystem.sv
+[93m[MCU-GEN][0m [41/51] memory_subsystem.sv.tpl [93m→[0m memory_subsystem.sv
+[93m[MCU-GEN][0m [42/51] system_xbar.sv.tpl [93m→[0m system_xbar.sv
+[93m[MCU-GEN][0m [43/51] system_bus.sv.tpl [93m→[0m system_bus.sv
+[93m[MCU-GEN][0m [44/51] peripheral_subsystem.sv.tpl [93m→[0m peripheral_subsystem.sv
+[93m[MCU-GEN][0m [45/51] core_v_mini_mcu.sv.tpl [93m→[0m core_v_mini_mcu.sv
+[93m[MCU-GEN][0m [46/51] pdm2pcm.hjson.tpl [93m→[0m pdm2pcm.hjson
+[93m[MCU-GEN][0m [47/51] pdm2pcm.sv.tpl [93m→[0m pdm2pcm.sv
+[93m[MCU-GEN][0m [48/51] pdm_core.sv.tpl [93m→[0m pdm_core.sv
+[93m[MCU-GEN][0m [49/51] soc_ctrl.hjson.tpl [93m→[0m soc_ctrl.hjson
+[93m[MCU-GEN][0m [50/51] power_manager.hjson.tpl [93m→[0m power_manager.hjson
+[93m[MCU-GEN][0m [51/51] power_manager.sv.tpl [93m→[0m power_manager.sv
+[92m[MCU-GEN][0m All templates processed successfully
+### MCU-GEN completed! Running FuseSoC register generators...
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/fusesoc --cores-root . run --target=sim --tool=verilator  --setup openhwgroup.org:systems:core-v-mini-mcu
+WARNING: Unknown item cache_type in section Generators
+WARNING: Unknown item license in section Root
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item cache_type in section Generators
+INFO: Preparing example:ip:gpio_cnt:0
+INFO: Preparing example:ip:i2s_microphone:0
+INFO: Preparing example:ip:pdm2pcm_dummy:0
+INFO: Preparing example:ip:simple_accelerator:0
+INFO: Preparing lowrisc:constants:top_pkg:0
+INFO: Preparing lowrisc:dv_dpi:uartdpi:0.1
+INFO: Preparing lowrisc:dv:dv_fcov_macros:0
+INFO: Preparing lowrisc:ip:spi_device_pkg:0.1
+INFO: Preparing lowrisc:lint:common:0.1
+INFO: Preparing lowrisc:lint:comportable:0.1
+INFO: Preparing lowrisc:prim:assert:0.1
+INFO: Preparing lowrisc:prim:primgen:0.1
+INFO: Preparing lowrisc:prim:ram_1p_pkg:0
+INFO: Preparing lowrisc:prim:secded:0.1
+INFO: Preparing lowrisc:prim:util:0.1
+INFO: Preparing openhwgroup.org:ip:cv32e40x:0
+INFO: Preparing openhwgroup:cve2:cve2_clock_gate:0.1
+INFO: Preparing openhwgroup:cve2:cve2_pkg:0.1
+INFO: Preparing pulp-platform.org::common_cells:1.39.0
+INFO: Preparing pulp-platform.org::pulpissimo_remote_bitbang:0
+INFO: Preparing pulp-platform.org::register_interface:0
+INFO: Preparing pulp-platform.org::riscv_dbg_pkg:0
+INFO: Preparing pulp-platform.org::tech_cells_generic:0
+INFO: Preparing x-heep:ip:cluster_interconnect:0
+INFO: Preparing x-heep:rtl:structs:0
+INFO: Preparing x-heep:sim:pad_cells:0
+INFO: Preparing x-heep:sim:sram_wrapper:0
+INFO: Preparing xheep:gen:waiver_generator_v5:0
+INFO: Preparing xheep:util:reg-generator:0.1.0
+INFO: Preparing esl_epfl:ip:obi_spi_slave:0
+INFO: Preparing example:ip:ams:0
+INFO: Preparing example:ip:i2s_tx_sink:0
+INFO: Preparing example:ip:iffifo:0
+INFO: Preparing example:ip:slow_memory:0
+INFO: Preparing lowrisc:ip:rv_plic_component:0.1
+INFO: Preparing lowrisc:prim:arbiter:0
+INFO: Preparing lowrisc:prim:cipher_pkg:0.1
+INFO: Preparing lowrisc:prim:diff_decode:0
+INFO: Preparing lowrisc:prim:lfsr:0.1
+INFO: Preparing lowrisc:prim:prim_pkg:0.1
+INFO: Preparing lowrisc:prim:subreg:0
+INFO: Preparing lowrisc:tlul:headers:0.1
+INFO: Preparing openhwgroup.org:ip:verilator_waiver:0
+INFO: Preparing openhwgroup:cve2:cve2_core:0.1
+INFO: Preparing pulp-platform.org::axi:0.39.10
+INFO: Preparing pulp-platform.org::fpnew:0
+INFO: Preparing pulp-platform.org::riscv_dbg:0
+INFO: Preparing pulp-platform.org:ip:gpio:0
+INFO: Preparing x-heep::packages:0
+INFO: Preparing x-heep:ip:dma:0
+INFO: Preparing x-heep:ip:dma_subsystem:0
+INFO: Preparing x-heep:ip:i2s:0
+INFO: Preparing x-heep:ip:obi_fifo:0
+INFO: Preparing x-heep:ip:pad_control:0
+INFO: Preparing x-heep:ip:pdm2pcm:0
+INFO: Preparing example:ip:dlc:0
+INFO: Preparing example:ip:im2col_spc:0
+INFO: Preparing lowrisc:prim:buf:0
+INFO: Preparing lowrisc:prim:cipher:0
+INFO: Preparing lowrisc:prim:clock_mux2:0
+INFO: Preparing lowrisc:prim:flop:0
+INFO: Preparing lowrisc:prim:flop_en:0
+INFO: Preparing lowrisc:prim:ram_1p:0
+INFO: Preparing lowrisc:prim:xor2:0
+INFO: Preparing openhwgroup.org:ip:cv32e40p:0
+INFO: Preparing pulp-platform.org::axi_slice:0
+INFO: Preparing pulp-platform.org:ip:fpu_ss:0
+INFO: Preparing pulp-platform.org:ip:quadrilatero:0
+INFO: Preparing x-heep:ip:cv32e40px:0
+INFO: Preparing x-heep:ip:pad-ring:0
+INFO: Preparing lowrisc:prim:alert:0
+INFO: Preparing lowrisc:prim:flop_2sync:0
+INFO: Preparing lowrisc:prim:ram_1p_adv:0.1
+INFO: Preparing pulp-platform.org:serial_link:common:0
+INFO: Preparing x-heep::tb-fpu-utils:0
+INFO: Preparing lowrisc:prim:fifo:0
+INFO: Preparing pulp-platform.org:serial_link:serial_link:0
+INFO: Preparing lowrisc:prim:all:0.1
+INFO: Preparing lowrisc:tlul:common:0.1
+INFO: Preparing x-heep:ip:serial_link_xheep_wrapper:0
+INFO: Preparing lowrisc:ip:spi_host:1.0
+INFO: Preparing lowrisc:prim:ram_1p_scr:0.1
+INFO: Preparing lowrisc:tlul:socket_1n:0.1
+INFO: Preparing lowrisc:tlul:trans_intg:0.1
+INFO: Preparing openhwgroup.org:ip:soc_ctrl:0
+INFO: Preparing x-heep::tb-utils:0
+INFO: Preparing x-heep:ip:fast_intr_ctrl:0
+INFO: Preparing x-heep:ip:power_manager:0
+INFO: Preparing lowrisc:tlul:adapter_reg:0.1
+INFO: Preparing openhwgroup:cve2:cve2_top:0.1
+INFO: Preparing x-heep:ip:boot_rom:0
+INFO: Preparing x-heep:ip:w25q128jw_controller:0
+INFO: Preparing lowrisc:ip:tlul:0.1
+INFO: Preparing x-heep:ip:spi:0
+INFO: Preparing lowrisc:ip:i2c:0.1
+INFO: Preparing lowrisc:ip:rv_plic_example:0.1
+INFO: Preparing lowrisc:ip:rv_timer:0.1
+INFO: Preparing lowrisc:ip:uart:0.1
+INFO: Preparing openhwgroup.org:systems:core-v-mini-mcu:1.0.6
+INFO: Generating example:ip:ams-ams:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'ams-ams.core'
+INFO: Generating example:ip:i2s_tx_sink-i2s_tx_sink:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'i2s_tx_sink-i2s_tx_sink.core'
+INFO: Generating example:ip:iffifo-iffifo:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'iffifo-iffifo.core'
+INFO: Generating lowrisc:prim:prim_pkg-impl:0.1
+Creating prim_pkg.sv
+Core file written to prim_pkg.core.
+INFO: Generating openhwgroup.org:ip:verilator_waiver-waivers-v5:0
+> INFO: Detected Verilator 5.X, adding dedicated waivers to 'verilator_waiver-waivers-v5.core'
+> INFO: Successfully wrote additional dependencies to 'verilator_waiver-waivers-v5.core'
+INFO: Generating x-heep:ip:dma-dma:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'dma-dma.core'
+INFO: Generating x-heep:ip:pad_control-pad_control:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'pad_control-pad_control.core'
+INFO: Generating x-heep:ip:pdm2pcm-pdm2pcm:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'pdm2pcm-pdm2pcm.core'
+INFO: Generating example:ip:dlc-dlc:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'dlc-dlc.core'
+INFO: Generating example:ip:im2col_spc-im2col_spc:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'im2col_spc-im2col_spc.core'
+INFO: Generating lowrisc:prim:buf-impl:0
+Implementations for primitive buf: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_buf.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_buf-impl_0/prim_buf.sv
+Creating core file for primitive buf.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_buf-impl_0/prim_buf.core
+INFO: Generating lowrisc:prim:clock_mux2-impl:0
+Implementations for primitive clock_mux2: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_clock_mux2.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_clock_mux2-impl_0/prim_clock_mux2.sv
+Creating core file for primitive clock_mux2.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_clock_mux2-impl_0/prim_clock_mux2.core
+INFO: Generating lowrisc:prim:flop-impl:0
+Implementations for primitive flop: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_flop.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop-impl_0/prim_flop.sv
+Creating core file for primitive flop.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop-impl_0/prim_flop.core
+INFO: Generating lowrisc:prim:flop_en-impl:0
+Implementations for primitive flop_en: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_flop_en.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop_en-impl_0/prim_flop_en.sv
+Creating core file for primitive flop_en.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop_en-impl_0/prim_flop_en.core
+INFO: Generating lowrisc:prim:ram_1p-impl:0
+Implementations for primitive ram_1p: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_ram_1p.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_ram_1p-impl_0/prim_ram_1p.sv
+Creating core file for primitive ram_1p.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_ram_1p-impl_0/prim_ram_1p.core
+INFO: Generating lowrisc:prim:xor2-impl:0
+Implementations for primitive xor2: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_xor2.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_xor2-impl_0/prim_xor2.sv
+Creating core file for primitive xor2.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_xor2-impl_0/prim_xor2.core
+INFO: Generating lowrisc:prim:flop_2sync-impl:0
+Implementations for primitive flop_2sync: generic
+Inspecting generic module /home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/vendor/lowrisc/opentitan/hw/ip/prim_generic/rtl/prim_generic_flop_2sync.sv
+Creating SystemVerilog module for abstract primitive
+Abstract primitive written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop_2sync-impl_0/prim_flop_2sync.sv
+Creating core file for primitive flop_2sync.
+Core file written to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/generated/lowrisc_prim_flop_2sync-impl_0/prim_flop_2sync.core
+INFO: Generating openhwgroup.org:ip:soc_ctrl-soc-ctrl:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'soc_ctrl-soc-ctrl.core'
+INFO: Generating x-heep::tb-utils-waivers-v5:0
+> INFO: Detected Verilator 5.X, adding dedicated waivers to 'tb-utils-waivers-v5.core'
+> INFO: Successfully wrote additional dependencies to 'tb-utils-waivers-v5.core'
+INFO: Generating x-heep:ip:power_manager-power-manager:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'power_manager-power-manager.core'
+INFO: Generating x-heep:ip:boot_rom-boot_rom:0
+make[1]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/ip/boot_rom'
+rm -f *.img *.bin *.sv .*dump
+make[1]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/ip/boot_rom'
+make[1]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/ip/boot_rom'
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -I ../../../sw/device/lib/drivers/ams/ -I ../../../sw/device/lib/drivers/dlc/ -I ../../../sw/device/lib/drivers/dma/ -I ../../../sw/device/lib/drivers/fast_intr_ctrl/ -I ../../../sw/device/lib/drivers/gpio/ -I ../../../sw/device/lib/drivers/i2c/ -I ../../../sw/device/lib/drivers/i2s/ -I ../../../sw/device/lib/drivers/i2s_tx_sink/ -I ../../../sw/device/lib/drivers/iffifo/ -I ../../../sw/device/lib/drivers/im2col_spc/ -I ../../../sw/device/lib/drivers/pad_control/ -I ../../../sw/device/lib/drivers/pdm2pcm/ -I ../../../sw/device/lib/drivers/power_manager/ -I ../../../sw/device/lib/drivers/rv_plic/ -I ../../../sw/device/lib/drivers/rv_timer/ -I ../../../sw/device/lib/drivers/serial_link/ -I ../../../sw/device/lib/drivers/soc_ctrl/ -I ../../../sw/device/lib/drivers/spi_host/ -I ../../../sw/device/lib/drivers/uart/ -I ../../../sw/device/lib/drivers/w25q128jw_controller/ -I ../../../sw/device/lib/base/freestanding/ -I ../../../sw/device/lib/runtime/ -Tlink.ld boot_rom.S -nostdlib -fPIC -static -Wl,--no-gc-sections -o boot_rom.elf
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objcopy -O binary boot_rom.elf boot_rom.bin
+dd if=boot_rom.bin of=boot_rom.img bs=1024 count=1
+0+1 records in
+0+1 records out
+212 bytes copied, 0.000220336 s, 962 kB/s
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python gen_rom.py boot_rom.img
+/home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/bin/riscv64-unknown-elf-objdump -d boot_rom.elf --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup --section=.text.init --section=.data  > boot_rom.dump
+rm boot_rom.img boot_rom.bin boot_rom.elf
+make[1]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep/hw/ip/boot_rom'
+INFO: Generating x-heep:ip:w25q128jw_controller-w25q128jw_controller:0
+> INFO: All outputs are up to date. Skipping generation.
+> INFO: Successfully wrote 'w25q128jw_controller-w25q128jw_controller.core'
+INFO: Wrote dependency graph to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/openhwgroup.org_systems_core-v-mini-mcu_1.0.6.deps-after-generators.dot
+INFO: Wrote Makefile fragment to /home/hansen0411/APlus_Project/planenest/hw/x-heep/build/openhwgroup.org_systems_core-v-mini-mcu_1.0.6/sim-verilator/core-deps.mk
+INFO: Setting up project
+
+make verible
+make[1]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep'
+$You are executing from: /home/hansen0411/APlus_Project/planenest/hw/x-heep
+USING VENV
+util/format-verible;
+make[1]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep'
+make format-python
+make[1]: Entering directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep'
+$You are executing from: /home/hansen0411/APlus_Project/planenest/hw/x-heep
+USING VENV
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black util/xheep_gen
+All done! ✨ 🍰 ✨
+66 files left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black util/periph_structs_gen
+All done! ✨ 🍰 ✨
+1 file left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black util/waiver-gen.py
+All done! ✨ 🍰 ✨
+1 file left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black util/c_gen.py
+All done! ✨ 🍰 ✨
+1 file left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black test/test_x_heep_gen
+All done! ✨ 🍰 ✨
+1 file left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black test/test_apps
+All done! ✨ 🍰 ✨
+6 files left unchanged.
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/python -m black configs
+All done! ✨ 🍰 ✨
+7 files left unchanged.
+make[1]: Leaving directory '/home/hansen0411/APlus_Project/planenest/hw/x-heep'
+
+X-HEEP MCU: configs/general.py
+├── CPU: cv32e20
+├── Bus: NtoM
+├── RAM: 128 KiB
+│   └── Continuous: 4 x 32 KiB
+│       ├── Bank 0: 32 KiB   @ 0x00000000
+│       ├── Bank 1: 32 KiB   @ 0x00008000
+│       ├── Bank 2: 32 KiB   @ 0x00010000
+│       └── Bank 3: 32 KiB   @ 0x00018000
+├── Debug: SPI slave enabled
+├── Always-on peripherals (11)
+│   ├── soc_ctrl             @ 0x20000000
+│   ├── bootrom              @ 0x20010000
+│   ├── spi_flash            @ 0x20020000
+│   ├── w25q128jw_controller @ 0x20029000
+│   ├── dma                  @ 0x20030000
+│   ├── power_manager        @ 0x20040000
+│   ├── rv_timer_ao          @ 0x20050000
+│   ├── fast_intr_ctrl       @ 0x20060000
+│   ├── ext_peripheral       @ 0x20070000
+│   ├── pad_control          @ 0x20080000
+│   └── gpio_ao              @ 0x20090000
+└── User peripherals (8)
+    ├── rv_plic              @ 0x30000000
+    ├── spi_host             @ 0x30010000
+    ├── gpio                 @ 0x30020000
+    ├── i2c                  @ 0x30030000
+    ├── rv_timer             @ 0x30040000
+    ├── spi2                 @ 0x30050000
+    ├── i2s                  @ 0x30070000
+    └── uart                 @ 0x30080000

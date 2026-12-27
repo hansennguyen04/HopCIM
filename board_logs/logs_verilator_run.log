@@ -1,0 +1,35 @@
+$You are executing from: /home/hansen0411/APlus_Project/planenest/hw/x-heep
+USING VENV
+/home/hansen0411/APlus_Project/planenest/hw/x-heep/./.venv/bin/fusesoc --cores-root . run --no-export --target=sim --tool=verilator  --run openhwgroup.org:systems:core-v-mini-mcu  \
+	--run_options="+firmware=../../../sw/build/main.hex "
+WARNING: Unknown item cache_type in section Generators
+WARNING: Unknown item license in section Root
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item formal in section Target
+WARNING: Unknown item cache_type in section Generators
+INFO: Running
+INFO: Running pre_run script remove_uart_log
+INFO: Running simulation
+[TESTBENCH]: No OpenOCD is used
+[TESTBENCH]: loading firmware  ../../../sw/build/main.hex
+[TESTBENCH]: No Max time specified
+[TESTBENCH]: No Boot Option specified, using jtag (boot_sel=0)
+                   0: the parameter FPU_SS_ZFINX is 0
+                   0: the parameter QUADRILATERO is 0
+                   0: the parameter JTAG_DPI is 0
+                   0: the parameter EXT_DOMAINS is 00000000
+                   0: the parameter USE_EXTERNAL_DEVICE_EXAMPLE is 1
+                   0: the parameter CLK_FREQUENCY is     100000 KHz
+[X-HEEP]: NUM_BYTES =        128KB
+
+UART: Created /dev/pts/6 for uart0. Connect to it with any terminal program, e.g.
+$ screen /dev/pts/6
+UART: Additionally writing all UART output to 'uart0.log'.
+Reset Released
+Set Exit Loop
+Memory Loaded
+Simulation finished after 6402 clock cycles
+Program Finished with value 0
+INFO: Running post_run script print_uart_log
+hello world!
