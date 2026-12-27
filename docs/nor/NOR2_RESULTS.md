@@ -230,7 +230,7 @@ check of the original's benches.
       unchanged (V1), and this is the correction.
     - To settle it, I built the original's SoC model from `git archive 50aff35` in its own X-HEEP tree
       (`nor_work/xheep_base`, the same pinned X-HEEP commit and patch series) and ran the app again
-      (`nor_work/soc_base`, driver `nor_work/soc_base.sh`; its UART text is kept as `sim/logs/nor2_base_soc_hopcim_net_cim.uart.log`). Against that run, version 2 differs in the loading
+      (`nor_work/soc_base`, driver `nor_work/soc_base.sh`, kept as `sim/nor2_soc_base.sh`; its UART text is kept as `sim/logs/nor2_base_soc_hopcim_net_cim.uart.log`). Against that run, version 2 differs in the loading
       line only, as every other app.
 
 ## 5. Drawbacks found during implementation
@@ -290,6 +290,8 @@ Version 1's drawbacks 2 (no rewrite without erase), 7 (erased means −1), 8 (wa
 ## 8. Reproduction, and the board run (V12)
 
 Work directory for copies and builds: `~/APlus_Project/nor_work`. The original's main worktree is never used.
+Tools and Python packages: `env/` (`env/tools.txt`). Where every file is backed up, and what is deliberately not on
+GitHub: `docs/BACKUP.md`. The bitstreams of both NOR versions are on the `artifacts` branch.
 Python: `~/venvs/kwsgate/bin/python`. Verilator and Vivado: `source ~/APlus_Project/planenest/hw/xheep_env.sh`.
 Keep the machine at about 12 busy cores (`taskset`); it has reset under full load.
 
@@ -316,6 +318,8 @@ sim/nor_formal_compare.sh                        # verdict lines against the ori
 xheep/setup.sh ~/APlus_Project/nor_work/xheep_nor
 OUT=~/APlus_Project/nor_work/soc xheep/build.sh ~/APlus_Project/nor_work/xheep_nor sim-s   # and sim, sim-ded
 sim/run_nor_soc.sh cim_s cim_smoke hopcim_seq hopcim_stream    # and the cim and ded runs of §2
+sim/nor2_soc_models.sh                           # V10 in one go: the three models, then all 15 runs
+sim/nor2_soc_base.sh hopcim_net                  # V10, deviation 13: the original's SoC model and a fresh hopcim_net reference
 OUT=~/APlus_Project/nor_work/bitstreams_nor2 xheep/build.sh ~/APlus_Project/nor_work/xheep_nor dwu
 sim/nor_fingerprint.sh                           # V1: the main worktree is unchanged
 ```
