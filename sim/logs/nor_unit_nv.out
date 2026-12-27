@@ -1,0 +1,46 @@
+nor_flash 21: fault mode 3, word 3, sub-array 1, bit 7, value 2
+nor_flash 22: fault mode 3, word 3, sub-array 1, bit 7, value 4
+nor_flash 23: fault mode 3, word 3, sub-array 1, bit 7, value 5
+nor_flash 24: fault mode 1, word 2, sub-array 0, bit 4, value 0
+nor_flash 25: fault mode 2, word 6, sub-array 2, bit 9, value 2
+nor_flash 26: fault mode 4, word 1, sub-array 3, bit 0, value 0
+ok:   delivered erased: every cell reads 1
+ok:   (a) program of an erased word is exact; other sub-arrays untouched (f0f01234)
+ok:   one-pulse program busy for 46 cycles (PROG_CYC + 5 = 46: wait, sense, pulse, verify)
+ok:   (a) a second program that only clears bits is exact
+ok:   (b) programming 0s back to 1 leaves cell AND data (00001230)
+ok:   (b) the verify error is set and the failure counted
+ok:   (b) the program tried MAX_PULSES = 4 pulses (4)
+ok:   (b) busy for 175 cycles (175)
+ok:   (b) the verify error is sticky
+ok:   (b) clr clears it
+ok:   (c) sector erase busy for 4106 cycles (ERASE_CYC + SECTOR + 2 = 4106)
+ok:   (c) the erased sector reads all ones
+ok:   (c) the other sector is unchanged
+ok:   (c) erase then program is exact
+ok:   the sense latch holds its word until the next sense
+ok:   a buffered program waits for go (not active, no pulse)
+ok:   the array can be sensed while a program waits
+ok:   the program runs once go is given
+ok:   whole-array erase busy for 4162 cycles (4162)
+ok:   whole-array erase clears every sector
+ok:   erases counted (2)
+ok:   RETENTION: after power off and on, 0 of 64 programmed words differ
+ok:   (d) a weak cell needing 2 pulses: programmed with 2 pulses and verifies, no error
+ok:   (d) a weak cell needing 4 pulses: programmed with 4 pulses and verifies, no error
+ok:   (d) a weak cell needing 5 > MAX_PULSES pulses: error after 4 pulses, the cell still 1
+ok:   stuck-at-0 cell reads 0 in an erased word (ffffffef)
+ok:   programming 1 over the stuck cell fails verify
+ok:   a transient flip shows on the next 2 senses only (verify unaffected)
+ok:   the third sense is correct
+ok:   programmed word reads 0 before the power event
+ok:   the weak cell reads erased after power-on (00000001)
+RESULT: 31 checks, 0 failed
+PASS
+nor_flash 20: 76 senses, 73 program pulses, 73 verify senses, 2 erases, 1 failed programs; power off 1, on 1
+nor_flash 21: 1 senses, 2 program pulses, 2 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 22: 1 senses, 4 program pulses, 4 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 23: 1 senses, 4 program pulses, 4 verify senses, 0 erases, 1 failed programs; power off 0, on 0
+nor_flash 24: 1 senses, 4 program pulses, 4 verify senses, 0 erases, 1 failed programs; power off 0, on 0
+nor_flash 25: 3 senses, 1 program pulses, 1 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 26: 2 senses, 1 program pulses, 1 verify senses, 0 erases, 0 failed programs; power off 1, on 1

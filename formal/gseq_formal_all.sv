@@ -40,7 +40,15 @@ module gseq_formal_all #(parameter int unsigned TW = 9) (
       .accum_o(accum), .xbank_o(xbank), .xbits_o(xbits), .eng_ready_i(rdy), .eng_done_i(edone), .res_i(res));
   // NOR branch: the array starts with any contents (rtl/nor_flash.sv under NOR_FORMAL, the weights resident); no program or erase in
   // the proof (w_we and the erase inputs tied low: docs/nor/NOR_GATES.md 3.6)
-  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(1'b0), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word), .w_data_i(w_data),
+  // The RTL simulation of R6 (formal/tb_all.sv, built with -DSIM) loads the real weights through w_we, waiting for w_rdy_o;
+  // the proofs (no SIM) keep it tied low.
+  logic w_we_eng;
+`ifdef SIM
+  assign w_we_eng = w_we;
+`else
+  assign w_we_eng = 1'b0;
+`endif
+  cim_engine #(.TILES(1 << TW), .XB(24)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(w_we_eng), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word), .w_data_i(w_data),
       .w_rdy_o(), .nor_er_i(1'b0), .nor_er_all_i(1'b0), .nor_er_tile_i('0), .nor_clr_i(1'b0), .nor_verr_o(), .nor_cnt_o(),
       .x_we_i(1'b0), .x_idx_i('0), .x_data_i('0), .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask), .xw_data_i(xw_data), .start_i(go), .tile_i(tile),
       .xbits_i(xbits), .accum_i(accum), .xbank_i(xbank), .ready_o(rdy), .done_o(edone), .busy_o(), .res_o(res));
@@ -274,6 +282,14 @@ module gseq_formal_all #(parameter int unsigned TW = 9) (
 
     // ---- the engine's pipeline is the history of the passes
     n_iss:  assert (eng.issuing == (|gv[8:1]));
+    // NOR branch: the two new registers keep their reset values (C = 1, and the harness never programs or erases;
+    // st 0 = S_IDLE of rtl/nor_flash.sv). Asserted and proved like every helper statement; nothing is assumed.
+    n_swait: assert (eng.swait == '0);
+`ifdef SIM
+    n_nor:   assert (!busy || (eng.i_nor.st == 3'd0));   // R6's simulation programs the weights before the run: idle during it
+`else
+    n_nor:   assert (eng.i_nor.st == 3'd0);
+`endif
     n_v:    assert ((eng.v1 == (|gv[9:2])) && (eng.v2 == (|gv[10:3])) && (eng.v3 == (|gv[11:4])) && (eng.v4 == (|gv[12:5])));
     for (int a = 1; a < 9; a++) /* n_grp */ assert (!gv[a] || ((eng.grp == 3'(a - 1)) && (eng.dm8_q == 5'd1)));
     n_last: assert (((eng.v1 && eng.m1.last) == gv[9]) && ((eng.v2 && eng.m2.last) == gv[10]) && ((eng.v3 && eng.m3.last) == gv[11]) && ((eng.v4 && eng.m4.last) == gv[12]));

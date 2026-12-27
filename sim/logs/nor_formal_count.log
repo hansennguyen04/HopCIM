@@ -1,0 +1,59 @@
+公曆 20廿六年 十二月 廿七日 週日 五時卅一分廿八秒
+docs/FORMAL_COUNT_PLAN.md: OK
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+7fdeb7c4fc41f81d5c473d01a9f8d89687065003f53240e74bda55fa0c556952  rtl/nor_flash.sv
+e1e94dc2bef81f8a5617c74ea05df318161d93abc5da22b9e576a053b8900439  rtl/cim_engine.sv
+a605e365b18ac0ddb9cc50ed585cf0cdc076a567cd219088688d1da944154a06  formal/contract.sv
+cb7e91c96adfff5e2d20df11ba70b3fe8e02f8d32da0cf4686a5e74a6b6abc7a  formal/gseq_formal.sv
+7ea54cb41c7d74664f3216a353e456707d149095023e4fe7313a18a8bd34f8ff  formal/count_all.sv
+b9700df270de820aeac959a0d21da45951470eea930c45a051e9f44946751053  formal/count.sv
+a9033b153b8c6240b7a9f5927c6b26ecfd7cdeefb263590942f4511c68478e3d  formal/count_top_all.sv
+93f6b182645fbd48c463f2351925f7b9a5c619bc770fad99d6ad7140d630f1f8  formal/count_top.sv
+eb838eb01e7cd35d07fe4f66c360760df9c40feb85c56e5a89d02c73df3d023d  formal/tb_formula.sv
+87e1dae9d93e5149d0543f99ce5da2871cd7572da6352227684e6ec17200d309  formal/count_formula.py
+5c67a0449677be54dbaa93fd624121be5c02dbd3bec2a5bfaf5ffda956bc327e  formal/induct_core.py
+494fd5b9807f1880c8714ee87b539f2379f87cc2acab8a48a7d2f56168e47578  formal/count_lists.json
+14276e6aae671b72f5091d9c6ccfe9f6103d87d83cb0b2df8d43a7b6e01fedd0  formal/prove_count.sh
+Yosys 0.72+30 (git sha1 dd2fec0f2, Release, Clang /usr/bin/clang++ 21.1.8)
+      471   $assert
+        4   $assume
+== C1: the theorem on the contract machine, bitwuzla
+bitwuzla base: 942 checks, 942 proved, 0 not; slowest 0.1 s (count.sv:152.20-152.84#25); 1 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 46.7 s (chk.i_time#1); 583 s in all
+471 assertions in the model, 471 steps checked; PASS
+== C2: the same, yices
+yices base: 942 checks, 942 proved, 0 not; slowest 0.0 s (count.sv:152.20-152.84#25); 1 s in all
+yices step, from the lists: 471 checks, 471 proved, 0 not; slowest 51.3 s (count.sv:153.21-153.112#1); 386 s in all
+471 assertions in the model, 471 steps checked; PASS
+== C3: the same beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), 128 tiles, bitwuzla
+     1501   $assert
+        4   $assume
+bitwuzla base: 3002 checks, 3002 proved, 0 not; slowest 0.2 s (count.sv:152.20-152.84#11); 2 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 42.6 s (chk.i_time#1); 609 s in all
+bitwuzla step, from the 1028 assertions of gseq_formal.sv: 1030 checks, 1030 proved, 0 not; slowest 13.4 s (gseq_formal.sv:285.22-285.70#1); 16 s in all
+1501 assertions in the model, 1501 steps checked; PASS
+== C3: the same beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), 512 tiles, bitwuzla
+     1501   $assert
+        4   $assume
+bitwuzla base: 3002 checks, 3002 proved, 0 not; slowest 0.2 s (count.sv:152.20-152.84#11); 2 s in all
+bitwuzla step, from the lists: 471 checks, 471 proved, 0 not; slowest 35.4 s (count.sv:153.21-153.112#14); 599 s in all
+bitwuzla step, from the 1028 assertions of gseq_formal.sv: 1030 checks, 1030 proved, 0 not; slowest 14.4 s (gseq_formal.sv:285.22-285.70#1); 19 s in all
+1501 assertions in the model, 1501 steps checked; PASS
+== C4: the compiler's number is the formula, every legal record
+10260 programs, 13225 counts: 0 differ from the frozen rule
+1557284 legal records (1541408 convolution, 15876 dense): compiler's cycles differ from the formula on 0; largest 580644 cycles, 64512 passes
+1557284 records: 0 differ from the compiler, 0 illegal
+== C5: a counterexample for each change
+   the induction script must fail on a wrong formula too (36 for 37):
+bitwuzla step, from the lists: 471 checks, 415 proved, 56 not; slowest 34.8 s (chk.i_time#1); 558 s in all
+471 assertions in the model, 471 steps checked; FAIL
+plus36: chk.t_sum in cycle 48; Status: FAILED
+max8: chk.t_sum in cycle 57; Status: FAILED
+last_w: chk.t_sum in cycle 64; Status: FAILED
+engine10: chk.t_sum in cycle 58; Status: FAILED
+next38: chk.t_sum in cycle 87; Status: FAILED
+low33: chk.t_sum in cycle 49; Status: FAILED
+== C6: a finished run of two records, the first paced by the engine, the second by the fetch
+##   0:02:30  Reached cover statement in step 114 at count_top: c6
+##   0:02:33  Status: PASSED
+公曆 20廿六年 十二月 廿七日 週日 六時廿八分卅一秒

@@ -4,8 +4,8 @@ RESULT: 0 errors
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_ap.sv:197: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 379, CIM 381, SEQ 381, ACT/DWU 17
-nor_flash 1: 2952 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs
-nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs
+nor_flash 1: 2952 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 9, on 8
+nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 191, on 190
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 600ms; walltime 191.529 s; speed 3.137 ms/s
-- Verilator: cpu 191.091 s on 1 threads; alloced 131 MB
+- Verilator: $finish at 600ms; walltime 351.246 s; speed 2.164 ms/s
+- Verilator: cpu 277.090 s on 1 threads; alloced 131 MB

@@ -32,7 +32,12 @@ module tb_all;
     if ($test$plusargs("ILLEGAL")) desc[8][22:19] = 4'd2;        // control: record 1 with one row tile too few
     $readmemh("tb/net2_vec/img.hex", img); $readmemh("tb/net2_vec/logits.hex", exl); $readmemh("tb/net2_vec/cls.hex", excls);
     repeat (4) tick();
-    w_we = 1;   for (int t = 0; t < NT * 256; t++) begin {w_tile, w_row, w_word} = (TW + 8)'(t); w_data = tiles[t]; tick(); end w_we = 0;
+    // NOR branch: one program per word, taken when the flash is ready (about 46 cycles each); the run starts after the last one
+    for (int t = 0; t < NT * 256; t++) begin
+      while (!m.g.eng.w_rdy_o) tick();
+      w_we = 1; {w_tile, w_row, w_word} = (TW + 8)'(t); w_data = tiles[t]; tick(); w_we = 0;
+    end
+    while (!m.g.eng.w_rdy_o) tick();
     prm_we = 1; for (int e = 0; e < 640; e++) for (int f = 0; f < 3; f++) begin prm_addr = 11'(e); prm_field = 2'(f); prm_data = params[e * 3 + f]; tick(); end prm_we = 0;
     dsc_we = 1; for (int w = 0; w < NOP * 8; w++) begin dsc_addr = 7'(w); dsc_data = desc[w]; tick(); end dsc_we = 0;
     for (int i = 0; i < nimg; i++) begin

@@ -17,4 +17,4 @@ bind cim_seq seq_watch u_watch (.clk(clk_i), .rst_n(rst_ni), .start(start_i), .w
     .all_rows(wp_all_o), .xw_we(xw_we_o), .xw_bank(xw_bank_o), .go(go_o), .xbank(xbank_o), .xw_row(xw_row_o), .lg_done(lg_done), .chg(lmx_chg), .issue(issue), .du(du), .i_b(i_b), .c_v(g_dwu.c_v),
     .g1_b(g1_b), .g_req(g_req), .g1_k(g1_k), .g1_g(g1_g), .g_g(g_g), .g_p(g_p), .dl_v(g_dwu.dl_v), .wv_q(g_dwu.wv_q), .dwu_done(dwu_done), .gb_q(g_dwu.gb_q), .wk_q(g_dwu.wk_q),
     .t_g(t_pop.cg0), .dl_word(g_dwu.dl_word), .t_p(t_pop.p),
-    .st_q({g_dwu.st_hi[g_dwu.dl_word], g_dwu.st_lo[g_dwu.dl_word]}), .wsel(g_dwu.wsel), .cx(g_dwu.cx), .dwu_res(dwu_res), .eng_done(eng_done_i), .q0_v(q0_v), .r0_v(r0_v));
+    .st_q({g_dwu.i_dws.g_sub[1].mem[g_dwu.dl_word][23:0], g_dwu.i_dws.g_sub[0].mem[g_dwu.dl_word]}), .wsel(g_dwu.wsel), .cx(g_dwu.cx), .dwu_res(dwu_res), .eng_done(eng_done_i), .q0_v(q0_v), .r0_v(r0_v));

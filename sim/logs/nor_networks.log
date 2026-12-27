@@ -1,0 +1,58 @@
+== 2026-12-26T18:35:55Z, branch 8bb7991 + worktree
+net4: exit 0 (44 s): bash sim/.nor_run_net4_tb.sh all
+    N2 20 inputs x 4 layers: 0 errors, 0 lost results, 0 margin violations
+    PASS
+         20 N3 shard: cycles 990..990, 0 lost results, 0 margin violations
+    N3 real: 4890 inputs, logits SHA-256 cc41dce4753bded2… = TensorFlow Lite Micro cc41dce4753bded2…
+    N3 stress: 2000 inputs, logits SHA-256 77be1c71ef85668f… = TensorFlow Lite Micro 77be1c71ef85668f…
+    N3 PASS
+net5: exit 0 (402 s): bash sim/run_net5_tb.sh all
+    N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations
+    PASS
+         20 G3 shard: cycles 46002..46002, 0 lost results, 0 margin violations
+    G3 real: 4890 inputs, logits SHA-256 618c088058166cf6… = TensorFlow Lite Micro 618c088058166cf6…
+    G3 stress: 2000 inputs, logits SHA-256 c92377d40a94a574… = TensorFlow Lite Micro c92377d40a94a574…
+    G3 PASS
+ad: exit 0 (329 s): bash sim/run_ad_tb.sh all
+    AD1 20 windows x 10 layers: 0 errors, 0 lost results, 0 margin violations
+    PASS
+          1 AD2 2000 windows: cycles 2756..2756, 0 lost results, 0 margin violations
+         16 AD2 3038 windows: cycles 2756..2756, 0 lost results, 0 margin violations
+    AD2 PASS
+net2: exit 0 (1824 s): bash sim/run_net2_all.sh 10000 16
+bt1: exit 0 (191 s): bash sim/run_ad_bt1.sh
+    PASS
+    PASS
+g5a: exit 0 (279 s): bash sim/run_net5_g5a.sh
+    PASS
+    G5 (a): all four benches pass
+net4mut: exit 0 (12 s): python3 sim/run_net4_mutants.py
+    N6 (a) non-zero weights in the unused rows of d1's last row tile: 2587 wrong values -> caught
+    N6 (b) d0's input zero point 99 instead of 100: 2609 wrong values -> caught
+    N6 (c) d3's right shift 8 instead of 9: 225 wrong values -> caught
+    N6 (d) d1's record with 2 row tiles instead of 3: 2105 wrong values -> caught
+    N6 PASS: 4 of 4 caught
+net5mut: exit 1 (0 s): python3 sim/run_net5_mutants.py
+admut: exit 1 (0 s): python3 sim/run_ad_mutants.py
+net2mut: exit 1 (103 s): python3 sim/run_net2_mutants.py
+apmut: exit 0 (557 s): python3 sim/run_ap_mutants.py
+    all caught
+== 2026-12-26T19:43:09Z, branch 8bb7991 + worktree
+net5mut: exit 0 (116 s): python3 sim/run_net5_mutants.py
+    G6 (a byte mode always reads lane 0): caught by G2; G2 fail (N2 20 inputs x 5 layers: 69343 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (b taps restart at every row tile): caught by G2; G2 fail (N2 20 inputs x 5 layers: 17351 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (c one idle cycle after every vector of the general mode): caught by G4; G2 pass (N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [559, 0, 0, 0, 0]
+    G6 (d c1's SY 440 instead of 448): caught by G2; G2 fail (N2 20 inputs x 5 layers: 20155 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (e d2's rows packed (30 per position) instead of as stored): caught by G2; G2 fail (N2 20 inputs x 5 layers: 2200 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (f c0's input zero point 101 instead of 102): caught by G2; G2 fail (N2 20 inputs x 5 layers: 32895 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 PASS
+admut: exit 1 (167 s): python3 sim/run_ad_mutants.py
+net2mut: exit 1 (124 s): python3 sim/run_net2_mutants.py
+== 2026-12-26T19:55:18Z, branch 8bb7991 + worktree
+admut: exit 0 (522 s): python3 sim/run_ad_mutants.py
+    a row tile ignored in the gather address: CAUGHT   AD1 20 windows x 10 layers: 27041 errors, 0 lost results, 0 margin violations
+    b column counter wraps at 8: CAUGHT   AD1 20 windows x 10 layers: 8491 errors, 0 lost results, 0 margin violations
+    c accumulate flag dropped: CAUGHT   AD1 20 windows x 10 layers: 28207 errors, 0 lost results, 0 margin violations
+    d parameter base of the previous layer: CAUGHT   AD1 20 windows x 10 layers: 25724 errors, 0 lost results, 0 margin violations
+    AD6 PASS 5 of 5
+net2mut: exit 0 (177 s): python3 sim/run_net2_mutants.py

@@ -14,7 +14,7 @@ sed -i "s/parameter bit          SEQ_GCONV = 1'b0,/parameter bit          SEQ_GC
 [ "$(diff "$ROOT/rtl/cim_endpoint.sv" "$OBJ/rtl/cim_endpoint.sv" | grep -c '^[<>]')" = 2 ] || { echo "the copy differs in more than SEQ_GCONV's default"; exit 1; }
 for d in "$ROOT"/tb/*_vec; do [ "$(basename "$d")" = net2_vec ] || ln -sfn "$d" "$RUN/tb/$(basename "$d")"; done
 ( cd "$ROOT/model" && "$PY" gen_net2_vectors.py 20 0 "$RUN/tb/net2_vec" ) > /dev/null
-RTL=(); for m in cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$OBJ/rtl/$m.sv"); done
+RTL=(); for m in nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$OBJ/rtl/$m.sv"); done
 verilator --lint-only -Wall -I"$OBJ/rtl" -GSEQ_S=1 -GSEQ_DWU=4 -GSEQ_NET2=1 -GSEQ_DENSE=1 "$PKG" "${RTL[@]}" --top-module cim_endpoint
 for t in net2 seq ad dense; do
   P=(); case $t in seq) P=(-GS=1 -GDWU=4 -GDENSE=1);; net2) P=(-GDWU=4 -GDENSE=1);; dense) P=(-GGCONV=1);; esac

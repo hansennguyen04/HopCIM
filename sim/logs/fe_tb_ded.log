@@ -2,7 +2,7 @@ interplay: front-end go held 2 edges behind the CPU pass, X write held 9 edges
 RESULT: 319 frames, 0 bad frames, 0 errors; front-end go to done 528..8608 edges (mean 8050)
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_fe.sv:154: Verilog $finish
-nor_flash 0: 8 senses, 2048 program pulses, 2048 verify senses, 0 erases, 0 failed programs
+nor_flash 0: 8 senses, 2048 program pulses, 2048 verify senses, 0 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 30ms; walltime 10.737 s; speed 3.400 ms/s
-- Verilator: cpu 8.834 s on 1 threads; alloced 128 MB
+- Verilator: $finish at 30ms; walltime 32.542 s; speed 3.403 ms/s
+- Verilator: cpu 8.826 s on 1 threads; alloced 128 MB

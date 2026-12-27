@@ -15,7 +15,9 @@ loaded 61 network tiles and 640 parameter entries (FE_DED = 0, SEQ_S = 1, SEQ_B1
 engine contract: 0 violations
 RESULT (all clips): 4890 clips, 0 with a logit or class error, 0 errors; 67789..67789 cycles go -> interrupt
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_seq.sv:318: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:332: Verilog $finish
+nor_flash 1: 1804410 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 0: 97839120 senses, 25856 program pulses, 25856 verify senses, 40 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 3s; walltime 789.378 s; speed 4.322 ms/s
-- Verilator: cpu 770.725 s on 1 threads; alloced 133 MB
+- Verilator: $finish at 3s; walltime 1264.333 s; speed 2.645 ms/s
+- Verilator: cpu 1264.257 s on 1 threads; alloced 133 MB

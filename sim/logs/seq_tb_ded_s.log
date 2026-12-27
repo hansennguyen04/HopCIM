@@ -54,7 +54,7 @@ engine contract: 0 violations
 RESULT: 0 errors; full inference 67841..67841 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:472: Verilog $finish
-nor_flash 0: 2640264 senses, 15616 program pulses, 15616 verify senses, 0 erases, 0 failed programs
+nor_flash 0: 2640264 senses, 15616 program pulses, 15616 verify senses, 0 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 42ms; walltime 11.439 s; speed 3.644 ms/s
-- Verilator: cpu 11.402 s on 1 threads; alloced 129 MB
+- Verilator: $finish at 42ms; walltime 16.413 s; speed 2.632 ms/s
+- Verilator: cpu 15.790 s on 1 threads; alloced 129 MB

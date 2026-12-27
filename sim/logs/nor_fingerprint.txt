@@ -1,0 +1,90 @@
+# main worktree fingerprint, 2026-12-27T01:15:32Z
+HEAD 50aff35187415d63e1a0134da4cf98b682be82a0
+## git status --porcelain
+ M PROJECT_CONTEXT.md
+ M docs/EVALUATION.md
+ M docs/HOPCIM_PROPOSAL.md
+ M docs/NET2_RESULTS.md
+ M docs/NOVELTY_SYSTEM.md
+?? docs/MLPERF_TINY.md
+?? docs/gap/
+?? docs/paper/
+?? mlperf/board_mlperf.sh
+?? mlperf/check_session.py
+?? mlperf/devices_nexys.yaml
+?? mlperf/devices_nexys_open.yaml
+?? mlperf/devices_nexys_tflm.yaml
+?? mlperf/make_td_samples.py
+?? mlperf/probe.py
+?? mlperf/public_kws.py
+?? mlperf/public_kws_results.json
+?? mlperf/reference.py
+?? mlperf/reference_kws01.json
+?? mlperf/reference_open.py
+?? mlperf/reference_open_kws01.json
+?? mlperf/runs/
+?? mlperf/softmax_params.py
+?? mlperf/td_samples_map.json
+?? mlperf/tests_performance_hopcim.yaml
+?? mlperf/tests_performance_hopcim_open.yaml
+?? mlperf/tests_performance_tflm.yaml
+?? mlperf/usb_latency.py
+?? model/flow_results/ad01_gseq.json
+?? model/flow_results/ad01_gseq.md
+?? model/flow_results/armzoo_cnn_s_gseq.json
+?? model/flow_results/armzoo_cnn_s_gseq.md
+?? model/flow_results/armzoo_dnn_s_gseq.json
+?? model/flow_results/armzoo_dnn_s_gseq.md
+?? model/flow_results/armzoo_ds_cnn_l.json
+?? model/flow_results/armzoo_ds_cnn_l.md
+?? model/flow_results/armzoo_ds_cnn_m.json
+?? model/flow_results/armzoo_ds_cnn_m.md
+?? model/flow_results/armzoo_ds_cnn_s.json
+?? model/flow_results/armzoo_ds_cnn_s.md
+?? model/flow_results/mlperf_dscnn.json
+?? model/flow_results/mlperf_dscnn.md
+?? model/flow_results/prediction_cost.json
+?? model/flow_results/resnet8.json
+?? model/flow_results/resnet8.md
+?? model/flow_results/resnet8_gseq.json
+?? model/flow_results/resnet8_gseq.md
+?? model/measure_prediction_cost.py
+?? sim/logs/armzoo_ds_cnn_s/
+?? sim/net2_jobs/soc_tflm_resnet.uart.log
+?? sw/applications/hopcim_mlperf/
+## sha256 of tracked files at HEAD (git ls-files -s, blob ids)
+0f721612287c44cafe6fab2d3b6ef39ef6e62ac864ca41fe4c4337814512ae28  -
+## sha256 of modified tracked files' working copies
+e2156682ae0d5d4a0bb571ede4b72a6a8b2e16d1fcc3f27641acc4d31ec287fa  PROJECT_CONTEXT.md
+3e1af4f83ed621ea126291d50959a4f6d62da96e6f8208ce7db6f58735024647  docs/EVALUATION.md
+01e89c266c7cc4f888fce4e4bdd5e04c1e19702610716b3b6f0211251df5550a  docs/HOPCIM_PROPOSAL.md
+915321fa28fa574a92401bb47afabde2bf58f1649aebeabbd07b78528b3bd51d  docs/NET2_RESULTS.md
+8df90e06ab3d27d7b38666c95862666f16697ad837b13c216d118b3c8bd35116  docs/NOVELTY_SYSTEM.md
+## sha256 over all untracked files (paths + contents)
+1fffaf8d991ed92a27255a2bc31f452c8cf11f95812178c89ab347b2a8ba005b  -
+## bitstreams
+7eedec4e49e1652ad5253489a4e03f85836ee194cbaf8e8bb7109a8769fa68d1  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan.bit
+f73653da787d77cd6376dfdb22e3c27d1c79bc2bfb4f3d90f40663ef84a750c1  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128kad.bit
+b34748d87a8539c4f560a3ef65487149dc6e93456657285725c08b2f877796a8  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128kap.bit
+738e5197b87e575ecd9cced4abceb08e6e33c2bf9055d4f3841e45fba8307755  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128kb1.bit
+b7102d5dff2e7e7883dae7310a9295537007f8ea968bffb7d27e6c0085ab49d9  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128k.bit
+87954077de75937288323b0ddc67002eee7397cccfb218cbc768fccec0486cbb  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128kdwu.bit
+c6e4d5bfa4123d93d0b4ad3a7b4d686bf173832a3fd14aff8dddd33fc96b113a  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128kgconv.bit
+b72d12421c64ecbe2ede5125fe1745199b112f2032981cca7fad1d50800a02af  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128knet2.bit
+1ab7fef68e3a74d7379750f10280f816d8cd11096492683a7a0d7a19d88128d2  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128ks256k.bit
+971ddb49bbf9e3a05574487a11ebd2f7ecc4511e53c1f0b81b3f5d7dd182d1fb  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128ks.bit
+3b4ec1c73dd34312329d5665fad2e78f99361f7f34a0a2b9760260c3b434433d  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128mic4dwu.bit
+1cd3e02d70cc9285ea93f706fbd115b4f97f9d6d24815e94bd874fb811b14e29  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128mic4s.bit
+f7fb3d57ad1eb64ccb7b55db49d2e9eca2a5664cf6597d0fda0e92d8c555804a  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128mic5.bit
+3a9c6ff42bd7630ecd102b93b9de93e275c39b22f6ea9c801d88245bdf75d51b  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_cim128mic.bit
+a967f74d8ab740fe313b8a746fc829789582fb64b63829275508e88cf6da4d56  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm.bit
+174ba126cd429fd3d43f7eb3ace2c5d8a733135ca75f79a8920b7f46d7a5c0d7  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128_cim.bit
+a238d89e0f8975902928b8e68bbbe8d02e236fc05af5e016a401320696d30968  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128_ded.bit
+d250e6b965b50d6eb48219d93bee22c8135a575c300e4f7927007604863c4eff  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128s_cim.bit
+2e21440263602ae7128b0ca1a7babf3b28481d64c69a0fdcbc5557196e9fd31a  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128s_ded.bit
+590b6773486a64c3cdb4f489a4498919c15ea7ce2df8cb744462665cb9ab3d5e  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128w_cim.bit
+9159094280c226437cb9ca643af71b1b25f9152be33c80c124a34bbbaa3d6602  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim128w_ded.bit
+21e501a29a46e0a11ae46ea88cf2ec5bc473afb057ff8f65b880c68ebd9c0c77  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim.bit
+39c90373414a559f467df1d7d8a384eb5ba3ab6cdd89c6b1f9844b9cf039e8b3  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim_fe.bit
+832dcb849ef7036a51ca82a940609af2ace59075c68dceb47658fcaa849f69cb  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_bscan_pdm_cim_nobufg.bit
+a5bec31b5930b458aef08b0947eff95f08cad2f20ed7345a6638fe162c66afc9  ~/APlus_Project/planenest/hw/bitstreams/xheep_nexys_pmod_jtag.bit

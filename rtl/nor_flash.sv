@@ -17,8 +17,9 @@
 //             array, to all ones: ERASE_CYC cycles, then one cycle per word.
 //   counters  senses (rd_en_i), program pulses, verify senses, erases, failed program operations.
 //   sim only  (Verilator) fault injection by plusargs (below); power-off events (tasks power_off / power_on): the
-//             cells keep their contents and the volatile periphery (the sensed-address latch) is scrambled; with
-//             +define+NOR_VOLATILE, a negative control, the cells are scrambled too; a protocol check.
+//             cells keep their contents (the sense-address registers are not scrambled: every sense and every verify
+//             loads its address before the data is used); with +define+NOR_VOLATILE, a negative control, the cells are
+//             scrambled; a protocol check.
 // Not modelled, and not verifiable in RTL: sense margins, threshold distributions, retention physics, read
 // disturb, endurance, temperature, high-voltage generation, energy and area.
 //
@@ -104,10 +105,10 @@ module nor_flash #(
 `ifndef NOR_FORMAL                               // formal: the cells start with any contents (weights resident)
     initial for (int i = 0; i < int'(DEPTH); i++) mem[i] = '1;       // delivered erased
 `endif
-    always_ff @(posedge clk_i) begin
-      if (we_pg && (op_sub == SBW'(s))) mem[op_addr] <= wd_pg;
-      if (we_er) mem[op_addr] <= '1;
-    end
+    // one write statement (program or erase; never both in a cycle): Vivado maps a memory written by two separate
+    // statements to LUT-RAM even with one address, which does not fit the FPGA (docs/nor/NOR_RESULTS.md, N10)
+    always_ff @(posedge clk_i)
+      if ((we_pg && (op_sub == SBW'(s))) || we_er) mem[op_addr] <= we_er ? '1 : wd_pg;
     assign q[s] = mem[ra_q];
 `ifdef VERILATOR
     // power events, applied at the falling edge like tb/ap_pd_sim.svh: the cells keep their contents, unless the
@@ -212,8 +213,8 @@ module nor_flash #(
   end
   bit fail_ok = 1'b0;
   initial fail_ok = $test$plusargs("NOR_FAIL_OK");
-  final $display("nor_flash %0d: %0d senses, %0d program pulses, %0d verify senses, %0d erases, %0d failed programs",
-                 ID, n_sense_o, n_pulse_o, n_verify_o, n_erase_o, n_fail_o);
+  final $display("nor_flash %0d: %0d senses, %0d program pulses, %0d verify senses, %0d erases, %0d failed programs; power off %0d, on %0d",
+                 ID, n_sense_o, n_pulse_o, n_verify_o, n_erase_o, n_fail_o, pwr_offs, pwr_ons);
   always_comb begin
     for (int s = 0; s < int'(NSUB); s++) begin
       q_rd[s] = q[s];

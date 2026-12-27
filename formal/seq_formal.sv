@@ -10,7 +10,7 @@
 `endif
 `endif
 `define SEQ_IN(D) .tbase_i(D.tbase[TW-1:0]), .frow_i(D.frow), .zin0_i(D.zin0), .zact_i(D.zact), .zfc_i(D.zfc), .ap_i(1'b0), .ap_g_i('0), .bmax_i(D.bmax), .lraw_i(D.lraw), .feat_we_i(D.feat_we), \
-    .feat_addr_i(D.feat_addr), .feat_data_i(D.data), .prm_we_i(D.prm_we), .prm_addr_i(D.prm_addr), .prm_field_i(D.prm_field), .prm_data_i(D.data), .dws_we_i(D.dws_we), .dws_word_i(D.dws_word), \
+    .feat_addr_i(D.feat_addr), .feat_data_i(D.data), .prm_we_i(D.prm_we), .prm_addr_i(D.prm_addr), .prm_field_i(D.prm_field), .prm_data_i(D.data), .dws_we_i(1'b0) /* NOR: no store program in the proof, as for the weights */, .dws_word_i(D.dws_word), \
     .dws_half_i(D.dws_half), .dws_data_i(D.data), .act_re_i(D.act_re), .act_buf_i(D.act_buf), .act_pos_i(D.act_pos), .act_ch_i(D.act_ch), .logit_addr_i(D.logit_addr)
 package seq_formal_pkg;
   typedef struct packed {                              // everything the hardware is fed except the run's settings
@@ -41,7 +41,7 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
       .xbank_i(xbank), .ready_o(rdy), .done_o(edone), .busy_o(), .res_o(res));
 `define SEQ_SIGNALS(X) .lg_done(X.lg_done), .chg(X.lmx_chg), .issue(X.issue), .du(X.du), .i_b(X.i_b), .g1_b(X.g1_b), .g_req(X.g_req), .g1_k(X.g1_k), .g1_g(X.g1_g), .g_g(X.g_g), \
     .g_p(X.g_p), .dwu_done(X.dwu_done), .t_g(X.t_pop.cg0), .t_p(X.t_pop.p), .c_v(X.g_dwu.c_v), .dl_v(X.g_dwu.dl_v), .wv_q(X.g_dwu.wv_q), .gb_q(X.g_dwu.gb_q), .wk_q(X.g_dwu.wk_q), .dl_word(X.g_dwu.dl_word), \
-    .st_q({X.g_dwu.st_hi[X.g_dwu.dl_word], X.g_dwu.st_lo[X.g_dwu.dl_word]}), .wsel(X.g_dwu.wsel), .cx(X.g_dwu.cx), .dwu_res(X.dwu_res), .eng_done(X.eng_done_i), .q0_v(X.q0_v), .r0_v(X.r0_v)
+    .st_q({X.g_dwu.i_dws.g_sub[1].mem[X.g_dwu.dl_word][23:0], X.g_dwu.i_dws.g_sub[0].mem[X.g_dwu.dl_word]}), .wsel(X.g_dwu.wsel), .cx(X.g_dwu.cx), .dwu_res(X.dwu_res), .eng_done(X.eng_done_i), .q0_v(X.q0_v), .r0_v(X.r0_v)
   seq_check chk (.clk, .rst_n, .start, .wp, .wp_only, .wp_frame, .stop, .busy, .done, .err, .all_rows, .xw_we, .xw_bank, .xw_row, .go, .xbank, `SEQ_SIGNALS(dut));
 
 `ifdef INV
@@ -182,6 +182,11 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
     for (int a = 1; a < 14; a++) /* n_gap */ if (ev[a] && (a < D)) assert (int'(eng.gap) == D - a);
     n_rdy:  if (!any(ev, 1, D - 1)) assert (eng.gap == '0);
     n_iss:  assert (eng.issuing == any(ev, 1, 8));
+    // NOR branch: the two new registers keep their reset values (C = 1, and the harness never programs or erases;
+    // st 0 = S_IDLE of rtl/nor_flash.sv). Asserted and proved like every helper statement; nothing is assumed.
+    n_swait: assert (eng.swait == '0);
+    n_dws:   assert (dut.g_dwu.i_dws.st == 3'd0);              // the DW store's flash is idle too (its writes are tied low)
+    n_nor:   assert (eng.i_nor.st == 3'd0);
     n_v:    assert ((eng.v1 == any(ev, 2, 9)) && (eng.v2 == any(ev, 3, 10)) && (eng.v3 == any(ev, 4, 11)) && (eng.v4 == any(ev, 5, 12)));
     for (int a = 1; a < 9; a++) /* n_grp */ if (ev[a]) assert ((int'(eng.grp) == a - 1) && (int'(eng.dm8_q) == D - 8));
     n_last: assert (((eng.v1 && eng.m1.last) == ev[9]) && ((eng.v2 && eng.m2.last) == ev[10]) && ((eng.v3 && eng.m3.last) == ev[11]) && ((eng.v4 && eng.m4.last) == ev[12]));
@@ -215,6 +220,17 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
     t_last: if (c.part == LAST) assert (chk.t == chk.wpc);
     t_net:  if (N) assert (chk.t == chk.wpc + chk.bef[c.lay] + (hd ? 18'(c.c) : f ? 18'd66 + 18'(c.c) : (u ? 18'd11 + 18'd9 * (18'd125 * 18'(c.g) + 18'(c.p)) : 18'd12 + 18'd36 * 18'(c.p)) +
                                                                 (tail && e ? 18'd27 : 18'd0) + 18'(c.c)));
+  end
+`endif
+`ifdef SIM
+  // NOR branch: the simulation's counterpart of the proofs' arbitrary resident contents (NOR_FORMAL). The flashes' writes are tied
+  // low here, so they would hold erased words (all -1); instead each array is filled once with random words, just after its erased
+  // start, as the original's random weight and store writes did (docs/nor/NOR_RESULTS.md, deviation 15).
+  for (genvar s = 0; s < 32; s++) begin : g_fill_w
+    initial begin #1; for (int w = 0; w < (1 << TW) * 8; w++) eng.i_nor.g_sub[s].mem[w] = $urandom; end
+  end
+  for (genvar s = 0; s < 2; s++) begin : g_fill_s
+    initial begin #1; for (int w = 0; w < 512; w++) dut.g_dwu.i_dws.g_sub[s].mem[w] = $urandom; end
   end
 `endif
 endmodule

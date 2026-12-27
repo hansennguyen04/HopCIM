@@ -1,0 +1,20 @@
+N8, 2026-12-26T18:42:02Z, branch 8bb7991 + worktree
+(g) retention across power-domain switching
+  ok    run_ap_tb.sh 1 3 15 pd: PASS (wanted PASS) [power off 114, on 113;power off 191, on 190]
+  ok    run_ap_tb.sh 1 3 15 pd, NOR_VOLATILE (negative control): FAIL (wanted FAIL) [power off 114, on 113;power off 191, on 190]
+  ok    run_ap_tb.sh 16 3 15 pd: PASS (wanted PASS) [power off 9, on 8;power off 191, on 190]
+  ok    run_ap_tb.sh 16 3 15 pd, NOR_VOLATILE (negative control): FAIL (wanted FAIL) [power off 9, on 8;power off 191, on 190]
+  ok    run_mic_tb.sh cim 15 1 appd: PASS (wanted PASS) [power off 102, on 101;power off 151, on 150]
+  ok    run_mic_tb.sh cim 15 1 appd, NOR_VOLATILE (negative control): FAIL (wanted FAIL) [power off 102, on 101;power off 151, on 150]
+(h) injected faults, microphone bench (cim 15 1 d4)
+  ok    no fault: PASS (wanted PASS) [power off 0, on 0;power off 0, on 0]
+        counters: nor_flash 1: 37269 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+        counters: nor_flash 0: 2105928 senses, 27904 program pulses, 27904 verify senses, 40 erases, 0 failed programs; power off 0, on 0
+  ok    flip_used_conv1: FAIL (wanted FAIL) [nor_flash 0: fault mode 2, word 64, sub-array 0, bit 7, value 100000000;power off 0, on 0;power off 0, on 0]
+  ok    flip_unused_tile12: PASS (wanted PASS) [nor_flash 0: fault mode 2, word 96, sub-array 0, bit 7, value 100000000;power off 0, on 0;power off 0, on 0]
+  ok    flip_used_dwstore: FAIL (wanted FAIL) [nor_flash 1: fault mode 2, word 0, sub-array 0, bit 7, value 100000000;power off 0, on 0;power off 0, on 0]
+  WRONG flip_once_used_conv1: PASS (wanted FAIL) [nor_flash 0: fault mode 2, word 64, sub-array 0, bit 7, value 1;power off 0, on 0;power off 0, on 0]
+  info  stuck0_used_conv1: FAIL (RESULT: 101 errors)
+  info  stuck1_used_conv1: PASS (RESULT: 0 errors)
+  ok    stuck cell: exactly one value (the one that differs from the programmed bit) fails
+N8: FAIL

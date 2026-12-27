@@ -4,7 +4,7 @@ restart: first decision at hop 49, count 1
 RESULT: 0 errors
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:213: Verilog $finish
-nor_flash 0: 1410608 senses, 17664 program pulses, 17664 verify senses, 0 erases, 0 failed programs
+nor_flash 0: 1410608 senses, 17664 program pulses, 17664 verify senses, 0 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 624ms; walltime 152.665 s; speed 4.090 ms/s
-- Verilator: cpu 152.655 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 624ms; walltime 240.706 s; speed 2.741 ms/s
+- Verilator: cpu 227.812 s on 1 threads; alloced 130 MB

@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null
 PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv"
 RTLD="${RTLD:-$ROOT/rtl}"; OBJ="${OBJ:-$ROOT/sim/obj_net5}"; LOG="${LOG:-$ROOT/sim/logs/net5_tb.log}"; ALL="$ROOT/sim/net5_all_vec"
-RTL=(); for m in cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$RTLD/$m.sv"); done
+RTL=(); for m in nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$RTLD/$m.sv"); done
 cd "$ROOT"
 ~/venvs/kwsgate/bin/python -c "
 import json, sys; sys.path.insert(0, 'model'); import gen_net5_vectors as g

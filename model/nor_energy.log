@@ -1,0 +1,7 @@
+activity counts [M]: 94 of 96 counters in both logs equal to the original's (50aff35); different: fe.st0 14378795 -> 15802403, seq.ws0 15345699 -> 16769307 (idle-state cycles only: yes); only in the branch's log (counters added after the original's run): 12 ap.* counters
+senses [M]: engine 2105928 for 263241 passes (8 per pass); network 2501 passes = 20008 senses per inference; DW store 37269 (369 per inference)
+D4 from the branch's counts [E]: 27.96 uW at U, 50.28 at 40 ms (original 27.96 and 50.28); network 1013.2 nJ, leakage 20.52 uW
+U (one decision per 320 ms): original D4 27.96 uW [E]; minus SRAM tile select and store reads 0.353 [E], minus weight and store cell leakage 2.772 [E]; plus sensing 6.33..27.95 [A] (93.2 Mbit/s sensed [M]) -> NOR 31.17..52.78 uW (1.11..1.89 x)
+40 ms: original D4 50.28 uW [E]; minus SRAM tile select and store reads 2.368 [E], minus weight and store cell leakage 2.772 [E]; plus sensing 36.85..162.55 [A] (541.8 Mbit/s sensed [M]) -> NOR 81.99..207.70 uW (1.63..4.13 x)
+sensing per inference [M] x [A]: 20008 engine senses x 1,024 bits + 369 store senses x 64 bits -> 1.39..6.15 uJ (gate prediction 1.39..6.15 uJ), against the whole network's 1.013 uJ [E] in the original
+HopCIM-AP domains-only at U: original 13.63 uW [E] -> NOR 16.84..38.45 uW [E]+[A] (1.24..2.82 x); the weight cells, which AP keeps powered, need no supply in flash

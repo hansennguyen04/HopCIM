@@ -7,8 +7,8 @@ MUT=[
  ("N7a residual operands' multipliers swapped", "ma[k] <= 41'(da[k]) * 41'(signed'({1'b0, o_qa}));", "ma[k] <= 41'(da[k]) * 41'(signed'({1'b0, o_qb}));"),
  ("N7b bank rewritten one cycle early (with REL = 0)", "assign g_adv  = g_on && (g_vec || !occ[g_bank]);", "assign g_adv  = g_on && (g_vec || !occ[g_bank] || (pass_go && (i_bank == g_bank) && !g_vec));"),
  ("N7b stronger: bank released when its vector is complete, before its pass starts", "        if (pass_go && (i_bank == 1'(b))) occ[b] <= fr && (g_bank == 1'(b));", "        if (xw_we_o && xw_last && (xw_bank_o == 1'(b))) occ[b] <= fr && (g_bank == 1'(b));"),
- ("N7c stride ignored in the gather", "signed'({2'd0, g_oy}) * (o_s2 ? 7'sd2 : 7'sd1)", "signed'({2'd0, g_oy}) * 7'sd1"),
- ("N7d accumulate flag dropped", "assign accum_o = (i_r != 4'd0);", "assign accum_o = 1'b0;"),
+ ("N7c stride ignored in the gather", "signed'({2'd0, 5'(g_oy)}) * (o_s2 ? 7'sd2 : 7'sd1)", "signed'({2'd0, 5'(g_oy)}) * 7'sd1"),
+ ("N7d accumulate flag dropped", "assign accum_o = (i_r != RW'(0));", "assign accum_o = 1'b0;"),
  ("sanity: zero point not subtracted", "XB'(9'(v) - 9'(signed'(o_za)))", "XB'(9'(v))"),
  ("sanity: relu clamp ignored", "assign o_lo = o_relu ? signed'(o_zo) : -8'sd128;", "assign o_lo = -8'sd128;"),
 ]

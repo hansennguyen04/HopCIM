@@ -1,0 +1,14 @@
+N5, sweep mutants (run_sweep_mutants.py with TB=tb/nor_gseq_x.sv, deviation 11), 2026-12-26T23:51:22Z: the branch's line against the original's (planenest/hw/jobs_net5/sweep/mut_<x>.out)
+(a) identical: (a) one idle cycle after every vector, general mode: caught by cycles; cycle count differs in 1708 of 13225 runs [general 616/3828; programs 1092/3365; dense0 0/1508; dense1 0/1508; dense2 0/1508; dense3 0/1508]; wrong outputs in 0 of 10260 programs
+(b) identical: (b) one idle cycle after every vector, dense mode: NOT caught by cycles; cycle count differs in 0 of 13225 runs [general 0/3828; programs 0/3365; dense0 0/1508; dense1 0/1508; dense2 0/1508; dense3 0/1508]; wrong outputs in 0 of 10260 programs
+(c) identical: (c) a bank refilled only 12 cycles after its pass started: caught by cycles; cycle count differs in 7460 of 13225 runs [general 2945/3828; programs 3010/3365; dense0 0/1508; dense1 0/1508; dense2 0/1508; dense3 1505/1508]; wrong outputs in 0 of 10260 programs
+(d) identical: (d) a pass starts one cycle late: caught by cycles; cycle count differs in 13225 of 13225 runs [general 3828/3828; programs 3365/3365; dense0 1508/1508; dense1 1508/1508; dense2 1508/1508; dense3 1508/1508]; wrong outputs in 0 of 10260 programs
+(e) identical: (e) a layer ends one cycle late: caught by cycles; cycle count differs in 13225 of 13225 runs [general 3828/3828; programs 3365/3365; dense0 1508/1508; dense1 1508/1508; dense2 1508/1508; dense3 1508/1508]; wrong outputs in 0 of 10260 programs
+(f) identical: (f) taps restart at every row tile: caught by bytes; cycle count differs in 0 of 13225 runs [general 0/3828; programs 0/3365; dense0 0/1508; dense1 0/1508; dense2 0/1508; dense3 0/1508]; wrong outputs in 3236 of 10260 programs
+W4 lines: original       1 W4 FAIL       5 W4 PASS ; branch       1 W4 FAIL       5 W4 PASS 
+tb/indep after the mutant runs:
+tb/indep/contract_monitor.sv: OK
+tb/indep/COVER_SHEET.md: OK
+tb/indep/gseq_x_ref.sv: OK
+tb/indep/tb_gseq_x.sv: OK
+git diff 50aff35 -- tb/indep: 0 lines

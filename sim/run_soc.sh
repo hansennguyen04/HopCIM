@@ -6,7 +6,7 @@
 #   sim/bin/Vtestharness_ded   make verilator-build "FUSESOC_FLAGS=--flag=use_cim --flag=use_cim_ded"
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-XH="$HOME/APlus_Project/planenest/hw/x-heep"
+XH="${XH:-$HOME/APlus_Project/planenest/hw/x-heep}"   # NOR branch: XH = the X-HEEP tree made by xheep/setup.sh for this worktree
 SIMVAR="${SIMVAR:-cim}"
 BIN="$ROOT/sim/bin/Vtestharness_$SIMVAR"
 WORK="$ROOT/sim/work_$SIMVAR"

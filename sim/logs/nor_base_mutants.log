@@ -1,0 +1,37 @@
+== 2026-12-26T20:10:51Z, baseline copy of 50aff35 in /home/hansen0411/APlus_Project/nor_work/baseline_50aff35
+net4: exit 1 (0 s)
+net5: exit 1 (58 s)
+ad: exit 1 (219 s)
+net2: exit 0 (158 s)
+    N7a residual operands' multipliers swapped: CAUGHT ['RESULT: 41192 errors']
+    N7b bank rewritten one cycle early (with REL = 0): CAUGHT ['RESULT: 7016176 errors']
+    N7b stronger: bank released when its vector is complete, before its pass starts: CAUGHT []
+    N7c stride ignored in the gather: CAUGHT ['RESULT: 38640 errors']
+    N7d accumulate flag dropped: CAUGHT ['RESULT: 85169 errors']
+    sanity: zero point not subtracted: CAUGHT ['RESULT: 87413 errors']
+    sanity: relu clamp ignored: NOT CAUGHT - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+== 2026-12-26T20:20:35Z, baseline copy of 50aff35 in /home/hansen0411/APlus_Project/nor_work/baseline_50aff35
+net4 bench: exit 0, 2 PASS lines
+net4: exit 0 (35 s)
+    N6 (a) non-zero weights in the unused rows of d1's last row tile: 2587 wrong values -> caught
+    N6 (b) d0's input zero point 99 instead of 100: 2609 wrong values -> caught
+    N6 (c) d3's right shift 8 instead of 9: 225 wrong values -> caught
+    N6 (d) d1's record with 2 row tiles instead of 3: 2105 wrong values -> caught
+    N6 PASS: 4 of 4 caught
+net5 bench: exit 0, 2 PASS lines
+net5: exit 0 (710 s)
+    G6 (a byte mode always reads lane 0): caught by G2; G2 fail (N2 20 inputs x 5 layers: 69343 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (b taps restart at every row tile): caught by G2; G2 fail (N2 20 inputs x 5 layers: 17351 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (c one idle cycle after every vector of the general mode): caught by G4; G2 pass (N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [559, 0, 0, 0, 0]
+    G6 (d c1's SY 440 instead of 448): caught by G2; G2 fail (N2 20 inputs x 5 layers: 20155 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (e d2's rows packed (30 per position) instead of as stored): caught by G2; G2 fail (N2 20 inputs x 5 layers: 2200 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 (f c0's input zero point 101 instead of 102): caught by G2; G2 fail (N2 20 inputs x 5 layers: 32895 errors, 0 lost results, 0 margin violations); cycles minus prediction per layer [0, 0, 0, 0, 0]
+    G6 PASS
+ad bench: exit 0, 2 PASS lines
+ad: exit 0 (683 s)
+    a row tile ignored in the gather address: CAUGHT   AD1 20 windows x 10 layers: 27041 errors, 0 lost results, 0 margin violations
+    b column counter wraps at 8: CAUGHT   AD1 20 windows x 10 layers: 8491 errors, 0 lost results, 0 margin violations
+    c accumulate flag dropped: CAUGHT   AD1 20 windows x 10 layers: 28207 errors, 0 lost results, 0 margin violations
+    d parameter base of the previous layer: CAUGHT   AD1 20 windows x 10 layers: 25724 errors, 0 lost results, 0 margin violations
+    e desktop TensorFlow Lite's multiplier in the last layer: CAUGHT   222 wrong values in 48608 windows (222 required), largest difference 1
+    AD6 PASS 5 of 5

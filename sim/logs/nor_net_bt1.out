@@ -1,0 +1,13 @@
+vectors: {'images': 20, 'first': 0, 'n_ops': 14} in /home/hansen0411/APlus_Project/hopcim-nor/sim/obj_bt1/run/tb/net2_vec
+- V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
+- Verilator: Built from 1.168 MB sources in 12 modules, into 1.828 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.500 s (elab=0.056, cvt=0.363, bld=0.000); cpu 0.500 s on 1 threads; alloced 42.180 MB
+both benches pass
+  op 13: run of 14 ops 155814 cycles, increment 42
+IMG 19: 0 errors
+rewrite margin: 0 violations
+RESULT: 0 errors
+PASS
+engine contract: 0 violations
+RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+PASS

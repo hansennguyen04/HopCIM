@@ -1,0 +1,13 @@
+N5, network mutants: the branch (sim/logs/nor_net_<x>mut.out) against the original at 50aff35 (sim/logs/nor_base_<x>.out), 2026-12-26T20:46:42Z
+net4: identical verdict lines (5), error counts included
+net5: identical verdict lines (7), error counts included
+ad: identical verdict lines (6), error counts included
+net2: identical verdict lines (7), error counts included
+ap: lines differ:
+1,2c1,2
+< (a) PD_ACT released one cycle before the network's last ACT access (L8, position 124: chunk 8 of 9): CAUGHT  ['PD_SIM ERROR at cycle 15496636: the network runs 
+< (b) the front-end starts at its request, without the W wait: CAUGHT  ['PD_SIM ERROR at cycle 675513: the front-end is started on a domain on for < W cycles (dom
+---
+> (a) PD_ACT released one cycle before the network's last ACT access (L8, position 124: chunk 8 of 9): CAUGHT  ['PD_SIM ERROR at cycle 16920244: the network runs 
+> (b) the front-end starts at its request, without the W wait: CAUGHT  ['PD_SIM ERROR at cycle 2099121: the front-end is started on a domain on for < W cycles (do
+ap: the same verdict in all 7 mutants ('all caught' in both); (a) and (b) report their first error 1423608 and 1423608 cycles later on the branch, which is exactly the longer weight loading at the start of the bench (N12: +1,423,608 idle cycles)

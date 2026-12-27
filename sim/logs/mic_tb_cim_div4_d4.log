@@ -3,8 +3,8 @@ decisions: 0 of 101 wrong, 0 at a wrong hop; ring: 0 of 727 samples wrong; 150 h
 RESULT: 0 errors
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:213: Verilog $finish
-nor_flash 1: 37269 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs
-nor_flash 0: 2105928 senses, 27904 program pulses, 27904 verify senses, 40 erases, 0 failed programs
+nor_flash 1: 37269 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 0: 2105928 senses, 27904 program pulses, 27904 verify senses, 40 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 138ms; walltime 37.303 s; speed 3.713 ms/s
-- Verilator: cpu 37.301 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 138ms; walltime 64.320 s; speed 2.539 ms/s
+- Verilator: cpu 54.555 s on 1 threads; alloced 130 MB

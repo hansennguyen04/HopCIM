@@ -1,0 +1,9 @@
+nor_flash.sv at 8bb7991 (gold) against the working copy (gate), 2026-12-26T18:00:39Z
+8fecb5ef2e5e27d149a542743d27f6b24724fec8bb0f1314d3872d983a475494  gold.sv
+ad2b718f8af652df6cbd8b8a8a801d5377e000f7ea79dea6fa108719e8e833e2  gate.sv
+Found 288 unproven $equiv cells (41 groups) in eq:
+Proved 288 previously unproven $equiv cells.
+No selected unproven $equiv cells found in eq.
+Proved 0 previously unproven $equiv cells.
+  Of those cells 288 are proven and 0 are unproven.
+exit 0

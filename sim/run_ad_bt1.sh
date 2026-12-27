@@ -9,7 +9,7 @@ PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_ob
 OBJ="$ROOT/sim/obj_bt1"; RUN="$OBJ/run"; LOG="$ROOT/sim/logs/ad_bt1.log"; PY="${PY:-$HOME/venvs/planenest/bin/python}"
 mkdir -p "$RUN/tb/net2_vec"; for d in "$ROOT"/tb/*_vec; do [ "$(basename "$d")" = net2_vec ] || ln -sfn "$d" "$RUN/tb/$(basename "$d")"; done
 ( cd "$ROOT/model" && "$PY" gen_net2_vectors.py 20 0 "$RUN/tb/net2_vec" )
-RTL=(); for m in cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$ROOT/rtl/$m.sv"); done
+RTL=(); for m in nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$ROOT/rtl/$m.sv"); done
 verilator --lint-only -Wall -I"$ROOT/rtl" -GSEQ_S=1 -GSEQ_DWU=4 -GSEQ_NET2=1 -GSEQ_DENSE=1 "$PKG" "${RTL[@]}" --top-module cim_endpoint
 for t in net2 seq; do
   S=(); [ $t = seq ] && S=(-GS=1)

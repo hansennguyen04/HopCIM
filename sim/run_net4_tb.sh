@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null
 PKG="$HOME/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu/include/xheep_obi_pkg.sv"
 RTLD="$ROOT/rtl"; OBJ="${OBJ:-$ROOT/sim/obj_net4}"; LOG="${LOG:-$ROOT/sim/logs/net4_tb.log}"; ALL="$ROOT/sim/net4_all_vec"
-RTL=(); for m in cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$RTLD/$m.sv"); done
+RTL=(); for m in nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do RTL+=("$RTLD/$m.sv"); done
 cd "$ROOT"
 { git diff --quiet 704882a -- rtl/ && [ -z "$(git status --porcelain rtl/)" ] && echo "N5: rtl/ identical to 704882a"; } || { echo "N5 FAIL: rtl/ changed"; exit 1; }
 ~/venvs/kwsgate/bin/python -c "

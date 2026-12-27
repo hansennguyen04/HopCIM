@@ -14,7 +14,7 @@ PKG = os.path.expanduser("~/APlus_Project/planenest/hw/x-heep/hw/core-v-mini-mcu
 SRC = "nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint".split()
 RTL = [("a row tile ignored in the gather address", "11'({g_r, g_w})", "11'(g_w)"),
        ("b column counter wraps at 8", "i_c <= i_c + CW'(1);", "i_c <= CW'(3'(i_c + CW'(1)));"),
-       ("c accumulate flag dropped", "assign accum_o = (i_r != 4'd0);", "assign accum_o = 1'b0;")]
+       ("c accumulate flag dropped", "assign accum_o = (i_r != RW'(0));", "assign accum_o = 1'b0;")]
 
 
 def bench(d, exe):

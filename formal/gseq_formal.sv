@@ -257,6 +257,10 @@ module gseq_formal #(parameter int unsigned TW = 9) (
 
     // ---- the engine's pipeline is the history of the passes
     n_iss:  assert (eng.issuing == (|gv[8:1]));
+    // NOR branch: the two new registers keep their reset values (C = 1, and the harness never programs or erases;
+    // st 0 = S_IDLE of rtl/nor_flash.sv). Asserted and proved like every helper statement; nothing is assumed.
+    n_swait: assert (eng.swait == '0);
+    n_nor:   assert (eng.i_nor.st == 3'd0);
     n_v:    assert ((eng.v1 == (|gv[9:2])) && (eng.v2 == (|gv[10:3])) && (eng.v3 == (|gv[11:4])) && (eng.v4 == (|gv[12:5])));
     for (int a = 1; a < 9; a++) /* n_grp */ assert (!gv[a] || ((eng.grp == 3'(a - 1)) && (eng.dm8_q == 5'd1)));
     n_last: assert (((eng.v1 && eng.m1.last) == gv[9]) && ((eng.v2 && eng.m2.last) == gv[10]) && ((eng.v3 && eng.m3.last) == gv[11]) && ((eng.v4 && eng.m4.last) == gv[12]));

@@ -1,6 +1,7 @@
 ALL 625 images: 0 with wrong logits, class or lost result; cycles per inference 155814..155814
 PASS
-- /home/hansen0411/APlus_Project/hopcim/tb/tb_cim_net2_all.sv:79: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_net2_all.sv:79: Verilog $finish
+nor_flash 0: 78085000 senses, 22016 program pulses, 22016 verify senses, 0 erases, 0 failed programs; power off 0, on 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 981ms; walltime 528.270 s; speed 2.013 ms/s
-- Verilator: cpu 487.220 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 991ms; walltime 1735.903 s; speed 2.267 ms/s
+- Verilator: cpu 437.003 s on 1 threads; alloced 130 MB

@@ -1,0 +1,44 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
+- Verilator: Built from 1.189 MB sources in 12 modules, into 1.854 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.519 s (elab=0.057, cvt=0.372, bld=0.000); cpu 0.519 s on 1 threads; alloced 42.258 MB
+== ResNet8
+  op 0: run of 1 ops 9262 cycles, increment 9262
+  op 1: run of 2 ops 36946 cycles, increment 27684
+  op 2: run of 3 ops 64630 cycles, increment 27684
+  op 3: run of 4 ops 72836 cycles, increment 8206
+  op 4: run of 5 ops 86696 cycles, increment 13860
+  op 5: run of 6 ops 109772 cycles, increment 23076
+  op 6: run of 7 ops 114410 cycles, increment 4638
+  op 7: run of 8 ops 118520 cycles, increment 4110
+  op 8: run of 9 ops 130076 cycles, increment 11556
+  op 9: run of 10 ops 150848 cycles, increment 20772
+  op 10: run of 11 ops 153184 cycles, increment 2336
+  op 11: run of 12 ops 155246 cycles, increment 2062
+  op 12: run of 13 ops 155772 cycles, increment 526
+  op 13: run of 14 ops 155814 cycles, increment 42
+IMG 19: 0 errors
+RESULT: 0 errors
+PASS
+== keyword DS-CNN
+  full clip  0: class  0 (golden  0), 67789 cycles go -> interrupt
+  full clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+  full clip  2: class  1 (golden  1), 67789 cycles go -> interrupt
+  full clip  3: class  1 (golden  1), 67789 cycles go -> interrupt
+  full clip  4: class  2 (golden  2), 67789 cycles go -> interrupt
+  full clip  5: class  3 (golden  3), 67789 cycles go -> interrupt
+  full clip  6: class  3 (golden  3), 67789 cycles go -> interrupt
+  full clip  7: class  4 (golden  4), 67789 cycles go -> interrupt
+  full clip  8: class  4 (golden  4), 67789 cycles go -> interrupt
+  full clip  9: class  5 (golden  5), 67789 cycles go -> interrupt
+  full clip 10: class  6 (golden  6), 67789 cycles go -> interrupt
+  full clip 11: class  6 (golden  6), 67789 cycles go -> interrupt
+  full clip 12: class  7 (golden  7), 67789 cycles go -> interrupt
+  full clip 13: class  7 (golden  7), 67789 cycles go -> interrupt
+  full clip 14: class  8 (golden  8), 67789 cycles go -> interrupt
+  full clip 15: class  9 (golden  9), 67789 cycles go -> interrupt
+  full clip 16: class  9 (golden  9), 67789 cycles go -> interrupt
+  full clip 17: class 10 (golden 10), 67789 cycles go -> interrupt
+  full clip 18: class 10 (golden 10), 67789 cycles go -> interrupt
+  full clip 19: class 11 (golden 11), 67789 cycles go -> interrupt
+  ring frame0@17 clip  1: class  0 (golden  0), 67789 cycles go -> interrupt
+G5 (a): all four benches pass
