@@ -16,9 +16,9 @@ faults, not how often a real cell fails.
 
 ## 1. Gates
 
-**Summary:** 9 of the 11 gates run here pass. N3 fails as written, and the cause is known: unprogrammed flash reads as all
-ones (deviation 2). N8 fails one of its criteria, a fault that zero inputs hide (below). N11, the board, is left to the
-student. No criterion was changed.
+**Summary:** 10 of the 12 gates pass, the board (N11) included. N3 fails as written, and the cause is known: unprogrammed
+flash reads as all ones (deviation 2). N8 fails one of its criteria, a fault that zero inputs hide (below). No criterion
+was changed.
 
 | Gate | Result | Verdict |
 |---|---|---|
@@ -32,7 +32,7 @@ student. No criterion was changed.
 | **N8 Flash, system** | (g) The three power-domain benches pass with each flash array powered off 9 to 191 times; all three fail (113 errors in the first) with `NOR_VOLATILE`. (h) A flip on every sense of a used conv1 word: FAIL, as required. The same in an unused tile: PASS, as required. A flip on every sense of a used DW-store word: FAIL, as required. A stuck cell: exactly the value that differs from the programmed bit fails (101 errors), as required. **A flip on one sense only of the used conv1 word: PASS, where FAIL was required.** (i) Engine senses = 8 × passes (2,105,928 = 8 × 263,241); DW store senses = the original's store reads (37,269); 20,008 network senses per inference, as predicted | **fail on one criterion of (h)**; root cause below |
 | **N9 SoC** | 15 of 15 app runs give the original's PASS line: small SoC (S) 3, R6b 8, dedicated front-end 4. The whole UART text is identical except the lines that time weight loading (§2) | **pass** |
 | **N10 FPGA** | The D4 live-audio bitstream (`dwu`) builds in a separate X-HEEP tree (`~/APlus_Project/nor_work/xheep_nor`), sha256 `558675a8c029b61d…`. LUTs 44,463 (+1.0 %), flip-flops 41,535 (+0.9 %), block-RAM tiles 83.5 (the same), DSPs 148 (the same). The 15.36-MHz system clock meets timing: worst slack +15.776 ns (original +16.18 ns), hold +0.229 ns (the same). The design-wide worst slack is −12.198 ns on 64 endpoints, all on the unused SPI-slave crossing; the original has the same 64 (−12.285 ns). Second build, after the fix of deviation 9 | **pass** |
-| **N11 Board** | Run by the student (commands below) | PENDING |
+| **N11 Board** | Run by the student on 2026-12-27 with the flash bitstream (all 7 programming logs name it) and the original's D4 firmware. 60 sequencer runs: 0 wrong logits or classes, classes 20 of 20 = golden = label, go→IRQ 67,856 cycles in all 60, CPU-active 9,669–9,671 (whole window) and 451 (streaming step). The UART log is line for line the original's board log (2026-11-23) except the one-time setup, 529,347 cycles against 314,968. Live path at k = 1, 2, 4: 500 / 250 / 125 decisions per 10 s, overrun 0. Real microphone: 25 of 25, 13 of 13, 7 of 7 decisions equal to the golden model (all `_unknown_`, as on the original) | **pass** |
 | **N12 Energy** | 94 of 96 activity counters equal the original's; the two that differ count idle cycles during the longer weight loading (+1,423,608 each). Sensing per inference [M] × [A]: 1.39–6.15 µJ, as predicted. Power: §2 | **pass** (as a report) |
 
 **The single-sense flip (N8 h): root cause.** `sim/run_nor_flipdbg.sh` binds a monitor into a copy of the bench
@@ -89,14 +89,14 @@ Both use the same weights, vectors, golden outputs, benches and checks. The flas
 | Classification accuracy, 4,890 GSC test clips | 91.80 % (reference accuracy, unverified) | 91.80 %: every logit of every clip is identical | 0 | [M] logits (N4); accuracy from `ABLATION_RESULTS.md` |
 | Bit-exact against TFLite int8 | 4,890 of 4,890 clips, every logit and class | 4,890 of 4,890 | none | [M] N4, N3 |
 | Intermediate values against the original | — | Every engine pass result, DWU result, logit and class identical on 3 benches (2.4 M passes); the 4th identical except unchecked passes on unloaded tiles | — | [M] N3 |
-| Verification passed | 68 of 68 regression benches; 4 proof sets; mutant runs; 4,890 clips; SoC apps | The same: 68 of 68; all 4 proof sets with every verdict the original's; every mutant the same verdict; 4,890 clips exact (twice); 15 of 15 SoC runs. Plus the flash's own tests: N7 pass, N8 one criterion failed (§1) | identical verdicts; one added flash criterion fails | [M] §1 |
+| Verification passed | 68 of 68 regression benches; 4 proof sets; mutant runs; 4,890 clips; SoC apps; board | The same: 68 of 68; all 4 proof sets with every verdict the original's; every mutant the same verdict; 4,890 clips exact (twice); 15 of 15 SoC runs; on the board, the 60 runs and the microphone checks as on the original. Plus the flash's own tests: N7 pass, N8 one criterion failed (§1) | identical verdicts; one added flash criterion fails | [M] §1 |
 | Inference cycles (network, go → interrupt) | 67,789 | 67,789; with a slower sense: 70,290 / 72,791 / 82,795 (C = 2 / 3 / 7) | 0; +2,501 × (C − 1) | [M] |
 | Longest possible network run (proof over every input) | 72,505 | 72,505 (C = 1) | 0 | proof (N6, Q4) |
 | Worst hop, live audio, 150 hops | 80,020 cycles | 80,020; 82,671 / 85,322 / 95,926 (C = 2 / 3 / 7) | 0; +2,651 × (C − 1) | [M] hop monitor |
 | Lowest operating clock (worst hop / 20 ms) | 4.00 MHz, run at 4.096 MHz | 4.00 MHz; 4.13 / 4.27 / 4.80 MHz (C = 2 / 3 / 7), so the next PDM-divider clock is 5.12 MHz | 0; +25 % clock for C ≥ 2 | [M] |
 | 20-ms deadline at 4.096 MHz | met, 1,900 cycles to spare | met, the same; missed for every C ≥ 2 (75–100 of 101 decisions wrong) | 0 at C = 1 | [M] |
 | CPU-active cycles | Per decision 9,677–9,679 (whole window), 459 (streaming step); front-end 4,743 per frame (mean) | Identical, line by line | 0 | [M] SoC UART |
-| Weight loading | One tile 2,309 cycles; network setup 443,532 cycles, once | 11,768 cycles; 1,019,067 cycles, once (front-end, 8 tiles: 20,555 → 94,191) | ×5.1; +575,535 | [M] SoC UART, `PROG_CYC` = 41 [A] |
+| Weight loading, once at power-up | D4 on the board: 314,968 cycles. Design S in the SoC model: one tile 2,309, setup 443,532 | D4 on the board: 529,347. S: 11,768 and 1,019,067 (front-end, 8 tiles: 20,555 → 94,191) | D4 ×1.68 (+214,379); S ×5.1 per tile, +575,535 | [M] board (N11) and SoC UART (N9); `PROG_CYC` = 41 [A] |
 | FPGA LUTs / FFs / BRAM tiles / DSPs (D4 live-audio bitstream) | 44,022 / 41,178 / 83.5 / 148 | 44,463 / 41,535 / 83.5 / 148 | +441 (+1.0 %) / +357 (+0.9 %) / 0 / 0 | [M] Vivado 2024.1 |
 | System clock slack (15.36 MHz) | +16.18 ns | +15.776 ns | −0.40 ns, still met | [M] |
 | Weight memory | Engine: 128 tiles × 8,192 bits (128 KiB SRAM-style array, block RAM on the FPGA); DW store 512 × 56 bits | Engine: the same 1,048,576 cells, flash; DW store 512 × 64 cells (8 per word unused); plus a one-word program buffer and two program-verify controllers | +4,096 cells in the DW store | design |
@@ -118,21 +118,35 @@ Both use the same weights, vectors, golden outputs, benches and checks. The flas
   high end (0.30 pJ) it needs 89 % more.
 - Both bands come from `docs/gap/norflash/digital_bounds.py`, not from a measured macro.
 
-**N11: board commands for the student.**
-- The firmware is the original's D4 firmware, unchanged.
-- The bitstream is the flash build: `~/APlus_Project/nor_work/bitstreams_nor/xheep_nexys_bscan_cim128kdwu.bit`,
-  sha256 `558675a8c029b61d…`.
-- Do not copy it into `planenest/hw/bitstreams/`: gate N1 fingerprints that folder.
+**N11: the board** [M] (run by the student on 2026-12-27).
+- The firmware is the original's D4 firmware, unchanged. The bitstream is the flash build,
+  `~/APlus_Project/nor_work/bitstreams_nor/xheep_nexys_bscan_cim128kdwu.bit`, sha256 `558675a8c029b61d…`; the
+  programming log of every one of the 7 runs names that file. It is not in `planenest/hw/bitstreams/`, which N1
+  fingerprints.
 - Each run reprograms the FPGA, so the flash arrays start erased, as the unchanged firmware needs.
 
 ```bash
 cd ~/APlus_Project/planenest/hw
 NOR=~/APlus_Project/nor_work/bitstreams_nor/xheep_nexys_bscan_cim128kdwu.bit
-./board_run.sh hopcim_seq_dwu_nexys.elf $NOR 120      # expected: 60 of 60 runs exact, go->IRQ 67,856 cycles in all 60
-TAG=_dwu ./board_khop.sh 42 $NOR                      # expected: no overrun at k = 1, 2, 4; microphone logits = golden
+./board_run.sh hopcim_seq_dwu_nexys.elf $NOR 120      # 60 sequencer runs
+TAG=_dwu ./board_khop.sh 42 $NOR                      # live path and microphone recordings at k = 1, 2, 4
 ```
 
-The original gave exactly these results on its own bitstream (`DWU_RESULTS.md`, R6).
+| Check | Original, its own bitstream (2026-11-23, `DWU_RESULTS.md` R6) | Flash bitstream (2026-12-27) |
+|---|---|---|
+| 60 sequencer runs (20 clips, 3 ways) | 60 exact; classes 20 of 20 = golden = label | the same |
+| go→IRQ cycles | 67,856 in all 60 | 67,856 in all 60 |
+| CPU-active per decision | 9,669–9,671 (whole window), 451 (streaming step) | the same |
+| One-time setup (61 tiles, 640 parameter entries) | 314,968 cycles | **529,347 cycles** (×1.68) |
+| Live path, k = 1, 2, 4 | 500 / 250 / 125 decisions per 10 s, overrun 0; CPU-active 264 / 266 / 267 | the same |
+| Real microphone, k = 1, 2, 4 | 25 of 25, 13 of 13, 7 of 7 decisions = golden model | the same |
+
+- The sequencer log (`sim/logs/nor_board_seq_dwu.uart.log`) differs from the original's board log in one line only, the
+  setup count. Every logit, class and cycle count of the 60 runs is the same.
+- The microphone runs heard a different room, so their sample statistics differ; the original's k = 2 live run
+  reported one keyword that this run did not. Neither is scored, and as on the original every recorded decision was
+  `_unknown_`, so the microphone check covers that class only. Those logs stay in `planenest/hw/`
+  (`khop_board_20261227_103737.log` and the files it lists) and are not committed.
 
 ## 3. Deviations from the frozen plan
 
@@ -273,8 +287,9 @@ Each is reported here, as `NOR_GATES.md` requires; none changes an expected valu
 ## 4. Drawbacks found during implementation
 
 1. **Weight loading is slow** [M].
-   - One 1-KiB tile takes 11,768 cycles instead of 2,309 (×5.1). Network setup at boot (61 tiles and 640
-     parameter entries) takes 1,019,067 cycles instead of 443,532.
+   - On the board, the default design's setup at boot (61 tiles and 640 parameter entries) takes 529,347 cycles
+     instead of 314,968 (×1.68). In the SoC model of design S, one 1-KiB tile takes 11,768 cycles instead of 2,309
+     (×5.1), and the setup 1,019,067 instead of 443,532. Why D4's increase is smaller was not traced.
    - These numbers use `PROG_CYC` = 41 cycles, which is 10 µs at 4.096 MHz but only 2.7 µs at the 15.36-MHz SoC
      clock. A real 10-µs pulse would take 154 cycles there, so the measured slow-down is a lower bound.
    - It happens once per power-up for the unchanged firmware. With flash it is not needed at all: the weights
