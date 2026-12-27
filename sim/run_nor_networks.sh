@@ -8,13 +8,13 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 source "$HOME/APlus_Project/planenest/hw/xheep_env.sh" >/dev/null 2>&1   # verilator on PATH for the Python mutant scripts
-LOG="$ROOT/sim/logs/nor_networks.log"; PY="$HOME/venvs/kwsgate/bin/python"; TS=(taskset -c 0-3)
+LOG="$ROOT/sim/logs/nor2_networks.log"; PY="$HOME/venvs/kwsgate/bin/python"; TS=(taskset -c "${CORES:-0-3}")   # CORES: another core set
 STEPS=("$@"); [ ${#STEPS[@]} -gt 0 ] || STEPS=(net4 net5 ad net2 bt1 g5a net4mut net5mut admut net2mut apmut)
-run() {                                             # run <step> <command ...>: one summary line, the output in sim/logs/nor_net_<step>.out
+run() {                                             # run <step> <command ...>: one summary line, the output in sim/logs/nor2_net_<step>.out (version 2; version 1: nor_*, commit 53cd055)
   local s="$1"; shift; local t0=$SECONDS rc=0
-  "${TS[@]}" "$@" > "$ROOT/sim/logs/nor_net_$s.out" 2>&1 || rc=$?
+  "${TS[@]}" "$@" > "$ROOT/sim/logs/nor2_net_$s.out" 2>&1 || rc=$?
   echo "$s: exit $rc ($((SECONDS - t0)) s): $*" | tee -a "$LOG"
-  grep -E "PASS|FAIL|caught|killed|survived|N[0-9] |G[0-9] |AD[0-9] " "$ROOT/sim/logs/nor_net_$s.out" | tail -12 | sed 's/^/    /' | tee -a "$LOG"
+  grep -E "PASS|FAIL|caught|killed|survived|N[0-9] |G[0-9] |AD[0-9] " "$ROOT/sim/logs/nor2_net_$s.out" | tail -12 | sed 's/^/    /' | tee -a "$LOG"
 }
 echo "== $(date -u +%FT%TZ), branch $(git rev-parse --short HEAD) + worktree" >> "$LOG"
 for s in "${STEPS[@]}"; do

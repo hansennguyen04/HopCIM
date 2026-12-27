@@ -5,10 +5,12 @@ decisions 101: 0 of 49490 features wrong, 0 logit/class errors
 cycles go -> interrupt: window path only 207..207 (new frame), 4678..4719 (all 49 frames); with the network 68058..68058 (new frame), 72570..72570 (all)
 RESULT: 0 errors
 PASS
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_stream.sv:217: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_stream.sv:215: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 299, CIM 693, SEQ 395, ACT/DWU 203
-nor_flash 1: 37269 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 102, on 101
-nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 347, on 346
+nor_flash 1: 37269 page reads, 720 program operations, 720 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 102, on 101
+nor_flash 1: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 9360 cycles; fault page reads 0, changed by the fault 0
+nor_flash 0: 0 page reads, 0 program operations, 0 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 347, on 346
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 362752 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 100ms; walltime 60.832 s; speed 2.306 ms/s
-- Verilator: cpu 43.358 s on 1 threads; alloced 128 MB
+- Verilator: $finish at 89ms; walltime 44.178 s; speed 2.056 ms/s
+- Verilator: cpu 43.378 s on 1 threads; alloced 128 MB

@@ -1,0 +1,90 @@
+公曆 20廿六年 十二月 廿七日 週日 十二時十九分32秒
+docs/FORMAL_PLAN.md: OK
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+1a683651473fbfa1aaf54460e2cd24960483afdedc3b07182a3a875c94da1c16  rtl/nor_flash.sv
+cbbf2fd32766010fb4cc995be6491e26087b0a2505f24dcae6fb704b0368396d  rtl/cim_engine.sv
+6f67ce15006d1c218d1a6a5502682ba618db8c3a5e4158b3306f64dba37158ea  formal/contract_all.sv
+8179ba5c34a8cf84ca6b3c3d3402867d6e149107e0754aece697f8ab1c105053  formal/contract_seq.sv
+a605e365b18ac0ddb9cc50ed585cf0cdc076a567cd219088688d1da944154a06  formal/contract.sv
+7ea54cb41c7d74664f3216a353e456707d149095023e4fe7313a18a8bd34f8ff  formal/count_all.sv
+b9700df270de820aeac959a0d21da45951470eea930c45a051e9f44946751053  formal/count.sv
+a9033b153b8c6240b7a9f5927c6b26ecfd7cdeefb263590942f4511c68478e3d  formal/count_top_all.sv
+93f6b182645fbd48c463f2351925f7b9a5c619bc770fad99d6ad7140d630f1f8  formal/count_top.sv
+512ed7297f6bf4c9eb60848a2f0cf711ec47f7b3468cb3443e944b29b3524078  formal/gseq_formal_all.sv
+77283a3ab22cd0097b8be26eecc2db0638236488421977ecc8365edf2dc1d1e8  formal/gseq_formal.sv
+804512e3b4eb3b74c62bb62cad4e042319e0a46dbc767b2a8e25f84c9f8e13ad  formal/seq_bind.sv
+33325ec66feafb459d1ee57f8a8f0012c0181a3bcdb5943e7f44eb5b98b6ccce  formal/seq_check.sv
+28e23d5beacdd93201a96ffe480b08b2fc3b3a633637c684f99c7429827b669a  formal/seq_formal.sv
+f6d45428b9c41ee2edeb09a71c484d5bd9d122f65fb6775f2a79b3d146863561  formal/seq_pair.sv
+6259299ce9ccefc701a676dbf106e6f7016ba0d05dae2bed0a9e854763f175c0  formal/tb_all.sv
+59f7a79f8bc45bdd11208f118019cea465680db22548160ec5200f415041622f  formal/tb_contract.sv
+04330ebe08b5b95a2cfc1686c9cab8ea211b2cb57664f631f38dc4fe45ecdd9b  formal/tb_formula_all.sv
+eb838eb01e7cd35d07fe4f66c360760df9c40feb85c56e5a89d02c73df3d023d  formal/tb_formula.sv
+778aea86951eadb589d45c9bebc21b0585877be33ae0256127650222fd2b910e  formal/tb_invariants.sv
+a8f658ddf17f36926040bfa618f22cce713f63812c2e5e341f818b984fef557d  formal/tb_seq_all.sv
+f1e026bb17418248edf91691cc708d9896888692337b9e24cb31e334e56b2fc3  formal/tb_seq_pair.sv
+e94156efb20c949773d4255261bd04379033b8567271f978922fe07c46dc7037  formal/check_contract.sh
+2f920f563ed42c71b5c8ea18515c8b2221792f3b5371a13b12c36c2e2d88bdcf  formal/flow.sh
+14276e6aae671b72f5091d9c6ccfe9f6103d87d83cb0b2df8d43a7b6e01fedd0  formal/prove_count.sh
+fbd9743eff12e23ed38c68dc0ded074fa170589951e38fb9b64711431d65f73f  formal/prove_net2.sh
+599d3e2b8203ee84e683644c72d60a6d14923664b321fb21dfc38b83b461738c  formal/prove_seq.sh
+a1a6296ccead2412648d0910eca60fbf90a38ea1f832e6ff8f58a962065a4c4e  formal/prove.sh
+2c9646aeb278b96edae7a78dfb4698f0e4378d79a48fccbc8d70f2fdb7c3a81d  formal/seq_model.sh
+d99d3b968e80ab2722d05bdf8d1df905398cd0b2e1a92e559ee492f34cbd2174  formal/induct.py
+Yosys 0.72+30 (git sha1 dd2fec0f2, Release, Clang /usr/bin/clang++ 21.1.8)
+     1029   $assert
+        4   $assume
+== F1, 512 tiles, bitwuzla: the first cycles, then the induction step
+##   0:00:01  Status: PASSED
+##   0:00:29  Temporal induction successful.
+##   0:00:29  Status: PASSED
+== F2, 512 tiles, z3, every assertion on its own
+z3 base: 2058 of 2058 checks, 2058 proved, 0 not; slowest 0.6 s; 6 s in all
+    slow: gseq_formal.sv:216.49-216.65 unsat 0.6 s
+    slow: gseq_formal.sv:216.49-216.65 unsat 0.6 s
+    slow: gseq_formal.sv:191.18-191.136 unsat 0.6 s
+z3 step: 1029 of 1029 checks, 1029 proved, 0 not; slowest 88.5 s; 126 s in all
+    slow: gseq_formal.sv:289.22-289.70 unsat 88.5 s
+    slow: gseq_formal.sv:249.31-249.151 unsat 14.0 s
+    slow: gseq_formal.sv:227.27-227.187 unsat 12.2 s
+1029 assertions in the model; PASS
+     1029   $assert
+        4   $assume
+== F1, 128 tiles, bitwuzla: the first cycles, then the induction step
+##   0:00:01  Status: PASSED
+##   0:00:28  Temporal induction successful.
+##   0:00:28  Status: PASSED
+== F2, 128 tiles, z3, every assertion on its own
+z3 base: 2058 of 2058 checks, 2058 proved, 0 not; slowest 0.6 s; 6 s in all
+    slow: gseq_formal.sv:216.49-216.65 unsat 0.6 s
+    slow: gseq_formal.sv:191.18-191.136 unsat 0.6 s
+    slow: gseq_formal.sv:191.18-191.136 unsat 0.6 s
+z3 step: 1029 of 1029 checks, 1029 proved, 0 not; slowest 62.4 s; 93 s in all
+    slow: gseq_formal.sv:289.22-289.70 unsat 62.4 s
+    slow: gseq_formal.sv:227.27-227.187 unsat 10.2 s
+    slow: gseq_formal.sv:222.31-222.119 unsat 8.6 s
+1029 assertions in the model; PASS
+== F3: the contract machine alone, on the sweep's programs (and F5: is every record legal?)
+dense0_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense1_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense2_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+dense3_1: 1508 runs, 0 cycles with an illegal record, 0 without done
+general_1: 3828 runs, 0 cycles with an illegal record, 0 without done
+programs_1: 3365 runs, 0 cycles with an illegal record, 0 without done
+dense0_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense1_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense2_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense3_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+general_1.cyc: 3828 runs, 0 missing, 0 differ from the prediction []
+programs_1.cyc: 3365 runs, 0 missing, 0 differ from the prediction []
+== F4: a counterexample for each broken variant
+(a) a1_write in cycle 16; Status: FAILED
+(b) a1_write in cycle 16; Status: FAILED
+(c) a1_write in cycle 19; Status: FAILED
+(d) a2_pass in cycle 16; Status: FAILED
+(g) a1_write in cycle 16; Status: FAILED
+(e) a3_busy a3_done in cycle 48; Status: FAILED
+== F5: a run of two layers that ends
+##   0:01:59  Reached cover statement in step 86 at gseq_formal: f5_two
+##   0:02:13  Status: PASSED
+公曆 20廿六年 十二月 廿七日 週日 十二時55分53秒

@@ -1,0 +1,38 @@
+V10, 2026-12-27T08:59:06Z, branch 0578790 + worktree
+cim_s cim_smoke: same | branch: CIM smoke: 16 passes, 0 errors -> PASS | original (soc_cim_smoke_cim): CIM smoke: 16 passes, 0 errors -> PASS | SoC cycles 636502 (original 626302)
+cim_s hopcim_seq: same | branch: HopCIM seq: 60 runs bit-exact -> PASS | original (soc_hopcim_seq_cim_s): HopCIM seq: 60 runs bit-exact -> PASS | SoC cycles 5735402 (original 5657602)
+cim_s hopcim_stream: same | branch: HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | original (soc_hopcim_stream_cim_s): HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | SoC cycles 5494802 (original 5406802)
+cim cim_smoke: same | branch: CIM smoke: 16 passes, 0 errors -> PASS | original (soc_cim_smoke_cim): CIM smoke: 16 passes, 0 errors -> PASS | SoC cycles 636502 (original 626302)
+cim hopcim_fe: same | branch: HopCIM FE: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | original (soc_hopcim_fe_cim): HopCIM FE: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | SoC cycles 987702 (original 979602)
+cim hopcim_fe_irq: same | branch: HopCIM FE irq: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | original (soc_hopcim_fe_irq_cim): HopCIM FE irq: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | SoC cycles 1037702 (original 1029502)
+cim hopcim_mfcc: same | branch: HopCIM MFCC: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | original (soc_hopcim_mfcc_cim): HopCIM MFCC: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | SoC cycles 7535802 (original 7527702)
+cim hopcim_net: same | branch: HopCIM net: 1 clips, logit mismatches 0, prediction = golden 1, correct 1 -> PASS | original (soc_hopcim_net_cim): HopCIM net: 1 clips, logit mismatches 0, prediction = golden 1, correct 1 -> PASS | SoC cycles 13683302 (original 13664002)
+cim hopcim_net1: same | branch: HopCIM net: 1 clips, logit mismatches 0, prediction = golden 1, correct 1 -> PASS | original (soc_hopcim_net1_cim): HopCIM net: 1 clips, logit mismatches 0, prediction = golden 1, correct 1 -> PASS | SoC cycles 13683302 (original 13637702)
+cim hopcim_seq: same | branch: HopCIM seq: 60 runs bit-exact -> PASS | original (soc_hopcim_seq_cim): HopCIM seq: 60 runs bit-exact -> PASS | SoC cycles 6786002 (original 6708302)
+cim hopcim_stream: same | branch: HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | original (soc_hopcim_stream_cim): HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | SoC cycles 6388502 (original 6300602)
+ded hopcim_fe_ded: same | branch: HopCIM FE: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | original (soc_hopcim_fe_ded_ded): HopCIM FE: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | SoC cycles 1041302 (original 1033102)
+ded hopcim_fe_irq_ded: same | branch: HopCIM FE irq: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | original (soc_hopcim_fe_irq_ded_ded): HopCIM FE irq: 49 frames, lraw mismatches 0, feature mismatches 0 -> PASS | SoC cycles 1091202 (original 1083002)
+ded hopcim_seq: same | branch: HopCIM seq: 60 runs bit-exact -> PASS | original (soc_hopcim_seq_ded): HopCIM seq: 60 runs bit-exact -> PASS | SoC cycles 6786002 (original 6708302)
+ded hopcim_stream_ded: same | branch: HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | original (soc_hopcim_stream_ded_ded): HopCIM stream: 100 hops, 51 decisions, 0 hop and 0 decision mismatches -> PASS | SoC cycles 6496602 (original 6408702)
+V10, whole UART text against the original's (50aff35), 2026-12-27T09:59:27Z:
+cim_s cim_smoke (soc_cim_smoke_cim): 2 lines differ:   < cycles: tile load 2309 (256 words), X load 580 (64 words), readback 211 (32 words)|  > cycles: tile load 3584 (256 words), X load 580 (64 words), readback 211 (32 words)|
+cim_s hopcim_seq (soc_hopcim_seq_cim_s): 2 lines differ:   < setup (61 tiles built and loaded, 640 parameter entries): 443532 cycles, once|  > setup (61 tiles built and loaded, 640 parameter entries): 521307 cycles, once|
+cim_s hopcim_stream (soc_hopcim_stream_cim_s): 0 lines differ
+cim cim_smoke (soc_cim_smoke_cim): 2 lines differ:   < cycles: tile load 2309 (256 words), X load 580 (64 words), readback 211 (32 words)|  > cycles: tile load 3584 (256 words), X load 580 (64 words), readback 211 (32 words)|
+cim hopcim_fe (soc_hopcim_fe_cim): 0 lines differ
+cim hopcim_fe_irq (soc_hopcim_fe_irq_cim): 0 lines differ
+cim hopcim_mfcc (soc_hopcim_mfcc_cim): 2 lines differ:   < tiles: 8 loaded in 20555 cycles; passes per frame 54 + 2 (DCT)|  > tiles: 8 loaded in 28715 cycles; passes per frame 54 + 2 (DCT)|
+cim hopcim_net (soc_hopcim_net_cim): 16 lines differ:   < clip 0: label 0 predicted 0|  < tiles: 61 network tiles built and loaded in 442359 cycles|  < conv1            656335 cyc/inference|  < depthwise x4    9782009 cyc/inference|  < pointwise x4    2595698 cyc/inference|  < avg pool          34222 cyc/inference|  < fc                 1450 cyc/infere
+cim hopcim_net1 (soc_hopcim_net1_cim): 2 lines differ:   < tiles: 61 network tiles built and loaded in 459031 cycles|  > tiles: 61 network tiles built and loaded in 504676 cycles|
+cim hopcim_seq (soc_hopcim_seq_cim): 2 lines differ:   < setup (61 tiles built and loaded, 640 parameter entries): 443532 cycles, once|  > setup (61 tiles built and loaded, 640 parameter entries): 521307 cycles, once|
+cim hopcim_stream (soc_hopcim_stream_cim): 0 lines differ
+ded hopcim_fe_ded (soc_hopcim_fe_ded_ded): 0 lines differ
+ded hopcim_fe_irq_ded (soc_hopcim_fe_irq_ded_ded): 0 lines differ
+ded hopcim_seq (soc_hopcim_seq_ded): 2 lines differ:   < setup (61 tiles built and loaded, 640 parameter entries): 443532 cycles, once|  > setup (61 tiles built and loaded, 640 parameter entries): 521307 cycles, once|
+ded hopcim_stream_ded (soc_hopcim_stream_ded_ded): 0 lines differ
+V10, hopcim_net against a fresh run of the original (git archive 50aff35, own X-HEEP tree nor_work/xheep_base, model sim, nor_work/soc_base.sh), 2026-12-27T10:24:57Z:
+original fresh: HopCIM net: 1 clips, logit mismatches 0, prediction = golden 1, correct 1 -> PASS
+branch vs fresh original: 2 lines differ:
+< tiles: 61 network tiles built and loaded in 459031 cycles
+> tiles: 61 network tiles built and loaded in 504676 cycles
+stored original (50aff35, from 3f60cab) vs fresh original: 16 lines differ (the stored log is stale)

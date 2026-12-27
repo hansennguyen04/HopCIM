@@ -1,0 +1,15 @@
+V6, network mutants: the branch (sim/logs/nor2_net_<x>mut.out) against the original at 50aff35 (sim/logs/nor_base_<x>.out), 2026-12-27T09:15:57Z
+net4: identical verdict lines (5), error counts included
+net5: identical verdict lines (7), error counts included
+ad: identical verdict lines (6), error counts included
+net2: identical verdict lines (7), error counts included
+ap: lines differ:
+1,2c1,2
+< (a) PD_ACT released one cycle before the network's last ACT access (L8, position 124: chunk 8 of 9): CAUGHT  ['PD_SIM ERROR at cycle 15496636: the network runs on PD_ACT/PD_DWU on for <= W cycles (dom
+< (b) the front-end starts at its request, without the W wait: CAUGHT  ['PD_SIM ERROR at cycle 675513: the front-end is started on a domain on for < W cycles (domains on 0000, ages FE 0 CIM 0 SEQ 0 ACT/
+---
+> (a) PD_ACT released one cycle before the network's last ACT access (L8, position 124: chunk 8 of 9): CAUGHT  ['PD_SIM ERROR at cycle 15840088: the network runs on PD_ACT/PD_DWU on for <= W cycles (dom
+> (b) the front-end starts at its request, without the W wait: CAUGHT  ['PD_SIM ERROR at cycle 1018965: the front-end is started on a domain on for < W cycles (domains on 0000, ages FE 0 CIM 0 SEQ 0 ACT
+ap: verdict words: original CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT caught 
+ap: verdict words: branch   CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT CAUGHT caught 
+ap: the first error comes later on the branch by: 343452, 343452, 343452 cycles (V13: the weight loading is 343,452 idle cycles longer)

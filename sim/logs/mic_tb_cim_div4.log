@@ -106,11 +106,12 @@ ERROR: overrun at decision 98
 ERROR: overrun at decision 99
 ERROR: overrun at decision 100
 ERROR: only -31332 ring samples left to check
-decisions: 100 of 101 wrong, 0 at a wrong hop; ring: 0 of -31332 samples wrong; 150 hops; last decision at cycle 21386992
+decisions: 100 of 101 wrong, 0 at a wrong hop; ring: 0 of -31332 samples wrong; 150 hops; last decision at cycle 20821776
 RESULT: 202 errors
 FAIL
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:213: Verilog $finish
-nor_flash 0: 6126440 senses, 17664 program pulses, 17664 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:211: Verilog $finish
+nor_flash 0: 24505760 page reads, 17664 program operations, 17664 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 229632 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 214ms; walltime 78.764 s; speed 2.716 ms/s
-- Verilator: cpu 78.757 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 208ms; walltime 77.924 s; speed 2.672 ms/s
+- Verilator: cpu 77.917 s on 1 threads; alloced 130 MB

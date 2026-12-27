@@ -32,7 +32,7 @@ module tb_all;
     if ($test$plusargs("ILLEGAL")) desc[8][22:19] = 4'd2;        // control: record 1 with one row tile too few
     $readmemh("tb/net2_vec/img.hex", img); $readmemh("tb/net2_vec/logits.hex", exl); $readmemh("tb/net2_vec/cls.hex", excls);
     repeat (4) tick();
-    // NOR branch: one program per word, taken when the flash is ready (about 46 cycles each); the run starts after the last one
+    // NOR branch: one program per word, taken when the flash is ready (2L + P + 2 cycles each, 13 at the defaults); the run starts after the last one
     for (int t = 0; t < NT * 256; t++) begin
       while (!m.g.eng.w_rdy_o) tick();
       w_we = 1; {w_tile, w_row, w_word} = (TW + 8)'(t); w_data = tiles[t]; tick(); w_we = 0;

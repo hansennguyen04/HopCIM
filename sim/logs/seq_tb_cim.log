@@ -53,8 +53,9 @@ synthetic parameters 2 (zero point -128), logits and class: 0 errors
 engine contract: 0 violations
 RESULT: 0 errors; full inference 85352..85352 cycles (go -> interrupt) = 5.69..5.69 ms at 15 MHz
 PASS
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:472: Verilog $finish
-nor_flash 0: 2641096 senses, 15616 program pulses, 15616 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:470: Verilog $finish
+nor_flash 0: 10564384 page reads, 15616 program operations, 15616 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 203008 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 49ms; walltime 16.691 s; speed 2.961 ms/s
-- Verilator: cpu 16.683 s on 1 threads; alloced 129 MB
+- Verilator: $finish at 44ms; walltime 18.675 s; speed 2.421 ms/s
+- Verilator: cpu 18.343 s on 1 threads; alloced 129 MB

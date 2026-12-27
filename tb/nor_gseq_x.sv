@@ -1,8 +1,9 @@
 // Copyright 2026 HopCIM contributors. Licensed under the Apache License, Version 2.0.
 // Bench of a layer sequencer gseq_x beside the CIM engine, with no system around it (docs/SEQ_SPEC.md).
-// NOR-flash branch: a copy of tb/indep/tb_gseq_x.sv, which stays untouched. Only the weight loading changes (docs/nor/NOR_RESULTS.md,
-// deviation 11): each word waits for w_rdy (a program takes about 46 cycles), and a tile is erased before its stored rows are
-// written back, because a program can only clear bits. Every run, count and check is the original's.
+// NOR-flash branch: a copy of tb/indep/tb_gseq_x.sv, which stays untouched. Only the weight loading changes: each word waits for
+// w_rdy (a program is a read-modify-write of its page, 13 cycles at the defaults). Version 1 also erased a tile before restoring its
+// rows (docs/nor/NOR_RESULTS.md, deviation 11); version 2's writes overwrite, so that is gone (docs/nor/NOR2_GATES.md).
+// Every run, count and check is the original's.
 //   +W=<dir>   a test world: size, tiles, params, act, desc, cases, mask, exp (.hex), written by model/gseq_sweep.py
 //   +CYC=<f>   writes one line per run: case, layers run, cycles from start_i high to busy_o low (no file without it)
 // A case is a program of n records and an ACT image. It is run with 1, 2 .. n layers, each time from the same image; after a run of k layers
@@ -30,8 +31,7 @@ module tb_gseq_x;
   logic [4:0]        xbits;
   logic [5:0]        w_row = 0;
   logic [1:0]        w_word = 0;
-  logic              w_rdy, er = 0;
-  logic [TW-1:0]     er_tile = 0;
+  logic              w_rdy;
   logic signed [47:0] res [16];
 
   gseq_x #(.TW(TW), .XB(XB)) dut (.clk_i(clk), .rst_ni(rst_n), .start_i(start), .nops_i(nops), .busy_o(busy), .done_o(done),
@@ -40,7 +40,7 @@ module tb_gseq_x;
       .xw_we_o(xw_we), .xw_bank_o(xw_bank), .xw_row_o(xw_row), .xw_mask_o(xw_mask), .xw_data_o(xw_data), .go_o(go), .tile_o(tile),
       .accum_o(accum), .xbank_o(xbank), .xbits_o(xbits), .eng_ready_i(eng_ready), .eng_done_i(eng_done), .res_i(res));
   cim_engine #(.TILES(TILES), .XB(XB)) eng (.clk_i(clk), .rst_ni(rst_n), .w_we_i(w_we), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word),
-      .w_data_i(wdata), .w_rdy_o(w_rdy), .nor_er_i(er), .nor_er_all_i(1'b0), .nor_er_tile_i(er_tile), .nor_clr_i(1'b0),
+      .w_data_i(wdata), .w_rdy_o(w_rdy), .nor_er_i(1'b0), .nor_er_all_i(1'b0), .nor_er_tile_i('0), .nor_clr_i(1'b0),
       .nor_verr_o(), .nor_cnt_o(), .x_we_i(1'b0), .x_idx_i('0), .x_data_i('0), .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask),
       .xw_data_i(xw_data), .start_i(go), .tile_i(tile), .xbits_i(xbits), .accum_i(accum), .xbank_i(xbank), .ready_o(eng_ready), .done_o(eng_done),
       .busy_o(), .res_o(res));
@@ -81,16 +81,9 @@ module tb_gseq_x;
     w_we = 1; w_tile = TW'(t); w_row = 6'(w / 4); w_word = 2'(w % 4); wdata = v; tick();
     w_we = 0;
   endtask
-  task automatic erase_tile(input int t);                                     // NOR: one tile back to all ones
-    while (!w_rdy) tick();
-    er = 1; er_tile = TW'(t); tick();
-    er = 0;
-  endtask
   task automatic weights(input int first, input int n, input bit clear);     // rows the program's layers leave unwritten: zero, or as stored
-    for (int m = first; m < first + n; m++) begin                             // NOR: zero = program 0s; as stored = erase, then the whole tile
-      if (!clear) erase_tile(int'(mask[m] >> 8));
-      for (int w = clear ? 4 * int'(mask[m][7:0]) : 0; w < 256; w++) put(int'(mask[m] >> 8), w, clear ? 32'd0 : tiles[int'(mask[m] >> 8) * 256 + w]);
-    end
+    for (int m = first; m < first + n; m++) for (int w = 4 * int'(mask[m][7:0]); w < 256; w++)
+      put(int'(mask[m] >> 8), w, clear ? 32'd0 : tiles[int'(mask[m] >> 8) * 256 + w]);
     while (!w_rdy) tick();                                                    // NOR: the last program has ended before a run starts
   endtask
 

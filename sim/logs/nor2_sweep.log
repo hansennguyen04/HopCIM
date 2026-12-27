@@ -1,0 +1,58 @@
+== sweep W1-W3, version 2, runs started 2026-12-27T04:59:31Z, 0578790 + worktree
+f01dc9869e7459ec85b604fc5b41f59509b4d0ba652f03dbdfbc0fc6d7a6e96d  rtl/cim_gseq.sv
+1a683651473fbfa1aaf54460e2cd24960483afdedc3b07182a3a875c94da1c16  rtl/nor_flash.sv
+cbbf2fd32766010fb4cc995be6491e26087b0a2505f24dcae6fb704b0368396d  rtl/cim_engine.sv
+6562f6c612c03d61d42ba3c1e9fe6d19b3697f5c95a65fbf190bc3f7c4f60b86  tb/nor_gseq_x.sv
+34604815711053aad38063c6f494209cd2ff949daee91b5f4c85fa253ef4822a  tb/indep/contract_monitor.sv
+f9060a413769024976ced54c9dc7c617c8c5d6a3abd8d2de2b183701fe7572c1  tb/indep/COVER_SHEET.md
+789c5a7373bd078e6343caa42cc097281b2f0ac10dd6554146b926cb8d636814  tb/indep/gseq_x_ref.sv
+4f506ad3193bae36c6694c2e9de64f1923d013a3017554de77ac84d45c6ead85  tb/indep/tb_gseq_x.sv
+== check 2026-12-27T06:23:42Z
+tb/indep:
+34604815711053aad38063c6f494209cd2ff949daee91b5f4c85fa253ef4822a  tb/indep/contract_monitor.sv
+f9060a413769024976ced54c9dc7c617c8c5d6a3abd8d2de2b183701fe7572c1  tb/indep/COVER_SHEET.md
+789c5a7373bd078e6343caa42cc097281b2f0ac10dd6554146b926cb8d636814  tb/indep/gseq_x_ref.sv
+4f506ad3193bae36c6694c2e9de64f1923d013a3017554de77ac84d45c6ead85  tb/indep/tb_gseq_x.sv
+tb/indep/contract_monitor.sv: unchanged since 50aff35
+tb/indep/COVER_SHEET.md: unchanged since 50aff35
+tb/indep/gseq_x_ref.sv: unchanged since 50aff35
+tb/indep/tb_gseq_x.sv: unchanged since 50aff35
+bench results:
+build: 
+dense0_1: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense0_2: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense1_1: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense1_2: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense2_1: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense2_2: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense3_1: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+dense3_2: 1508 programs, 472048 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+general_1: 3828 programs, 12712480 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+general_2: 3828 programs, 12712480 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+programs_1: 400 programs, 656432 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+programs_2: 400 programs, 656432 bytes compared: 0 wrong in 0 programs; 0 hung, 0 runs without exactly one done, 0 starts while the engine was not ready, 0 rewrite hazards
+p1: real	47m25.655s
+  dense0_1: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense0_2: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense1_1: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense1_2: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense2_1: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense2_2: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense3_1: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  dense3_2: nor_flash 0: 10784864 page reads, 131072 program operations, 131072 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 1703936 cycles; fault page reads 0, changed by the fault 0 
+  general_1: nor_flash 0: 220893536 page reads, 1557504 program operations, 1557504 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 20247552 cycles; fault page reads 0, changed by the fault 0 
+  general_2: nor_flash 0: 220893536 page reads, 1557504 program operations, 1557504 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 20247552 cycles; fault page reads 0, changed by the fault 0 
+p2: real	67m29.345s
+  programs_1: nor_flash 0: 85696320 page reads, 53460696 program operations, 53460696 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 694989048 cycles; fault page reads 0, changed by the fault 0 
+p3: real	50m19.980s
+  programs_2: nor_flash 0: 85696320 page reads, 53460696 program operations, 53460696 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0 nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 694989048 cycles; fault page reads 0, changed by the fault 0 
+gseq_sweep.py check:
+dense2_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense2_2.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense3_1.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+dense3_2.cyc: 1508 runs, 0 missing, 0 differ from the prediction []
+general_1.cyc: 3828 runs, 0 missing, 0 differ from the prediction []
+general_2.cyc: 3828 runs, 0 missing, 0 differ from the prediction []
+programs_1.cyc: 3365 runs, 0 missing, 0 differ from the prediction []
+programs_2.cyc: 3365 runs, 0 missing, 0 differ from the prediction []
+cycle files: 12 compared with the original's (/home/hansen0411/APlus_Project/planenest/hw/jobs_net5/sweep/out), 0 differ

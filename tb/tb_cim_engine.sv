@@ -3,8 +3,9 @@
 // and the exact timing contract (done at t0 + D + 5, next start accepted at t0 + D). The last phase
 // alternates passes between the two input banks and rewrites the idle bank through the wide port
 // (random chunks and masks) while each pass runs, as the layer sequencer does.
-// NOR-flash branch: each weight write waits for w_rdy (a program takes about 45 cycles); parameter SC = the engine's
-// SENSE_CYC: done at t0 + D + SC + 4, next start at t0 + D + SC - 1 (SC = 1, the default: the checks above unchanged).
+// NOR-flash branch, version 2: each weight write waits for w_rdy (a program takes 2L + P + 2 cycles); parameter SC = the
+// flash read latency L, set through NOR_READ_NS = 244 SC at the 244.141-ns clock: done at t0 + D + SC + 4, next start
+// at t0 + D + SC - 1 (SC = 1, the default: the checks above unchanged); 32 page reads per pass.
 `timescale 1ns / 1ps
 
 module tb_cim_engine #(parameter int SC = 1);
@@ -29,15 +30,15 @@ module tb_cim_engine #(parameter int SC = 1);
   logic                  start = 1'b0, accum = 1'b0;
   logic [TW-1:0]         tile = '0;
   logic [4:0]            xbits = 5'd8;
-  logic                  ready, done, w_rdy, nor_verr;
-  logic [31:0]           nor_cnt [5];
+  logic                  ready, done, w_rdy, nor_verr, nor_ce, nor_ue;
+  logic [31:0]           nor_cnt [7];
   logic signed [ACCW-1:0] res [16];
 
-  cim_engine #(.TILES(TILES), .XB(XB), .ACCW(ACCW), .SENSE_CYC(SC)) dut (
+  cim_engine #(.TILES(TILES), .XB(XB), .ACCW(ACCW), .NOR_CLK_PS(244141), .NOR_READ_NS(244 * SC)) dut (
       .clk_i(clk), .rst_ni(rst_n),
       .w_we_i(w_we), .w_tile_i(w_tile), .w_row_i(w_row), .w_word_i(w_word), .w_data_i(w_data),
       .w_rdy_o(w_rdy), .nor_er_i(1'b0), .nor_er_all_i(1'b0), .nor_er_tile_i('0), .nor_clr_i(1'b0),
-      .nor_verr_o(nor_verr), .nor_cnt_o(nor_cnt),
+      .nor_verr_o(nor_verr), .nor_ce_o(nor_ce), .nor_ue_o(nor_ue), .nor_cnt_o(nor_cnt),
       .x_we_i(x_we), .x_idx_i(x_idx), .x_data_i(x_data),
       .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask), .xw_data_i(xw_data),
       .start_i(start), .tile_i(tile), .xbits_i(xbits), .accum_i(accum), .xbank_i(xbank),
@@ -254,9 +255,9 @@ module tb_cim_engine #(parameter int SC = 1);
     wait_idle();
     $display("RESULT: %0d passes checked, %0d value mismatches, %0d done-timing errors; %0d back-to-back starts checked, %0d issue-interval errors",
              checked, errors, timing_errors, ready_checked, ready_errors);
-    $display("NOR: %0d senses (8 per pass: %0d), %0d program pulses, %0d verify senses, %0d failures, verify error %0d",
-             nor_cnt[0], 8 * checked, nor_cnt[1], nor_cnt[2], nor_cnt[4], nor_verr);
-    if (nor_verr || (nor_cnt[4] != 0)) errors++;
+    $display("NOR: %0d page reads (32 per pass: %0d), %0d program operations, %0d verify reads, %0d failures, %0d corrected, %0d uncorrectable, verify error %0d",
+             nor_cnt[0], 32 * checked, nor_cnt[1], nor_cnt[2], nor_cnt[4], nor_cnt[5], nor_cnt[6], nor_verr);
+    if (nor_verr || nor_ce || nor_ue || (nor_cnt[4] != 0) || (nor_cnt[0] != 32 * checked)) errors++;
     if (errors == 0 && timing_errors == 0 && ready_errors == 0 && ready_checked > 0) $display("PASS"); else $display("FAIL");
     $finish;
   end

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Gate N3 (docs/nor/NOR_GATES.md): differential test of the NOR-flash branch against the original HopCIM.
+# Gate N3 (docs/nor/NOR_GATES.md), run for version 2 as gate V4 (docs/nor/NOR2_GATES.md: N3 exactly as written, no exception):
+# differential test of the NOR-flash branch against the original HopCIM. (Version 1's log, sim/logs/nor_diff.log: commit 53cd055.)
 # The baseline is `git archive 50aff35`, unpacked outside both worktrees ($NOR_WORK, default ~/APlus_Project/nor_work);
-# neither worktree is written except this branch's sim/logs/nor_diff.log. Both builds get the same trace binder
+# neither worktree is written except this branch's sim/logs/nor2_diff.log. Both builds get the same trace binder
 # (tb/nor_trace.sv: every engine pass with its 16 results, every depthwise-unit result, every run's class and logits,
 # cycles from the first engine pass) and run the same bench with the same vectors; the traces must be identical.
 #   sim/run_nor_diff.sh [bench ...]     benches: seq_d4 stream_d4 mic_d4 net2 (default: all four)
@@ -14,11 +15,11 @@ mkdir -p "$W"
 if [ ! -f "$BASE/rtl/cim_engine.sv" ]; then
   mkdir -p "$BASE" && git -C "$ROOT" archive 50aff35 | tar -x -C "$BASE"
 fi
-LOG="$ROOT/sim/logs/nor_diff.log"
+LOG="$ROOT/sim/logs/nor2_diff.log"
 BENCHES=("$@"); [ ${#BENCHES[@]} = 0 ] && BENCHES=(seq_d4 stream_d4 mic_d4 net2)
 P4=(-GS=1 -GB1=0 -GDWU=4 -GAP=0 -GAPC=0)
 build_run() {  # <tree root> <tag> <bench>
-  local T="$1" tag="$2" b="$3" top tbf G=() RUN=() RTL=() d="$W/$2_$3"
+  local T="$1" tag="$2" b="$3" top tbf G=() RUN=() RTL=() d="$W/v2diff_$2_$3"
   for m in nor_flash cim_engine cim_fe mfcc_ded cim_log2fix16 cim_seq pdm_dec cim_audio cim_gseq cim_endpoint; do
     [ -f "$T/rtl/$m.sv" ] && RTL+=("$T/rtl/$m.sv")
   done
@@ -36,13 +37,13 @@ build_run() {  # <tree root> <tag> <bench>
   grep -q "^PASS" "$d/run.log" || { echo "BENCH FAILED: $tag $b"; tail -5 "$d/run.log"; return 1; }
 }
 FAILED=0
-{ echo "N3 differential, $(date -u +%FT%TZ): baseline $BASE (git archive 50aff35) vs branch $(git -C "$ROOT" rev-parse --short HEAD)+worktree"; } | tee "$LOG"
+{ echo "V4 (N3 as written) differential, $(date -u +%FT%TZ): baseline $BASE (git archive 50aff35) vs branch $(git -C "$ROOT" rev-parse --short HEAD)+worktree"; } | tee "$LOG"
 for b in "${BENCHES[@]}"; do
   build_run "$BASE" base "$b" & build_run "$ROOT" nor "$b" & wait
-  A="$W/base_$b/trace.txt"; B="$W/nor_$b/trace.txt"
+  A="$W/v2diff_base_$b/trace.txt"; B="$W/v2diff_nor_$b/trace.txt"
   if [ ! -s "$A" ] || [ ! -s "$B" ]; then echo "$b: FAIL (no trace)" | tee -a "$LOG"; FAILED=1; continue; fi
   na=$(wc -l < "$A"); np=$(grep -c "^P" "$A"); nr=$(grep -c "^R" "$A"); nd=$(grep -c "^D" "$A"); nl=$(grep -c "^L" "$A")
-  ra=$(grep -m1 "^RESULT" "$W/base_$b/run.log"); rb=$(grep -m1 "^RESULT" "$W/nor_$b/run.log")
+  ra=$(grep -m1 "^RESULT" "$W/v2diff_base_$b/run.log"); rb=$(grep -m1 "^RESULT" "$W/v2diff_nor_$b/run.log")
   if cmp -s "$A" "$B"; then
     echo "$b: IDENTICAL, $na lines ($np passes, $nr results, $nd depthwise results, $nl runs); sha256 $(sha256sum < "$A" | cut -c1-16)" | tee -a "$LOG"
   else
@@ -51,4 +52,4 @@ for b in "${BENCHES[@]}"; do
   fi
   echo "   baseline: $ra" | tee -a "$LOG"; echo "   branch:   $rb" | tee -a "$LOG"
 done
-[ "$FAILED" = 0 ] && echo "N3: PASS" | tee -a "$LOG" || { echo "N3: FAIL" | tee -a "$LOG"; exit 1; }
+[ "$FAILED" = 0 ] && echo "V4: PASS" | tee -a "$LOG" || { echo "V4: FAIL" | tee -a "$LOG"; exit 1; }

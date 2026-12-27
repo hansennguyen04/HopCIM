@@ -8,11 +8,13 @@ total: 46002 cycles, predicted 46002, difference 0
 N2 20 inputs x 5 layers: 0 errors, 0 lost results, 0 margin violations
 PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_dense.sv:147: Verilog $finish
-nor_flash 1: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 0, on 0
-nor_flash 0: 2104640 senses, 21504 program pulses, 21504 verify senses, 0 erases, 0 failed programs; power off 0, on 0
+nor_flash 1: 0 page reads, 0 program operations, 0 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 1: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 0 cycles; fault page reads 0, changed by the fault 0
+nor_flash 0: 8418560 page reads, 21504 program operations, 21504 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 279552 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 52ms; walltime 14.443 s; speed 3.621 ms/s
-- Verilator: cpu 14.443 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 45ms; walltime 28.266 s; speed 1.622 ms/s
+- Verilator: cpu 27.993 s on 1 threads; alloced 130 MB
      20 G3 shard: cycles 46002..46002, 0 lost results, 0 margin violations
 G3 real: 4890 inputs, logits SHA-256 618c088058166cf6… = TensorFlow Lite Micro 618c088058166cf6…
 G3 stress: 2000 inputs, logits SHA-256 c92377d40a94a574… = TensorFlow Lite Micro c92377d40a94a574…

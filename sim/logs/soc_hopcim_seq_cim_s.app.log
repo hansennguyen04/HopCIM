@@ -25,7 +25,7 @@ Re-run cmake no build system arguments
 -- [35mUsing GCC specific linker flags[m
 [32mRISCV_XHEEP env variable: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14
 [35mLib Folder RISCV-GCC: /home/hansen0411/riscv64-unknown-elf-gcc-10.1.0-2020.08.2-x86_64-linux-ubuntu14/riscv64-unknown-elf/lib[m
--- Configuring done (0.9s)
+-- Configuring done (0.8s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/hansen0411/APlus_Project/nor_work/xheep_nor/sw/build
 Build

@@ -39,9 +39,15 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
       .x_we_i(1'b0), .x_idx_i('0),
       .x_data_i('0), .xw_we_i(xw_we), .xw_bank_i(xw_bank), .xw_row_i(xw_row), .xw_mask_i(xw_mask), .xw_data_i(xw_data), .start_i(go), .tile_i(tile), .xbits_i(xbits), .accum_i(1'b0),
       .xbank_i(xbank), .ready_o(rdy), .done_o(edone), .busy_o(), .res_o(res));
+  // NOR version 2: the store holds (72,64) SECDED code words; the probe reads the decoded word, which is what the unit receives
+  // (docs/nor/NOR2_GATES.md, V7)
+  logic [63:0] st_dec;
+  /* verilator lint_off PINCONNECTEMPTY */
+  nor_secded_dec #(.K(64)) i_st_dec (.cw_i(dut.g_dwu.i_dws.g_arr[0].i_arr.mem[dut.g_dwu.dl_word]), .d_o(st_dec), .ce_o(), .ue_o());
+  /* verilator lint_on PINCONNECTEMPTY */
 `define SEQ_SIGNALS(X) .lg_done(X.lg_done), .chg(X.lmx_chg), .issue(X.issue), .du(X.du), .i_b(X.i_b), .g1_b(X.g1_b), .g_req(X.g_req), .g1_k(X.g1_k), .g1_g(X.g1_g), .g_g(X.g_g), \
     .g_p(X.g_p), .dwu_done(X.dwu_done), .t_g(X.t_pop.cg0), .t_p(X.t_pop.p), .c_v(X.g_dwu.c_v), .dl_v(X.g_dwu.dl_v), .wv_q(X.g_dwu.wv_q), .gb_q(X.g_dwu.gb_q), .wk_q(X.g_dwu.wk_q), .dl_word(X.g_dwu.dl_word), \
-    .st_q({X.g_dwu.i_dws.g_sub[1].mem[X.g_dwu.dl_word][23:0], X.g_dwu.i_dws.g_sub[0].mem[X.g_dwu.dl_word]}), .wsel(X.g_dwu.wsel), .cx(X.g_dwu.cx), .dwu_res(X.dwu_res), .eng_done(X.eng_done_i), .q0_v(X.q0_v), .r0_v(X.r0_v)
+    .st_q(st_dec[55:0]), .wsel(X.g_dwu.wsel), .cx(X.g_dwu.cx), .dwu_res(X.dwu_res), .eng_done(X.eng_done_i), .q0_v(X.q0_v), .r0_v(X.r0_v)
   seq_check chk (.clk, .rst_n, .start, .wp, .wp_only, .wp_frame, .stop, .busy, .done, .err, .all_rows, .xw_we, .xw_bank, .xw_row, .go, .xbank, `SEQ_SIGNALS(dut));
 
 `ifdef INV
@@ -187,6 +193,11 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
     n_swait: assert (eng.swait == '0);
     n_dws:   assert (dut.g_dwu.i_dws.st == 3'd0);              // the DW store's flash is idle too (its writes are tied low)
     n_nor:   assert (eng.i_nor.st == 3'd0);
+    // NOR version 2: the PIM arrays' write and pending-read registers stay idle (no program in the proof; L = 1).
+    // Asserted and proved like every helper statement (docs/nor/NOR2_GATES.md, V7).
+    n_arr:   assert (!eng.i_nor.g_arr[0].i_arr.wbusy && !eng.i_nor.g_arr[1].i_arr.wbusy && !eng.i_nor.g_arr[2].i_arr.wbusy && !eng.i_nor.g_arr[3].i_arr.wbusy &&
+                     !eng.i_nor.g_arr[0].i_arr.pend && !eng.i_nor.g_arr[1].i_arr.pend && !eng.i_nor.g_arr[2].i_arr.pend && !eng.i_nor.g_arr[3].i_arr.pend);
+    n_arrd:  assert (!dut.g_dwu.i_dws.g_arr[0].i_arr.wbusy && !dut.g_dwu.i_dws.g_arr[0].i_arr.pend);
     n_v:    assert ((eng.v1 == any(ev, 2, 9)) && (eng.v2 == any(ev, 3, 10)) && (eng.v3 == any(ev, 4, 11)) && (eng.v4 == any(ev, 5, 12)));
     for (int a = 1; a < 9; a++) /* n_grp */ if (ev[a]) assert ((int'(eng.grp) == a - 1) && (int'(eng.dm8_q) == D - 8));
     n_last: assert (((eng.v1 && eng.m1.last) == ev[9]) && ((eng.v2 && eng.m2.last) == ev[10]) && ((eng.v3 && eng.m3.last) == ev[11]) && ((eng.v4 && eng.m4.last) == ev[12]));
@@ -224,13 +235,13 @@ module seq_formal import contract_seq_pkg::*, seq_formal_pkg::*; #(parameter int
 `endif
 `ifdef SIM
   // NOR branch: the simulation's counterpart of the proofs' arbitrary resident contents (NOR_FORMAL). The flashes' writes are tied
-  // low here, so they would hold erased words (all -1); instead each array is filled once with random words, just after its erased
+  // low here, so they would hold their start state (version 1: all -1; version 2: 0); instead each array is filled once with random words, just after its
   // start, as the original's random weight and store writes did (docs/nor/NOR_RESULTS.md, deviation 15).
-  for (genvar s = 0; s < 32; s++) begin : g_fill_w
-    initial begin #1; for (int w = 0; w < (1 << TW) * 8; w++) eng.i_nor.g_sub[s].mem[w] = $urandom; end
+  // NOR version 2: 4 arrays of 266-bit pages and one of 72-bit words, filled with arbitrary code words (docs/nor/NOR2_GATES.md, V7)
+  for (genvar s = 0; s < 4; s++) begin : g_fill_w
+    initial begin #1; for (int w = 0; w < (1 << TW) * 8; w++)
+      eng.i_nor.g_arr[s].i_arr.mem[w] = 266'({$urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom}); end
   end
-  for (genvar s = 0; s < 2; s++) begin : g_fill_s
-    initial begin #1; for (int w = 0; w < 512; w++) dut.g_dwu.i_dws.g_sub[s].mem[w] = $urandom; end
-  end
+  initial begin #1; for (int w = 0; w < 512; w++) dut.g_dwu.i_dws.g_arr[0].i_arr.mem[w] = 72'({$urandom, $urandom, $urandom}); end
 `endif
 endmodule

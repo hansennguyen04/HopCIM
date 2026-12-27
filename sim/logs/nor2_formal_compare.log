@@ -1,0 +1,155 @@
+N6/V7: verdict lines, original (sim/logs/formal_<x>.log) against the branch (sim/logs/nor2_formal_<x>.log), 2026-12-27T08:37:55Z
+proof: lines that differ (< original, > branch):
+<      1026   $assert
+>      1029   $assert
+< z3 base: 2052 of 2052 checks, 2052 proved, 0 not
+< z3 step: 1026 of 1026 checks, 1026 proved, 0 not
+< 1026 assertions in the model; PASS
+<      1026   $assert
+> z3 base: 2058 of 2058 checks, 2058 proved, 0 not
+> z3 step: 1029 of 1029 checks, 1029 proved, 0 not
+> 1029 assertions in the model; PASS
+>      1029   $assert
+< z3 base: 2052 of 2052 checks, 2052 proved, 0 not
+< z3 step: 1026 of 1026 checks, 1026 proved, 0 not
+< 1026 assertions in the model; PASS
+> z3 base: 2058 of 2058 checks, 2058 proved, 0 not
+> z3 step: 1029 of 1029 checks, 1029 proved, 0 not
+> 1029 assertions in the model; PASS
+count: lines that differ (< original, > branch):
+< == C3: the same beside cim_gseq.sv and cim_engine.sv, 128 tiles, bitwuzla
+<      1499   $assert
+> == C3: the same beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), 128 tiles, bitwuzla
+>      1502   $assert
+< bitwuzla base: 2998 checks, 2998 proved, 0 not
+> bitwuzla base: 3004 checks, 3004 proved, 0 not
+< bitwuzla step, from the 1026 assertions of gseq_formal.sv: 1028 checks, 1028 proved, 0 not
+< 1499 assertions in the model, 1499 steps checked; PASS
+< == C3: the same beside cim_gseq.sv and cim_engine.sv, 512 tiles, bitwuzla
+<      1499   $assert
+> bitwuzla step, from the 1029 assertions of gseq_formal.sv: 1031 checks, 1031 proved, 0 not
+> 1502 assertions in the model, 1502 steps checked; PASS
+> == C3: the same beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), 512 tiles, bitwuzla
+>      1502   $assert
+< bitwuzla base: 2998 checks, 2998 proved, 0 not
+> bitwuzla base: 3004 checks, 3004 proved, 0 not
+< bitwuzla step, from the 1026 assertions of gseq_formal.sv: 1028 checks, 1028 proved, 0 not
+< 1499 assertions in the model, 1499 steps checked; PASS
+> bitwuzla step, from the 1029 assertions of gseq_formal.sv: 1031 checks, 1031 proved, 0 not
+> 1502 assertions in the model, 1502 steps checked; PASS
+net2: lines that differ (< original, > branch):
+< == R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv, every mode, 128 tiles, bitwuzla
+<      1554   $assert
+> == R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), every mode, 128 tiles, bitwuzla
+>      1557   $assert
+< bitwuzla base: 2160 checks, 2160 proved, 0 not
+> bitwuzla base: 2166 checks, 2166 proved, 0 not
+< bitwuzla step, from the 1078 assertions beside count_all.sv: 1080 checks, 1080 proved, 0 not
+< 1554 assertions in the model, 1554 steps checked; PASS
+< == R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv, every mode, 512 tiles, bitwuzla
+<      1554   $assert
+> bitwuzla step, from the 1081 assertions beside count_all.sv: 1083 checks, 1083 proved, 0 not
+> 1557 assertions in the model, 1557 steps checked; PASS
+> == R1 and R2: both theorems beside cim_gseq.sv and cim_engine.sv (with nor_flash.sv), every mode, 512 tiles, bitwuzla
+>      1557   $assert
+< bitwuzla base: 2160 checks, 2160 proved, 0 not
+> bitwuzla base: 2166 checks, 2166 proved, 0 not
+< bitwuzla step, from the 1078 assertions beside count_all.sv: 1080 checks, 1080 proved, 0 not
+< 1554 assertions in the model, 1554 steps checked; PASS
+> bitwuzla step, from the 1081 assertions beside count_all.sv: 1083 checks, 1083 proved, 0 not
+> 1557 assertions in the model, 1557 steps checked; PASS
+<      1554   $assert
+>      1557   $assert
+< z3 base: 2160 checks, 2160 proved, 0 not
+> z3 base: 2166 checks, 2166 proved, 0 not
+< z3 step, from the 1078 assertions beside count_all.sv: 1080 checks, 1080 proved, 0 not
+< 1554 assertions in the model, 1554 steps checked; PASS
+> z3 step, from the 1081 assertions beside count_all.sv: 1083 checks, 1083 proved, 0 not
+> 1557 assertions in the model, 1557 steps checked; PASS
+seq: lines that differ (< original, > branch):
+< == Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv, 128 tiles, bitwuzla
+<       311   $assert
+< bitwuzla base: 622 checks, 622 proved, 0 not
+< bitwuzla step: 311 checks, 311 proved, 0 not
+< 311 assertions in the model, 311 steps checked; PASS
+< == Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv, 512 tiles, bitwuzla
+<       311   $assert
+< bitwuzla base: 622 checks, 622 proved, 0 not
+< bitwuzla step: 311 checks, 311 proved, 0 not
+< 311 assertions in the model, 311 steps checked; PASS
+> == Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv (with nor_flash.sv), 128 tiles, bitwuzla
+>       316   $assert
+> bitwuzla base: 632 checks, 632 proved, 0 not
+> bitwuzla step: 316 checks, 316 proved, 0 not
+> 316 assertions in the model, 316 steps checked; PASS
+> == Q1 and Q2: both theorems beside cim_seq.sv and cim_engine.sv (with nor_flash.sv), 512 tiles, bitwuzla
+>       316   $assert
+> bitwuzla base: 632 checks, 632 proved, 0 not
+> bitwuzla step: 316 checks, 316 proved, 0 not
+> 316 assertions in the model, 316 steps checked; PASS
+<       311   $assert
+< yices base: 622 checks, 622 proved, 0 not
+< yices step: 311 checks, 311 proved, 0 not
+< 311 assertions in the model, 311 steps checked; PASS
+< z3 base: 622 checks, 622 proved, 0 not
+< z3 step: 311 checks, 311 proved, 0 not
+< 311 assertions in the model, 311 steps checked; PASS
+>       316   $assert
+> yices base: 632 checks, 632 proved, 0 not
+> yices step: 316 checks, 316 proved, 0 not
+> 316 assertions in the model, 316 steps checked; PASS
+> z3 base: 632 checks, 632 proved, 0 not
+> z3 step: 316 checks, 316 proved, 0 not
+> 316 assertions in the model, 316 steps checked; PASS
+<       795   $assert
+< bitwuzla base: 1590 checks, 1590 proved, 0 not
+< bitwuzla step: 795 checks, 795 proved, 0 not
+< 795 assertions in the model, 795 steps checked; PASS
+>       805   $assert
+> bitwuzla base: 1610 checks, 1610 proved, 0 not
+> bitwuzla step: 805 checks, 805 proved, 0 not
+> 805 assertions in the model, 805 steps checked; PASS
+<       795   $assert
+< bitwuzla base: 1590 checks, 1590 proved, 0 not
+< bitwuzla step: 795 checks, 795 proved, 0 not
+< 795 assertions in the model, 795 steps checked; PASS
+< yices base: 1590 checks, 1590 proved, 0 not
+< yices step: 795 checks, 795 proved, 0 not
+< 795 assertions in the model, 795 steps checked; PASS
+< z3 base: 1590 checks, 1590 proved, 0 not
+< z3 step: 795 checks, 795 proved, 0 not
+< 795 assertions in the model, 795 steps checked; PASS
+>       805   $assert
+> bitwuzla base: 1610 checks, 1610 proved, 0 not
+> bitwuzla step: 805 checks, 805 proved, 0 not
+> 805 assertions in the model, 805 steps checked; PASS
+> yices base: 1610 checks, 1610 proved, 0 not
+> yices step: 805 checks, 805 proved, 0 not
+> 805 assertions in the model, 805 steps checked; PASS
+> z3 base: 1610 checks, 1610 proved, 0 not
+> z3 step: 805 checks, 805 proved, 0 not
+> 805 assertions in the model, 805 steps checked; PASS
+< change 1, formula with 23 for 22: CAUGHT in simulation by t_total in cycle 67697; proof: FAILS as it must, open: chk.t_total, t_net
+< change 2, formula with the engine's constant for the digital unit: CAUGHT in simulation by t_total in cycle 67697; proof: FAILS as it must, open: chk.t_total, t_net
+< change 3, formula with 16 results for the final layer: CAUGHT in simulation by t_total in cycle 212628; proof: FAILS as it must, open: chk.t_total
+< change 4, formula with 95 cycles per feature row: CAUGHT in simulation by t_total in cycle 72391; proof: FAILS as it must, open: t_last
+< change 5, RTL: one idle cycle after every input vector: CAUGHT in simulation by a1_write in cycle 14; proof: FAILS as it must, open: g_req
+< change 6, RTL: an input bank is released 4 cycles too early: CAUGHT in simulation by a1_write in cycle 46; proof: FAILS as it must, open: b_cnt
+< change 7, RTL: the unit's next weights are loaded one vector too early: CAUGHT in simulation by s3_weight in cycle 5651; proof: FAILS as it must, open: g_w1
+< change 8, RTL: the unit hands over the sums of the other bank: CAUGHT in simulation by s4_value in cycle 4544; proof: FAILS as it must, open: s4_value
+< change 9, RTL: the loudness step ends early when the window is silent: CAUGHT in simulation by a1_write in cycle 140221; proof: FAILS as it must, open: w_n1, w_ws
+> change 1, formula with 23 for 22: CAUGHT in simulation by t_total in cycle 9209; proof: FAILS as it must, open: chk.t_total, t_net
+> change 2, formula with the engine's constant for the digital unit: CAUGHT in simulation by t_total in cycle 77018; proof: FAILS as it must, open: chk.t_total, t_net
+> change 3, formula with 16 results for the final layer: CAUGHT in simulation by t_total in cycle 77018; proof: FAILS as it must, open: chk.t_total
+> change 4, formula with 95 cycles per feature row: CAUGHT in simulation by t_total in cycle 9209; proof: FAILS as it must, open: t_last
+> change 5, RTL: one idle cycle after every input vector: CAUGHT in simulation by a1_write in cycle 4690; proof: FAILS as it must, open: g_req
+> change 6, RTL: an input bank is released 4 cycles too early: CAUGHT in simulation by a1_write in cycle 4722; proof: FAILS as it must, open: b_cnt
+> change 7, RTL: the unit's next weights are loaded one vector too early: CAUGHT in simulation by s3_weight in cycle 14880; proof: FAILS as it must, open: g_w1
+> change 8, RTL: the unit hands over the sums of the other bank: CAUGHT in simulation by s4_value in cycle 14898; proof: FAILS as it must, open: s4_value
+> change 9, RTL: the loudness step ends early when the window is silent: CAUGHT in simulation by a1_write in cycle 409794; proof: FAILS as it must, open: w_n1, w_ws
+< change 10, extra, RTL: the unit multiplies with the weights of the neighbouring tap: CAUGHT in simulation by s3_value in cycle 4534; proof: FAILS as it must, open: chk.s3_value
+< change 11, extra, RTL: the last result of a pass with an odd number of results is dropped: CAUGHT in simulation by s1_taken in cycle 4553; proof: FAILS as it must, open: q_owed, q_pipe
+< Theorem 3 in simulation, unchanged design: 40 rounds, 24 common runs to their end: no assertion failed; with one copy silent: no alarm
+> change 10, extra, RTL: the unit multiplies with the weights of the neighbouring tap: CAUGHT in simulation by s3_value in cycle 13763; proof: FAILS as it must, open: chk.s3_value
+> change 11, extra, RTL: the last result of a pass with an odd number of results is dropped: CAUGHT in simulation by s1_taken in cycle 13782; proof: FAILS as it must, open: q_owed, q_pipe
+> Theorem 3 in simulation, unchanged design: 40 rounds, 32 common runs to their end: no assertion failed; with one copy silent: no alarm

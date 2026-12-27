@@ -80,6 +80,11 @@ module seq_side import seq_formal_pkg::*; #(parameter int TW = 7) (
     n_swait: assert (eng.swait == '0);
     n_dws:   assert (dut.g_dwu.i_dws.st == 3'd0);              // the DW store's flash is idle too (its writes are tied low)
     n_nor:   assert (eng.i_nor.st == 3'd0);
+    // NOR version 2: the PIM arrays' write and pending-read registers stay idle (no program in the proof; L = 1).
+    // Asserted and proved like every helper statement (docs/nor/NOR2_GATES.md, V7).
+    n_arr:   assert (!eng.i_nor.g_arr[0].i_arr.wbusy && !eng.i_nor.g_arr[1].i_arr.wbusy && !eng.i_nor.g_arr[2].i_arr.wbusy && !eng.i_nor.g_arr[3].i_arr.wbusy &&
+                     !eng.i_nor.g_arr[0].i_arr.pend && !eng.i_nor.g_arr[1].i_arr.pend && !eng.i_nor.g_arr[2].i_arr.pend && !eng.i_nor.g_arr[3].i_arr.pend);
+    n_arrd:  assert (!dut.g_dwu.i_dws.g_arr[0].i_arr.wbusy && !dut.g_dwu.i_dws.g_arr[0].i_arr.pend);
     i_last: assert (((eng.v1 && eng.m1.last) == x[9]) && ((eng.v2 && eng.m2.last) == x[10]) && ((eng.v3 && eng.m3.last) == x[11]) && ((eng.v4 && eng.m4.last) == x[12]));
     i_tq:   assert ((int'(dut.tq_cnt) == (u[1] ? 1 : 0) + (any(e, 1, 5) ? 1 : 0) + (any(e, 6, 14) ? 1 : 0)) && (dut.tq_wp == dut.tq_rp + dut.tq_cnt[1:0]));
     i_unit: assert (dut.dwu_done == u[1]);
@@ -115,14 +120,14 @@ module seq_side import seq_formal_pkg::*; #(parameter int TW = 7) (
 `endif
 `ifdef SIM
   // NOR branch: the simulation's counterpart of the proofs' arbitrary resident contents (NOR_FORMAL). The flashes' writes are tied
-  // low here, so they would hold erased words (all -1); instead each array is filled once with random words, just after its erased
+  // low here, so they would hold their start state (version 1: all -1; version 2: 0); instead each array is filled once with random words, just after its
   // start, as the original's random weight and store writes did (docs/nor/NOR_RESULTS.md, deviation 15).
-  for (genvar s = 0; s < 32; s++) begin : g_fill_w
-    initial begin #1; for (int w = 0; w < (1 << TW) * 8; w++) eng.i_nor.g_sub[s].mem[w] = $urandom; end
+  // NOR version 2: 4 arrays of 266-bit pages and one of 72-bit words, filled with arbitrary code words (docs/nor/NOR2_GATES.md, V7)
+  for (genvar s = 0; s < 4; s++) begin : g_fill_w
+    initial begin #1; for (int w = 0; w < (1 << TW) * 8; w++)
+      eng.i_nor.g_arr[s].i_arr.mem[w] = 266'({$urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom, $urandom}); end
   end
-  for (genvar s = 0; s < 2; s++) begin : g_fill_s
-    initial begin #1; for (int w = 0; w < 512; w++) dut.g_dwu.i_dws.g_sub[s].mem[w] = $urandom; end
-  end
+  initial begin #1; for (int w = 0; w < 512; w++) dut.g_dwu.i_dws.g_arr[0].i_arr.mem[w] = 72'({$urandom, $urandom, $urandom}); end
 `endif
 endmodule
 

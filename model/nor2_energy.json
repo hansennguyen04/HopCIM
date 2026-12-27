@@ -1,0 +1,88 @@
+{
+ "counts_equal": true,
+ "counts_diff": {
+  "fe.st0": [
+   14378795,
+   14722247
+  ],
+  "seq.ws0": [
+   15345699,
+   15689151
+  ]
+ },
+ "page_reads": {
+  "engine": 8423712,
+  "engine_per_pass": 32.0,
+  "store": 37269,
+  "engine_passes": 263241,
+  "network_passes_per_inference": 2501.0,
+  "store_reads_per_inference": 369.0
+ },
+ "sensing_uJ_per_inference": [
+  1.4494254400000002,
+  6.394524
+ ],
+ "engine_sensing_uJ_per_inference": [
+  1.447618816,
+  6.386553599999999
+ ],
+ "power_uW": {
+  "U (one decision per 320 ms)": {
+   "original": 27.960853542376523,
+   "removed_dynamic": 0.35346037805986646,
+   "removed_leakage": 2.7723010262228263,
+   "sensing": [
+    6.582321913333334,
+    29.0396555
+   ],
+   "nor": [
+    31.417414051427162,
+    53.87474763809382
+   ],
+   "ratio": [
+    1.1236214232091304,
+    1.9267919542027956
+   ],
+   "sensed_bits_per_s": 96798851.66666667
+  },
+  "40 ms": {
+   "original": 50.284708625392675,
+   "removed_dynamic": 2.368349288194437,
+   "removed_leakage": 2.7723010262228263,
+   "sensing": [
+    38.28850341333334,
+    168.919868
+   ],
+   "nor": [
+    83.43256172430875,
+    214.06392631097543
+   ],
+   "ratio": [
+    1.6592034438512615,
+    4.257038216243692
+   ],
+   "sensed_bits_per_s": 563066226.6666667
+  },
+  "AP domains-only at U": {
+   "original": 13.627650104797134,
+   "nor": [
+    17.084210613847777,
+    39.54154420051444
+   ],
+   "ratio": [
+    1.2536431800398136,
+    2.9015673205900137
+   ]
+  }
+ },
+ "components": {
+  "fe_tile_select_pJ_per_hop": 1085.73696,
+  "window_tile_select_pJ_per_hop": 226.6451436699858,
+  "network_tile_select_pJ": 91330.219008,
+  "store_reads_pJ": 778.9883124375,
+  "weight_cell_leak_uW": 2.471937304347826,
+  "store_leak_uW": 0.30036372187500004,
+  "hop_senses": 2269.866666666667,
+  "network_senses": 80032.0
+ }
+}

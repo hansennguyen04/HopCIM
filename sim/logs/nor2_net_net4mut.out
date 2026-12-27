@@ -1,0 +1,5 @@
+N6 (a) non-zero weights in the unused rows of d1's last row tile: 2587 wrong values -> caught
+N6 (b) d0's input zero point 99 instead of 100: 2609 wrong values -> caught
+N6 (c) d3's right shift 8 instead of 9: 225 wrong values -> caught
+N6 (d) d1's record with 2 row tiles instead of 3: 2105 wrong values -> caught
+N6 PASS: 4 of 4 caught

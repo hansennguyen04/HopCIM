@@ -1,0 +1,14 @@
+V4 (N3 as written) differential, 2026-12-27T04:59:31Z: baseline /home/hansen0411/APlus_Project/nor_work/baseline_50aff35 (git archive 50aff35) vs branch 0578790+worktree
+seq_d4: IDENTICAL, 440330 lines (110137 passes, 110137 results, 220000 depthwise results, 56 runs); sha256 036128fa4b484d3b
+   baseline: RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+   branch:   RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
+stream_d4: IDENTICAL, 1041659 lines (268231 passes, 268231 results, 505000 depthwise results, 197 runs); sha256 4899c8635ff9543a
+   baseline: RESULT: 0 errors
+   branch:   RESULT: 0 errors
+mic_d4: IDENTICAL, 1031632 lines (263241 passes, 263241 results, 505000 depthwise results, 150 runs); sha256 3f17fe71023fa8a8
+   baseline: RESULT: 0 errors
+   branch:   RESULT: 0 errors
+net2: IDENTICAL, 1230856 lines (615428 passes, 615428 results, 0 depthwise results, 0 runs); sha256 85492051c4a52150
+   baseline: RESULT: 0 errors
+   branch:   RESULT: 0 errors
+V4: PASS

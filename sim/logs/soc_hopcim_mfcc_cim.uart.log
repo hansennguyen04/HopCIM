@@ -1,4 +1,4 @@
-tiles: 8 loaded in 94191 cycles; passes per frame 54 + 2 (DCT)
+tiles: 8 loaded in 28715 cycles; passes per frame 54 + 2 (DCT)
 window+exp    16001 cyc/frame
 FFT step 1    18681 cyc/frame
 twiddles      21726 cyc/frame

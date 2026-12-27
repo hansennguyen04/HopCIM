@@ -1,11 +1,13 @@
 audio path enabled (FE_DED = 0, PDM clock = clk / 15, network every 1 hops): 3072000 PDM bits, 101 decisions expected
-decisions: 0 of 101 wrong, 0 at a wrong hop; ring: 0 of 944 samples wrong; 150 hops; last decision at cycle 47640449
+decisions: 0 of 101 wrong, 0 at a wrong hop; ring: 0 of 944 samples wrong; 150 hops; last decision at cycle 46560293
 RESULT: 0 errors
 PASS
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:213: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_mic.sv:211: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 299, CIM 301, SEQ 301, ACT/DWU 203
-nor_flash 1: 37269 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 102, on 101
-nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 151, on 150
+nor_flash 1: 37269 page reads, 720 program operations, 720 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 102, on 101
+nor_flash 1: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 9360 cycles; fault page reads 0, changed by the fault 0
+nor_flash 0: 0 page reads, 0 program operations, 0 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 151, on 150
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 362752 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 476ms; walltime 235.323 s; speed 2.172 ms/s
-- Verilator: cpu 219.389 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 466ms; walltime 226.628 s; speed 2.068 ms/s
+- Verilator: cpu 225.137 s on 1 threads; alloced 130 MB

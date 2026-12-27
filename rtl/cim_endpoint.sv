@@ -45,14 +45,20 @@
 //   0x0_00C4 AP_NSKIP  R  skipped decisions since the stream start
 //   0x0_00C8 AP_NSKIP_D R AP_NSKIP at the last launched decision
 //   0x0_00CC AP_F      R  the level tracker F (threshold = 2.5 F)
-//   NOR-flash branch (docs/nor/NOR_DESIGN.md): the CIM weights and the DW store are NOR-flash arrays
+//   NOR-flash branch, version 2 (docs/nor/NOR2_DESIGN.md): the CIM weights and the DW store are NOR-flash PIM arrays
+//   with SECDED ECC per page
 //   0x0_00D0 NOR_CTRL  W  [0] erase engine tile [16+:TW], [1] erase every engine tile, [2] erase the DW store,
-//                         [3] clear both verify errors; held while a flash is busy or a unit runs
-//   0x0_00D4 NOR_STATUS R [0] engine array ready, [1] engine verify error, [2] DW store ready, [3] DW verify error
-//   0x0_00D8 NOR_ESENSE R engine senses   0x0DC NOR_EPULSE R engine program pulses   0x0E0 NOR_EFAIL R engine failures
-//   0x0_00E4 NOR_DSENSE R DW store senses 0x0E8 NOR_DPULSE R DW program pulses       0x0EC NOR_DFAIL R DW failures
-//   WEIGHTS and DWSTORE writes are program requests: held until their array is ready (about 45 cycles each). Unit
-//   starts (CPU and live audio) are held while either array programs or erases.
+//                         [3] clear the verify errors and the ECC flags; held while a flash is busy or a unit runs
+//   0x0_00D4 NOR_STATUS R [0] engine flash ready, [1] engine verify error, [2] DW store ready, [3] DW verify error,
+//                         [4] engine corrected read, [5] engine uncorrectable read, [6] DW corrected, [7] DW
+//                         uncorrectable (sticky)
+//   0x0_00D8 NOR_ESENSE R engine page reads  0x0DC NOR_EPULSE R engine program operations  0x0E0 NOR_EFAIL R failures
+//   0x0_00E4 NOR_DSENSE R DW store reads     0x0E8 NOR_DPULSE R DW program operations      0x0EC NOR_DFAIL R failures
+//   0x0_00F0 NOR_ECE   R engine corrected reads   0x0F4 NOR_EUE R engine uncorrectable reads
+//   0x0_00F8 NOR_DCE   R DW corrected reads       0x0FC NOR_DUE R DW uncorrectable reads
+//   WEIGHTS and DWSTORE writes are program requests (a read-modify-write of the page): held until their flash is
+//   ready (13 cycles each at the defaults). Unit starts (CPU and live audio) are held while either flash programs or
+//   erases.
 //   0x0_1000 X         W  64 words: input x[r] = wdata[23:0] (word r)
 //   0x0_2000 SAMPLES   RW 1024 words: audio ring, sample i = wdata[15:0] (word i); reads (sign-extended)
 //                         are held while a front-end runs
@@ -132,7 +138,8 @@ module cim_endpoint
 
   logic wr, go, fe_go, seq_go, net_go, data_wr, seq_mem, samp_rd, gnt;
   logic nor_wr, nor_idle, eng_w_rdy, eng_verr, dws_rdy, dws_verr;  // NOR
-  logic [31:0] eng_ncnt [5], dws_ncnt [5];
+  logic eng_ce, eng_ue, dws_ce, dws_ue;
+  logic [31:0] eng_ncnt [7], dws_ncnt [7];
   assign nor_idle = eng_w_rdy && dws_rdy;
   logic gs_busy, gs_done, gs_err, gs_dbg;
   logic [1:0]    nbank;                                // SEQ_DENSE: CPU address bank (tiles 128 b .., parameter entries 512 b ..)
@@ -376,6 +383,8 @@ module cim_endpoint
       .dws_clr_i   (gnt && nor_wr && obi_req_i.wdata[3]),
       .dws_rdy_o   (dws_rdy),
       .dws_verr_o  (dws_verr),
+      .dws_ce_o    (dws_ce),
+      .dws_ue_o    (dws_ue),
       .dws_cnt_o   (dws_ncnt),
       .feat_rdata_o(feat_rdata),
       .act_re_i    (gnt && !obi_req_i.we && is_act),
@@ -479,6 +488,8 @@ module cim_endpoint
       .nor_er_tile_i(obi_req_i.wdata[16 +: TW]),
       .nor_clr_i(gnt && nor_wr && obi_req_i.wdata[3]),
       .nor_verr_o(eng_verr),
+      .nor_ce_o(eng_ce),
+      .nor_ue_o(eng_ue),
       .nor_cnt_o(eng_ncnt),
       .x_we_i   (fe_owns ? fe_x_we : (gnt && wr && is_x)),
       .x_idx_i  (fe_owns ? fe_x_idx : off[7:2]),
@@ -641,13 +652,17 @@ module cim_endpoint
         8'hC4:      rdata_d = {16'd0, aud_nskip};
         8'hC8:      rdata_d = {16'd0, aud_nskip_d};
         8'hCC:      rdata_d = {16'd0, aud_ap_f};
-        8'hD4:      rdata_d = {28'd0, dws_verr, dws_rdy, eng_verr, eng_w_rdy};
+        8'hD4:      rdata_d = {24'd0, dws_ue, dws_ce, eng_ue, eng_ce, dws_verr, dws_rdy, eng_verr, eng_w_rdy};
         8'hD8:      rdata_d = eng_ncnt[0];
         8'hDC:      rdata_d = eng_ncnt[1];
         8'hE0:      rdata_d = eng_ncnt[4];
         8'hE4:      rdata_d = dws_ncnt[0];
         8'hE8:      rdata_d = dws_ncnt[1];
         8'hEC:      rdata_d = dws_ncnt[4];
+        8'hF0:      rdata_d = eng_ncnt[5];
+        8'hF4:      rdata_d = eng_ncnt[6];
+        8'hF8:      rdata_d = dws_ncnt[5];
+        8'hFC:      rdata_d = dws_ncnt[6];
         8'b01??_??00: rdata_d = res_lat[off[5:2]][31:0];
         8'b10??_??00: rdata_d = {{16{res_lat[off[5:2]][47]}}, res_lat[off[5:2]][47:32]};
         default:    rdata_d = 32'd0;

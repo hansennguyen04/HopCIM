@@ -53,10 +53,12 @@ synthetic parameters 2 (zero point -128), logits and class: 0 errors
 engine contract: 0 violations
 RESULT: 0 errors; full inference 67789..67789 cycles (go -> interrupt) = 4.52..4.52 ms at 15 MHz
 PASS
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:472: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:470: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 13, CIM 61, SEQ 61, ACT/DWU 61
-nor_flash 1: 16344 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 31, on 30
-nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 31, on 30
+nor_flash 1: 16344 page reads, 720 program operations, 720 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 31, on 30
+nor_flash 1: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 9360 cycles; fault page reads 0, changed by the fault 0
+nor_flash 0: 0 page reads, 0 program operations, 0 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 31, on 30
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 336128 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 48ms; walltime 23.234 s; speed 2.272 ms/s
-- Verilator: cpu 21.291 s on 1 threads; alloced 130 MB
+- Verilator: $finish at 38ms; walltime 22.849 s; speed 1.846 ms/s
+- Verilator: cpu 20.713 s on 1 threads; alloced 130 MB

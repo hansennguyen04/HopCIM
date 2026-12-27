@@ -1,0 +1,95 @@
+nor_flash 34: fault mode 3, page 3, array 1, bit 7, second bit -1, value 2
+nor_flash 35: fault mode 3, page 3, array 1, bit 7, second bit -1, value 4
+nor_flash 36: fault mode 3, page 3, array 1, bit 7, second bit -1, value 5
+nor_flash 37: fault mode 2, page 6, array 2, bit 9, second bit -1, value 2
+nor_flash 38: fault mode 4, page 1, array 3, bit 200, second bit -1, value 0
+nor_flash 39: fault mode 4, page 1, array 3, bit 200, second bit 201, value 0
+nor_flash 40: fault mode 1, page 2, array 0, bit 4, second bit -1, value 0
+ok:   (b) p0: a write commits 3 cycles after its request (P = 3), done the cycle after
+ok:   (b) p0 (L 1, I 1): 32 bursts of 1..16, back to back: every word at request + L + j I, consecutive addresses, rd_last with the last word only
+ok:   (b) p1: a write commits 3 cycles after its request (P = 3), done the cycle after
+ok:   (b) p1 (L 2, I 1): 32 bursts of 1..16, back to back: every word at request + L + j I, consecutive addresses, rd_last with the last word only
+ok:   (b) p2: a write commits 3 cycles after its request (P = 3), done the cycle after
+ok:   (b) p2 (L 3, I 1): 32 bursts of 1..16, back to back: every word at request + L + j I, consecutive addresses, rd_last with the last word only
+ok:   (b) p3: a write commits 3 cycles after its request (P = 3), done the cycle after
+ok:   (b) p3 (L 4, I 1): 32 bursts of 1..16, back to back: every word at request + L + j I, consecutive addresses, rd_last with the last word only
+ok:   (b) p4: a write commits 3 cycles after its request (P = 3), done the cycle after
+ok:   (b) p4 (L 2, I 2): 32 bursts of 1..16, back to back: every word at request + L + j I, consecutive addresses, rd_last with the last word only
+ok:   (a) f0, clock 244141 ps, read 200 ns: the word comes 1 cycles after the request (gate: 1)
+ok:   (d) f0: every page of every array reads 0 at the start, no ECC event
+ok:   (c) f0: a program is busy for 13 cycles (2L + P + 2 = 13)
+ok:   (c) f0: the word is overwritten, 32 bits flip in both directions (no erase)
+ok:   (c) f0: 300 random words in random pages read back exactly; 302 program operations, 302 verify reads, busy always 2L + P + 2
+ok:   (b) f0: 32 bursts of 1..16, back to back: every page at request + L + j, consecutive pages, exact data; 1088 page reads counted (4 arrays x 272)
+ok:   (d) f0: an erased sector (pages 8..15) reads 0, the other sectors are unchanged (erase busy 4105 cycles)
+ok:   (a) f1, clock 244141 ps, read 300 ns: the word comes 2 cycles after the request (gate: 2)
+ok:   (d) f1: every page of every array reads 0 at the start, no ECC event
+ok:   (c) f1: a program is busy for 15 cycles (2L + P + 2 = 15)
+ok:   (c) f1: the word is overwritten, 32 bits flip in both directions (no erase)
+ok:   (c) f1: 300 random words in random pages read back exactly; 302 program operations, 302 verify reads, busy always 2L + P + 2
+ok:   (b) f1: 32 bursts of 1..16, back to back: every page at request + L + j, consecutive pages, exact data; 1088 page reads counted (4 arrays x 272)
+ok:   (d) f1: an erased sector (pages 8..15) reads 0, the other sectors are unchanged (erase busy 4105 cycles)
+ok:   (a) f2, clock 195313 ps, read 300 ns: the word comes 2 cycles after the request (gate: 2)
+ok:   (d) f2: every page of every array reads 0 at the start, no ECC event
+ok:   (c) f2: a program is busy for 17 cycles (2L + P + 2 = 17)
+ok:   (c) f2: the word is overwritten, 32 bits flip in both directions (no erase)
+ok:   (c) f2: 300 random words in random pages read back exactly; 302 program operations, 302 verify reads, busy always 2L + P + 2
+ok:   (b) f2: 32 bursts of 1..16, back to back: every page at request + L + j, consecutive pages, exact data; 1088 page reads counted (4 arrays x 272)
+ok:   (d) f2: an erased sector (pages 8..15) reads 0, the other sectors are unchanged (erase busy 5129 cycles)
+ok:   (a) f3, clock 65104 ps, read 200 ns: the word comes 4 cycles after the request (gate: 4)
+ok:   (d) f3: every page of every array reads 0 at the start, no ECC event
+ok:   (c) f3: a program is busy for 41 cycles (2L + P + 2 = 41)
+ok:   (c) f3: the word is overwritten, 32 bits flip in both directions (no erase)
+ok:   (c) f3: 300 random words in random pages read back exactly; 302 program operations, 302 verify reads, busy always 2L + P + 2
+ok:   (b) f3: 32 bursts of 1..16, back to back: every page at request + L + j, consecutive pages, exact data; 1088 page reads counted (4 arrays x 272)
+ok:   (d) f3: an erased sector (pages 8..15) reads 0, the other sectors are unchanged (erase busy 15370 cycles)
+ok:   (f) 256-bit page: 266 of the 266 single-bit errors read back exactly, each counted once as corrected
+ok:   (f) 256-bit page: 35245 of the 35245 double-bit errors flagged uncorrectable (none taken for a single); sticky CE and UE set
+ok:   (f) after the error tests every page reads exactly (no read returned wrong data without UE)
+ok:   (f) clr clears the sticky CE and UE flags
+FAIL: RETENTION (g): after power-off and power-on every page of f0 reads as before (256 words differ)
+ok:   (e) a weak cell needing 2 loops: passes with 2 program operations counted, busy 24 cycles
+ok:   (e) a weak cell needing 4 loops: passes with 4 program operations counted, busy 46 cycles
+ok:   (e) a weak cell needing 5 loops: after 4 program operations the sticky verify error is set and 1 failure counted
+ok:   (e) the page whose program failed reads back corrected (one wrong cell, CE counted)
+ok:   mode 2: a flip on the next 2 reads of a page: every read exact, CE = 2
+FAIL: monitor f8: array 0 page 1 data differs at cycle 139706
+FAIL: monitor f8: array 1 page 1 data differs at cycle 139706
+FAIL: monitor f8: array 2 page 1 data differs at cycle 139706
+FAIL: monitor f8: array 3 page 1 data differs at cycle 139706
+FAIL: mode 4: one bit lost at power-on: the read is corrected, CE = 1
+FAIL: mode 4: two bits lost at power-on: the read is flagged, UE = 1
+ok:   mode 1: a program over a cell stuck at 0 fails its verify after 4 loops (sticky error, 1 failure)
+ok:   mode 1: the page still reads exactly through ECC (CE = 1)
+ok:   (d) g0 (64-bit words): every word reads 0 at the start
+ok:   (c) g0: 130 programs (busy 13 cycles each), every word reads back exactly, overwrite in both directions
+ok:   (f) 64-bit word: 72 of the 72 single-bit errors read back exactly, each counted as corrected
+ok:   (f) 64-bit word: 2556 of the 2556 double-bit errors flagged uncorrectable
+ok:   (f) g0: every word reads exactly after the error tests
+FAIL: monitors: 4 errors over every sensed word
+RESULT: 58 checks, 4 failed
+FAIL
+nor_flash 50: 2820 page reads, 130 program operations, 130 verify reads, 0 erases, 0 failed programs, 72 corrected, 2556 uncorrectable; power off 0, on 0
+nor_flash 50: flags verify 0, CE 1, UE 1; ECC 1; L 1, P 9; busy 1690 cycles; fault page reads 0, changed by the fault 0
+nor_flash 30: 144420 page reads, 814 program operations, 814 verify reads, 1 erases, 0 failed programs, 323 corrected, 35444 uncorrectable; power off 1, on 1
+nor_flash 30: flags verify 0, CE 1, UE 1; ECC 1; L 1, P 9; busy 14687 cycles; fault page reads 0, changed by the fault 0
+nor_flash 31: 1864 page reads, 302 program operations, 302 verify reads, 1 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 31: flags verify 0, CE 0, UE 0; ECC 1; L 2, P 9; busy 8635 cycles; fault page reads 0, changed by the fault 0
+nor_flash 32: 1864 page reads, 302 program operations, 302 verify reads, 1 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 32: flags verify 0, CE 0, UE 0; ECC 1; L 2, P 11; busy 10263 cycles; fault page reads 0, changed by the fault 0
+nor_flash 33: 1864 page reads, 302 program operations, 302 verify reads, 1 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 33: flags verify 0, CE 0, UE 0; ECC 1; L 4, P 31; busy 27752 cycles; fault page reads 0, changed by the fault 0
+nor_flash 34: 0 page reads, 2 program operations, 2 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 34: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 24 cycles; fault page reads 0, changed by the fault 0
+nor_flash 35: 0 page reads, 4 program operations, 4 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 35: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 46 cycles; fault page reads 0, changed by the fault 0
+nor_flash 36: 4 page reads, 4 program operations, 4 verify reads, 0 erases, 1 failed programs, 1 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 36: flags verify 1, CE 1, UE 0; ECC 1; L 1, P 9; busy 46 cycles; fault page reads 0, changed by the fault 0
+nor_flash 37: 40 page reads, 1 program operations, 1 verify reads, 0 erases, 0 failed programs, 2 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 37: flags verify 0, CE 1, UE 0; ECC 1; L 1, P 9; busy 13 cycles; fault page reads 3, changed by the fault 2
+nor_flash 38: 4 page reads, 1 program operations, 1 verify reads, 0 erases, 0 failed programs, 1 corrected, 3 uncorrectable; power off 1, on 1
+nor_flash 38: flags verify 0, CE 1, UE 1; ECC 1; L 1, P 9; busy 13 cycles; fault page reads 0, changed by the fault 0
+nor_flash 39: 4 page reads, 1 program operations, 1 verify reads, 0 erases, 0 failed programs, 0 corrected, 4 uncorrectable; power off 1, on 1
+nor_flash 39: flags verify 0, CE 0, UE 1; ECC 1; L 1, P 9; busy 13 cycles; fault page reads 0, changed by the fault 0
+nor_flash 40: 4 page reads, 4 program operations, 4 verify reads, 0 erases, 1 failed programs, 1 corrected, 0 uncorrectable; power off 0, on 0
+nor_flash 40: flags verify 1, CE 1, UE 0; ECC 1; L 1, P 9; busy 46 cycles; fault page reads 1, changed by the fault 1

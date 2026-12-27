@@ -15,10 +15,12 @@ loaded 61 network tiles and 640 parameter entries (FE_DED = 0, SEQ_S = 1, SEQ_B1
 engine contract: 0 violations
 RESULT (all clips): 4890 clips, 0 with a logit or class error, 0 errors; 67789..67789 cycles go -> interrupt
 PASS
-- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:332: Verilog $finish
+- /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_seq.sv:330: Verilog $finish
 PD_SIM: domains turned off or on (each time randomised): FE 1, CIM 9781, SEQ 9781, ACT/DWU 9781
-nor_flash 1: 1804410 senses, 720 program pulses, 720 verify senses, 0 erases, 0 failed programs; power off 4891, on 4890
-nor_flash 0: 0 senses, 0 program pulses, 0 verify senses, 0 erases, 0 failed programs; power off 4891, on 4890
+nor_flash 1: 1804410 page reads, 720 program operations, 720 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 4891, on 4890
+nor_flash 1: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 9360 cycles; fault page reads 0, changed by the fault 0
+nor_flash 0: 0 page reads, 0 program operations, 0 verify reads, 0 erases, 0 failed programs, 0 corrected, 0 uncorrectable; power off 4891, on 4890
+nor_flash 0: flags verify 0, CE 0, UE 0; ECC 1; L 1, P 9; busy 336123 cycles; fault page reads 0, changed by the fault 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 3s; walltime 1401.350 s; speed 2.389 ms/s
-- Verilator: cpu 1401.254 s on 1 threads; alloced 133 MB
+- Verilator: $finish at 3s; walltime 1650.225 s; speed 2.023 ms/s
+- Verilator: cpu 1650.060 s on 1 threads; alloced 133 MB

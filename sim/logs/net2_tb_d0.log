@@ -23,5 +23,5 @@ PASS
 - /home/hansen0411/APlus_Project/hopcim-nor/tb/tb_cim_net2.sv:169: Verilog $finish
 nor_flash 0: 4923424 senses, 22016 program pulses, 22016 verify senses, 0 erases, 0 failed programs
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 73ms; walltime 42.896 s; speed 2.151 ms/s
-- Verilator: cpu 33.966 s on 1 threads; alloced 138 MB
+- Verilator: $finish at 73ms; walltime 22.755 s; speed 3.210 ms/s
+- Verilator: cpu 22.753 s on 1 threads; alloced 138 MB
