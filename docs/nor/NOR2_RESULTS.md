@@ -39,14 +39,16 @@ correct where version 1 failed (N3 and N8). Both are done.
   - The other four networks pass, and the layer-shape sweep's cycle files are byte-identical to the original's.
   - The 15 SoC runs give the original's PASS lines and CPU-active cycles; only the weight-loading times differ.
   - The FPGA bitstream builds and meets timing on the system clock: +5,322 LUTs, 2 block-RAM tiles fewer.
+  - On the board, the 60 sequencer runs are exact at 67,856 cycles, and the log equals the original's except the
+    one-time setup (346,063 cycles against 314,968); the live microphone path never overruns.
 - **Cost.**
   - Sensing: 1.45–6.39 µJ per inference [M × A], against 1.013 µJ [E] for the original's whole network. Power at U
     is 31.4–53.9 µW against 27.96 µW (×1.12–1.93) [E + A].
   - A weight write: 13 cycles per 32-bit word instead of 1 (a read-modify-write of a 256-bit page).
   - Logic: the engine's flash with its ECC takes about 6,000 LUTs in synthesis; the whole chip grows by 5,322 LUTs [M].
 
-**12 of the 13 gates pass. V12, the board, is the student's to run (§8).** One prediction was missed and is
-reported: the bitstream uses 81.5 block-RAM tiles, not 83.5 ± 1 (deviation 9).
+**All 13 gates pass**, the board (V12) included: the student ran it on 2026-12-27 (§2, §8). One prediction was
+missed and is reported: the bitstream uses 81.5 block-RAM tiles, not 83.5 ± 1 (deviation 9).
 
 ## 2. Gates
 
@@ -63,7 +65,7 @@ reported: the bitstream uses 81.5 block-RAM tiles, not 83.5 ± 1 (deviation 9).
 | **V9 System** | (`sim/logs/nor2_system.log`) **(g)** The three power-domain benches pass with the flashes switched off 9 to 191 times, CE = UE = 0; all three FAIL with `NOR_VOLATILE`. **(h)** Microphone bench, conv1 page {tile 8, group 0}, array 0, bit 7, ECC on: a flip on every read **PASS**, CE 12,625 = reads changed; **a flip on a single read PASS, CE 1**; stuck at 0 **PASS**, CE 12,625 (the program verify of that page fails 8 times: the cell cannot hold the 1 it is given); stuck at 1 **PASS**, CE 0 (the stored bit is 1); two flipped bits: **flagged**, UE 12,625, sticky flag (the bench fails: reported, not gated); a flip in unused tile 12: PASS, CE = UE = 0 (never read); DW-store word 0: one flipped bit PASS with CE 202, two flagged with UE 202. **Control, `ECC` = 0:** the flip on every read FAILS; the stuck-at-0 cell FAILS and stuck-at-1 passes; **the single-read flip passes with nothing noticed**, version 1's result. **(i)** Engine passes 263,241 and store reads 37,269, both equal to the original's; engine page reads 8,423,712 = 32 × 263,241 | **pass** |
 | **V10 SoC** | **15 of 15 runs give the original's PASS line** (`sim/logs/nor2_soc.log`): three Verilator models (S, D, dedicated front-end), unchanged firmware. Whole UART text against the original's: only the weight-loading lines differ. `cim_smoke` tile load 2,309 → 3,584 cycles (256 words); `hopcim_seq` setup 443,532 → 521,307 (all three models); `hopcim_mfcc` 8 tiles 20,555 → 28,715; `hopcim_net1` and `hopcim_net` 61 tiles 459,031 → 504,676; the stream and front-end runs 0 lines. Every CPU-active line is identical. `hopcim_net` first showed 14 more differing lines: the original's stored log is older than its firmware (deviation 13); against a fresh run of the original it differs in the loading line only | **pass** |
 | **V11 FPGA** | The D4 live-audio bitstream builds in 2,249 s (`nor_work/bitstreams_nor2/xheep_nexys_bscan_cim128kdwu.bit`, sha256 `8cbfd858e8a63cc5…`). **The system clock meets timing:** 15.36 MHz, setup slack +13.952 ns, hold +0.229 ns, 0 failing of 106,916 endpoints (the original +16.176 and +0.229). LUTs 49,344, **+5,322 against the original, inside the predicted +3,000 to +6,000**; FFs 43,282 (+2,104); DSPs 148 (0). Block RAM 81.5 tiles, **outside the predicted 83.5 ± 1**, 2 tiles fewer (deviation 9). The only failing paths in the design are in X-HEEP's SPI-slave clock crossing, as on the original (deviation 12) | **pass**; BRAM prediction missed (reported) |
-| **V12 Board** | To be run by the student (§8) | open |
+| **V12 Board** | Run by the student on 2026-12-27 with the version-2 bitstream (all 7 programming logs name `nor_work/bitstreams_nor2/…cim128kdwu.bit`, sha256 `8cbfd858…`) and the original's D4 firmware, unchanged. **60 sequencer runs:** 0 wrong logits or classes, classes 20 of 20 = golden = label, go → interrupt 67,856 cycles in all 60, CPU-active 9,669–9,671 (whole window) and 451 (streaming step). The log (`sim/logs/nor2_board_seq_dwu.uart.log`) differs from the original's board log (2026-11-23) in one line only, the one-time setup: 346,063 cycles against 314,968 (version 1: 529,347). **Live path:** 500 / 250 / 125 decisions per 10 s at k = 1, 2, 4, overrun 0, CPU-active 263–267 cycles per decision. **Microphone recordings:** 25 of 25, 13 of 13, 7 of 7 decisions equal the golden model, overrun 0 | **pass** |
 | **V13 Energy** | 94 of 96 activity counters equal the original's; the two that differ count idle cycles during the longer weight loading (+343,452 each; version 1: +1,423,608). Page reads [M]: 80,032 per inference (the gate's prediction) and 369 store reads. Sensing per inference [M] × [A]: **1.45–6.39 µJ**, the engine alone 1.45–6.39 µJ, as predicted. Power: §3. ECC logic energy is not modelled | **pass** (as a report) |
 
 **The other networks on version 2** [M] (`sim/run_nor_networks.sh`, `sim/logs/nor2_networks.log`). Each runs the
@@ -116,7 +118,7 @@ row says otherwise.
 | Classification accuracy, 4,890 GSC test clips | 91.80 % (reference accuracy, unverified) | 91.80 % | 91.80 %: every logit of every clip identical | 0 | [M] logits (V5) |
 | Bit-exact against TFLite int8 | 4,890 of 4,890 clips | 4,890 of 4,890 | 4,890 of 4,890 | none | [M] V5 |
 | Intermediate values against the original | — | 3 of 4 benches identical; the 4th differs on never-loaded tiles | **4 of 4 benches identical**: every engine pass, DWU result, logit and class | — | [M] V4 |
-| Verification passed | 68 regression benches; 4 proof sets; mutants; 4,890 clips; SoC; board | The same, plus N7; N3 and one criterion of N8 failed | The same, plus V2, V8 and V9, all passing; V12 (board) open | identical verdicts | [M] §2 |
+| Verification passed | 68 regression benches; 4 proof sets; mutants; 4,890 clips; SoC; board | The same, plus N7; N3 and one criterion of N8 failed | The same, plus V2, V8 and V9; all 13 gates pass, the board included | identical verdicts | [M] §2 |
 | Inference cycles (network, go → interrupt) | 67,789 | 67,789 (C = 1) | 67,789 (L = 1); 70,290 at L = 2; 75,292 at L = 4 | 0; +2,501 × (L − 1) | [M] |
 | Longest possible network run (proof over every input) | 72,505 | 72,505 | 72,505 | 0 | proof (V7, Q4) |
 | Worst hop, live audio, 150 hops | 80,020 cycles | 80,020 | 80,020; 82,671 at L = 2 | 0 | [M] hop monitor |
@@ -124,7 +126,7 @@ row says otherwise.
 | 20-ms deadline at 4.096 MHz | met, 1,900 cycles to spare | met | met, 1,900 to spare; missed with slide 4's 300-ns read | 0 at the defaults | [M] |
 | CPU-active cycles | Per decision 9,677–9,679 (whole window), 459 (streaming step) | identical | **identical**: every CPU-active line of the three SoC models (22 lines each) | 0 | [M] SoC UART |
 | Weight write | 1 cycle per word | program + verify: 46 cycles per word, erase before a rewrite | read-modify-write: 13 cycles per word (2L + P + 2), no erase | ×13 per word | [M] V2 |
-| Weight loading, once at power-up | Design S in the SoC: setup 443,532; D4 on the board: 314,968 | S: 1,019,067; D4 board: 529,347 | S: 521,307; D4 board: V12 | S: +77,775 (×1.18) | [M] |
+| Weight loading, once at power-up | Design S in the SoC: setup 443,532; D4 on the board: 314,968 | S: 1,019,067; D4 board: 529,347 | S: 521,307; D4 board: **346,063** | S: +77,775 (×1.18); D4 board: +31,095 (×1.10) | [M] SoC UART, board (V12) |
 | FPGA LUTs / FFs / BRAM tiles / DSPs (D4 live-audio bitstream) | 44,022 / 41,178 / 83.5 / 148 | 44,463 / 41,535 / 83.5 / 148 | **49,344 / 43,282 / 81.5 / 148** | +5,322 (+12.1 %) / +2,104 (+5.1 %) / −2 / 0 | [M] Vivado 2024.1 |
 | System clock slack (15.36 MHz) | +16.18 ns | +15.776 ns | +13.952 ns (hold +0.229 ns) | −2.22 ns, still met | [M] |
 | Weight memory (cells) | Engine 1,048,576 bits (SRAM-style, block RAM on the FPGA); DW store 512 × 56 = 28,672 bits | Engine 1,048,576 flash cells; DW store 512 × 64 = 32,768 cells (8 unused per word) | Engine 4 × 1,024 pages × 266 = **1,089,536 cells** (+40,960 ECC cells, +3.9 %); DW store 512 × 72 = **36,864 cells** (+4,096 ECC, +4,096 unused) | +40,960 engine cells, +8,192 store cells | design |
@@ -318,7 +320,8 @@ OUT=~/APlus_Project/nor_work/bitstreams_nor2 xheep/build.sh ~/APlus_Project/nor_
 sim/nor_fingerprint.sh                           # V1: the main worktree is unchanged
 ```
 
-**V12, the board (for the student).** The same commands as version 1's N11, with the version-2 bitstream:
+**V12, the board.** The same commands as version 1's N11, with the version-2 bitstream (run by the student on
+2026-12-27; results in §2):
 
 ```bash
 cd ~/APlus_Project/planenest/hw
@@ -327,5 +330,11 @@ NOR2=~/APlus_Project/nor_work/bitstreams_nor2/xheep_nexys_bscan_cim128kdwu.bit
 TAG=_dwu ./board_khop.sh 42 $NOR2                     # expected: no overrun at k = 1, 2, 4; recordings = golden model
 ```
 
-The one-time setup line will differ from both the original (314,968) and version 1 (529,347); it is reported, not
-gated.
+The one-time setup line differs from both the original (314,968) and version 1 (529,347): it was 346,063. It is
+reported, not gated; I did not trace why the board's increase (×1.10) is smaller than the SoC model's (×1.18).
+
+- The microphone runs heard a different room from the original's, so their sample statistics differ. The live runs
+  reported keywords this time (2, 8 and 8 at k = 1, 2, 4); they are not scored. As on the original, every recorded
+  decision was `_unknown_`, so the recording check covers that class only.
+- The microphone and live logs stay in `planenest/hw/` (`khop_board_20261227_193806.log` and the files it lists)
+  and are not committed. Only the sequencer log is (`sim/logs/nor2_board_seq_dwu.uart.log`).
